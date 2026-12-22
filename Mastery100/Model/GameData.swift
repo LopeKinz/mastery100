@@ -101,6 +101,14 @@ final class GameData: Sendable {
         patches.first { $0.date > checked && !ids.union(["all"]).isDisjoint(with: $0.affects) }
     }
 
+    /// What the tunings since the release changed about a weapon, newest first.
+    func tunings(of weapon: Weapon) -> [(patch: Patch, changes: [Patch.Change])] {
+        patches.compactMap { patch in
+            let mine = (patch.changes ?? []).filter { $0.id == weapon.id }
+            return mine.isEmpty ? nil : (patch, mine)
+        }
+    }
+
     func patch(after checked: String, for weapon: Weapon) -> Patch? {
         patch(after: checked, affecting: [weapon.id, "class-\(classByWeapon[weapon.id] ?? "")"])
     }

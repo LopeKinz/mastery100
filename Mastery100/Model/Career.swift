@@ -78,7 +78,8 @@ struct Career: Sendable {
         let state = state(weapon)
         // Gold needs everything below it, so whoever has it has that as well.
         if state.done.contains(id) || !state.done.isDisjoint(with: Self.above(id)) { return true }
-        if let n = Self.militaryIndex(id) { return weapon.military.indices.contains(n) && state.best >= weapon.military[n] }
+        // They come with the weapon level. Where nobody knows which, all of them are there at the highest one.
+        if let n = Self.militaryIndex(id) { return state.best >= (weapon.military.indices.contains(n) ? weapon.military[n] : weapon.maxLevel) }
         return false
     }
 

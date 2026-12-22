@@ -20,8 +20,10 @@ struct Source: Decodable, Hashable, Sendable {
 /// How sure a value is.
 enum Standing: String, Decodable, Sendable {
     case official, inGame = "in-game", twoSources = "two-sources", oneSource = "one-source", conflict
+    /// The end of an event, or values that were calculated.
+    case estimated
     /// Only for the end of an event.
-    case estimated, unknown
+    case unknown
 
     /// A word that a later version of the data brings counts as unsure, not as an error.
     init(from decoder: Decoder) throws {
@@ -151,6 +153,7 @@ struct Weapon: Decodable, Identifiable, Fact, Sendable {
     let reserve: Int?
     let fireRate: Int?
     let stats: Stats?
+    let damage: Damage?
     let details: [Detail]?
     let slots: [String]
     let apex: [Apex]
@@ -162,6 +165,21 @@ struct Weapon: Decodable, Identifiable, Fact, Sendable {
     let checked: String
     let sources: [Source]
     let values: [String: ValueNote]?
+}
+
+/// Damage by distance as Infinity Ward prints it in the patch notes, without attachments.
+struct Damage: Decodable, Hashable, Sendable {
+    struct Step: Decodable, Hashable, Sendable {
+        let amount: Int
+        /// Metres up to which it counts; nil for the last step.
+        let until: Double?
+    }
+
+    let steps: [Step]
+    /// What a hit counts there: head, neck, chest, stomach, arms, legs. Only what the notes have named.
+    let times: [String: Double]?
+
+    func amount(at distance: Double) -> Int { steps.first { $0.until.map { distance <= $0 } ?? true }?.amount ?? 0 }
 }
 
 /// The five bars of the Gunsmith, 0 to 100, or how an attachment changes them.
@@ -203,6 +221,7 @@ struct Apex: Decodable, Identifiable, Sendable {
     let rounds: Int?
     let reserve: Int?
     let change: Stats?
+    let damage: Damage?
     /// How to get it; nil = highest weapon level.
     let how: String?
     let note: String?
@@ -235,6 +254,7 @@ struct FitsFile: Decodable, Sendable {
     let weapon: String
     /// The day whose patch the values belong to.
     let asOf: String
+    /// `estimated` = calculated, and `note` says how.
     let standing: Standing
     let note: String?
     let sources: [Source]
@@ -258,13 +278,15 @@ struct AttachmentType: Decodable, Identifiable, Sendable {
     let name: String
     let slot: String
     let text: String
-    let change: Stats
+    /// nil = not known.
+    let change: Stats?
     let traits: [String]?
 }
 
 struct Fit: Decodable, Identifiable, Sendable {
     let id: String
     let level: Int?
+    /// nil = not known. Without any value in it: it changes nothing.
     let change: Stats?
     let fireRate: Int?
     let rounds: Int?
@@ -367,6 +389,21 @@ struct Patch: Decodable, Sendable {
     let title: String
     let url: String
     let affects: [String]
+    /// What a weapon tuning changed, old and new value.
+    let changes: [Change]?
+
+    struct Change: Decodable, Hashable, Sendable {
+        /// A weapon, a class ("class-ar") or "attachments".
+        let id: String
+        /// Set if it is about an Apex attachment or an ordinary one of that weapon.
+        let apex: String?
+        let part: String?
+        let name: String
+        let before: String?
+        let after: String
+        /// nil if it is neither better nor worse by itself.
+        let better: Bool?
+    }
 }
 
 struct NewsFile: Decodable, Sendable { let items: [NewsItem] }

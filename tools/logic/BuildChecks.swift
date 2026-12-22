@@ -55,9 +55,19 @@ func testBuilds() {
     check(run.attachments.count == 5 && run.change[3] > 5 && run.change[4] > 5, "a fast Han 86 is faster")
     var far = BuildWish(); far.weights = [.range: .most, .accuracy: .important]; far.must = ["scope"]
     print("       far, with a scope:", real.best(far)!.attachments.compactMap(data.partName), real.best(far)!.bars)
-    let m4 = data.weapon("m4")!, typical = BuildMaker(weapon: m4, career: career)!
-    check(typical.basis == .typical(on: "Han 86"), "the M4 has no values of its own yet: typical ones, and it says so")
-    print("       M4, fast:", typical.best(small)!.attachments.compactMap(data.partName), typical.best(small)!.change)
+    let m4 = data.weapon("m4")!, calculated = BuildMaker(weapon: m4, career: career)!
+    check(calculated.basis == .calculated(asOf: "2026-12-19") && calculated.knowsBars, "the M4's attachments are known by name, their values are calculated, and it says so")
+    print("       M4, fast:", calculated.best(small)!.attachments.compactMap(data.partName), calculated.best(small)!.bars)
+    // Totals that COD Central shows for its own builds: the calculation has to come out within two points.
+    for (id, parts, wanted) in [("m4", ["slimline-elite", "fss-is300", "18-le-crosswind", "fss-fireline-grip", "45-round-mag"], [0, 23, 14, -9, -17]),
+                                ("m4", ["11-5-shortline-barrel", "mire-50-tac-grip", "zlr-phase-grip", "no-stock", "sz-gen-6-peq"], [0, -3, -11, 22, 24])] {
+        let change = data.weapon(id).flatMap { BuildMaker(weapon: $0, career: career) }?.build(parts)?.change ?? []
+        check(change.count == 5 && zip(change, wanted).allSatisfy { abs($0 - $1) <= 2 }, "\(id): \(change), published \(wanted)")
+    }
+    let kg7 = data.weapon("kg-7-vulcan")!, typical = BuildMaker(weapon: kg7, career: career)!
+    check(typical.basis == .typical(on: "Han 86") && !typical.knowsBars, "the KG-7 Vulcan only has its optics by name: kinds for the rest, and it says so")
+    check(typical.options.filter { $0.slot == "optic" }.allSatisfy { !$0.id.hasPrefix("type-") } && typical.options.contains { $0.id.hasPrefix("type-") }, "a slot offers either names or kinds")
+    check(!typical.options.contains { $0.id == "schlager-bigsky" }, "an optic whose effect nobody knows is not offered")
     check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in BuildMaker(weapon: weapon, career: career)?.best(small) != nil }, "every weapon with attachments gets an answer")
     check(BuildMaker(weapon: data.weapon("pila")!, career: career) == nil, "a launcher has nothing to put on")
 

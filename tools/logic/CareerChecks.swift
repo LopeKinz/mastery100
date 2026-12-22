@@ -25,11 +25,16 @@ func state(_ level: Int, _ counts: [String: Int] = [:], done: Set<String> = []) 
 func testCareer() {
     print("data")
     check(data.weapons.count == 37 && data.weapons.filter { $0.season == 0 }.count == 33, "37 weapons, 33 of them from launch")
-    check(data.weapons.allSatisfy { $0.special.count == 3 && $0.military.count == 8 }, "each has 8 Military steps and 3 special camos")
+    check(data.weapons.allSatisfy { $0.special.count == 3 && [0, 8].contains($0.military.count) }, "each has 3 special camos and 8 Military steps, or none if nobody knows their levels")
+    check(data.weapons.allSatisfy { weapon in weapon.special.contains { $0.level == weapon.maxLevel } }, "one special camo opens at the highest level")
     let han = data.weapon("han-86")!
     check(han.military == [10, 18, 25, 34, 42, 50, 57, 65] && han.special.map(\.level) == [25, 46, 72], "Han 86 as Activision prints it")
     check(han.special[2].task.killsLeft(after: 0) == 45, "15 times 3 kills without dying are 45 kills")
     check(Stats.names.count == 5 && han.stats?.list == [27, 49, 57, 58, 62], "its five bars")
+    check(han.damage?.amount(at: 20) == 23 && han.damage?.amount(at: 32) == 23 && han.damage?.amount(at: 40) == 19, "its damage by distance")
+    let tunings = data.tunings(of: han)
+    check(tunings.first?.patch.date == "2026-12-14" && tunings.first?.changes.contains { $0.name == "Damage to head" && $0.before == "1.3" && $0.after == "1.35" && $0.better == true } == true, "its last tuning: hits to the head count 1.35 instead of 1.3")
+    check(tunings.map(\.patch.date) == tunings.map(\.patch.date).sorted(by: >), "newest tuning first")
 
     print("ladder")
     var profile = player(["han-86": 58])
@@ -37,6 +42,11 @@ func testCareer() {
     func rung(_ id: String) -> Rung { career().ladder(han).first { $0.id == id }! }
     check(career().ladder(han).count == 14, "14 steps")
     check(rung("military-7").isDone && rung("military-8").state == .locked(.level(65)), "level 58: Military 7 done, 8 comes at 65")
+    let csg = data.weapon("csg-35")!
+    profile.weapons["csg-35"] = state(csg.maxLevel - 1)
+    check(career().ladder(csg)[0].state == .locked(.unconfirmed), "unknown Military levels are not claimed")
+    profile.weapons["csg-35"] = state(csg.maxLevel)
+    check(career().ladder(csg).prefix(8).allSatisfy(\.isDone), "but at the highest level they are all there")
     check(rung("stormwave").state == .open(count: 0) && rung("red").state == .locked(.level(72)), "Stormwave is open, Red opens at 72")
     check(rung("gold").state == .locked(.steps(done: 7, of: 11)), "Gold waits for 11 steps, 7 are done")
     profile.weapons["han-86"]!.done = ["smoke", "stormwave", "red"]; profile.weapons["han-86"]!.level = 72; profile.weapons["han-86"]!.best = 72

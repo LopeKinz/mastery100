@@ -68,7 +68,9 @@ struct BuildMaker: Sendable {
     enum Basis: Equatable, Sendable {
         /// Read off this very weapon.
         case measured(asOf: String)
-        /// What such parts do as a rule, measured on another weapon. Only the changes mean something, not the bars.
+        /// Its attachments are known by name, their values are calculated.
+        case calculated(asOf: String)
+        /// What such parts do as a rule, measured on another weapon.
         case typical(on: String)
     }
 
@@ -77,6 +79,8 @@ struct BuildMaker: Sendable {
     let options: [Option]
     let tops: [Top]
     var basis = Basis.measured(asOf: "")
+    /// The weapon's own bars are known. If not, only the changes mean something.
+    var knowsBars = true
 
     /// nil for weapons without attachments, and if the data has no values at all.
     init?(weapon: Weapon, career: Career) {
@@ -84,20 +88,22 @@ struct BuildMaker: Sendable {
         let state = career.state(weapon), level = max(state.level ?? 0, state.best)
         func list(_ stats: Stats?) -> [Int] { stats.map { $0.list.map { $0 ?? 0 } } ?? [0, 0, 0, 0, 0] }
         let tops = weapon.apex.map { Top(id: $0.id, change: list($0.change), blocks: Set($0.blocks), isUnlocked: $0.how == nil && level >= weapon.maxLevel) }
-        if let stats = weapon.stats, let fits = career.data.fits(weapon), !fits.attachments.isEmpty {
-            self.init(base: list(stats), slots: weapon.slots, options: fits.attachments.compactMap { fit in
-                career.data.attachment(fit.id).map { Option(id: fit.id, slot: $0.slot, change: list(fit.change), level: fit.level, traits: Set($0.traits ?? []), isUnlocked: fit.level == nil || career.isUnlocked(fit.id)) }
-            }, tops: tops)
-            basis = .measured(asOf: fits.asOf)
-        } else if let types = career.data.types {
-            // In the middle of the bar, so that nothing runs into its ends: only the changes are shown.
-            self.init(base: weapon.stats.map(list) ?? [50, 50, 50, 50, 50], slots: weapon.slots, options: types.types.filter { weapon.slots.contains($0.slot) }.map {
-                Option(id: $0.id, slot: $0.slot, change: list($0.change), level: nil, traits: Set($0.traits ?? []), isUnlocked: true)
-            }, tops: tops.filter { top in weapon.apex.first { $0.id == top.id }?.change != nil })
-            basis = .typical(on: career.data.weapon(types.measuredOn)?.name ?? types.measuredOn)
-        } else {
-            return nil
+        let fits = career.data.fits(weapon), types = career.data.types
+        let named = (fits?.attachments ?? []).compactMap { fit -> Option? in
+            guard let change = fit.change, let part = career.data.attachment(fit.id) else { return nil }
+            return Option(id: fit.id, slot: part.slot, change: list(change), level: fit.level, traits: Set(part.traits ?? []), isUnlocked: fit.level == nil || career.isUnlocked(fit.id))
         }
+        // Slots whose attachments nobody has listed for this weapon yet offer the kinds instead.
+        let open = Set(weapon.slots).subtracting((fits?.attachments ?? []).compactMap { career.data.attachment($0.id)?.slot })
+        let kinds = (types?.types ?? []).filter { open.contains($0.slot) }.compactMap { kind in
+            kind.change.map { Option(id: kind.id, slot: kind.slot, change: list($0), level: nil, traits: Set(kind.traits ?? []), isUnlocked: true) }
+        }
+        guard !(named + kinds).isEmpty else { return nil }
+        // Without its own bars a weapon starts in the middle, so that nothing runs into their ends.
+        self.init(base: weapon.stats.map(list) ?? [50, 50, 50, 50, 50], slots: weapon.slots, options: named + kinds, tops: tops.filter { top in weapon.apex.first { $0.id == top.id }?.change != nil })
+        knowsBars = weapon.stats != nil
+        if let types, !kinds.isEmpty { basis = .typical(on: career.data.weapon(types.measuredOn)?.name ?? types.measuredOn) }
+        else if let fits { basis = fits.standing == .estimated ? .calculated(asOf: fits.asOf) : .measured(asOf: fits.asOf) }
     }
 
     init(base: [Int], slots: [String], options: [Option], tops: [Top]) {
