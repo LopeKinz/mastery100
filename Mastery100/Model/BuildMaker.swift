@@ -55,6 +55,14 @@ struct BuildMaker: Sendable {
         let level: Int?
         let traits: Set<String>
         let isUnlocked: Bool
+        /// Slots it leaves empty, or traits it does not go with.
+        var blocks: Set<String> = []
+        /// It only fits together with one of these.
+        var needs: Set<String> = []
+
+        func clashes(with other: Option) -> Bool {
+            blocks.contains(other.slot) || other.blocks.contains(slot) || !blocks.isDisjoint(with: other.traits) || !other.blocks.isDisjoint(with: traits)
+        }
     }
 
     struct Top: Equatable, Sendable {
@@ -91,7 +99,7 @@ struct BuildMaker: Sendable {
         let fits = career.data.fits(weapon), types = career.data.types
         let named = (fits?.attachments ?? []).compactMap { fit -> Option? in
             guard let change = fit.change, let part = career.data.attachment(fit.id) else { return nil }
-            return Option(id: fit.id, slot: part.slot, change: list(change), level: fit.level, traits: Set(part.traits ?? []), isUnlocked: fit.level == nil || career.isUnlocked(fit.id))
+            return Option(id: fit.id, slot: part.slot, change: list(change), level: fit.level, traits: Set(part.traits ?? []), isUnlocked: fit.level == nil || career.isUnlocked(fit.id), blocks: Set(part.blocks ?? []), needs: Set(part.needs ?? []))
         }
         // Slots whose attachments nobody has listed for this weapon yet offer the kinds instead.
         let open = Set(weapon.slots).subtracting((fits?.attachments ?? []).compactMap { career.data.attachment($0.id)?.slot })
@@ -130,7 +138,7 @@ struct BuildMaker: Sendable {
         let blocked = (apex?.blocks ?? []).union(wish.without)
         // Kept attachments are fixed, everything else in their slot is out.
         let kept = options.filter { wish.keep.contains($0.id) }
-        guard kept.allSatisfy({ !blocked.contains($0.slot) }), Set(kept.map(\.slot)).count == kept.count, kept.count <= Self.places else { return nil }
+        guard kept.allSatisfy({ !blocked.contains($0.slot) }), Set(kept.map(\.slot)).count == kept.count, kept.count <= Self.places, !hasClash(kept) else { return nil }
         let open = slots.filter { slot in !blocked.contains(slot) && !kept.contains { $0.slot == slot } }
         // The slots that can add the most come first: a good build is found early, and most of the rest can be skipped.
         let groups = open.map { slot in
@@ -148,7 +156,7 @@ struct BuildMaker: Sendable {
         let most = groups.map { max(0, $0.map { option in gain(option.change.indices.map { sinks[$0] ? max(0, option.change[$0]) : option.change[$0] }, wish) }.max() ?? 0) }
         func visit(_ index: Int, _ sum: [Int]) {
             if index == groups.count || chosen.count == Self.places {
-                guard wish.must.allSatisfy({ trait in chosen.contains { $0.traits.contains(trait) } }), Bar.allCases.allSatisfy({ clamp(sum[$0.rawValue]) >= wish.atLeast[$0] ?? 0 }) else { return }
+                guard isComplete(chosen), wish.must.allSatisfy({ trait in chosen.contains { $0.traits.contains(trait) } }), Bar.allCases.allSatisfy({ clamp(sum[$0.rawValue]) >= wish.atLeast[$0] ?? 0 }) else { return }
                 let bars = sum.map(clamp), order = Dictionary(slots.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
                 let build = Build(apex: apex?.id, attachments: chosen.sorted { (order[$0.slot] ?? 99) < (order[$1.slot] ?? 99) }.map(\.id), bars: bars, base: base, score: gain(zip(bars, base).map { $0 - $1 }, wish))
                 if best.map({ isWorse($0, build) }) ?? true { best = build }
@@ -156,7 +164,7 @@ struct BuildMaker: Sendable {
             }
             // Not even the best of what is left gets past the build in hand. A bar never falls below 0, so neither does it here.
             if let best, gain(zip(sum, base).map { max(0, $0) - $1 }, wish) + most[index...].sorted(by: >).prefix(Self.places - chosen.count).reduce(0, +) < best.score { return }
-            for option in groups[index] {
+            for option in groups[index] where !chosen.contains(where: { $0.clashes(with: option) }) {
                 chosen.append(option)
                 visit(index + 1, zip(sum, option.change).map(+))
                 chosen.removeLast()
@@ -167,11 +175,16 @@ struct BuildMaker: Sendable {
         return best
     }
 
+    private func hasClash(_ parts: [Option]) -> Bool { parts.enumerated().contains { n, a in parts[(n + 1)...].contains { $0.clashes(with: a) } } }
+    private func isComplete(_ parts: [Option]) -> Bool { parts.allSatisfy { part in part.needs.isEmpty || parts.contains { part.needs.contains($0.id) } } }
+
     /// Options that another one in the same slot beats in everything can never be part of the best build.
     private func sensible(_ all: [Option], _ wish: BuildWish) -> [Option] {
-        all.enumerated().filter { n, a in
-            !all.enumerated().contains { m, b in
-                m != n && a.traits.intersection(wish.must).isSubset(of: b.traits) && Bar.allCases.allSatisfy { worth(b.change, $0, wish) >= worth(a.change, $0, wish) }
+        // What others need stays, and one that goes with fewer parts beats nobody.
+        let wanted = options.reduce(into: Set<String>()) { $0.formUnion($1.needs) }, blocked = options.reduce(into: Set<String>()) { $0.formUnion($1.blocks) }
+        return all.enumerated().filter { n, a in
+            wanted.contains(a.id) || !all.enumerated().contains { m, b in
+                m != n && b.blocks.isSubset(of: a.blocks) && b.needs.isSubset(of: a.needs) && b.traits.intersection(blocked).isSubset(of: a.traits) && a.traits.intersection(wish.must).isSubset(of: b.traits) && Bar.allCases.allSatisfy { worth(b.change, $0, wish) >= worth(a.change, $0, wish) }
                     && (Bar.allCases.contains { worth(b.change, $0, wish) > worth(a.change, $0, wish) } || m < n)
             }
         }.map(\.element)
@@ -186,7 +199,7 @@ struct BuildMaker: Sendable {
 
     func build(_ ids: [String], apex: String? = nil, for wish: BuildWish = BuildWish()) -> Build? {
         let parts = ids.compactMap { id in options.first { $0.id == id } }, top = apex.flatMap { id in tops.first { $0.id == id } }
-        guard parts.count == ids.count, parts.count <= Self.places, Set(parts.map(\.slot)).count == parts.count, (apex == nil) == (top == nil), parts.allSatisfy({ !(top?.blocks.contains($0.slot) ?? false) }) else { return nil }
+        guard parts.count == ids.count, parts.count <= Self.places, Set(parts.map(\.slot)).count == parts.count, !hasClash(parts), isComplete(parts), (apex == nil) == (top == nil), parts.allSatisfy({ !(top?.blocks.contains($0.slot) ?? false) }) else { return nil }
         var sum = base
         for change in parts.map(\.change) + [top?.change].compactMap({ $0 }) { for i in sum.indices { sum[i] += change[i] } }
         let bars = sum.map(clamp)

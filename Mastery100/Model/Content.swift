@@ -239,6 +239,10 @@ struct Attachment: Decodable, Identifiable, Fact, Sendable {
     let type: String?
     /// What a wish can ask for by name: "suppressor", "scope" and so on.
     let traits: [String]?
+    /// Slots that stay empty with it, or a trait that others must not have ("bipod").
+    let blocks: [String]?
+    /// It only fits together with one of these attachments.
+    let needs: [String]?
     let text: String?
     let pros: [String]
     let cons: [String]

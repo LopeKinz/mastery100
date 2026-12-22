@@ -31,6 +31,15 @@ func testBuilds() {
     check(maker.best(limit)!.bars[4] >= 60, "handling stays at 60 or more: \(maker.best(limit)!.bars)")
     limit.atLeast = [.damage: 90]; check(maker.best(limit) == nil, "a wish that cannot be met has no answer")
     var bipod = BuildWish(); bipod.must = ["bipod"]; check(maker.best(bipod) == nil, "nor one for a part that does not exist")
+    let barrel = Option(id: "quiet", slot: "barrel", change: [0, 10, 10, 0, 0], level: 1, traits: ["suppressor"], isUnlocked: true, blocks: ["muzzle"]), canted = Option(id: "canted", slot: "laser", change: [0, 0, 0, 0, 30], level: 1, traits: ["visible-laser"], isUnlocked: true, blocks: ["bipod"])
+    let legs = Option(id: "legs", slot: "underbarrel", change: [0, 0, 12, 0, 0], level: 1, traits: ["bipod"], isUnlocked: true), grip = Option(id: "grip", slot: "rear-grip", change: [0, 0, 14, 0, 0], level: 1, traits: [], isUnlocked: true, needs: ["pistol-stock"])
+    let picky = BuildMaker(base: [50, 50, 50, 50, 50], slots: ["muzzle", "barrel", "laser", "underbarrel", "rear-grip", "stock"], options: [barrel, canted, legs, grip, option("can", "muzzle", [0, 0, 8, 0, 0]), option("pistol-stock", "stock", [0, 0, -3, 0, 0]), option("pad", "stock", [0, 0, 2, 0, 0])], tops: [])
+    var aim = BuildWish(); aim.weights = [.accuracy: .most]
+    let fitting = picky.best(aim)!.attachments
+    check(fitting.contains("quiet") && !fitting.contains("can"), "a silenced barrel takes no muzzle: \(fitting)")
+    check(fitting.contains("legs") && !fitting.contains("canted"), "a canted laser does not go with a bipod")
+    check(fitting.contains("grip") && fitting.contains("pistol-stock"), "a part that needs another one brings it along, although it costs something")
+    check(picky.build(["quiet", "can"]) == nil && picky.build(["grip"]) == nil && picky.build(["grip", "pad"]) == nil && picky.build(["grip", "pistol-stock"]) != nil, "what does not go together is no build")
     let three = maker.three(BuildWish()); check(three.count == 3 && Set(three.map(\.build.id)).count == 3, "three to compare: \(three.map { "\($0.style.name) \($0.build.bars)" })")
     check(three.allSatisfy { $0.build.attachments.count <= 5 }, "never more than five attachments")
 
@@ -59,15 +68,17 @@ func testBuilds() {
     check(calculated.basis == .calculated(asOf: "2026-12-19") && calculated.knowsBars, "the M4's attachments are known by name, their values are calculated, and it says so")
     print("       M4, fast:", calculated.best(small)!.attachments.compactMap(data.partName), calculated.best(small)!.bars)
     // Totals that COD Central shows for its own builds: the calculation has to come out within two points.
-    for (id, parts, wanted) in [("m4", ["slimline-elite", "fss-is300", "18-le-crosswind", "fss-fireline-grip", "45-round-mag"], [0, 23, 14, -9, -17]),
-                                ("m4", ["11-5-shortline-barrel", "mire-50-tac-grip", "zlr-phase-grip", "no-stock", "sz-gen-6-peq"], [0, -3, -11, 22, 24])] {
+    for (id, parts, wanted) in [("m4", ["slimline-elite", "fss-is300", "18-le-crosswind", "fss-fireline-grip", "45-round-mag-m4"], [0, 23, 14, -9, -17]),
+                                ("m4", ["11-5-shortline-barrel", "mire-50-tac-grip", "zlr-phase-grip", "no-stock-m4", "sz-gen-6-peq"], [0, -3, -11, 22, 24])] {
         let change = data.weapon(id).flatMap { BuildMaker(weapon: $0, career: career) }?.build(parts)?.change ?? []
         check(change.count == 5 && zip(change, wanted).allSatisfy { abs($0 - $1) <= 2 }, "\(id): \(change), published \(wanted)")
     }
-    let kg7 = data.weapon("kg-7-vulcan")!, typical = BuildMaker(weapon: kg7, career: career)!
-    check(typical.basis == .typical(on: "Han 86") && !typical.knowsBars, "the KG-7 Vulcan only has its optics by name: kinds for the rest, and it says so")
-    check(typical.options.filter { $0.slot == "optic" }.allSatisfy { !$0.id.hasPrefix("type-") } && typical.options.contains { $0.id.hasPrefix("type-") }, "a slot offers either names or kinds")
-    check(!typical.options.contains { $0.id == "schlager-bigsky" }, "an optic whose effect nobody knows is not offered")
+    let kg7 = data.weapon("kg-7-vulcan")!, sniper = BuildMaker(weapon: kg7, career: career)!
+    check(sniper.basis == .calculated(asOf: "2026-12-15") && !sniper.knowsBars, "the KG-7 Vulcan has its attachments by name, but nobody has published its own bars")
+    check(!sniper.options.contains { $0.id == "slimline-elite" }, "a red dot on a sniper rifle: its effect is not known, so it is not offered")
+    check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in Set((data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id)?.slot }) == Set(weapon.slots) }, "every slot of every weapon has its attachments by name")
+    let quietest = data.weapon("han-86")!, silent = BuildMaker(weapon: quietest, career: career)!
+    check(silent.build(["han-86-silenced-413mm", "fss-is300"]) == nil, "the silenced barrel of the Han 86 takes no muzzle")
     check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in BuildMaker(weapon: weapon, career: career)?.best(small) != nil }, "every weapon with attachments gets an answer")
     check(BuildMaker(weapon: data.weapon("pila")!, career: career) == nil, "a launcher has nothing to put on")
 
@@ -77,7 +88,10 @@ func testBuilds() {
     for _ in 0..<400 {
         let slots = (0..<Int.random(in: 1...7, using: &dice)).map { "s\($0)" }
         let options = slots.flatMap { slot in (0..<Int.random(in: 1...3, using: &dice)).map { n in
-            option("\(slot)-\(n)", slot, (0..<5).map { _ in Int.random(in: -30...30, using: &dice) }, Set(traits.filter { _ in Int.random(in: 0..<4, using: &dice) == 0 }), open: Int.random(in: 0..<5, using: &dice) > 0)
+            var one = option("\(slot)-\(n)", slot, (0..<5).map { _ in Int.random(in: -30...30, using: &dice) }, Set(traits.filter { _ in Int.random(in: 0..<4, using: &dice) == 0 }), open: Int.random(in: 0..<5, using: &dice) > 0)
+            if Int.random(in: 0..<6, using: &dice) == 0 { one.blocks = [(slots.filter { $0 != slot } + ["scope"]).randomElement(using: &dice)!] }
+            if Int.random(in: 0..<8, using: &dice) == 0, let other = slots.filter({ $0 != slot }).randomElement(using: &dice) { one.needs = ["\(other)-0"] }
+            return one
         } }
         let tops = Int.random(in: 0..<2, using: &dice) == 0 ? [] : [BuildMaker.Top(id: "top", change: (0..<5).map { _ in Int.random(in: -30...30, using: &dice) }, blocks: Set(slots.filter { _ in Int.random(in: 0..<3, using: &dice) == 0 }), isUnlocked: true)]
         let maker = BuildMaker(base: (0..<5).map { _ in Int.random(in: 0...100, using: &dice) }, slots: slots, options: options, tops: tops)
