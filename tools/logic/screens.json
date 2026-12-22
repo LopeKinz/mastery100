@@ -1,0 +1,1478 @@
+{
+"overview": [
+{
+"text": "CREATE A CLASS / EDIT CUSTOM CLASS /",
+"x": 0.0755,
+"y": 0.0269,
+"height": 0.0167
+},
+{
+"text": "HAN 86",
+"x": 0.0766,
+"y": 0.05,
+"height": 0.0324
+},
+{
+"text": "Assault Rifle",
+"x": 0.0755,
+"y": 0.0972,
+"height": 0.0139
+},
+{
+"text": "MAX LVL",
+"x": 0.0755,
+"y": 0.125,
+"height": 0.012
+},
+{
+"text": "BARREL",
+"x": 0.1495,
+"y": 0.2241,
+"height": 0.0139
+},
+{
+"text": "MUZZLE",
+"x": 0.1422,
+"y": 0.4398,
+"height": 0.0139
+},
+{
+"text": "GUNSMITH",
+"x": 0.4031,
+"y": 0.0593,
+"height": 0.012
+},
+{
+"text": "APPEARANCE",
+"x": 0.4682,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "LASER",
+"x": 0.3182,
+"y": 0.1176,
+"height": 0.013
+},
+{
+"text": "EI UNDERBARREL",
+"x": 0.2917,
+"y": 0.5519,
+"height": 0.0213
+},
+{
+"text": "FIRE RATE",
+"x": 0.2745,
+"y": 0.7278,
+"height": 0.013
+},
+{
+"text": "740 RPM",
+"x": 0.2745,
+"y": 0.7519,
+"height": 0.013
+},
+{
+"text": "ROUNDS",
+"x": 0.2745,
+"y": 0.7898,
+"height": 0.013
+},
+{
+"text": "= 30",
+"x": 0.275,
+"y": 0.8148,
+"height": 0.013
+},
+{
+"text": "RESERVE",
+"x": 0.2745,
+"y": 0.8528,
+"height": 0.013
+},
+{
+"text": "90",
+"x": 0.2745,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "PROGRESSION",
+"x": 0.5448,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "-_T_Y5",
+"x": 0.5885,
+"y": 0.413,
+"height": 0.012
+},
+{
+"text": "PTIC",
+"x": 0.6823,
+"y": 0.1167,
+"height": 0.0139
+},
+{
+"text": "23/23",
+"x": 0.6885,
+"y": 0.1565,
+"height": 0.0167
+},
+{
+"text": "MAGAZINE",
+"x": 0.6557,
+"y": 0.6472,
+"height": 0.0139
+},
+{
+"text": "STOCK",
+"x": 0.8714,
+"y": 0.2093,
+"height": 0.0139
+},
+{
+"text": "REAR GRIP",
+"x": 0.8568,
+"y": 0.4148,
+"height": 0.013
+},
+{
+"text": "EI AMMIJNITION",
+"x": 0.7734,
+"y": 0.5565,
+"height": 0.0213
+},
+{
+"text": "ATTACHMENTS 0/5",
+"x": 0.0755,
+"y": 0.6407,
+"height": 0.0157
+},
+{
+"text": "00000",
+"x": 0.075,
+"y": 0.6676,
+"height": 0.0176
+},
+{
+"text": "DAMAGE",
+"x": 0.0755,
+"y": 0.7287,
+"height": 0.013
+},
+{
+"text": "RANGE",
+"x": 0.0755,
+"y": 0.7657,
+"height": 0.013
+},
+{
+"text": "ACCURACY",
+"x": 0.0755,
+"y": 0.8028,
+"height": 0.013
+},
+{
+"text": "MOBILITY",
+"x": 0.0755,
+"y": 0.8398,
+"height": 0.013
+},
+{
+"text": "HANDLING",
+"x": 0.0755,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "0 FlRING RANGE",
+"x": 0.0443,
+"y": 0.9463,
+"height": 0.025
+},
+{
+"text": "APEX",
+"x": 0.1745,
+"y": 0.6407,
+"height": 0.0139
+},
+{
+"text": "21",
+"x": 0.2245,
+"y": 0.725,
+"height": 0.0167
+},
+{
+"text": "49",
+"x": 0.225,
+"y": 0.7657,
+"height": 0.013
+},
+{
+"text": "57",
+"x": 0.225,
+"y": 0.8028,
+"height": 0.013
+},
+{
+"text": "58",
+"x": 0.225,
+"y": 0.8398,
+"height": 0.013
+},
+{
+"text": "62",
+"x": 0.225,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "A",
+"x": 0.463,
+"y": 0.8093,
+"height": 0.0231
+},
+{
+"text": "PEX",
+"x": 0.4823,
+"y": 0.8083,
+"height": 0.0241
+},
+{
+"text": "s IMPORT",
+"x": 0.1396,
+"y": 0.9491,
+"height": 0.0139
+},
+{
+"text": "Let's build you a worthy weapon.",
+"x": 0.6937,
+"y": 0.8639,
+"height": 0.0176
+},
+{
+"text": "•O• ROTATE",
+"x": 0.8104,
+"y": 0.95,
+"height": 0.0176
+},
+{
+"text": "O SELECT",
+"x": 0.874,
+"y": 0.9491,
+"height": 0.0194
+},
+{
+"text": "O BACK",
+"x": 0.9318,
+"y": 0.9491,
+"height": 0.0194
+}
+],
+"apex": [
+{
+"text": "EI AMMIJNITION",
+"x": 0.7734,
+"y": 0.5565,
+"height": 0.0213
+},
+{
+"text": "ATTACHMENTS 0/5",
+"x": 0.0755,
+"y": 0.6407,
+"height": 0.0157
+},
+{
+"text": "00000",
+"x": 0.075,
+"y": 0.6676,
+"height": 0.0176
+},
+{
+"text": "DAMAGE",
+"x": 0.0755,
+"y": 0.7287,
+"height": 0.013
+},
+{
+"text": "RANGE",
+"x": 0.0755,
+"y": 0.7657,
+"height": 0.013
+},
+{
+"text": "ACCURACY",
+"x": 0.0755,
+"y": 0.8028,
+"height": 0.013
+},
+{
+"text": "MOBILITY",
+"x": 0.0755,
+"y": 0.8398,
+"height": 0.013
+},
+{
+"text": "HANDLING",
+"x": 0.0755,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "@FIRING RANGE",
+"x": 0.0443,
+"y": 0.9463,
+"height": 0.025
+},
+{
+"text": "CREATE A CLASS / EDIT CUSTOM CLASS /",
+"x": 0.0755,
+"y": 0.0269,
+"height": 0.0167
+},
+{
+"text": "HAN 86",
+"x": 0.0766,
+"y": 0.05,
+"height": 0.0324
+},
+{
+"text": "Assault Rifle",
+"x": 0.0755,
+"y": 0.0972,
+"height": 0.0139
+},
+{
+"text": "MAX LVL",
+"x": 0.0755,
+"y": 0.125,
+"height": 0.012
+},
+{
+"text": "BLOCKED BY APEX",
+"x": 0.1495,
+"y": 0.2537,
+"height": 0.012
+},
+{
+"text": "MUZZLE",
+"x": 0.1422,
+"y": 0.4398,
+"height": 0.0139
+},
+{
+"text": "49 -13",
+"x": 0.225,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "GUNSMITH",
+"x": 0.4031,
+"y": 0.0593,
+"height": 0.012
+},
+{
+"text": "LASER",
+"x": 0.3182,
+"y": 0.1176,
+"height": 0.013
+},
+{
+"text": "EI UNDERBARREL",
+"x": 0.2917,
+"y": 0.5519,
+"height": 0.0213
+},
+{
+"text": "FIRE RATE",
+"x": 0.2745,
+"y": 0.7278,
+"height": 0.013
+},
+{
+"text": "740 RPM",
+"x": 0.2745,
+"y": 0.7519,
+"height": 0.013
+},
+{
+"text": "ROUNDS",
+"x": 0.2745,
+"y": 0.7898,
+"height": 0.013
+},
+{
+"text": "= 30",
+"x": 0.275,
+"y": 0.8148,
+"height": 0.013
+},
+{
+"text": "RESERVE",
+"x": 0.2745,
+"y": 0.8528,
+"height": 0.013
+},
+{
+"text": "90",
+"x": 0.2745,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "APPEARANCE",
+"x": 0.4682,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "PROGRESSION",
+"x": 0.5448,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "OPTIC",
+"x": 0.676,
+"y": 0.1167,
+"height": 0.0139
+},
+{
+"text": "BLOCKED BY APEX",
+"x": 0.676,
+"y": 0.1472,
+"height": 0.012
+},
+{
+"text": "ith -",
+"x": 0.6802,
+"y": 0.463,
+"height": 0.0315
+},
+{
+"text": "MAGAZINE",
+"x": 0.6557,
+"y": 0.6472,
+"height": 0.0139
+},
+{
+"text": "Ø PSTOCkE",
+"x": 0.851,
+"y": 0.2028,
+"height": 0.0204
+},
+{
+"text": "BLOCKED BY APEX",
+"x": 0.8714,
+"y": 0.2398,
+"height": 0.012
+},
+{
+"text": "REAR GRIP",
+"x": 0.8568,
+"y": 0.4148,
+"height": 0.013
+},
+{
+"text": "APEX",
+"x": 0.1745,
+"y": 0.6417,
+"height": 0.013
+},
+{
+"text": "49",
+"x": 0.225,
+"y": 0.7657,
+"height": 0.013
+},
+{
+"text": "75 +18",
+"x": 0.225,
+"y": 0.8028,
+"height": 0.013
+},
+{
+"text": "54",
+"x": 0.225,
+"y": 0.8398,
+"height": 0.013
+},
+{
+"text": "-4",
+"x": 0.2391,
+"y": 0.8398,
+"height": 0.012
+},
+{
+"text": "* SAVE BUILD",
+"x": 0.1917,
+"y": 0.9491,
+"height": 0.0185
+},
+{
+"text": "A",
+"x": 0.463,
+"y": 0.8093,
+"height": 0.0231
+},
+{
+"text": "E",
+"x": 0.5005,
+"y": 0.8083,
+"height": 0.0241
+},
+{
+"text": "HAN X20 SKYBREÄKER",
+"x": 0.451,
+"y": 0.8713,
+"height": 0.0167
+},
+{
+"text": "O REMÖVE",
+"x": 0.4755,
+"y": 0.9028,
+"height": 0.0185
+},
+{
+"text": "IMPORT",
+"x": 0.1495,
+"y": 0.9509,
+"height": 0.0139
+},
+{
+"text": "Let's build you a worthy weapon.",
+"x": 0.6937,
+"y": 0.8639,
+"height": 0.0176
+},
+{
+"text": "•O• ROTATE",
+"x": 0.8104,
+"y": 0.95,
+"height": 0.0176
+},
+{
+"text": "O SELECT",
+"x": 0.874,
+"y": 0.9491,
+"height": 0.0194
+},
+{
+"text": "O BACK",
+"x": 0.9318,
+"y": 0.9491,
+"height": 0.0194
+}
+],
+"optic": [
+{
+"text": "CREATE A CLASS / EDIT CUSTOM CLASS / HAN 86 /",
+"x": 0.0755,
+"y": 0.0269,
+"height": 0.0167
+},
+{
+"text": "SELECT OPTIC",
+"x": 0.076,
+"y": 0.05,
+"height": 0.0324
+},
+{
+"text": "MAX LVL",
+"x": 0.0755,
+"y": 0.0991,
+"height": 0.012
+},
+{
+"text": "SZ MICRO 0-3",
+"x": 0.0833,
+"y": 0.187,
+"height": 0.013
+},
+{
+"text": "VLK TRIMMER",
+"x": 0.0828,
+"y": 0.2583,
+"height": 0.0139
+},
+{
+"text": "SZ SRE-7",
+"x": 0.0833,
+"y": 0.3306,
+"height": 0.0139
+},
+{
+"text": "FJX 708 PRO",
+"x": 0.0833,
+"y": 0.4037,
+"height": 0.013
+},
+{
+"text": "SZ LONE-WOLF HOLO",
+"x": 0.0833,
+"y": 0.4759,
+"height": 0.013
+},
+{
+"text": "SZ ECHELON HOLO",
+"x": 0.0833,
+"y": 0.5481,
+"height": 0.013
+},
+{
+"text": "SZ HELIOS HOLO",
+"x": 0.0833,
+"y": 0.6204,
+"height": 0.013
+},
+{
+"text": "KV CORSAC HOLO",
+"x": 0.0833,
+"y": 0.6917,
+"height": 0.0139
+},
+{
+"text": "OLO",
+"x": 0.088,
+"y": 0.7528,
+"height": 0.0139
+},
+{
+"text": "BRUEN THRM-60 OPTIC",
+"x": 0.0833,
+"y": 0.775,
+"height": 0.0139
+},
+{
+"text": "R808",
+"x": 0.1203,
+"y": 0.837,
+"height": 0.013
+},
+{
+"text": "TOGGLE DETAILS",
+"x": 0.062,
+"y": 0.9509,
+"height": 0.0139
+},
+{
+"text": "23/23",
+"x": 0.2698,
+"y": 0.1343,
+"height": 0.0157
+},
+{
+"text": "BRUEN THRM-SO",
+"x": 0.349,
+"y": 0.175,
+"height": 0.0352
+},
+{
+"text": "OPTIC",
+"x": 0.349,
+"y": 0.2259,
+"height": 0.0343
+},
+{
+"text": "SHARED ATTACHMENT",
+"x": 0.3656,
+"y": 0.2981,
+"height": 0.0139
+},
+{
+"text": "An advanced thermal optic designed for locating targets in Iow-vis",
+"x": 0.3469,
+"y": 0.3444,
+"height": 0.0185
+},
+{
+"text": "environments.",
+"x": 0.3469,
+"y": 0.3685,
+"height": 0.0148
+},
+{
+"text": "D 2 Ix Magnification",
+"x": 0.3479,
+"y": 0.4454,
+"height": 0.0185
+},
+{
+"text": "D Thermal Target Identificatior,",
+"x": 0.3479,
+"y": 0.4713,
+"height": 0.0185
+},
+{
+"text": "DAMAGE",
+"x": 0.3474,
+"y": 0.7083,
+"height": 0.013
+},
+{
+"text": "RANGE",
+"x": 0.3474,
+"y": 0.7454,
+"height": 0.013
+},
+{
+"text": "ACCURACY",
+"x": 0.3474,
+"y": 0.7824,
+"height": 0.013
+},
+{
+"text": "MOBILITY",
+"x": 0.3474,
+"y": 0.8194,
+"height": 0.013
+},
+{
+"text": "HANDLING",
+"x": 0.3474,
+"y": 0.8565,
+"height": 0.013
+},
+{
+"text": "RAIL POSITION",
+"x": 0.8604,
+"y": 0.1583,
+"height": 0.0148
+},
+{
+"text": "o",
+"x": 0.8625,
+"y": 0.6583,
+"height": 0.0213
+},
+{
+"text": "ADS VIEW",
+"x": 0.8771,
+"y": 0.663,
+"height": 0.0139
+},
+{
+"text": "RESET",
+"x": 0.8828,
+"y": 0.7407,
+"height": 0.0139
+},
+{
+"text": "27",
+"x": 0.4969,
+"y": 0.7083,
+"height": 0.013
+},
+{
+"text": "49",
+"x": 0.4969,
+"y": 0.7454,
+"height": 0.013
+},
+{
+"text": "57",
+"x": 0.4969,
+"y": 0.7824,
+"height": 0.013
+},
+{
+"text": "58",
+"x": 0.4969,
+"y": 0.8194,
+"height": 0.013
+},
+{
+"text": "62",
+"x": 0.4969,
+"y": 0.8565,
+"height": 0.013
+},
+{
+"text": "SIRE RATE",
+"x": 0.5432,
+"y": 0.7074,
+"height": 0.013
+},
+{
+"text": "740 RPM",
+"x": 0.5464,
+"y": 0.7315,
+"height": 0.013
+},
+{
+"text": "ROUNDS",
+"x": 0.5464,
+"y": 0.7694,
+"height": 0.013
+},
+{
+"text": "30",
+"x": 0.5604,
+"y": 0.7944,
+"height": 0.013
+},
+{
+"text": "RESERVE",
+"x": 0.5464,
+"y": 0.8324,
+"height": 0.013
+},
+{
+"text": "90",
+"x": 0.5464,
+"y": 0.8565,
+"height": 0.013
+}
+],
+"five": [
+{
+"text": "CREATE A CLASS / EDIT CUSTOM CLASS /",
+"x": 0.0755,
+"y": 0.0269,
+"height": 0.0167
+},
+{
+"text": "86",
+"x": 0.1354,
+"y": 0.05,
+"height": 0.0324
+},
+{
+"text": "Assault Rifle",
+"x": 0.0755,
+"y": 0.1398,
+"height": 0.0139
+},
+{
+"text": "MAX LVL",
+"x": 0.0755,
+"y": 0.1676,
+"height": 0.013
+},
+{
+"text": "SA H86 465MM",
+"x": 0.1589,
+"y": 0.225,
+"height": 0.0139
+},
+{
+"text": ". LONG BARREL",
+"x": 0.1542,
+"y": 0.2472,
+"height": 0.0139
+},
+{
+"text": "63 +1 4",
+"x": 0.225,
+"y": 0.7657,
+"height": 0.013
+},
+{
+"text": "66 +9",
+"x": 0.225,
+"y": 0.8028,
+"height": 0.013
+},
+{
+"text": "SCHLAGER VISIV-5",
+"x": 0.3276,
+"y": 0.1176,
+"height": 0.013
+},
+{
+"text": "BRIGHT AOS LASER",
+"x": 0.3286,
+"y": 0.1407,
+"height": 0.013
+},
+{
+"text": "FSS FIRELINE GRIP",
+"x": 0.3203,
+"y": 0.5556,
+"height": 0.0139
+},
+{
+"text": "ANGLEO GRIP",
+"x": 0.3214,
+"y": 0.5787,
+"height": 0.013
+},
+{
+"text": "FIRE RATE",
+"x": 0.275,
+"y": 0.7278,
+"height": 0.013
+},
+{
+"text": "740 RPM",
+"x": 0.2745,
+"y": 0.7519,
+"height": 0.013
+},
+{
+"text": "ROUNDS",
+"x": 0.2745,
+"y": 0.7898,
+"height": 0.013
+},
+{
+"text": "30",
+"x": 0.2885,
+"y": 0.8148,
+"height": 0.013
+},
+{
+"text": "RESERVE",
+"x": 0.2745,
+"y": 0.8528,
+"height": 0.013
+},
+{
+"text": "90",
+"x": 0.2745,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "IOTA-D",
+"x": 0.6854,
+"y": 0.1176,
+"height": 0.0139
+},
+{
+"text": "MINI REFLEX",
+"x": 0.6865,
+"y": 0.1407,
+"height": 0.013
+},
+{
+"text": "Flexible configurations delivering",
+"x": 0.6286,
+"y": 0.8231,
+"height": 0.0194
+},
+{
+"text": "Steady performance at varied ranges.",
+"x": 0.6104,
+"y": 0.8491,
+"height": 0.0185
+},
+{
+"text": "TACTICAL GRIP",
+"x": 0.8672,
+"y": 0.438,
+"height": 0.013
+},
+{
+"text": "SELECT BUILP $",
+"x": 0.8979,
+"y": 0.7148,
+"height": 0.0231
+},
+{
+"text": "ATTACHMENTS 5/5",
+"x": 0.0755,
+"y": 0.6407,
+"height": 0.0157
+},
+{
+"text": "DAMAGE",
+"x": 0.0755,
+"y": 0.7287,
+"height": 0.013
+},
+{
+"text": "RANGE",
+"x": 0.0755,
+"y": 0.7657,
+"height": 0.013
+},
+{
+"text": "ACCURACY",
+"x": 0.0755,
+"y": 0.8028,
+"height": 0.013
+},
+{
+"text": "MOBILITY",
+"x": 0.0755,
+"y": 0.8398,
+"height": 0.013
+},
+{
+"text": "HANDLING",
+"x": 0.0755,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "APEX",
+"x": 0.1745,
+"y": 0.6417,
+"height": 0.013
+},
+{
+"text": "27",
+"x": 0.225,
+"y": 0.7287,
+"height": 0.013
+},
+{
+"text": "54",
+"x": 0.225,
+"y": 0.8398,
+"height": 0.013
+},
+{
+"text": "58",
+"x": 0.225,
+"y": 0.8769,
+"height": 0.013
+},
+{
+"text": "-4",
+"x": 0.2385,
+"y": 0.8398,
+"height": 0.012
+},
+{
+"text": "-4",
+"x": 0.2385,
+"y": 0.8769,
+"height": 0.012
+}
+],
+"levels-2-7": [
+{
+"text": "CREATE A CLASS / EDIT CUSTOM CLASS /",
+"x": 0.0755,
+"y": 0.0269,
+"height": 0.0167
+},
+{
+"text": "HAN 86",
+"x": 0.0766,
+"y": 0.05,
+"height": 0.0324
+},
+{
+"text": "Assault Rifle",
+"x": 0.0755,
+"y": 0.0972,
+"height": 0.0139
+},
+{
+"text": "HAN",
+"x": 0.0771,
+"y": 0.1528,
+"height": 0.0352
+},
+{
+"text": "ASSAULT RIFLE",
+"x": 0.0755,
+"y": 0.2139,
+"height": 0.0139
+},
+{
+"text": "Manufactured for the South Korean military, the Han 86 delivers reliable",
+"x": 0.075,
+"y": 0.2491,
+"height": 0.0185
+},
+{
+"text": "performance across a wide range of combat environments. Chambered in",
+"x": 0.0745,
+"y": 0.2722,
+"height": 0.0185
+},
+{
+"text": "5.56, the weapon's high rate of fire and moderate damage make it a",
+"x": 0.075,
+"y": 0.2954,
+"height": 0.0185
+},
+{
+"text": "GUNSMITH",
+"x": 0.4021,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "APPEARANCE",
+"x": 0.4698,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "0",
+"x": 0.4938,
+"y": 0.2694,
+"height": 0.0093
+},
+{
+"text": "3",
+"x": 0.5083,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "PROGRESSION",
+"x": 0.5448,
+"y": 0.0593,
+"height": 0.012
+},
+{
+"text": "222'",
+"x": 0.7021,
+"y": 0.5667,
+"height": 0.0102
+},
+{
+"text": "LEVEL",
+"x": 0.0755,
+"y": 0.5972,
+"height": 0.0139
+},
+{
+"text": "HAN 86",
+"x": 0.0828,
+"y": 0.8787,
+"height": 0.013
+},
+{
+"text": "BASE WEAPON",
+"x": 0.0828,
+"y": 0.8991,
+"height": 0.0148
+},
+{
+"text": "2",
+"x": 0.3958,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "5",
+"x": 0.7333,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "7",
+"x": 0.9583,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "FTAC GRIPLORD 80",
+"x": 0.3078,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "REAR GRIP",
+"x": 0.3078,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "4",
+"x": 0.6208,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": ", FR4 RETRACTABLE STOCF",
+"x": 0.5281,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "STOCK",
+"x": 0.5328,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "6",
+"x": 0.8458,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "XRK CLUTCH-LS",
+"x": 0.4203,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "LASER",
+"x": 0.4203,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": ", SZ MICRO",
+"x": 0.6411,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "OPTIC",
+"x": 0.6453,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "D-3",
+"x": 0.6849,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "FSS Isue",
+"x": 0.7578,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "MUZZLE",
+"x": 0.7578,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": ", HABIT RK8 406MM",
+"x": 0.8656,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "BARREL",
+"x": 0.8703,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "•O• ROTATE O BACK",
+"x": 0.8682,
+"y": 0.9491,
+"height": 0.0194
+}
+],
+"levels-66-72": [
+{
+"text": "CREATE A CLASS / EDIT CUSTOM CLASS /",
+"x": 0.0755,
+"y": 0.0269,
+"height": 0.0167
+},
+{
+"text": "86",
+"x": 0.1354,
+"y": 0.05,
+"height": 0.0324
+},
+{
+"text": "Assault Rifle",
+"x": 0.0755,
+"y": 0.0972,
+"height": 0.0139
+},
+{
+"text": "WEAPON PRESTIGE",
+"x": 0.076,
+"y": 0.1528,
+"height": 0.0352
+},
+{
+"text": "Enter weapon prestige to earn exclusive camos. This will relock all of your",
+"x": 0.075,
+"y": 0.2157,
+"height": 0.0185
+},
+{
+"text": "attachments and reset your weapon level back to zero.",
+"x": 0.075,
+"y": 0.2389,
+"height": 0.0157
+},
+{
+"text": "LEVEL",
+"x": 0.0755,
+"y": 0.5972,
+"height": 0.0139
+},
+{
+"text": "GUNSMITH",
+"x": 0.4021,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "APPEARANCE",
+"x": 0.4698,
+"y": 0.0583,
+"height": 0.013
+},
+{
+"text": "68",
+"x": 0.3323,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "PROGRESSION",
+"x": 0.5448,
+"y": 0.0593,
+"height": 0.012
+},
+{
+"text": "70",
+"x": 0.5573,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "66",
+"x": 0.1073,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "BRUEN THRM-60 OPTIC",
+"x": 0.1359,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "OPTIC",
+"x": 0.1359,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "67",
+"x": 0.2198,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "69",
+"x": 0.4448,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "71",
+"x": 0.6698,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "72",
+"x": 0.7823,
+"y": 0.7787,
+"height": 0.013
+},
+{
+"text": "PRO",
+"x": 0.0594,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": ", SA 1-186 465MM",
+"x": 0.2443,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "BARREL",
+"x": 0.2484,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": ", CORVUS LVL-40",
+"x": 0.3563,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "MUZZLE",
+"x": 0.3609,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "5.56 NATO HIGH VELOC]",
+"x": 0.4734,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "AMMIJNITION",
+"x": 0.4734,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "O PRESTIGE WEAPON",
+"x": 0.449,
+"y": 0.9509,
+"height": 0.0213
+},
+{
+"text": "SCHLAGER NIGHT VIEW F",
+"x": 0.5859,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "OPTIC",
+"x": 0.5859,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "HAN SKYBREAKER",
+"x": 0.6984,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "APEX",
+"x": 0.6984,
+"y": 0.9,
+"height": 0.013
+},
+{
+"text": "Prestige",
+"x": 0.8682,
+"y": 0.7787,
+"height": 0.0157
+},
+{
+"text": "WEAPON PRESTIGE",
+"x": 0.8234,
+"y": 0.8796,
+"height": 0.012
+},
+{
+"text": "•O• ROTATE",
+"x": 0.8682,
+"y": 0.95,
+"height": 0.0176
+},
+{
+"text": "O BACK",
+"x": 0.9318,
+"y": 0.9491,
+"height": 0.0194
+}
+]
+}

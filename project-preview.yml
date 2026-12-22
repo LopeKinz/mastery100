@@ -1,0 +1,25 @@
+# Only for the preview run in the simulator (.github/workflows/preview.yml); the IPA is built from project.yml alone.
+include: project.yml
+targets:
+  PreviewTests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - path: tools/preview/PreviewTests.swift
+    dependencies:
+      - target: Mastery100
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mastery100.preview
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: Mastery100
+schemes:
+  Preview:
+    build:
+      targets:
+        Mastery100: all
+        PreviewTests: [test]
+    test:
+      config: Debug
+      targets:
+        - PreviewTests

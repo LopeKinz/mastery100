@@ -1,0 +1,126 @@
+name: Build unsigned IPA
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["*.md", "docs/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# A newer push supersedes a running build, so an older commit can't publish over a newer one.
+concurrency:
+  group: build-ipa
+  cancel-in-progress: true
+
+jobs:
+  build:
+    # GitHub's macOS pools are often congested; build on every image in parallel and
+    # take whichever IPA is ready first.
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-latest, macos-15, macos-15-intel]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0  # full history for the release changelog
+
+      # The app bundles a snapshot of the content as offline fallback; at runtime it
+      # updates itself from the same repository.
+      - name: Fetch bundled data
+        uses: actions/checkout@v4
+        with:
+          repository: LopeKinz/mastery100-data
+          path: data-repo
+      # A mistake in a hand edit must not become the offline copy of the next build.
+      - run: python3 data-repo/tools/check_data.py && mv data-repo/data data && test -f data/manifest.json
+
+      # Images ship several Xcodes and the default is often an older one; take the newest
+      # so every runner builds with the latest SDK (Liquid Glass needs the iOS 26 SDK).
+      - name: Select newest Xcode
+        run: |
+          XCODE=$(ls -d /Applications/Xcode_*.app | sort -V | tail -1)
+          sudo xcode-select -s "$XCODE"
+          xcodebuild -version
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate project
+        run: xcodegen generate
+
+      - name: Build
+        run: |
+          set -o pipefail
+          xcodebuild build \
+            -project Mastery100.xcodeproj \
+            -scheme Mastery100 \
+            -configuration Release \
+            -sdk iphoneos \
+            -destination 'generic/platform=iOS' \
+            -derivedDataPath build \
+            CURRENT_PROJECT_VERSION=${{ github.run_number }} \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGN_IDENTITY="" \
+            AD_HOC_CODE_SIGNING_ALLOWED=YES
+
+      - name: Package IPA
+        run: |
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/Mastery100.app Payload/
+          test -f Payload/Mastery100.app/Info.plist
+          zip -qry Mastery100.ipa Payload
+          ls -lh Mastery100.ipa
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mastery100-ipa-${{ matrix.runner }}
+          path: Mastery100.ipa
+          if-no-files-found: error
+
+      # Direct download link without login, e.g. on the iPhone:
+      # https://github.com/<owner>/<repo>/releases/download/latest/Mastery100.ipa
+      # First runner to finish a commit publishes it; later runners of the same commit
+      # see the commit id in the release notes and leave the release alone.
+      - name: Publish to "latest" release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # An older build that finishes late must not replace a newer one. A newer commit that
+          # only changes what paths-ignore lists starts no build, so it must not stop this one.
+          git fetch -q origin main
+          if ! git diff --quiet "$GITHUB_SHA" FETCH_HEAD -- . ':(exclude,glob)*.md' ':(exclude,glob)docs/**'; then
+            echo "main has newer code than $GITHUB_SHA; not publishing."
+            exit 0
+          fi
+          PREV=$(gh release view latest --json body --jq .body 2>/dev/null | sed -n 's/^Commit: \([0-9a-f]\{40\}\).*/\1/p' | head -1)
+          if [ "$PREV" = "$GITHUB_SHA" ]; then
+            echo "Commit $GITHUB_SHA is already published by another runner; not overwriting."
+            exit 0
+          fi
+          # Changelog = commits since the previously published build (last 20 if unknown).
+          if [ -n "$PREV" ] && git cat-file -e "$PREV^{commit}" 2>/dev/null; then
+            CHANGES=$(git log --no-merges --pretty='- %s (%h)' "$PREV..$GITHUB_SHA")
+          else
+            CHANGES=$(git log --no-merges --pretty='- %s (%h)' -20 "$GITHUB_SHA")
+          fi
+          {
+            echo "Unsigned IPA. How to install and update it: https://github.com/$GITHUB_REPOSITORY#install"
+            echo
+            echo "## Changes"
+            echo "${CHANGES:-- No code changes (rebuild)}"
+            echo
+            echo "Build: ${{ github.run_number }} (the number in the app under Settings, About)"
+            echo "Commit: $GITHUB_SHA"
+            echo "Built on: ${{ matrix.runner }}, $(xcodebuild -version | sed -n 1p)"
+          } > notes.md
+          # Recreate instead of replacing the asset: GitHub shows a release's creation date,
+          # so a re-used release looks stale. The tag moves to the built commit; the
+          # download URL stays the same.
+          gh release delete latest --yes --cleanup-tag 2>/dev/null || true
+          gh release create latest Mastery100.ipa --target "$GITHUB_SHA" --prerelease \
+            --title "Latest build $(date -u '+%Y-%m-%d %H:%M') UTC" --notes-file notes.md
