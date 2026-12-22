@@ -1,0 +1,15 @@
+build/
+Payload/
+*.ipa
+*.xcodeproj/
+DerivedData/
+.DS_Store
+__pycache__/
+
+# The content lives in the repository mastery100-data and is checked out here for a build.
+data/
+Mastery100/Info.plist
+tools/preview/states/
+
+# Type-check against stand-ins of Apple's frameworks; stays on the computer it was made on.
+tools/typecheck/
