@@ -15,7 +15,10 @@ extension View {
     func titleFont(_ size: CGFloat) -> some View { modifier(DisplayFont(size: size)) }
 
     /// Section headings.
-    func headingFont() -> some View { titleFont(26) }
+    func headingFont() -> some View { titleFont(28) }
+
+    /// Names in lists.
+    func nameFont() -> some View { titleFont(23) }
 
     /// Light around what matters most on a screen.
     func glow() -> some View { modifier(Glow()) }

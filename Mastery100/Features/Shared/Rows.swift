@@ -17,7 +17,7 @@ struct LinkRow<Leading: View>: View {
                 leading
                 VStack(alignment: .leading, spacing: 2) {
                     HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(title).font(.body.weight(.semibold)).foregroundStyle(isDone ? Color.inkTertiary : .ink)
+                        Text(title).nameFont().foregroundStyle(isDone ? Color.inkTertiary : .ink)
                         if hasConflict { ConflictSign() }
                     }
                     if let detail, !detail.isEmpty { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }

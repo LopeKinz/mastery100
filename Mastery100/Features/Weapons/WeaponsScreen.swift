@@ -51,7 +51,7 @@ private struct WeaponRow: View {
             PictureView(picture: weapon.picture, width: 80).frame(width: 80, height: 44).clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous)).opacity(missing == nil ? 1 : 0.6)
             VStack(alignment: .leading, spacing: 7) {
                 HStack(alignment: .firstTextBaseline, spacing: 6) {
-                    Text(weapon.name).titleFont(24).foregroundStyle(.ink).multilineTextAlignment(.leading)
+                    Text(weapon.name).nameFont().foregroundStyle(.ink).multilineTextAlignment(.leading)
                     if hasConflict { ConflictSign() }
                     Spacer(minLength: 8)
                     if missing == nil, let level = career.state(weapon).level { Text("Level \(level)").font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit() }

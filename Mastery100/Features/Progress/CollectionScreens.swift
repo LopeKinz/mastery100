@@ -18,7 +18,7 @@ struct CardsScreen: View {
                         ForEach(set.cards) { card in
                             VStack(alignment: .leading, spacing: 3) {
                                 HStack(spacing: 6) {
-                                    Text(card.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                                    Text(card.name).nameFont().foregroundStyle(.ink)
                                     if card.standing == .conflict { ConflictSign() }
                                 }
                                 if let text = card.text { Text(text).font(.subheadline).foregroundStyle(.inkSecondary) }
@@ -166,7 +166,7 @@ struct LevelFields: View {
             }
             if prestige > 0 {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Your last prestige").font(.body.weight(.semibold)).foregroundStyle(.ink)
+                    Text("Your last prestige").nameFont().foregroundStyle(.ink)
                     FlowRow(spacing: 8) {
                         Chip(text: "Regular", isOn: !profile.classic) { progress.change("Regular prestige") { $0.classic = false } }
                         Chip(text: "Classic", isOn: profile.classic) { progress.change("Classic prestige") { $0.classic = true } }

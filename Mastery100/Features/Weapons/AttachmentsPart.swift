@@ -102,7 +102,7 @@ private struct PartRow: View {
         Button(action: toggle) {
             HStack(alignment: .top, spacing: 12) {
                 VStack(alignment: .leading, spacing: 4) {
-                    Text(name).titleFont(24).foregroundStyle(.ink)
+                    Text(name).nameFont().foregroundStyle(.ink)
                     Text(kind).font(.subheadline).foregroundStyle(.inkSecondary)
                     if let change { changeWords(change).font(.subheadline.weight(.semibold)).padding(.top, 2) } else { Text("Values not known yet").font(.subheadline).foregroundStyle(.inkTertiary) }
                     Label(isUnlocked ? "Unlocked" : level ?? "Another weapon opens it", systemImage: isUnlocked ? "lock.open.fill" : "lock.fill").font(.footnote).foregroundStyle(.inkTertiary).padding(.top, 2)

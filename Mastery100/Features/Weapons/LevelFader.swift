@@ -208,7 +208,7 @@ struct CamoCard: View {
         let line = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 8))
         return line {
             PictureView(picture: rung.picture, width: 44).frame(width: 40, height: 26).clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous)).opacity(isLit ? 1 : 0.45)
-            Text(rung.name).titleFont(23).foregroundStyle(.ink).lineLimit(2).minimumScaleFactor(0.75)
+            Text(rung.name).nameFont().foregroundStyle(.ink).lineLimit(2).minimumScaleFactor(0.75)
             if !isLarge { Spacer(minLength: 0) }
             Text(state.short).titleFont(20).foregroundStyle(rung.isDone ? Color.good : count == nil ? .inkSecondary : .accent).fixedSize()
         }

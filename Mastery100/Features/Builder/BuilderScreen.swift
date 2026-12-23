@@ -257,7 +257,7 @@ private struct GoalFields: View {
         VStack(alignment: .leading, spacing: 14) {
             ForEach(Bar.allCases, id: \.self) { bar in
                 VStack(alignment: .leading, spacing: 6) {
-                    Text(bar.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                    Text(bar.name).nameFont().foregroundStyle(.ink)
                     FlowRow(spacing: 8) {
                         ForEach([(BuildWish.Weight.some, "Any"), (.important, "More"), (.most, "Most of all")], id: \.0) { weight, name in
                             Chip(text: name, isOn: (wish.weights[bar] ?? .some) == weight) { wish.weights[bar] = weight == .some ? nil : weight }.accessibilityLabel("\(bar.name): \(name)")
@@ -278,7 +278,7 @@ private struct TraitFields: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text("Parts").font(.body.weight(.semibold)).foregroundStyle(.ink)
+            Text("Parts").nameFont().foregroundStyle(.ink)
             FlowRow(spacing: 8) {
                 ForEach(Self.traits, id: \.0) { id, name in
                     let isWanted = wish.must.contains(id), isOut = wish.never.contains(id)
@@ -308,7 +308,7 @@ private struct CamoChoice: View {
                     HStack(spacing: 14) {
                         Image(systemName: chosen == rung.id ? "largecircle.fill.circle" : "circle").font(.title3).foregroundStyle(chosen == rung.id ? Color.accent : .track)
                         VStack(alignment: .leading, spacing: 2) {
-                            Text(rung.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                            Text(rung.name).nameFont().foregroundStyle(.ink)
                             Text(rung.challenge?.text ?? "").font(.subheadline).foregroundStyle(.inkSecondary)
                         }
                         .multilineTextAlignment(.leading)
@@ -438,7 +438,7 @@ private struct NoAnswer: View {
         // A part that is there already is not what is missing, unless nothing else is.
         let locked = wish.must.filter { trait in !maker.options.contains { $0.traits.contains(trait) && ($0.isUnlocked || !wish.onlyUnlocked) } }
         VStack(alignment: .leading, spacing: 12) {
-            Text(isEntered || !wish.onlyUnlocked ? "That does not work yet" : "How far is your \(weapon.name)?").font(.title3.weight(.bold)).foregroundStyle(.ink)
+            Text(isEntered || !wish.onlyUnlocked ? "That does not work yet" : "How far is your \(weapon.name)?").titleFont(32).foregroundStyle(.ink)
             if wish.onlyUnlocked, !isEntered {
                 Text("Its level has not been entered, so only what your other weapons have opened counts as unlocked.").foregroundStyle(.inkSecondary)
                 Button("Enter its level") { router.sheet = .enter(weapon: weapon.id) }.buttonStyle(.primary)

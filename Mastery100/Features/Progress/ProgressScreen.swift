@@ -112,7 +112,7 @@ private struct PartLine: View {
     private var face: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
-                Text(part.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                Text(part.name).nameFont().foregroundStyle(.ink)
                 Spacer(minLength: 12)
                 Text(part.count ?? part.share.formatted(.percent.precision(.fractionLength(0)).locale(Locale(identifier: "en_US")))).font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit()
                 if route != nil { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.track) }
@@ -156,7 +156,7 @@ struct CamosScreen: View {
                                 HStack(alignment: .top, spacing: 14) {
                                     PictureView(picture: stage.picture, width: 72).frame(width: 72, height: 44).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
                                     VStack(alignment: .leading, spacing: 2) {
-                                        Text(stage.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                                        Text(stage.name).nameFont().foregroundStyle(.ink)
                                         if let text = text(stage) { Text(text).font(.subheadline).foregroundStyle(.inkSecondary) }
                                     }
                                     .fixedSize(horizontal: false, vertical: true)

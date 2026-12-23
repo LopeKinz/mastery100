@@ -42,7 +42,7 @@ struct GoalSheet: View {
         } label: {
             HStack(spacing: 14) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(title).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                    Text(title).nameFont().foregroundStyle(.ink)
                     Text(text).font(.subheadline).foregroundStyle(.inkSecondary)
                 }
                 .multilineTextAlignment(.leading)

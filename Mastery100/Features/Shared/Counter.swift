@@ -17,34 +17,37 @@ struct CounterRow: View {
 
     var body: some View {
         let line = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
-        line {
-            VStack(alignment: .leading, spacing: 2) {
-                Text(name).font(.body.weight(.semibold)).foregroundStyle(.ink)
-                if let detail { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }
-            }
-            .fixedSize(horizontal: false, vertical: true)
-            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-            HStack(spacing: 0) {
-                step("minus", -1)
-                Button {
-                    draft = value.map(String.init) ?? ""
-                    isTyping = true
-                } label: {
-                    HStack(alignment: .firstTextBaseline, spacing: 4) {
-                        Text(value.map(String.init) ?? "–").font(.title3.weight(.bold)).foregroundStyle(.ink)
-                        if let total { Text("of \(total)").font(.footnote).foregroundStyle(.inkSecondary) }
-                    }
-                    .monospacedDigit()
-                    .fixedSize()
-                    .frame(minWidth: 56, minHeight: 44)
-                    .contentShape(Rectangle())
+        VStack(alignment: .leading, spacing: 10) {
+            line {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name).nameFont().foregroundStyle(.ink)
+                    if let detail { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }
                 }
-                .buttonStyle(.plain)
-                step("plus", 1)
+                .fixedSize(horizontal: false, vertical: true)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                HStack(spacing: 0) {
+                    step("minus", -1)
+                    Button {
+                        draft = value.map(String.init) ?? ""
+                        isTyping = true
+                    } label: {
+                        HStack(alignment: .firstTextBaseline, spacing: 4) {
+                            Text(value.map(String.init) ?? "–").titleFont(28).foregroundStyle(.ink)
+                            if let total { Text("of \(total)").font(.footnote).foregroundStyle(.inkSecondary) }
+                        }
+                        .monospacedDigit()
+                        .fixedSize()
+                        .frame(minWidth: 56, minHeight: 44)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    step("plus", 1)
+                }
+                .background(Color.surface, in: .button)
             }
-            .background(Color.surface, in: .button)
+            if let total, total > 1 { Lamps(value ?? 0, of: total, height: 6).animation(.snappy(duration: 0.3), value: value) }
         }
-        .padding(.vertical, 8)
+        .padding(.vertical, 10)
         .padding(.horizontal, Space.margin)
         .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
         .alert(name, isPresented: $isTyping) {
@@ -89,7 +92,7 @@ struct DoneRow: View {
             HStack(spacing: 14) {
                 CheckBox(isOn: isDone, tint: .good)
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(name).font(.body.weight(.semibold)).foregroundStyle(isDone ? Color.inkTertiary : .ink)
+                    Text(name).nameFont().foregroundStyle(isDone ? Color.inkTertiary : .ink)
                     if let detail, !detail.isEmpty { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }
                 }
                 .multilineTextAlignment(.leading)
