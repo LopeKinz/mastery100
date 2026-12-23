@@ -68,6 +68,20 @@ final class PreviewTests: XCTestCase {
         return true
     }
 
+    /// Pulls a row of chips to the left until one of them can be tapped.
+    private func reach(_ label: String, inRowOf first: String) {
+        let chip = app.buttons[label].firstMatch, row = app.buttons[first].firstMatch
+        guard chip.waitForExistence(timeout: 5) else { return XCTFail("no chip “\(label)”") }
+        let y = row.frame.midY, screen = app.windows.firstMatch
+        for _ in 0..<8 where chip.frame.maxX > screen.frame.width - 8 {
+            let start = screen.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: screen.frame.width * 0.8, dy: y))
+            start.press(forDuration: 0.05, thenDragTo: start.withOffset(CGVector(dx: -screen.frame.width * 0.5, dy: 0)))
+            sleep(1)
+        }
+        chip.tap()
+        sleep(2)
+    }
+
     private func has(_ text: String) -> Bool { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 5) }
 
     // MARK: - What has to be true
@@ -77,8 +91,7 @@ final class PreviewTests: XCTestCase {
         try open("middle", tab: "now")
         tap("Enter result")
         XCTAssert(has("After the match"), "the sheet opens")
-        app.buttons["Stormwave 38"].firstMatch.tap()
-        sleep(1)
+        reach("Stormwave 38", inRowOf: "Stormwave 31, as before")
         XCTAssert(has("38 of 50"), "a tap counts at once")
         try picture("restart-before")
         app.terminate()
@@ -121,7 +134,7 @@ final class PreviewTests: XCTestCase {
             app.buttons[part].firstMatch.tap(); sleep(2)
             try pictures("weapon-\(part.lowercased())", pages: 4); audit("weapon-\(part.lowercased())")
         }
-        app.buttons["Camos"].firstMatch.tap()
+        try open("middle", tab: "weapons", [["weapon": ["_0": "jak-12"]]]); app.buttons["Camos"].firstMatch.tap(); sleep(2); try picture("weapon-jak")
         try open("middle", tab: "weapons", [["weapon": ["_0": "pila"]]]); try pictures("weapon-launcher", pages: 2)
         try open("middle", tab: "weapons", [["camos": [String: Any]()]]); try pictures("camos", pages: 3)
         try open("middle", tab: "weapons", [["attachment": ["_0": "fss-is300"]]]); try pictures("attachment", pages: 2)
@@ -131,9 +144,7 @@ final class PreviewTests: XCTestCase {
     func testBuilder() throws {
         for way in ["In your words", "By what matters", "For a camo", "Improve mine", "Three to compare"] {
             try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]], ["builder": ["weapon": "han-86"]]])
-            let chip = app.buttons[way].firstMatch
-            for _ in 0..<4 where !chip.isHittable { app.buttons["By what matters"].firstMatch.swipeLeft() }
-            chip.tap(); sleep(2)
+            reach(way, inRowOf: "In your words")
             if way == "In your words" { app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(6) }
             if way == "By what matters" { app.buttons["Accuracy: Most of all"].firstMatch.tap(); sleep(1) }
             try pictures("builder-\(way.lowercased().replacingOccurrences(of: " ", with: "-"))", pages: 3)

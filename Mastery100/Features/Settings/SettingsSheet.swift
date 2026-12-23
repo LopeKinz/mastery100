@@ -20,7 +20,7 @@ struct SettingsSheet: View {
                     Section {
                         Button { router.sheet = .start } label: { Label("Level, prestige and a weapon", systemImage: "person.crop.circle") }
                         Button { router.sheet = .goal } label: { Label("Your goal", systemImage: "scope") }
-                        Toggle("Keep the screen on", isOn: $keepAwake)
+                        Toggle("Keep the screen on", isOn: $keepAwake).tint(.good)
                     } footer: {
                         SettingsNote("The phone stays awake next to your TV while the app is open.")
                     }

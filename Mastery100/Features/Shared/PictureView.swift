@@ -1,5 +1,19 @@
 import SwiftUI
 
+/// A whole weapon, never cut off. Its place is there before the picture is, so nothing moves.
+struct WeaponPicture: View {
+    let picture: Picture?
+    var maxHeight: CGFloat = 190
+
+    var body: some View {
+        if let picture, picture.crop.count == 4, picture.crop[3] > 0 {
+            PictureView(picture: picture, width: 430)
+                .aspectRatio(CGFloat(picture.crop[2]) / CGFloat(picture.crop[3]), contentMode: .fit)
+                .frame(maxWidth: .infinity, maxHeight: maxHeight)
+        }
+    }
+}
+
 /// Part of an official picture. Without a connection, or while it loads, the place stays quiet: nothing jumps.
 struct PictureView: View {
     let picture: Picture?

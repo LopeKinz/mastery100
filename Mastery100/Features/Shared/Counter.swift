@@ -33,6 +33,7 @@ struct CounterRow: View {
                         if let total { Text("of \(total)").font(.footnote).foregroundStyle(.inkSecondary) }
                     }
                     .monospacedDigit()
+                    .fixedSize()
                     .frame(minWidth: 56, minHeight: 44)
                     .contentShape(Rectangle())
                 }

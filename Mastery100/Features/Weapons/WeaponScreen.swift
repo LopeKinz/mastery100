@@ -14,9 +14,9 @@ struct WeaponScreen: View {
 
     var body: some View {
         let career = Career(data: data, profile: progress.active), shown = parts.contains(part) ? part : .camos
-        DetailPage(title: weapon.name, report: weapon.id, hasHero: weapon.picture != nil) {
+        DetailPage(title: weapon.name, report: weapon.id) {
             VStack(alignment: .leading, spacing: 12) {
-                if weapon.picture != nil { PictureView(picture: weapon.picture).frame(height: 260) }
+                WeaponPicture(picture: weapon.picture)
                 VStack(alignment: .leading, spacing: 4) {
                     Text(weapon.name).titleFont(34).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
                     Text(accessText(career)).font(.subheadline).foregroundStyle(.inkSecondary)
@@ -35,7 +35,7 @@ struct WeaponScreen: View {
     }
 
     private func accessText(_ career: Career) -> String {
-        let group = data.weaponClass(of: weapon).one
+        let one = data.weaponClass(of: weapon).one, group = one.prefix(1).uppercased() + one.dropFirst()
         switch career.access(weapon) {
         case .locked(let level) where level > 0: return "\(group). Opens at level \(level)"
         case .locked: return "\(group). Locked"
@@ -137,13 +137,13 @@ private struct RungRow: View {
             .padding(.vertical, 8)
             .frame(minHeight: 60)
             .contentShape(Rectangle())
+            // On the label, not on the menu: that has to stay a button for VoiceOver.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel([rung.name, rung.challenge?.text].compactMap { $0 }.joined(separator: ", "))
+            .accessibilityValue(state)
         }
         .buttonStyle(.row)
         .padding(.horizontal, Space.margin)
         .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
-        .accessibilityElement(children: .ignore)
-        .accessibilityLabel([rung.name, rung.challenge?.text].compactMap { $0 }.joined(separator: ", "))
-        .accessibilityValue(state)
-        .accessibilityAddTraits(.isButton)
     }
 }

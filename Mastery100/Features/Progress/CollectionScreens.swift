@@ -144,6 +144,7 @@ struct LevelFields: View {
                     }
                     Text("Only Classic locks weapons again.").font(.subheadline).foregroundStyle(.inkSecondary)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
                 .padding(.vertical, 12)
                 .padding(.horizontal, Space.margin)
             }

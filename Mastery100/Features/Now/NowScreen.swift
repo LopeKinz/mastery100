@@ -69,7 +69,7 @@ private struct NextMatchCard: View {
         VStack(alignment: .leading, spacing: 14) {
             Button { router.open(.weapon(weapon.id), in: .weapons) } label: {
                 VStack(alignment: .leading, spacing: 6) {
-                    PictureView(picture: weapon.picture).frame(height: 150)
+                    WeaponPicture(picture: weapon.picture, maxHeight: 150)
                     Text(weapon.name).titleFont(34).foregroundStyle(.ink)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)

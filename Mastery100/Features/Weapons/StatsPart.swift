@@ -43,7 +43,7 @@ struct StatsPart: View {
         if let stats = weapon.stats { BarsView(bars: stats.list).padding(.top, 24) } else { Text("Its five bars have not been confirmed yet.").foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 24) }
         VStack(spacing: 0) {
             if let rate = weapon.fireRate { ValueRow(name: "Fire rate", value: "\(rate) a minute") }
-            if let rounds = weapon.rounds { ValueRow(name: "Magazine", value: "\(rounds)\(weapon.reserve.map { " and \($0) in reserve" } ?? "")") }
+            if let rounds = weapon.rounds { ValueRow(name: "Magazine", value: "\(rounds)\(weapon.reserve.map { ", \($0) in reserve" } ?? "")") }
             ValueRow(name: "Highest level", value: "\(weapon.maxLevel)")
             ForEach(weapon.details ?? [], id: \.self) { ValueRow(name: $0.name, value: $0.value) }
         }
@@ -57,9 +57,12 @@ struct StatsPart: View {
                     ForEach(tunings, id: \.patch.date) { patch, changes in
                         VStack(alignment: .leading, spacing: 6) {
                             Text(dayName(patch.date)).font(.body.weight(.semibold)).foregroundStyle(.ink)
-                            ForEach(changes, id: \.self) { ChangeLine(change: $0, apex: weapon.apex.first { [id = $0.apex] in $0.id == id }?.name) }
-                            if let url = webURL(patch.url) { Link("Patch notes", destination: url).font(.subheadline).frame(minHeight: 44) }
+                            ForEach(Array(changes.enumerated()), id: \.offset) { _, change in ChangeLine(change: change, apex: weapon.apex.first { $0.id == change.apex }?.name) }
                         }
+                    }
+                    // Several days share one page.
+                    ForEach(tunings.map(\.patch.url).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { address in
+                        if let url = webURL(address) { Link("Activision's patch notes", destination: url).font(.subheadline.weight(.semibold)).frame(minHeight: 44) }
                     }
                 }
                 .padding(.horizontal, Space.margin)
@@ -79,7 +82,7 @@ private struct ChangeLine: View {
             Image(systemName: change.better == nil ? "minus" : change.better! ? "arrow.up" : "arrow.down").font(.caption.weight(.bold)).foregroundStyle(change.better == nil ? Color.inkTertiary : change.better! ? .good : .bad).frame(width: 14)
             Text(what).foregroundStyle(.inkSecondary)
             Spacer(minLength: 8)
-            Text(change.before.map { "\($0) to \(change.after)" } ?? change.after).foregroundStyle(.ink).monospacedDigit().multilineTextAlignment(.trailing)
+            Text(change.before.map { "\($0) to \(change.after)" } ?? change.after.replacingOccurrences(of: "-", with: "\u{2212}")).foregroundStyle(.ink).monospacedDigit().multilineTextAlignment(.trailing)
         }
         .font(.subheadline)
         .accessibilityElement(children: .ignore)
@@ -113,7 +116,7 @@ private struct ApexSection: View {
     var body: some View {
         PageSection("Apex: \(apex.name)") {
             VStack(alignment: .leading, spacing: 8) {
-                if apex.picture != nil { PictureView(picture: apex.picture).frame(height: 160) }
+                WeaponPicture(picture: apex.picture)
                 Text(apex.text).foregroundStyle(.ink)
                 Text(apex.how ?? "Opens at the highest weapon level.").foregroundStyle(.inkSecondary)
                 if let change = changeText(apex.change) { Text(change).fontWeight(.semibold).foregroundStyle(.ink) }

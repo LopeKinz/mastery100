@@ -57,6 +57,7 @@ struct SourceSection: View {
     var exceptions: [NamedEvidence] = []
     /// It came out after somebody last looked and changed something here.
     var patch: Patch?
+    @State private var isOpen = false
 
     init(_ fact: some Fact, exceptions: [NamedEvidence] = [], patch: Patch? = nil) {
         evidence = fact.evidence()
@@ -80,7 +81,17 @@ struct SourceSection: View {
                     }
                 }
                 EvidenceBlock(title: nil, evidence: evidence)
-                ForEach(exceptions) { EvidenceBlock(title: $0.name, evidence: $0.evidence) }
+                // Where sources disagree nobody should have to look for it.
+                let clear = exceptions.filter { $0.evidence.standing != .conflict }
+                ForEach(exceptions.filter { $0.evidence.standing == .conflict }) { EvidenceBlock(title: $0.name, evidence: $0.evidence) }
+                if isOpen { ForEach(clear) { EvidenceBlock(title: $0.name, evidence: $0.evidence) } }
+                if !clear.isEmpty {
+                    Button { withAnimation(.snappy(duration: 0.25)) { isOpen.toggle() } } label: {
+                        Label(isOpen ? "Show less" : "Single values: \(clear.map(\.name).joined(separator: ", "))", systemImage: isOpen ? "chevron.up" : "chevron.down").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading).frame(minHeight: 44).contentShape(Rectangle())
+                    }
+                    .buttonStyle(.row)
+                    .foregroundStyle(.ink)
+                }
             }
             .padding(.horizontal, Space.margin)
         }

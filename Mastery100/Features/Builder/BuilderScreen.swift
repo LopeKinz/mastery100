@@ -66,6 +66,7 @@ struct BuilderScreen: View {
                 Toggle("Only what I have unlocked", isOn: $onlyUnlocked).frame(minHeight: 48)
                 if !weapon.apex.isEmpty { Toggle("May use an Apex", isOn: $withApex).frame(minHeight: 48) }
             }
+            .tint(.good)
             .padding(.horizontal, Space.margin)
             .padding(.top, 12)
             if let maker { result(maker, career, request) }
