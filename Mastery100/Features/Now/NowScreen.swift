@@ -99,6 +99,7 @@ private struct NextMatchCard: View {
         var note: String?
         var kind: String?
         var left: Int { max(0, total - done) }
+        var spokenWhole: String { "\(spoken). \(name)" + (total > 1 ? ", \(done) of \(total)" : "") }
     }
 
     private var weapon: Weapon { suggestion.weapon }
@@ -164,18 +165,11 @@ private struct NextMatchCard: View {
         return line {
             VStack(alignment: .leading, spacing: 4) {
                 Button(action: openWeapon) { DisplayName(name: weapon.name, size: isRoomy ? 66 : 54) }.buttonStyle(.row).accessibilityHint("Opens the weapon")
-                Button { if let kind = counted.kind { router.open(.kind(kind)) } } label: {
-                    HStack(alignment: .firstTextBaseline, spacing: 6) {
-                        Text(counted.what).multilineTextAlignment(.leading)
-                        if counted.kind != nil { Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.track) }
-                    }
-                    .font(.headline)
-                    .foregroundStyle(.ink)
-                    .fixedSize(horizontal: false, vertical: true)
+                if let kind = counted.kind {
+                    Button { router.open(.kind(kind)) } label: { what(counted) }.buttonStyle(.row).accessibilityLabel(counted.spokenWhole).accessibilityHint("Shows what counts")
+                } else {
+                    what(counted).accessibilityElement(children: .ignore).accessibilityLabel(counted.spokenWhole)
                 }
-                .buttonStyle(.row)
-                .accessibilityLabel("\(counted.spoken). \(counted.name)\(counted.total > 1 ? ", \(counted.done) of \(counted.total)" : "")")
-                .accessibilityHint(counted.kind == nil ? "" : "Shows what counts")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if counted.total > 1 {
@@ -188,6 +182,16 @@ private struct NextMatchCard: View {
                 .accessibilityHidden(true)
             }
         }
+    }
+
+    private func what(_ counted: Count) -> some View {
+        HStack(alignment: .firstTextBaseline, spacing: 6) {
+            Text(counted.what).multilineTextAlignment(.leading)
+            if counted.kind != nil { Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.track) }
+        }
+        .font(.headline)
+        .foregroundStyle(.ink)
+        .fixedSize(horizontal: false, vertical: true)
     }
 
     @ViewBuilder private var buttons: some View {

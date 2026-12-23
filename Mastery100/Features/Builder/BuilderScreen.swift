@@ -180,7 +180,7 @@ private struct WordsField: View {
                 .submitLabel(.go)
                 .onSubmit(read)
                 .onChange(of: sentence) {
-                    if sentence.isEmpty { (known, kept) = (nil, WishReader.Kept()) } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() }
+                    if typed.isEmpty { (known, kept) = (nil, WishReader.Kept()) } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() }
                 }
                 .padding(14)
                 .background(Color.surface, in: .button)
@@ -201,8 +201,9 @@ private struct WordsField: View {
                     Button("Do it for the \(other.name)") { router.open(.builder(weapon: other.id)) }.buttonStyle(.secondary)
                 }
             }
-            // Once the sentence has been read, its weapon is there and follows every tap.
-            if typed.isEmpty || known?.sentence != typed { Button("Put it together", action: read).buttonStyle(.primary).disabled(typed.isEmpty) }
+            // Once the sentence has been read, its weapon is there and follows every tap. If nothing was understood, the button asks
+            // Apple's model once more.
+            if typed.isEmpty || known?.sentence != typed || asking == nil && known?.with(kept).items.isEmpty == true { Button("Put it together", action: read).buttonStyle(.primary).disabled(typed.isEmpty) }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.margin)

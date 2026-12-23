@@ -92,7 +92,7 @@ struct Chip: View {
         Button(action: action) {
             HStack(spacing: 8) {
                 Text(text)
-                if let symbol { Image(systemName: symbol).font(.footnote.weight(.bold)).foregroundStyle(.inkSecondary) }
+                if let symbol { Image(systemName: symbol).font(.footnote.weight(.bold)).foregroundStyle(.inkSecondary).accessibilityHidden(true) }
             }
             .font(.body.weight(.semibold))
             .monospacedDigit()

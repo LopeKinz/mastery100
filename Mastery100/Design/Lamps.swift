@@ -10,6 +10,8 @@ private struct LampPainter {
         let box: CGRect
         /// How much of it is on, from the left or from below.
         var share: Double
+        /// Where that part begins, if another lamp has already drawn what comes before.
+        var start: Double = 0
         let tint: Color
         /// It was on and went out: only its edge has the colour.
         var isGone = false
@@ -25,13 +27,13 @@ private struct LampPainter {
             }
         }
         for lamp in lamps {
-            if lamp.share < 1 { context.fill(shape(lamp), with: .color(.off)) }
+            if lamp.share < 1, lamp.start == 0 { context.fill(shape(lamp), with: .color(.off)) }
             if lamp.isGone { context.stroke(Path(roundedRect: lamp.box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: min(lamp.box.width, lamp.box.height) * corner, style: .continuous), with: .color(lamp.tint), lineWidth: 1) }
-            guard lamp.share > 0 else { continue }
+            guard lamp.share > lamp.start else { continue }
             var part = context
-            if lamp.share < 1 {
-                let box = lamp.box, size = fromBelow ? CGSize(width: box.width, height: box.height * lamp.share) : CGSize(width: box.width * lamp.share, height: box.height)
-                part.clip(to: Path(CGRect(origin: CGPoint(x: box.minX, y: fromBelow ? box.maxY - size.height : box.minY), size: size)))
+            if lamp.share < 1 || lamp.start > 0 {
+                let box = lamp.box, long = lamp.share - lamp.start
+                part.clip(to: Path(fromBelow ? CGRect(x: box.minX, y: box.maxY - box.height * lamp.share, width: box.width, height: box.height * long) : CGRect(x: box.minX + box.width * lamp.start, y: box.minY, width: box.width * long, height: box.height)))
             }
             part.fill(shape(lamp), with: .color(lamp.tint))
         }
@@ -78,10 +80,12 @@ struct Lamps: View, Animatable {
             // Step by step, because older compilers give up on long sums.
             let columns = (number + rows - 1) / rows, gaps: CGFloat = gap * CGFloat(columns - 1)
             let width: CGFloat = (size.width - halo - halo - gaps) / CGFloat(columns), each = Double(total) / Double(number)
-            let lamps = (0..<number).map { i -> LampPainter.Lamp in
+            let lamps = (0..<number).flatMap { i -> [LampPainter.Lamp] in
                 let x: CGFloat = halo + CGFloat(i % columns) * (width + gap), y: CGFloat = halo + CGFloat(i / columns) * (height + gap)
-                let share = min(1, max(0, count / each - Double(i))), isNew = before.map { Double(i) * each >= Double($0) } ?? false
-                return LampPainter.Lamp(box: CGRect(x: x, y: y, width: width, height: height), share: share, tint: isNew ? .good : .accent)
+                let box = CGRect(x: x, y: y, width: width, height: height)
+                func share(_ number: Double) -> Double { min(1, max(0, number / each - Double(i))) }
+                let now = share(count), old = before.map { min(now, share(Double($0))) } ?? now
+                return [LampPainter.Lamp(box: box, share: old, tint: .accent)] + (now > old ? [LampPainter.Lamp(box: box, share: now, start: old, tint: .good)] : [])
             }
             LampPainter(glows: contrast != .increased).draw(lamps, in: context)
         }
@@ -106,7 +110,7 @@ struct Meter: View, Animatable {
 
     var body: some View {
         // One lamp for every five points that were started, so a larger change never looks smaller.
-        let halo = LampPainter.halo, lit = Int((value / 5).rounded()), changed = delta == 0 ? 0 : max(1, Int((Double(abs(delta)) / 5).rounded(.up)))
+        let halo = LampPainter.halo, lit = min(20, max(0, Int((value / 5).rounded()))), changed = delta == 0 ? 0 : max(1, Int((Double(abs(delta)) / 5).rounded(.up)))
         Canvas { context, size in
             let count = 20, gap: CGFloat = isUpright ? 2.5 : 3
             let length: CGFloat = (isUpright ? size.height : size.width) - halo - halo, thick: CGFloat = (isUpright ? size.width : size.height) - halo - halo

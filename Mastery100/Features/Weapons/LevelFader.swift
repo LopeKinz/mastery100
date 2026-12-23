@@ -7,13 +7,16 @@ struct LevelFader: View {
     let weapon: Weapon
     let career: Career
     @Environment(ProgressStore.self) private var progress
-    /// While the knob is being moved.
-    @State private var dragged: Int?
+    /// How far the finger has moved the knob. It goes back by itself, even if a call takes the finger away.
+    @GestureState private var moved: CGFloat?
+    /// A finger that only trembles means a tap.
+    @State private var wasMoved = false
     @State private var isTyping = false
     @State private var draft = ""
 
     var body: some View {
-        let own = career.state(weapon).level, level = dragged ?? own, rungs = career.ladder(weapon).reversed().filter { $0.level != nil }
+        let own = career.state(weapon).level, level = moved.map { target(own, $0) } ?? own
+        let rungs = career.ladder(weapon).filter { $0.level != nil }.sorted { $0.level ?? 0 > $1.level ?? 0 }
         FaderLayout(top: weapon.maxLevel) {
             Capsule().fill(.off).place(.tube)
             Capsule().fill(LinearGradient(colors: [Color(hex: 0x5A6FC4), .accent], startPoint: .bottom, endPoint: .top)).glow().opacity(level == nil ? 0 : 1).place(.light(level ?? 1))
@@ -25,13 +28,16 @@ struct LevelFader: View {
             knob(level, own: own).place(.knob(level ?? 1))
         }
         .animation(.snappy(duration: 0.35), value: own)
-        .sensoryFeedback(.selection, trigger: dragged)
+        .sensoryFeedback(.selection, trigger: moved == nil ? nil : level)
         .alert("Weapon level", isPresented: $isTyping) {
-            TextField("1 to \(highest)", text: $draft).keyboardType(.numberPad)
-            Button("Save") { if let number = Int(draft.trimmingCharacters(in: .whitespaces)) { progress.setLevel(min(max(number, 1), highest), of: weapon) } }
+            TextField("1 to \(max(weapon.maxLevel, GameData.masterLevel))", text: $draft).keyboardType(.numberPad)
+            Button("Save") { if let number = Int(draft.trimmingCharacters(in: .whitespaces)) { progress.setLevel(number, of: weapon) } }
             Button("Cancel", role: .cancel) {}
         }
     }
+
+    /// Where the knob would stand after the finger has moved this far.
+    private func target(_ own: Int?, _ way: CGFloat) -> Int { FaderLayout.level(at: FaderLayout.y(own ?? 1, top: weapon.maxLevel) + way, top: weapon.maxLevel) }
 
     /// After Weapon Prestige it goes on past the highest level.
     private var highest: Int { career.state(weapon).isPrestiged(weapon) ? GameData.masterLevel : weapon.maxLevel }
@@ -48,14 +54,13 @@ struct LevelFader: View {
         .highPriorityGesture(
             // In the space of the screen, because the knob itself moves along.
             DragGesture(minimumDistance: 0, coordinateSpace: .global)
-                .onChanged { move in
-                    // A finger that only trembles means a tap. Beyond the highest level there is nothing to move to.
-                    guard own ?? 0 <= weapon.maxLevel, dragged != nil || abs(move.translation.height) > 4 else { return }
-                    dragged = FaderLayout.level(at: FaderLayout.y(own ?? 1, top: weapon.maxLevel) + move.translation.height, top: weapon.maxLevel)
-                }
-                .onEnded { _ in
-                    if let dragged { if dragged != own { progress.setLevel(dragged, of: weapon) } } else { type() }
-                    dragged = nil
+                // Beyond the highest level there is nothing to move to.
+                .updating($moved) { move, way, _ in if own ?? 0 <= weapon.maxLevel, way != nil || abs(move.translation.height) > 4 { way = move.translation.height } }
+                .onChanged { move in wasMoved = move.translation != .zero && (wasMoved || abs(move.translation.height) > 4) }
+                .onEnded { move in
+                    let new = target(own, move.translation.height)
+                    if !wasMoved || own ?? 0 > weapon.maxLevel { type() } else if new != own { progress.setLevel(new, of: weapon) }
+                    wasMoved = false
                 }
         )
         .accessibilityElement()
@@ -117,25 +122,26 @@ private struct FaderLayout: Layout {
     }
 
     /// The cards from above, each where its level is or below the one before.
-    private func cards(_ subviews: Subviews, in width: CGFloat) -> [Int: CGRect] {
-        var frames: [Int: CGRect] = [:], end: CGFloat = 0
+    private func cards(_ subviews: Subviews, in width: CGFloat) -> [CGRect] {
+        var frames: [CGRect] = [], end: CGFloat = 0
         let left = Self.marks + Self.tube + Self.wire, room = ProposedViewSize(width: max(0, width - left), height: nil)
         for view in subviews {
             guard case .card(let level) = view[Key.self] else { continue }
             let y = max(end, Self.y(level, top: top) - Self.above), height = view.sizeThatFits(room).height
-            frames[level] = CGRect(x: left, y: y, width: max(0, width - left), height: height)
+            frames.append(CGRect(x: left, y: y, width: max(0, width - left), height: height))
             end = y + height + 8
         }
         return frames
     }
 
     func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
-        let width = proposal.width ?? 360, lowest = cards(subviews, in: width).values.map(\.maxY).max() ?? 0
+        let width = proposal.width ?? 360, lowest = cards(subviews, in: width).map(\.maxY).max() ?? 0
         return CGSize(width: width, height: max(Self.above + Self.length + 14, lowest))
     }
 
     func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
         let frames = cards(subviews, in: bounds.width), foot = Self.above + Self.length + 10
+        var wires = frames[...], boxes = frames[...]
         func put(_ view: LayoutSubview, _ frame: CGRect) {
             view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
         }
@@ -149,10 +155,10 @@ private struct FaderLayout: Layout {
             case .mark(let level):
                 put(view, CGRect(x: 0, y: Self.y(level, top: top) - 14, width: Self.marks, height: 28))
             case .wire(let level):
-                let card = frames[level] ?? .zero, y = min(max(Self.y(level, top: top), card.minY + 16), card.maxY - 16)
+                let card = wires.popFirst() ?? .zero, y = min(max(Self.y(level, top: top), card.minY + 16), card.maxY - 16)
                 put(view, CGRect(x: Self.marks + Self.tube, y: y - 1, width: Self.wire, height: 2))
-            case .card(let level):
-                if let frame = frames[level] { put(view, frame) }
+            case .card:
+                if let frame = boxes.popFirst() { put(view, frame) }
             case .knob(let level):
                 view.place(at: CGPoint(x: bounds.minX + Self.marks + Self.tube / 2, y: bounds.minY + Self.y(level, top: top)), anchor: .center, proposal: .unspecified)
             }
