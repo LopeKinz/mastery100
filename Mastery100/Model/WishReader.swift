@@ -12,13 +12,31 @@ enum WishReader {
         var group: String?
         /// In the player's words: "fast", "no visible laser".
         var understood: [String] { items.map(\.label) }
-        var wish: BuildWish { wish(tapped: []) }
+        /// What the player has switched on or off by hand, by its label.
+        var chosen: [String: Bool] = [:]
+        var wish: BuildWish { items.filter(isOn).reduce(into: BuildWish()) { $1.apply(to: &$0) } }
 
         /// What the app has read counts until the player taps it. What Apple's model adds counts once they do, because how well it
         /// reads could not be measured yet. Only where the app itself has understood nothing it counts right away.
-        func isOn(_ item: Item, tapped: Set<String>) -> Bool { tapped.contains(item.label) == (item.isFromModel && items.contains { !$0.isFromModel }) }
+        func isOn(_ item: Item) -> Bool { chosen[item.label] ?? (!item.isFromModel || !items.contains { !$0.isFromModel }) }
 
-        func wish(tapped: Set<String>) -> BuildWish { items.filter { isOn($0, tapped: tapped) }.reduce(into: BuildWish()) { $1.apply(to: &$0) } }
+        /// With everything that has come of the same sentence before.
+        func with(_ kept: Kept) -> Reading {
+            guard kept.sentence == sentence else { return self }
+            var all = self
+            // The app may have learnt to read it itself meanwhile.
+            all.items += (kept.added ?? []).filter { new in !items.contains { $0.label == new.label } }
+            all.chosen = kept.chosen
+            return all
+        }
+    }
+
+    /// What has come of a sentence. It is stored in one piece, because it fits no other sentence.
+    struct Kept: Equatable, Codable, Sendable {
+        var sentence = ""
+        /// What Apple's model has added; nil as long as it has not answered.
+        var added: [Item]?
+        var chosen: [String: Bool] = [:]
     }
 
     /// One thing that was understood. A sentence can be misread, so the screen shows them one by one.

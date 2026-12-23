@@ -15,7 +15,7 @@ final class PreviewTests: XCTestCase {
     }
 
     /// Starts the app with a prepared profile on a certain screen (the format of Router.save()).
-    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil, sentence: String? = nil, model: String? = nil) throws {
+    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil, sentence: String? = nil, model: String? = nil, after seconds: Int = 3) throws {
         let progress = FileManager.default.temporaryDirectory.appendingPathComponent("progress-\(UUID().uuidString).json")
         if let state { try FileManager.default.copyItem(at: states.appendingPathComponent(state + ".json"), to: progress) }
         var place: [String: Any] = ["tab": tab, "paths": [tab, path]]
@@ -25,7 +25,7 @@ final class PreviewTests: XCTestCase {
         app.launchEnvironment = ["PREVIEW_PROGRESS": progress.path, "PREVIEW_FRESH": "1"]
         app.launchArguments = ["-lastPlace", "<\(hex)>", "-lastPlaceTrying", "NO"]
         if let sentence { app.launchArguments += ["-builderSentence", sentence] }
-        if let model { app.launchEnvironment["PREVIEW_MODEL"] = model }
+        if let model { app.launchEnvironment["PREVIEW_MODEL"] = model; app.launchEnvironment["PREVIEW_MODEL_SECONDS"] = "\(seconds)" }
         if let textSize { app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize] }
         app.launch()
         XCTAssert(app.wait(for: .runningForeground, timeout: 20))
@@ -129,11 +129,23 @@ final class PreviewTests: XCTestCase {
         XCTAssert(app.buttons["Suppressor"].waitForExistence(timeout: 10) && !app.buttons["Suppressor"].isSelected, "Apple's model only offers what it has read")
         XCTAssertFalse(app.buttons["Close range"].isSelected, "and what was struck out meanwhile stays struck out")
         app.buttons["Suppressor"].firstMatch.tap(); sleep(1)
+        tap("Put it together")
+        XCTAssert(app.buttons["Suppressor"].isSelected && !app.buttons["Close range"].isSelected, "the button for the same sentence keeps what was chosen")
         restart()
         XCTAssert(app.buttons["No laser"].waitForExistence(timeout: 5) && has("I put this on"), "after the restart the sentence and the weapon are there again")
         XCTAssertFalse(app.buttons["Close range"].isSelected, "and what was struck out still is")
         XCTAssert(app.buttons["Suppressor"].isSelected && !app.buttons["More accuracy"].isSelected, "as is what was taken in from Apple's model")
         try picture("builder-restart")
+    }
+
+    /// Apple's model may take long. The weapon is there without it, and after 20 seconds the app no longer waits.
+    func testNobodyWaitsForTheModel() throws {
+        try open("middle", tab: "weapons", [["builder": ["weapon": "han-86"]]], model: Self.answer, after: 60)
+        app.buttons["Fast for small maps, no laser"].firstMatch.tap()
+        XCTAssert(has("is reading it"), "it says that Apple's model is still reading")
+        XCTAssert(app.buttons["Put it together"].isEnabled && has("I put this on"), "the weapon is there and nothing is locked meanwhile")
+        try picture("builder-while-reading")
+        XCTAssert(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "is reading it")).firstMatch.waitForNonExistence(timeout: 30), "it does not read forever")
     }
 
     /// Single words would put the scope on. Only the network in the app knows what "cut" means.
@@ -197,12 +209,7 @@ final class PreviewTests: XCTestCase {
         for way in ["In your words", "By what matters", "For a camo", "Improve mine", "Three to compare"] {
             try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]], ["builder": ["weapon": "han-86"]]])
             reach(way, inRowOf: "In your words")
-            if way == "In your words" {
-                app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(1)
-                try picture("builder-while-reading")
-                XCTAssert(app.buttons["Put it together"].isEnabled, "nobody has to wait for Apple's model")
-                XCTAssert(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "is reading it")).firstMatch.waitForNonExistence(timeout: 30), "and it does not read forever")
-            }
+            if way == "In your words" { app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(3) }
             if way == "By what matters" { app.buttons["Accuracy: Most of all"].firstMatch.tap(); sleep(1) }
             try pictures("builder-\(way.lowercased().replacingOccurrences(of: " ", with: "-"))", pages: 3)
         }

@@ -22,10 +22,8 @@ struct BuilderScreen: View {
     // It holds for the next weapon as well.
     @AppStorage("builderWay") private var way = Way.words
     @AppStorage("builderSentence") private var sentence = ""
-    /// What the player tapped because it was meant differently, one label a line.
-    @AppStorage("builderTapped") private var tappedText = ""
-    /// What Apple's model has added. It is not asked again after a restart, so the same weapon is there at once.
-    @AppStorage("builderAdded") private var addedText = ""
+    /// What has come of the last sentence. Apple's model is not asked about it again, so the same weapon is there at once.
+    @AppStorage("builderKept") private var keptText = ""
     @AppStorage("builderWish") private var wishText = ""
     /// The camo whose task the build is for.
     @AppStorage("builderCamo") private var camo = ""
@@ -33,16 +31,18 @@ struct BuilderScreen: View {
     @AppStorage("builderApex") private var withApex = true
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
-    @State private var reading: WishReader.Reading?
+    /// The sentence as the app itself reads it.
+    @State private var known: WishReader.Reading?
     @State private var answer: Answer?
     /// "Also use locked ones" is meant for this one answer, not for every weapon from now on.
     @State private var isExploring = false
 
-    private var tapped: Set<String> { Set(tappedText.split(separator: "\n").map(String.init)) }
+    private var wish: Binding<BuildWish> { stored($wishText, BuildWish()) }
+    private var kept: Binding<WishReader.Kept> { stored($keptText, WishReader.Kept()) }
 
-    private var wish: Binding<BuildWish> {
-        Binding(get: { (try? JSONDecoder().decode(BuildWish.self, from: Data(wishText.utf8))) ?? BuildWish() },
-                set: { wishText = (try? JSONEncoder().encode($0)).map { String(decoding: $0, as: UTF8.self) } ?? "" })
+    private func stored<Value: Codable>(_ text: Binding<String>, _ empty: Value) -> Binding<Value> {
+        Binding(get: { (try? JSONDecoder().decode(Value.self, from: Data(text.wrappedValue.utf8))) ?? empty },
+                set: { text.wrappedValue = (try? JSONEncoder().encode($0)).map { String(decoding: $0, as: UTF8.self) } ?? "" })
     }
 
     /// Everything the answer depends on.
@@ -71,7 +71,7 @@ struct BuilderScreen: View {
             .padding(.top, 20)
             Group {
                 switch way {
-                case .words: WordsField(data: data, weapon: weapon, sentence: $sentence, tappedText: $tappedText, addedText: $addedText, reading: $reading)
+                case .words: WordsField(data: data, weapon: weapon, sentence: $sentence, kept: kept, known: $known)
                 case .goals, .improve: GoalFields(wish: wish)
                 case .camo: CamoChoice(career: career, weapon: weapon, chosen: $camo)
                 case .compare: TraitFields(wish: wish)
@@ -96,7 +96,7 @@ struct BuilderScreen: View {
         var asked: BuildWish?
         let wish = wish.wrappedValue
         switch way {
-        case .words: asked = reading.flatMap { one in one.items.contains { one.isOn($0, tapped: tapped) } ? one.wish(tapped: tapped) : nil }
+        case .words: asked = (known?.with(kept.wrappedValue)).flatMap { $0.items.contains(where: $0.isOn) ? $0.wish : nil }
         case .goals: asked = wish == BuildWish() ? nil : wish
         case .compare: asked = wish
         case .improve: asked = career.state(weapon).build == nil ? nil : wish
@@ -161,9 +161,8 @@ private struct WordsField: View {
     let data: GameData
     let weapon: Weapon
     @Binding var sentence: String
-    @Binding var tappedText: String
-    @Binding var addedText: String
-    @Binding var reading: WishReader.Reading?
+    @Binding var kept: WishReader.Kept
+    @Binding var known: WishReader.Reading?
     /// Apple's model, while it reads.
     @State private var asking: Task<Void, Never>?
     @FocusState private var isTyping: Bool
@@ -177,15 +176,15 @@ private struct WordsField: View {
                 .lineLimit(1...4)
                 .focused($isTyping)
                 .submitLabel(.go)
-                .onSubmit(start)
+                .onSubmit(read)
                 .onChange(of: sentence) {
-                    if sentence.isEmpty { (reading, tappedText, addedText) = (nil, "", "") } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); start() }
+                    if sentence.isEmpty { (known, kept) = (nil, WishReader.Kept()) } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() }
                 }
                 .padding(14)
                 .background(Color.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
-            if reading == nil {
-                FlowRow(spacing: 8) { ForEach(Self.examples, id: \.self) { text in Chip(text: text, isOn: false) { sentence = text; start() } } }
-            } else if let reading {
+            if known == nil {
+                FlowRow(spacing: 8) { ForEach(Self.examples, id: \.self) { text in Chip(text: text, isOn: false) { sentence = text; read() } } }
+            } else if let reading = known?.with(kept) {
                 let own = reading.items.filter { !$0.isFromModel }, added = reading.items.filter(\.isFromModel)
                 if !own.isEmpty || added.isEmpty {
                     Text(own.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no laser." : "Understood. Tap what you meant differently.").font(.subheadline).foregroundStyle(.inkSecondary)
@@ -200,13 +199,13 @@ private struct WordsField: View {
                     Button("Do it for the \(other.name)") { router.open(.builder(weapon: other.id)) }.buttonStyle(.secondary)
                 }
             }
-            Button("Put it together", action: start).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            Button("Put it together", action: read).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.margin)
         // Another page of the build maker may have changed the sentence meanwhile.
         .onAppear {
-            if reading?.sentence != sentence.trimmingCharacters(in: .whitespacesAndNewlines) { read() }
+            if known?.sentence != sentence.trimmingCharacters(in: .whitespacesAndNewlines) { read() }
             if #available(iOS 26.0, *), asking == nil { WishModel.prepare() }
         }
         // The app has long put a weapon together itself, so nobody waits for the model for longer than this.
@@ -217,46 +216,35 @@ private struct WordsField: View {
         }
     }
 
-    private var tapped: [String] { tappedText.split(separator: "\n").map(String.init) }
-
     private func chips(_ items: [WishReader.Item], of reading: WishReader.Reading) -> some View {
         FlowRow(spacing: 8) {
             ForEach(items) { item in
-                Chip(text: item.label.prefix(1).uppercased() + item.label.dropFirst(), isOn: reading.isOn(item, tapped: Set(tapped))) {
-                    tappedText = (tapped.contains(item.label) ? tapped.filter { $0 != item.label } : tapped + [item.label]).joined(separator: "\n")
-                }
-                .accessibilityHint("Leaves it out or takes it in again")
+                let isOn = reading.isOn(item)
+                Chip(text: item.label.prefix(1).uppercased() + item.label.dropFirst(), isOn: isOn) { kept.chosen[item.label] = !isOn }
+                    .accessibilityHint("Leaves it out or takes it in again")
             }
         }
     }
 
-    private func start() {
-        (tappedText, addedText) = ("", "")
-        read()
-    }
-
+    /// The same sentence once more keeps what was chosen and added; a new one starts afresh.
     private func read() {
         let text = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         isTyping = false
-        asking?.cancel()
-        asking = nil
-        let known = WishReader.read(text, data: data)
-        reading = known
-        if let added = try? JSONDecoder().decode([WishReader.Item].self, from: Data(addedText.utf8)) {
-            // The app may have learnt to read it itself meanwhile.
-            reading?.items += added.filter { new in !known.items.contains { $0.label == new.label } }
-            return
+        let own = WishReader.read(text, data: data)
+        if kept.sentence != text {
+            kept = WishReader.Kept(sentence: text)
+            asking?.cancel()
+            asking = nil
         }
-        guard #available(iOS 26.0, *), WishModel.isAvailable else { return }
+        known = own
+        guard #available(iOS 26.0, *), WishModel.isAvailable, kept.added == nil, asking == nil else { return }
         asking = Task {
             let draft = try? await WishModel.read(text)
             guard !Task.isCancelled else { return }
             asking = nil
-            guard let draft, reading == known else { return }
-            let added = WishReader.added(by: draft, to: known)
-            reading?.items += added
-            addedText = (try? JSONEncoder().encode(added)).map { String(decoding: $0, as: UTF8.self) } ?? ""
+            // Another page may have gone on to another sentence meanwhile. If it failed, the button asks it once more.
+            if let draft, kept.sentence == text { kept.added = WishReader.added(by: draft, to: own) }
         }
     }
 }

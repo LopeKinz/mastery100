@@ -22,22 +22,26 @@ func testSentences() {
 
 /// Apple's model reads the same sentence as well (WishModel). It may offer something, but it turns nothing around.
 func testAdded() {
-    print("what Apple's model adds")
-    func reading(_ text: String, _ levels: [Bar: Int], with wanted: Set<String> = [], without unwanted: Set<String> = []) -> WishReader.Reading {
-        var reading = WishReader.read(text, data: data)
-        reading.items += WishReader.added(by: WishReader.Draft(levels: levels, wanted: wanted, unwanted: unwanted), to: reading)
-        return reading
+    print("what Apple's model adds, and what the player taps")
+    func kept(_ text: String, _ levels: [Bar: Int], with wanted: Set<String> = [], without unwanted: Set<String> = [], chosen: [String: Bool] = [:]) -> WishReader.Kept {
+        WishReader.Kept(sentence: text, added: WishReader.added(by: WishReader.Draft(levels: levels, wanted: wanted, unwanted: unwanted), to: WishReader.read(text, data: data)), chosen: chosen)
     }
-    func added(_ reading: WishReader.Reading) -> [String] { reading.items.filter(\.isFromModel).map(\.label) }
-    let text = "fast for small maps, no laser, with a suppressor", own = WishReader.read(text, data: data).wish
-    let more = reading(text, [.mobility: 3, .handling: 3, .accuracy: 3, .damage: 1], with: ["bipod"], without: ["scope"])
-    check(added(more) == ["more accuracy", "bipod", "no scope"], "only what the app has not read: \(added(more))")
-    check(more.wish == own && more.wish(tapped: ["bipod"]).must == ["suppressor", "bipod"] && more.wish(tapped: ["fast"]).must == own.must, "and it waits until the player taps it")
-    check(added(reading(text, [:], with: ["visible-laser"], without: ["suppressor"])).isEmpty, "it turns nothing around")
-    let alone = reading("asdf", [.accuracy: 3], with: ["scope"])
-    check(alone.wish.weights == [.accuracy: .most] && alone.wish.must == ["scope"] && alone.wish(tapped: ["scope"]).must.isEmpty, "where the app has understood nothing it counts at once")
-    let kept = (try? JSONEncoder().encode(more.items)).flatMap { try? JSONDecoder().decode([WishReader.Item].self, from: $0) }
-    check(kept == more.items, "and it can be kept over a restart")
+    let text = "fast for small maps, no laser, with a suppressor", own = WishReader.read(text, data: data)
+    let more = kept(text, [.mobility: 3, .handling: 3, .accuracy: 3, .damage: 1], with: ["bipod"], without: ["scope"])
+    check(more.added?.map(\.label) == ["more accuracy", "bipod", "no scope"], "only what the app has not read: \(more.added?.map(\.label) ?? [])")
+    check(kept(text, [:], with: ["visible-laser"], without: ["suppressor"]).added == [], "it turns nothing around")
+    check(own.with(more).wish == own.wish, "it waits until the player taps it")
+    var tapped = more
+    tapped.chosen = ["bipod": true, "suppressor": false]
+    check(own.with(tapped).wish.must == ["bipod"], "a tap takes it in, and strikes out what the app has read")
+    let alone = kept("asdf", [.accuracy: 3], with: ["scope"]), nothing = WishReader.read("asdf", data: data)
+    check(nothing.with(alone).wish.weights == [.accuracy: .most] && nothing.with(alone).wish.must == ["scope"], "where the app has understood nothing it counts at once")
+    let stored = (try? JSONEncoder().encode(tapped)).flatMap { try? JSONDecoder().decode(WishReader.Kept.self, from: $0) }
+    check(stored == tapped, "all of it can be kept over a restart")
+    let other = WishReader.read("long range, suppressor", data: data)
+    check(other.with(tapped).wish == other.wish && other.with(tapped).items == other.items, "and none of it belongs to another sentence")
+    let learnt = WishReader.read(text + " and a bipod", data: data)
+    check(learnt.with(WishReader.Kept(sentence: learnt.sentence, added: more.added, chosen: ["bipod": true])).wish.must == ["suppressor", "bipod"], "what the app reads itself by now stays as the player left it")
 }
 
 private func score(_ path: String) -> (all: Int, right: Int, turned: Int, examples: [String]) {

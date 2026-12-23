@@ -45,7 +45,7 @@ enum WishPart {
 enum WishModel {
     #if DEBUG
     /// An answer for the preview run: the simulator says it has the model, but GitHub's Macs lack its files and every request fails.
-    private static let played = ProcessInfo.processInfo.environment["PREVIEW_MODEL"]
+    private static let played = ProcessInfo.processInfo.environment["PREVIEW_MODEL"], pause = ProcessInfo.processInfo.environment["PREVIEW_MODEL_SECONDS"].flatMap(Double.init) ?? 3
     static var isAvailable: Bool { played != nil || SystemLanguageModel.default.isAvailable }
     #else
     static var isAvailable: Bool { SystemLanguageModel.default.isAvailable }
@@ -72,7 +72,7 @@ enum WishModel {
     static func read(_ sentence: String) async throws -> WishReader.Draft {
         #if DEBUG
         if let played {
-            try await Task.sleep(for: .seconds(3))
+            try await Task.sleep(for: .seconds(pause))
             return plain(try WishDraft(GeneratedContent(json: played)))
         }
         #endif
