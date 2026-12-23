@@ -161,7 +161,7 @@ final class PreviewTests: XCTestCase {
         try open("middle", tab: "progress"); try pictures("progress", pages: 4); audit("progress")
         try open("mastery", tab: "progress"); try picture("progress-mastery")
         for page in ["operators", "reticles", "levels"] { try open("middle", tab: "progress", [[page: [String: Any]()]]); try pictures(page, pages: 2) }
-        try open("middle", tab: "progress", [["cards": ["_0": "objective"]]]); try picture("cards")
+        try open("middle", tab: "progress", [["cardSets": [String: Any]()], ["cards": ["_0": "objective"]]]); try picture("cards"); app.navigationBars.buttons.firstMatch.tap(); sleep(2); try picture("card-sets")
     }
 
     func testSearch() throws {

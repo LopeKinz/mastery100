@@ -44,6 +44,32 @@ struct CardsScreen: View {
     }
 }
 
+/// All sets of calling cards by where they belong.
+struct CardSetsScreen: View {
+    let data: GameData
+    @Environment(ProgressStore.self) private var progress
+    @Environment(Router.self) private var router
+
+    private var groups: [String] { data.cardSets.map(\.group).reduce(into: []) { if !$0.contains($1) { $0.append($1) } } }
+
+    var body: some View {
+        DetailPage(title: "Calling cards", report: "cards") {
+            PageTitle(title: "Calling cards", text: "\(data.cardSets.map(\.count).reduce(0, +)) cards in \(data.cardSets.count) sets. The game shows what each card asks for; here you keep count.")
+        } content: {
+            ForEach(groups, id: \.self) { group in
+                PageSection(group) {
+                    VStack(spacing: 0) {
+                        ForEach(data.cardSets.filter { $0.group == group }) { set in
+                            let count = min(set.count, progress.active.counts["cards-\(set.id)"] ?? 0)
+                            LinkRow(title: set.name, value: "\(count) of \(set.count)", isDone: count == set.count) { router.open(.cards(set.id)) }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
 struct OperatorsScreen: View {
     let data: GameData
     let file: OperatorsFile

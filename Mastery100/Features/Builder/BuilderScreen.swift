@@ -45,7 +45,7 @@ struct BuilderScreen: View {
 
     var body: some View {
         let career = Career(data: data, profile: progress.active), maker = BuildMaker(weapon: weapon, career: career), request = request(career)
-        DetailPage(title: "Put together: \(weapon.name)") {
+        DetailPage(title: "Put together: \(weapon.name)", report: weapon.id) {
             PageTitle(title: weapon.name, text: "Up to five attachments and one Apex.")
         } content: {
             ScrollView(.horizontal) {
@@ -92,9 +92,14 @@ struct BuilderScreen: View {
     private func work(_ maker: BuildMaker?, _ request: Request) async {
         guard let maker, let wish = request.wish else { answer = nil; return }
         let found = await Task.detached(priority: .userInitiated) { () -> Answer in
+            // At the start nothing is unlocked: a weapon with nothing on it is no answer.
+            func answer(_ builds: [(name: String, build: Build)]) -> Answer {
+                let real = builds.filter { !$0.build.attachments.isEmpty || $0.build.apex != nil }
+                return real.isEmpty ? .none : .builds(real)
+            }
             switch request.way {
-            case .words, .goals, .camo: return maker.best(wish).map { .builds([("", $0)]) } ?? .none
-            case .compare: let three = maker.three(wish); return three.isEmpty ? .none : .builds(three.map { ($0.style.name, $0.build) })
+            case .words, .goals, .camo: return answer(maker.best(wish).map { [("", $0)] } ?? [])
+            case .compare: return answer(maker.three(wish).map { ($0.style.name, $0.build) })
             case .improve: return maker.own(request.mine, for: wish).map { now in .swaps(now: now, maker.improvements(of: now.attachments, apex: now.apex, for: wish)) } ?? .none
             }
         }.value
@@ -334,6 +339,7 @@ private struct NoAnswer: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Text("That does not work yet").font(.title3.weight(.bold)).foregroundStyle(.ink)
+            if wish.must.isEmpty { Text(wish.onlyUnlocked ? "Nothing you have unlocked for the \(weapon.name) would help with that." : "Nothing that fits on the \(weapon.name) would help with that.").foregroundStyle(.inkSecondary) }
             ForEach(wish.must.sorted(), id: \.self) { trait in
                 let name = SearchIndex.slotName(trait).lowercased()
                 if let way = career.quickest(trait, for: weapon) { Text("No \(name) is unlocked for it. The first one: \(way.part.name), with the \(way.on.name) at level \(way.level).").foregroundStyle(.inkSecondary) } else { Text("There is no \(name) for the \(weapon.name).").foregroundStyle(.inkSecondary) }

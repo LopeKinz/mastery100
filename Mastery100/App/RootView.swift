@@ -115,6 +115,7 @@ private struct RouteScreen: View {
         case .kind(let id): if let kind = data.kind(id) { KindScreen(data: data, kind: kind) } else { gone }
         case .map(let id): if let map = data.maps.first(where: { $0.id == id }) { MapScreen(data: data, map: map) } else { gone }
         case .event(let id): if let event = data.events.first(where: { $0.id == id }) { EventScreen(data: data, event: event) } else { gone }
+        case .cardSets: CardSetsScreen(data: data)
         case .cards(let id): if let set = data.cardSets.first(where: { $0.id == id }) { CardsScreen(data: data, set: set) } else { gone }
         case .attachment(let id): if let part = data.attachment(id) { AttachmentScreen(data: data, part: part) } else { gone }
         case .builder(let id): if let weapon = data.weapon(id) { BuilderScreen(data: data, weapon: weapon) } else { gone }

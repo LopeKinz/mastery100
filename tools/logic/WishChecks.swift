@@ -41,7 +41,7 @@ func testWishes() {
     check(quiet.attachments.contains { ["fss-is300", "fss-is40", "xrk-mil-tac-suppressor", "han-86-silenced-413mm"].contains($0) }, "it has a suppressor")
     check(loud.bars[1] >= 70, "long range reaches \(loud.bars[1])")
     let mosin = BuildMaker(weapon: data.weapon("mosin-nagant")!, career: career)!.best(read("Mosin mit Zoom").wish)
-    check(mosin?.unknown.count == 1, "a Mosin-Nagant with a scope is no impossible wish: \(mosin?.attachments.compactMap(data.partName) ?? [])")
+    check(mosin?.attachments.contains { data.attachment($0)?.traits?.contains("scope") == true } == true, "a Mosin-Nagant with a scope is no impossible wish: \(mosin?.attachments.compactMap(data.partName) ?? [])")
 
     print("from a camo task to a weapon")
     // Every firearm with its own tasks, at the level where they open.

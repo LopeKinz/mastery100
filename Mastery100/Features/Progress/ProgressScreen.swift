@@ -23,24 +23,46 @@ struct ProgressScreen: View {
                 }
                 Text("Whether the four weapons of Season 1 count here is not confirmed. If the game shows another number, set it.").font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin)
             }
-            PageSection("Calling cards", detail: "\(data.cardSets.map(\.count).reduce(0, +))") {
+            PageSection("Weapon Prestige") {
                 VStack(spacing: 0) {
-                    ForEach(data.cardSets) { set in
-                        let count = min(set.count, progress.active.counts["cards-\(set.id)"] ?? 0)
-                        LinkRow(title: set.name, detail: set.group, value: "\(count) of \(set.count)", isDone: count == set.count) { router.open(.cards(set.id)) }
-                    }
+                    ValueRow(name: "Prestiged weapons", value: "\(progress.active.weapons.values.filter { $0.prestige > 0 }.count) of \(data.weapons.count)")
+                    ForEach(data.stages.filter { $0.id == "deepfield" }, content: hidden)
                 }
+                note("A long-term goal of its own. It is not part of the 100 percent.")
             }
-            PageSection("Counted apart") {
+            PageSection("Other modes") {
                 VStack(spacing: 0) {
-                    ValueRow(name: "Weapon Prestige", value: "\(progress.active.weapons.values.filter { $0.prestige > 0 }.count) of \(data.weapons.count) weapons")
-                    ForEach(data.stages.filter { $0.group == "prestige" || $0.group == "hidden" }) { stage in
-                        DoneRow(name: stage.name, detail: stage.text ?? stage.task?.text, isDone: progress.active.done.contains(stage.id)) { progress.setDone(!progress.active.done.contains(stage.id), stage.id, name: stage.name) }
-                    }
+                    ForEach(data.stages.filter { $0.group == "hidden" }, content: hidden)
+                    people("Operators from the campaign", "campaign")
+                    people("Operators from DMZ", "dmz")
                 }
-                Text("Long-term goals, other modes and everything limited or paid never change the 100 percent.").font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin)
+                note("What needs more than Multiplayer. It never changes the 100 percent.")
+            }
+            PageSection("Limited or paid") {
+                VStack(spacing: 0) {
+                    let season = data.weapons.filter { $0.season > 0 }
+                    LinkRow(title: "Weapons of Season 1", detail: season.map(\.name).joined(separator: ", "), value: "\(season.filter { career.access($0) == .open }.count) of \(season.count)") { router.select(.weapons) }
+                    ForEach(data.events) { event in
+                        let id = "event-\(event.id)", profile = progress.active
+                        LinkRow(title: event.name, value: profile.done.contains(id) ? nil : profile.missed.contains(id) ? "Missed" : event.time(at: Date()).text(now: Date()), isDone: profile.done.contains(id)) { router.open(.event(event.id)) }
+                    }
+                    people("Paid operators", "paid")
+                }
+                note("What ends or costs money. It never changes the 100 percent.")
             }
         }
+    }
+
+    private func note(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin) }
+
+    private func hidden(_ stage: Stage) -> some View {
+        let isDone = progress.active.done.contains(stage.id)
+        return DoneRow(name: stage.name, detail: stage.text, isDone: isDone) { progress.setDone(!isDone, stage.id, name: stage.name) }
+    }
+
+    @ViewBuilder private func people(_ title: String, _ way: String) -> some View {
+        let all = (data.operators?.operators ?? []).filter { $0.way == way }
+        if !all.isEmpty { LinkRow(title: title, value: "\(all.filter { progress.active.done.contains("operator-\($0.id)") }.count) of \(all.count)") { router.open(.operators) } }
     }
 }
 
@@ -52,6 +74,7 @@ private struct PartLine: View {
         switch part.id {
         case "camos": return .camos
         case "level": return .levels
+        case "cards": return .cardSets
         case "reticles": return .reticles
         case "operators": return .operators
         default: return nil
@@ -59,6 +82,10 @@ private struct PartLine: View {
     }
 
     var body: some View {
+        if let route { Button { router.open(route) } label: { face }.buttonStyle(.row) } else { face }
+    }
+
+    private var face: some View {
         VStack(alignment: .leading, spacing: 6) {
             HStack(alignment: .firstTextBaseline) {
                 Text(part.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
@@ -72,10 +99,8 @@ private struct PartLine: View {
         .padding(.vertical, 12)
         .padding(.horizontal, Space.margin)
         .contentShape(Rectangle())
-        .onTapGesture { if let route { router.open(route) } }
         .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
         .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(route == nil ? [] : .isButton)
     }
 }
 
@@ -95,7 +120,7 @@ struct CamosScreen: View {
     }
 
     var body: some View {
-        DetailPage(title: "Camos") {
+        DetailPage(title: "Camos", report: "camos") {
             PageTitle(title: "Camos", text: "Every weapon climbs from Military 1 to Harmonic Break. After Divergence all of them go on together.")
         } content: {
             ForEach(Self.groups, id: \.0) { id, name in

@@ -9,6 +9,7 @@ enum Route: Hashable, Codable {
     case kind(String)
     case map(String)
     case event(String)
+    case cardSets
     case cards(String)
     case attachment(String)
     /// The Gunsmith of a weapon: its attachments and the build maker.

@@ -5,9 +5,11 @@ struct MatchSheet: View {
     let data: GameData
     let match: PlayedMatch
     @Environment(ProgressStore.self) private var progress
+    @Environment(Router.self) private var router
 
     var body: some View {
         let counters = progress.counters(of: match, in: data), hasChanged = counters.contains { $0.current != $0.before }
+        let career = Career(data: data, profile: progress.active), others = data.weapons.filter { $0.id != match.weapon && career.isEntered($0) }
         SheetPage(title: "After the match") {
             VStack(alignment: .leading, spacing: 4) {
                 Text(data.weapon(match.weapon)?.name ?? "").titleFont(30).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
@@ -22,8 +24,18 @@ struct MatchSheet: View {
                 .opacity(hasChanged ? 1 : 0.4)
                 .padding(.horizontal, Space.margin)
                 .padding(.top, Space.section)
+            if !others.isEmpty {
+                Menu {
+                    ForEach(others) { weapon in Button(weapon.name) { router.sheet = .match(PlayedMatch(weapon, career: career)) } }
+                } label: {
+                    Label("I played another weapon", systemImage: "arrow.left.arrow.right").font(.body.weight(.semibold)).foregroundStyle(.ink).frame(maxWidth: .infinity, minHeight: 48)
+                }
+                .padding(.horizontal, Space.margin)
+                .padding(.top, 8)
+            }
         }
-        .presentationDetents([.large])
+        // Another weapon is another match: its rows start anew.
+        .id(match.mark)
     }
 }
 
