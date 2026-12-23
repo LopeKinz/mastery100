@@ -15,17 +15,16 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # GitHub's Macs are often busy, and a job that gets none within 15 minutes is cancelled. Every device therefore waits for
+  # two kinds of them; one green job per device is enough.
   pictures:
-    runs-on: macos-latest
-    timeout-minutes: 60
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 75
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - device: iPhone 17 Pro
-            type: com.apple.CoreSimulator.SimDeviceType.iPhone-17-Pro
-          - device: iPhone SE (3rd generation)
-            type: com.apple.CoreSimulator.SimDeviceType.iPhone-SE-3rd-generation
+        runner: [macos-latest, macos-15-intel]
+        device: [iPhone 17 Pro, iPhone SE (3rd generation)]
     steps:
       - uses: actions/checkout@v4
 
@@ -51,7 +50,7 @@ jobs:
       - name: Simulator
         run: |
           RUNTIME=$(xcrun simctl list runtimes available -j | python3 -c "import json,sys; print([r['identifier'] for r in json.load(sys.stdin)['runtimes'] if r['platform']=='iOS'][-1])")
-          echo "UDID=$(xcrun simctl create preview '${{ matrix.type }}' "$RUNTIME")" >> "$GITHUB_ENV"
+          echo "UDID=$(xcrun simctl create preview '${{ matrix.device }}' "$RUNTIME")" >> "$GITHUB_ENV"
 
       # A failed test has to turn the run red: the pictures are kept either way.
       - name: Walk through the app
@@ -70,7 +69,7 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: preview-${{ matrix.device }}
+          name: preview-${{ matrix.device }}-${{ matrix.runner }}
           path: |
             /tmp/preview
             xcodebuild.log
