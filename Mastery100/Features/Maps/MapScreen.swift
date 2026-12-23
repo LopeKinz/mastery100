@@ -21,7 +21,7 @@ struct MapScreen: View {
                 PageSection("Hardpoint") {
                     VStack(alignment: .leading, spacing: 0) {
                         // A real sequence: the hill moves in this order.
-                        ForEach(Array(map.hardpoint.enumerated()), id: \.offset) { index, hill in ValueRow(name: "\(index + 1)", value: hill) }
+                        ForEach(Array(map.hardpoint.enumerated()), id: \.offset) { index, hill in ValueRow(name: "\(index + 1)", value: hill, keyWidth: 22) }
                     }
                 }
             }
@@ -43,7 +43,7 @@ struct MapScreen: View {
     private func spots(_ title: String, _ spots: Spots) -> some View {
         PageSection(title) {
             VStack(spacing: 0) {
-                ForEach([("A", spots.a), ("B", spots.b), ("C", spots.c)].filter { $0.1 != nil }, id: \.0) { ValueRow(name: $0.0, value: $0.1 ?? "") }
+                ForEach([("A", spots.a), ("B", spots.b), ("C", spots.c)].filter { $0.1 != nil }, id: \.0) { ValueRow(name: $0.0, value: $0.1 ?? "", keyWidth: 22) }
             }
         }
     }

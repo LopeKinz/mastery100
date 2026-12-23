@@ -52,16 +52,19 @@ private struct NextMatch: View {
     let isRoomy: Bool
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let career = Career(data: data, profile: progress.active), answer = Planner(career: career, now: now).answer
         VStack(alignment: .leading, spacing: 0) {
-            if isRoomy {
+            // A question leaves room for it on every iPhone.
+            if isRoomy || weapon(answer) == nil && !typeSize.isAccessibilitySize {
                 Button { router.home(.weapons) } label: { Board(career: career, current: weapon(answer)) }
                     .buttonStyle(.row)
                     .accessibilityHint("Opens the weapons")
                     .padding(.horizontal, Space.margin)
                     .padding(.top, 10)
+                if career.profile.weapons.isEmpty { Text("Each column is a weapon, each lamp a camo.").font(.footnote).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 8) }
             }
             switch answer {
             case .play(let suggestion): NextMatchCard(data: data, career: career, suggestion: suggestion, now: now, isRoomy: isRoomy)
@@ -127,7 +130,8 @@ private struct NextMatchCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button(action: openWeapon) { WeaponPicture(picture: weapon.picture, maxHeight: isRoomy ? 112 : 96) }.buttonStyle(.row).accessibilityHidden(true)
+            // Large letters need its room, and the name opens the weapon as well.
+            if !typeSize.isAccessibilitySize { Button(action: openWeapon) { WeaponPicture(picture: weapon.picture, maxHeight: isRoomy ? 112 : 96) }.buttonStyle(.row).accessibilityHidden(true) }
             if let counted {
                 headline(counted)
                 if counted.total > 1 { Lamps(counted.done, of: counted.total).padding(.top, 12) }
@@ -175,7 +179,8 @@ private struct NextMatchCard: View {
             }
             .frame(maxWidth: .infinity, alignment: .leading)
             if counted.total > 1 {
-                VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
+                let pair = typeSize.isAccessibilitySize ? AnyLayout(HStackLayout(alignment: .lastTextBaseline, spacing: 10)) : AnyLayout(VStackLayout(alignment: .trailing, spacing: 2))
+                pair {
                     BigNumber(number: counted.left, size: isRoomy ? 104 : 84)
                     Text(counted.unit).font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary)
                 }
@@ -187,8 +192,8 @@ private struct NextMatchCard: View {
 
     @ViewBuilder private var buttons: some View {
         let enter = Button("Enter result") { router.sheet = .match(PlayedMatch(weapon, career: career, first: task?.id, now: now)) }
-        let other = Button("Other gun") { progress.change("\(weapon.name) passed over") { $0.passed[weapon.id] = Planner.day(now) } }
-        let later = Button("Not today") { progress.change("\(weapon.name) not today") { $0.later[weapon.id] = Planner.day(now) } }
+        let other = Button("Other gun") { progress.change("\(weapon.name) comes back after your next match") { $0.passed[weapon.id] = Planner.day(now) } }
+        let later = Button("Not today") { progress.change("\(weapon.name) comes back tomorrow") { $0.later[weapon.id] = Planner.day(now) } }
         if typeSize.isAccessibilitySize {
             VStack(spacing: 10) { enter.buttonStyle(.primary); other.buttonStyle(.secondary); later.buttonStyle(.secondary) }
         } else {
@@ -293,7 +298,7 @@ private struct EndsSoon: View {
     var body: some View {
         let profile = progress.active, list = data.current(at: now).filter { !profile.done.contains("event-\($0.event.id)") && !profile.missed.contains("event-\($0.event.id)") }
         if !list.isEmpty {
-            PageSection("Ends soon") {
+            PageSection("Events") {
                 VStack(spacing: 0) { ForEach(list, id: \.event.id) { event, time in LinkRow(title: event.name, value: time.text(now: now)) { router.open(.event(event.id)) } } }
             }
         }
@@ -309,7 +314,7 @@ private struct Basis: View {
 
     var body: some View {
         let profile = progress.active, dailies = profile.dailiesDay == Planner.gameDay(now) ? profile.dailies : []
-        PageSection("What it goes by") {
+        PageSection("How this is picked") {
             VStack(spacing: 0) {
                 LinkRow(title: "Your goal", detail: profile.goal.name(in: data)) { router.sheet = .goal }
                 LinkRow(title: "Daily challenges", detail: dailies.isEmpty ? "Say what they are about, and the suggestion takes them along" : dailies.map { $0.name(in: data) }.joined(separator: ", ")) { router.sheet = .dailies }

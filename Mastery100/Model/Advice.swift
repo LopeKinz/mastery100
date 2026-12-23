@@ -12,6 +12,9 @@ extension Challenge {
         return words.prefix(1).uppercased() + words.dropFirst()
     }
 
+    /// The whole task without the order at the front: "50 headshots".
+    var whole: String { rest(after: 0).prefix(1).uppercased() + rest(after: 0).dropFirst() }
+
     /// What stands below the number of what is left. One time can be more than one kill.
     func unit(after count: Int) -> String {
         guard let amount, text.hasSuffix(", \(amount) times") else { return "to go" }

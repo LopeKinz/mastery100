@@ -52,7 +52,7 @@ struct EnterSheet: View {
         SheetPage(title: weapon.name) {
             WeaponFields(data: data, weapon: weapon).padding(.top, 8)
             if progress.active.weapons[weapon.id] != nil {
-                Button("Take this weapon out again") { progress.forget(weapon) }.buttonStyle(.secondary).padding(.horizontal, Space.margin).padding(.top, Space.section)
+                Button("Remove this weapon") { progress.forget(weapon) }.buttonStyle(.secondary).padding(.horizontal, Space.margin).padding(.top, Space.section)
                 Text("As if it had never been entered. You can undo it.").font(.footnote).foregroundStyle(.inkTertiary).padding(.horizontal, Space.margin).padding(.top, 8)
             }
         }

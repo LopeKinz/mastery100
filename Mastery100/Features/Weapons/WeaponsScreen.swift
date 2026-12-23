@@ -25,7 +25,7 @@ private struct WeaponRow: View {
     let career: Career
     @Environment(Router.self) private var router
 
-    /// nil once there is a ladder to show.
+    /// Why it is dark; nil once something has been entered.
     private var missing: String? {
         if case .locked(let level) = career.access(weapon) { return level > 0 ? "Locked until level \(level)" : "Locked" }
         return career.isEntered(weapon) ? nil : "Not entered yet"
@@ -54,9 +54,9 @@ private struct WeaponRow: View {
                     Text(weapon.name).nameFont().foregroundStyle(.ink).multilineTextAlignment(.leading)
                     if hasConflict { ConflictSign() }
                     Spacer(minLength: 8)
-                    if missing == nil, let level = career.state(weapon).level { Text("Level \(level)").font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit() }
+                    if missing == nil { Text("\(career.stepsDone(weapon)) of 14").font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit() }
                 }
-                if let missing { Text(missing).font(.subheadline).foregroundStyle(.inkSecondary) } else { LadderLamps(shares: career.lamps(weapon)) }
+                if case .locked = career.access(weapon), let missing { Text(missing).font(.subheadline).foregroundStyle(.inkSecondary) } else { LadderLamps(shares: career.lamps(weapon)) }
             }
         }
         .padding(.vertical, 9)

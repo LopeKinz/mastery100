@@ -87,7 +87,7 @@ struct SourceSection: View {
                 if isOpen { ForEach(clear) { EvidenceBlock(title: $0.name, evidence: $0.evidence) } }
                 if !clear.isEmpty {
                     Button { withAnimation(.snappy(duration: 0.25)) { isOpen.toggle() } } label: {
-                        Label(isOpen ? "Show less" : "Single values: \(clear.map(\.name).joined(separator: ", "))", systemImage: isOpen ? "chevron.up" : "chevron.down").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading).frame(minHeight: 44).contentShape(Rectangle())
+                        Label(isOpen ? "Show less" : "Other sources for: \(clear.map(\.name).joined(separator: ", "))", systemImage: isOpen ? "chevron.up" : "chevron.down").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading).frame(minHeight: 44).contentShape(Rectangle())
                     }
                     .buttonStyle(.row)
                     .foregroundStyle(.ink)

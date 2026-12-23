@@ -8,7 +8,7 @@ extension Color {
     /// Raised surfaces and quiet buttons.
     static let surface = Color(hex: 0x291A3C)
     /// A lamp that is off, the empty part of a gauge.
-    static let off = Color(hex: 0x35254A, increased: 0x7A66A0)
+    static let off = Color(hex: 0x4D3A6B, increased: 0x7A66A0)
     /// Open boxes, arrows, lines that connect.
     static let track = Color(hex: 0x8571AC, increased: 0xB9ABCB)
 

@@ -129,7 +129,7 @@ struct BuilderScreen: View {
         switch answer {
         case .builds(let builds)?:
             ForEach(builds, id: \.name) { name, build in
-                PageSection(name.isEmpty ? "Your \(weapon.name)" : name) { BuildCard(data: data, weapon: weapon, maker: maker, career: career, build: build) }
+                PageSection(name.isEmpty ? "Suggested build" : name) { BuildCard(data: data, weapon: weapon, maker: maker, career: career, build: build) }
             }
             if way == .compare, builds.count < BuildMaker.Style.allCases.count {
                 Text("With what is allowed here, the other aims end in the same weapon or in nothing.").font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 20)
@@ -168,6 +168,8 @@ private struct WordsField: View {
     @FocusState private var isTyping: Bool
     @Environment(Router.self) private var router
 
+    private var typed: String { sentence.trimmingCharacters(in: .whitespacesAndNewlines) }
+
     private static let examples = ["Fast for small maps, no laser", "Little recoil, long range, suppressor", "Quick to aim, with a big magazine"]
 
     var body: some View {
@@ -199,13 +201,14 @@ private struct WordsField: View {
                     Button("Do it for the \(other.name)") { router.open(.builder(weapon: other.id)) }.buttonStyle(.secondary)
                 }
             }
-            Button("Put it together", action: read).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+            // Once the sentence has been read, its weapon is there and follows every tap.
+            if typed.isEmpty || known?.sentence != typed { Button("Put it together", action: read).buttonStyle(.primary).disabled(typed.isEmpty) }
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.margin)
         // Another page of the build maker may have changed the sentence meanwhile.
         .onAppear {
-            if known?.sentence != sentence.trimmingCharacters(in: .whitespacesAndNewlines) { read() }
+            if known?.sentence != typed { read() }
             if #available(iOS 26.0, *), asking == nil { WishModel.prepare() }
         }
         // The app has long put a weapon together itself, so nobody waits for the model for longer than this.
@@ -228,7 +231,7 @@ private struct WordsField: View {
 
     /// The same sentence once more keeps what was chosen and added; a new one starts afresh.
     private func read() {
-        let text = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
+        let text = typed
         guard !text.isEmpty else { return }
         isTyping = false
         let own = WishReader.read(text, data: data)
@@ -249,19 +252,25 @@ private struct WordsField: View {
     }
 }
 
-/// How much each bar matters.
+/// How much each bar matters. Where nothing is lit it does not matter.
 private struct GoalFields: View {
     @Binding var wish: BuildWish
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private static let weights: [(weight: BuildWish.Weight, name: String)] = [(.important, "More"), (.most, "Most of all")]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        VStack(alignment: .leading, spacing: 8) {
             ForEach(Bar.allCases, id: \.self) { bar in
-                VStack(alignment: .leading, spacing: 6) {
+                let line = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(spacing: 8))
+                line {
                     Text(bar.name).nameFont().foregroundStyle(.ink)
-                    FlowRow(spacing: 8) {
-                        ForEach([(BuildWish.Weight.some, "Any"), (.important, "More"), (.most, "Most of all")], id: \.0) { weight, name in
-                            Chip(text: name, isOn: (wish.weights[bar] ?? .some) == weight) { wish.weights[bar] = weight == .some ? nil : weight }.accessibilityLabel("\(bar.name): \(name)")
-                        }
+                    if !typeSize.isAccessibilitySize { Spacer(minLength: 8) }
+                    ForEach(Self.weights, id: \.name) { one in
+                        let isOn = wish.weights[bar] == one.weight
+                        Chip(text: one.name, isOn: isOn) { wish.weights[bar] = isOn ? nil : one.weight }
+                            .accessibilityLabel("\(bar.name): \(one.name)")
+                            .accessibilityHint(isOn ? "Tap again if it does not matter" : "")
                     }
                 }
             }
@@ -349,7 +358,7 @@ struct BuildCard: View {
             if !build.unknown.isEmpty { UnknownNote(data: data, parts: build.unknown).padding(.horizontal, Space.margin) }
             if build.apex != nil { note("An Apex can shut out single attachments that nobody has listed. The Gunsmith tells you.") }
             let isMine = Set(ids) == Set(career.state(weapon).build ?? [])
-            Button(isMine ? "This is on your \(weapon.name)" : "I put this on") { progress.setBuild(ids, of: weapon, "new build") }.buttonStyle(.secondary).disabled(isMine).padding(.horizontal, Space.margin)
+            Button(isMine ? "This is your build" : "Save as my build") { progress.setBuild(ids, of: weapon, "new build") }.buttonStyle(.secondary).disabled(isMine).padding(.horizontal, Space.margin)
         }
     }
 
@@ -395,7 +404,7 @@ private struct SwapCard: View {
                 ForEach([into] + swap.came, id: \.self) { id in if let lock = career.lock(on: id, of: weapon) { Text(swap.came.isEmpty ? lock : "\(names([id])): \(lock)").font(.subheadline).foregroundStyle(.inkSecondary) } }
             }
             Text(words.isEmpty ? "The bars stay the same" : words).font(.subheadline.weight(.semibold)).foregroundStyle(.ink)
-            Button(swap.into == nil ? "Done, it is off" : "Done, it is on") { progress.setBuild(swap.result.attachments + (swap.result.apex.map { [$0] } ?? []), of: weapon, "one part changed") }.buttonStyle(.secondary).padding(.top, 4)
+            Button("Save this change") { progress.setBuild(swap.result.attachments + (swap.result.apex.map { [$0] } ?? []), of: weapon, "one part changed") }.buttonStyle(.secondary).padding(.top, 4)
         }
         .padding(.horizontal, Space.margin)
     }

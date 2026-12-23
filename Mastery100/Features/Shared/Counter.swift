@@ -32,8 +32,8 @@ struct CounterRow: View {
                         isTyping = true
                     } label: {
                         HStack(alignment: .firstTextBaseline, spacing: 4) {
-                            Text(value.map(String.init) ?? "–").titleFont(28).foregroundStyle(.ink)
-                            if let total { Text("of \(total)").font(.footnote).foregroundStyle(.inkSecondary) }
+                            Text(value.map(String.init) ?? "Enter").titleFont(28).foregroundStyle(value == nil ? Color.accent : .ink)
+                            if value != nil, let total { Text("of \(total)").font(.footnote).foregroundStyle(.inkSecondary) }
                         }
                         .monospacedDigit()
                         .fixedSize()

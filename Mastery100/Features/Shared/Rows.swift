@@ -53,14 +53,21 @@ extension LinkRow where Leading == EmptyView {
 struct ValueRow: View {
     let name: String
     let value: String
+    /// A short key in a column of this width, with its value right beside it: "1  Murder Box".
+    var keyWidth: CGFloat?
     @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
         let line = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
         line {
-            Text(name).foregroundStyle(.inkSecondary)
-            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
-            Text(value).foregroundStyle(.ink).fontWeight(.semibold).monospacedDigit().multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+            if let keyWidth {
+                Text(name).titleFont(22).foregroundStyle(.ink).frame(minWidth: keyWidth, alignment: .leading)
+                Text(value).foregroundStyle(.ink).multilineTextAlignment(.leading)
+            } else {
+                Text(name).foregroundStyle(.inkSecondary)
+                if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+                Text(value).foregroundStyle(.ink).fontWeight(.semibold).monospacedDigit().multilineTextAlignment(typeSize.isAccessibilitySize ? .leading : .trailing)
+            }
         }
         .font(.body)
         .padding(.vertical, 10)

@@ -37,28 +37,32 @@ struct LevelFader: View {
     private var highest: Int { career.state(weapon).isPrestiged(weapon) ? GameData.masterLevel : weapon.maxLevel }
 
     private func knob(_ level: Int?, own: Int?) -> some View {
-        Text(level.map(String.init) ?? "–").titleFont(28).foregroundStyle(.ink).monospacedDigit()
-            .frame(width: 60, height: 38)
-            .floatingGlass(in: Capsule())
-            .contentShape(Rectangle().inset(by: -6))
-            .highPriorityGesture(
-                // In the space of the screen, because the knob itself moves along.
-                DragGesture(minimumDistance: 0, coordinateSpace: .global)
-                    .onChanged { move in
-                        // A finger that only trembles means a tap.
-                        guard dragged != nil || abs(move.translation.height) > 4 else { return }
-                        dragged = FaderLayout.level(at: FaderLayout.y(own ?? 1, top: weapon.maxLevel) + move.translation.height, top: weapon.maxLevel)
-                    }
-                    .onEnded { _ in
-                        if let dragged { if dragged != own { progress.setLevel(dragged, of: weapon) } } else { type() }
-                        dragged = nil
-                    }
-            )
-            .accessibilityElement()
-            .accessibilityLabel("Weapon level")
-            .accessibilityValue(level.map { "\($0) of \(weapon.maxLevel)" } ?? "Not entered")
-            .accessibilityAdjustableAction { progress.setLevel(min(max((own ?? 0) + ($0 == .increment ? 1 : -1), 1), highest), of: weapon) }
-            .accessibilityAction { type() }
+        HStack(spacing: 4) {
+            Text(level.map(String.init) ?? "–").titleFont(28).foregroundStyle(.ink).monospacedDigit()
+            // It can be moved up and down.
+            Image(systemName: "chevron.up.chevron.down").font(.caption2.weight(.bold)).foregroundStyle(.inkSecondary)
+        }
+        .frame(width: 66, height: 40)
+        .floatingGlass(in: Capsule())
+        .contentShape(Rectangle().inset(by: -6))
+        .highPriorityGesture(
+            // In the space of the screen, because the knob itself moves along.
+            DragGesture(minimumDistance: 0, coordinateSpace: .global)
+                .onChanged { move in
+                    // A finger that only trembles means a tap. Beyond the highest level there is nothing to move to.
+                    guard own ?? 0 <= weapon.maxLevel, dragged != nil || abs(move.translation.height) > 4 else { return }
+                    dragged = FaderLayout.level(at: FaderLayout.y(own ?? 1, top: weapon.maxLevel) + move.translation.height, top: weapon.maxLevel)
+                }
+                .onEnded { _ in
+                    if let dragged { if dragged != own { progress.setLevel(dragged, of: weapon) } } else { type() }
+                    dragged = nil
+                }
+        )
+        .accessibilityElement()
+        .accessibilityLabel("Weapon level")
+        .accessibilityValue(level.map { "\($0) of \($0 > weapon.maxLevel ? highest : weapon.maxLevel)" } ?? "Not entered")
+        .accessibilityAdjustableAction { progress.setLevel(min(max((own ?? 0) + ($0 == .increment ? 1 : -1), 1), highest), of: weapon) }
+        .accessibilityAction { type() }
     }
 
     private func type() {
@@ -73,7 +77,9 @@ struct LevelFader: View {
 
         var body: some View {
             Menu {
-                if rung.isDone { Text("Came at level \(rung.level ?? 1)") } else { Button(action: set) { Label("Set the weapon to level \(rung.level ?? 1)", systemImage: "arrow.up") } }
+                Section(rung.name) {
+                    if rung.isDone { Text("Came at level \(rung.level ?? 1)") } else { Button(action: set) { Label("Set the weapon to level \(rung.level ?? 1)", systemImage: "arrow.up") } }
+                }
             } label: {
                 HStack(spacing: 8) {
                     PictureView(picture: rung.picture, width: 44).frame(width: 44, height: 24).clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous)).opacity(rung.isDone ? 1 : 0.45)
@@ -177,23 +183,25 @@ struct CamoCard: View {
             guard let amount = rung.challenge?.amount, amount > 1 else { return ("Open", "Open") }
             return ("\(amount - count) to go", "\(count) of \(amount)")
         case .locked(.level(let level)): return ("Level \(level)", "Opens at level \(level)")
-        case .locked(.steps(let done, let all)): return ("\(done) of \(all) steps", "\(done) of \(all) steps")
-        case .locked(.gold(let have, let need)): return ("\(have) of \(need) gold", "\(have) of \(need) gold")
-        case .locked(.platinum(let have, let need)): return ("\(have) of \(need) Platinum", "\(have) of \(need) Platinum")
+        case .locked(.steps(let done, let all)): return ("\(done) of \(all) camos", "Opens after \(all) camos, \(done) are done")
+        case .locked(.gold(let have, let need)): return ("\(have) of \(need) gold", "Opens with \(need) gold weapons of its class, you have \(have)")
+        case .locked(.platinum(let have, let need)): return ("\(have) of \(need) Platinum", "Opens with \(need) Platinum weapons, you have \(have)")
         case .locked(.unconfirmed): return ("Not confirmed", "Not confirmed yet")
         }
     }
 
+    /// The last camos wait for others most of the time: then one line is enough, and what can be played now moves up.
+    private var isWaiting: Bool { if case .locked = rung.state { return rung.level == nil && rung.challenge != nil } else { return false } }
+
     var body: some View {
         Menu { actions } label: {
-            VStack(alignment: .leading, spacing: 4) {
-                heading
-                if let task = rung.challenge { Text(words(task)).font(.footnote).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true) }
-                if let count, let amount = rung.challenge?.amount, amount > 1 { Lamps(count, of: amount, height: 6).padding(.vertical, 4) }
+            ViewThatFits(in: .horizontal) {
+                if isWaiting { line }
+                card
             }
             .multilineTextAlignment(.leading)
             .padding(.horizontal, 11)
-            .padding(.vertical, 8)
+            .padding(.vertical, isWaiting ? 6 : 8)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Color.surface, in: .card)
             .overlay { if count != nil { RoundedRectangle.card.strokeBorder(Color.accent, lineWidth: 1.5) } }
@@ -204,6 +212,26 @@ struct CamoCard: View {
             .accessibilityValue(state.spoken)
         }
         .buttonStyle(.row)
+    }
+
+    private var line: some View {
+        HStack(spacing: 8) {
+            thumb
+            Text(rung.name).nameFont().foregroundStyle(.ink)
+            Spacer(minLength: 8)
+            Text(rung.challenge?.whole ?? "").font(.footnote).foregroundStyle(.inkSecondary)
+            Image(systemName: "lock.fill").font(.caption2).foregroundStyle(.inkTertiary)
+        }
+        .fixedSize(horizontal: false, vertical: true)
+        .lineLimit(1)
+    }
+
+    private var card: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            heading
+            if let task = rung.challenge { Text(task.whole).font(.footnote).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true) }
+            if let count, let amount = rung.challenge?.amount, amount > 1 { Lamps(count, of: amount, height: 6).padding(.vertical, 4) }
+        }
     }
 
     private var heading: some View {
@@ -231,12 +259,8 @@ struct CamoCard: View {
         }
     }
 
-    private func words(_ task: Challenge) -> String {
-        let all = task.rest(after: 0)
-        return all.prefix(1).uppercased() + all.dropFirst()
-    }
-
     @ViewBuilder private var actions: some View {
+        if isWaiting { Text(state.spoken) }
         if let task = rung.challenge {
             if let kind = task.kind, data.kind(kind) != nil { Button { router.open(.kind(kind)) } label: { Label("What counts", systemImage: "questionmark.circle") } }
             if career.isImplied(rung.id, on: weapon) { Text("Done, because a later camo is done") } else {

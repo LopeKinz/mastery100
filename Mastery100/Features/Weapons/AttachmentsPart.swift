@@ -9,7 +9,8 @@ struct AttachmentsPart: View {
     @AppStorage(slotKey) private var chosen = ""
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
-    @State private var note: String?
+    /// Why a tap changed nothing.
+    @State private var refusal: String?
 
     private var slots: [String] { (weapon.apex.isEmpty ? [] : ["apex"]) + weapon.slots }
 
@@ -18,12 +19,13 @@ struct AttachmentsPart: View {
             let mine = career.state(weapon).build ?? [], build = maker.own(mine), slot = slots.contains(chosen) ? chosen : slots[0]
             VStack(alignment: .leading, spacing: 16) {
                 if let build { BarsView(bars: maker.knowsBars ? build.bars : [nil, nil, nil, nil, nil], change: build.change) }
-                if !mine.isEmpty { chosenParts(mine) }
-                Button("Put one together") { router.open(.builder(weapon: weapon.id)) }.buttonStyle(.primary).padding(.horizontal, Space.margin)
-                if let note { Text(note).font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).transition(.opacity) }
-                slotBar(slot)
+                VStack(spacing: 8) {
+                    chosenParts(mine)
+                    slotBar(slot)
+                }
             }
             .padding(.top, 24)
+            .alert(refusal ?? "", isPresented: Binding(get: { refusal != nil }, set: { if !$0 { refusal = nil } })) {}
             list(slot, maker, mine)
             BasisSection(data: data, weapon: weapon, maker: maker)
         } else {
@@ -31,17 +33,17 @@ struct AttachmentsPart: View {
         }
     }
 
+    /// The way to the build maker, and what is on the weapon now.
     private func chosenParts(_ mine: [String]) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            FlowRow(spacing: 8) { ForEach(mine, id: \.self) { id in Chip(text: name(id), isOn: false, symbol: "xmark") { tap(id) }.accessibilityHint("Takes it off") } }
-            Button {
-                note = nil
-                progress.setBuild([], of: weapon, "all attachments off")
-            } label: {
-                Text("Take all off").font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary).frame(minHeight: 44).contentShape(Rectangle())
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) {
+                Button("Put one together") { router.open(.builder(weapon: weapon.id)) }.buttonStyle(.narrowPrimary)
+                ForEach(mine, id: \.self) { id in Chip(text: name(id), isOn: false, symbol: "xmark") { tap(id) }.accessibilityHint("Takes it off") }
+                if !mine.isEmpty { Button("Take all off") { progress.setBuild([], of: weapon, "all attachments off") }.buttonStyle(.row).font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary).frame(minHeight: 44).padding(.horizontal, 6) }
             }
+            .padding(.horizontal, Space.margin)
         }
-        .padding(.horizontal, Space.margin)
+        .scrollIndicators(.hidden)
     }
 
     private func slotBar(_ slot: String) -> some View {
@@ -79,10 +81,13 @@ struct AttachmentsPart: View {
     private func tap(_ id: String) {
         guard let maker = BuildMaker(weapon: weapon, career: career) else { return }
         let mine = career.state(weapon).build ?? [], tap = maker.tap(id, in: mine)
-        withAnimation(.snappy(duration: 0.25)) {
-            note = tap.isFull ? tap.needs.map { "The \(name(id)) only fits together with the \(name($0)), and there is no place for both. Take one off first." } ?? "Five attachments are the most. Take one off first." : tap.gone.isEmpty && tap.came.isEmpty ? nil : [tap.gone.isEmpty ? nil : "\(tap.gone.map(name).joined(separator: ", ")) came off.", tap.came.isEmpty ? nil : "\(tap.came.map(name).joined(separator: ", ")) came along."].compactMap { $0 }.joined(separator: " ")
-            if !tap.isFull { progress.setBuild(tap.ids, of: weapon, "\(name(id)) \(tap.ids.contains(id) ? "on" : "off")") }
+        if tap.isFull {
+            refusal = tap.needs.map { "The \(name(id)) only fits together with the \(name($0)), and there is no place for both. Take one off first." } ?? "Five attachments are the most. Take one off first."
+            return
         }
+        // What else changes with it is said in the notice at the bottom.
+        let others = [tap.gone.isEmpty ? nil : "\(tap.gone.map(name).joined(separator: ", ")) came off", tap.came.isEmpty ? nil : "\(tap.came.map(name).joined(separator: ", ")) came along"].compactMap { $0 }
+        withAnimation(.snappy(duration: 0.25)) { progress.setBuild(tap.ids, of: weapon, (["\(name(id)) \(tap.ids.contains(id) ? "on" : "off")"] + others).joined(separator: ". ")) }
     }
 }
 

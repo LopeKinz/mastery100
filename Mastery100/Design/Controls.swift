@@ -15,18 +15,22 @@ private struct ButtonText: ViewModifier {
 
 /// Main action of a screen, one per screen.
 struct PrimaryButtonStyle: ButtonStyle {
-    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration) }
+    /// In a row that scrolls it takes only the room of its words.
+    var isNarrow = false
+
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration, isNarrow: isNarrow) }
 
     private struct Face: View {
         let configuration: Configuration
+        let isNarrow: Bool
         @Environment(\.isEnabled) private var isEnabled
 
         var body: some View {
             configuration.label
                 .modifier(ButtonText())
                 .foregroundStyle(isEnabled ? Color.inkOnAccent : .inkSecondary)
-                .padding(.horizontal, 12)
-                .frame(maxWidth: .infinity, minHeight: 50)
+                .padding(.horizontal, isNarrow ? 16 : 12)
+                .frame(maxWidth: isNarrow ? nil : .infinity, minHeight: isNarrow ? 44 : 50)
                 .background(isEnabled ? Color.accent : .surface, in: .button)
                 .opacity(configuration.isPressed ? 0.75 : 1)
                 .contentShape(.button)
@@ -57,7 +61,10 @@ struct SecondaryButtonStyle: ButtonStyle {
     static var chip: RoundedRectangle { RoundedRectangle(cornerRadius: 10, style: .continuous) }
 }
 
-extension ButtonStyle where Self == PrimaryButtonStyle { static var primary: PrimaryButtonStyle { PrimaryButtonStyle() } }
+extension ButtonStyle where Self == PrimaryButtonStyle {
+    static var primary: PrimaryButtonStyle { PrimaryButtonStyle() }
+    static var narrowPrimary: PrimaryButtonStyle { PrimaryButtonStyle(isNarrow: true) }
+}
 extension ButtonStyle where Self == SecondaryButtonStyle {
     static var secondary: SecondaryButtonStyle { SecondaryButtonStyle() }
     static var narrow: SecondaryButtonStyle { SecondaryButtonStyle(isNarrow: true) }

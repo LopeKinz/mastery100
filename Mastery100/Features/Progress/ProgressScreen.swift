@@ -23,8 +23,8 @@ struct ProgressScreen: View {
                 VStack(spacing: 0) {
                     ValueRow(name: "Gold weapons", value: "\(data.weapons.filter { career.isDone(Career.gold, on: $0) }.count)")
                     // Not below what is ticked: whoever has fewer has ticked too many.
-                    CounterRow(name: "Platinum", detail: "\(GameData.needed) open Harmonic Break", value: career.platinumCount, range: career.count(Career.platinum)...data.weapons.count) { count in progress.change("Platinum weapons \(count)", mark: .counter("platinum-all")) { $0.counts["platinum-all"] = count } }
-                    CounterRow(name: "Harmonic Break", detail: "\(GameData.needed) bring Divergence", value: career.harmonicCount, range: career.count(Career.harmonic)...data.weapons.count) { count in progress.change("Harmonic Break \(count)", mark: .counter("harmonic-all")) { $0.counts["harmonic-all"] = count } }
+                    CounterRow(name: "Platinum", detail: "Opens Harmonic Break at \(GameData.needed)", value: career.platinumCount, range: career.count(Career.platinum)...data.weapons.count) { count in progress.change("Platinum weapons \(count)", mark: .counter("platinum-all")) { $0.counts["platinum-all"] = count } }
+                    CounterRow(name: "Harmonic Break", detail: "Gives Divergence at \(GameData.needed)", value: career.harmonicCount, range: career.count(Career.harmonic)...data.weapons.count) { count in progress.change("Harmonic Break \(count)", mark: .counter("harmonic-all")) { $0.counts["harmonic-all"] = count } }
                     ForEach(data.stages.filter { $0.group == "mastery" }) { stage in
                         if let amount = stage.task?.amount { CounterRow(name: stage.name, detail: stage.task?.text, value: career.isDone(stage.id, stage.task) ? amount : progress.active.counts[stage.id] ?? 0, range: 0...amount, total: amount) { progress.setCount($0, of: stage.id, total: amount, name: stage.name) } }
                     }
@@ -120,7 +120,7 @@ private struct PartLine: View {
                 if route != nil { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.track) }
             }
             Lamps(share: part.share).padding(.vertical, 2)
-            Text("\(part.weight) percent of the whole").font(.footnote).foregroundStyle(.inkTertiary)
+            Text("Counts for \(part.weight) percent of the total").font(.footnote).foregroundStyle(.inkTertiary)
         }
         .padding(.vertical, 12)
         .padding(.horizontal, Space.margin)
@@ -139,8 +139,8 @@ struct CamosScreen: View {
 
     private func text(_ stage: Stage) -> String? {
         switch stage.id {
-        case Career.platinum: return "Opens with the gold weapons of a class. " + data.classes.map { "\($0.short): \($0.platinum.text)" }.joined(separator: ". ") + "."
-        case Career.harmonic: return "Opens with \(GameData.needed) times Platinum. " + data.classes.map { "\($0.short): \($0.harmonic.text)" }.joined(separator: ". ") + "."
+        case Career.platinum: return "Opens with the gold weapons of a class. Every class has its own task:"
+        case Career.harmonic: return "Opens with \(GameData.needed) times Platinum. Every class has its own task:"
         default: return stage.task?.text ?? stage.text
         }
     }
@@ -160,6 +160,9 @@ struct CamosScreen: View {
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(stage.name).nameFont().foregroundStyle(.ink)
                                         if let text = text(stage) { Text(text).font(.subheadline).foregroundStyle(.inkSecondary) }
+                                        if [Career.platinum, Career.harmonic].contains(stage.id) {
+                                            ForEach(data.classes) { group in FactLine(name: group.name, value: (stage.id == Career.platinum ? group.platinum : group.harmonic).whole) }.padding(.top, 4)
+                                        }
                                     }
                                     .fixedSize(horizontal: false, vertical: true)
                                     Spacer(minLength: 0)

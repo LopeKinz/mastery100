@@ -25,7 +25,7 @@ struct GoalSheet: View {
             PageSection("Gold for one weapon") {
                 VStack(spacing: 0) {
                     ForEach(data.weapons.filter { !career.isDone(Career.gold, on: $0) }) { weapon in
-                        row(weapon.name, career.isEntered(weapon) ? "\(career.stepsDone(weapon)) of 11 steps" : "Not entered yet", .gold(weapon: weapon.id))
+                        row(weapon.name, career.isEntered(weapon) ? "\(career.stepsDone(weapon)) of 11 camos" : "Not entered yet", .gold(weapon: weapon.id))
                     }
                 }
             }

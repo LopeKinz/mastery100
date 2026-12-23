@@ -11,6 +11,8 @@ private struct LampPainter {
         /// How much of it is on, from the left or from below.
         var share: Double
         let tint: Color
+        /// It was on and went out: only its edge has the colour.
+        var isGone = false
     }
 
     func draw(_ lamps: [Lamp], in context: GraphicsContext, fromBelow: Bool = false, corner: CGFloat = 0.27) {
@@ -24,6 +26,7 @@ private struct LampPainter {
         }
         for lamp in lamps {
             if lamp.share < 1 { context.fill(shape(lamp), with: .color(.off)) }
+            if lamp.isGone { context.stroke(Path(roundedRect: lamp.box.insetBy(dx: 0.5, dy: 0.5), cornerRadius: min(lamp.box.width, lamp.box.height) * corner, style: .continuous), with: .color(lamp.tint), lineWidth: 1) }
             guard lamp.share > 0 else { continue }
             var part = context
             if lamp.share < 1 {
@@ -88,7 +91,8 @@ struct Lamps: View, Animatable {
     }
 }
 
-/// One bar of the Gunsmith, 0 to 100, as twenty lamps on top of or next to each other. What a change adds is green, what it takes away is red.
+/// One bar of the Gunsmith, 0 to 100, as twenty lamps on top of or next to each other. What is lit is what there is: of that,
+/// green is what a change has added. What it has taken away stands above, gone out with a red edge.
 struct Meter: View, Animatable {
     var value: Double
     let delta: Int
@@ -101,15 +105,13 @@ struct Meter: View, Animatable {
     }
 
     var body: some View {
-        let halo = LampPainter.halo, low = min(value, value - Double(delta)), high = max(value, value - Double(delta))
+        // One lamp for every five points that were started, so a larger change never looks smaller.
+        let halo = LampPainter.halo, lit = Int((value / 5).rounded()), changed = delta == 0 ? 0 : max(1, Int((Double(abs(delta)) / 5).rounded(.up)))
         Canvas { context, size in
             let count = 20, gap: CGFloat = isUpright ? 2.5 : 3
             let length: CGFloat = (isUpright ? size.height : size.width) - halo - halo, thick: CGFloat = (isUpright ? size.width : size.height) - halo - halo
             let step: CGFloat = (length + gap) / CGFloat(count), long: CGFloat = step - gap
-            func middle(_ i: Int) -> Double { (Double(i) + 0.5) * 5 }
-            // The smallest change still turns one lamp over.
-            let turned = (0..<count).filter { middle($0) >= low && middle($0) < high }
-            let changed = delta == 0 ? [] : turned.isEmpty ? [min(count - 1, Int(low / 5))] : turned
+            let gained = delta > 0 ? max(0, lit - changed)..<lit : 0..<0, lost = delta < 0 ? lit..<min(count, lit + changed) : 0..<0
             let lamps = (0..<count).map { i -> LampPainter.Lamp in
                 let box: CGRect
                 if isUpright {
@@ -118,15 +120,14 @@ struct Meter: View, Animatable {
                 } else {
                     box = CGRect(x: halo + CGFloat(i) * step, y: halo, width: long, height: thick)
                 }
-                let isNew = changed.contains(i), tint: Color = isNew ? (delta > 0 ? .good : .bad) : .lit
-                return LampPainter.Lamp(box: box, share: isNew || middle(i) < low ? 1 : 0, tint: tint)
+                return LampPainter.Lamp(box: box, share: i < lit ? 1 : 0, tint: gained.contains(i) ? .good : lost.contains(i) ? .bad : .lit, isGone: lost.contains(i))
             }
             var painter = LampPainter()
             painter.glows = false
             painter.draw(lamps, in: context, corner: 0.4)
             if contrast != .increased, delta > 0 {
                 painter.glows = true
-                painter.draw(changed.map { lamps[$0] }, in: context, corner: 0.4)
+                painter.draw(gained.map { lamps[$0] }, in: context, corner: 0.4)
             }
         }
         .padding(-halo)
@@ -177,7 +178,7 @@ struct Board: View {
     private var columns: [Column] { career.data.classes.flatMap { group in career.data.weapons(in: group).map { Column(id: $0.id, group: group, shares: career.lamps($0)) } } }
 
     var body: some View {
-        let columns = columns, halo = LampPainter.halo, gold = columns.filter { $0.shares.count > 11 && $0.shares[11] >= 1 }.count
+        let columns = columns, halo = LampPainter.halo
         Canvas { context, size in
             guard !columns.isEmpty else { return }
             let gap: CGFloat = 2.1, wide: CGFloat = 5, down: CGFloat = 2
@@ -209,7 +210,14 @@ struct Board: View {
         .padding(-halo)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("All \(columns.count) weapons")
-        .accessibilityValue("\(gold) gold")
+        .accessibilityValue(spoken(columns))
+    }
+
+    /// "43 of 518 camos, 2 gold, 1 Platinum"
+    private func spoken(_ columns: [Column]) -> String {
+        let done = columns.reduce(0) { $0 + $1.shares.filter { $0 >= 1 }.count }, last = [(11, "gold"), (12, "Platinum"), (13, "Harmonic Break")]
+        let counts = last.map { place, name in (columns.filter { $0.shares.count > place && $0.shares[place] >= 1 }.count, name) }
+        return (["\(done) of \(columns.count * 14) camos"] + counts.filter { $0.0 > 0 }.map { "\($0.0) \($0.1)" }).joined(separator: ", ")
     }
 
     /// The short name of a class, as many letters of it as fit below its columns.

@@ -19,9 +19,13 @@ struct WeaponScreen: View {
             VStack(alignment: .leading, spacing: 0) {
                 WeaponPicture(picture: weapon.picture, maxHeight: 150)
                 heading(career)
-                // The fader needs room that large letters take.
-                if typeSize.isAccessibilitySize { LevelRow(weapon: weapon).padding(.top, 8) }
-                Picker("Part", selection: Binding(get: { shown }, set: { part = $0 })) { ForEach(parts, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).padding(.horizontal, Space.margin).padding(.top, 18)
+                // The switch of the system does not grow with the letters, and the fader needs room that large ones take.
+                if typeSize.isAccessibilitySize {
+                    FlowRow(spacing: 8) { ForEach(parts, id: \.self) { one in Chip(text: one.rawValue, isOn: one == shown) { part = one } } }.padding(.horizontal, Space.margin).padding(.top, 14)
+                    if shown == .camos { LevelRow(weapon: weapon).padding(.top, 8) }
+                } else {
+                    Picker("Part", selection: Binding(get: { shown }, set: { part = $0 })) { ForEach(parts, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).padding(.horizontal, Space.margin).padding(.top, 18)
+                }
             }
         } content: {
             switch shown {
@@ -60,7 +64,7 @@ struct WeaponScreen: View {
         let one = data.weaponClass(of: weapon).one, group = one.prefix(1).uppercased() + one.dropFirst()
         let way = weapon.unlockText ?? weapon.unlockLevel.map { "Opens at player level \($0)" }
         switch career.access(weapon) {
-        case .open: return "\(group). Open"
+        case .open: return "\(group). Unlocked"
         case .locked(let level): return "\(group). Locked" + (level > 0 ? " until player level \(level)" : "")
         case .unknown: return [group, way].compactMap { $0 }.joined(separator: ". ")
         }
@@ -79,10 +83,10 @@ private struct CamoLadder: View {
 
     var body: some View {
         let ladder = Array(career.ladder(weapon).reversed()), isLarge = typeSize.isAccessibilitySize
-        VStack(spacing: 8) {
+        VStack(spacing: 5) {
             // What has no level stands above the fader. With large letters all of them stand below each other.
             ForEach(ladder.filter { isLarge || $0.level == nil }) { CamoCard(data: data, weapon: weapon, rung: $0, career: career) }
-            if !isLarge { LevelFader(data: data, weapon: weapon, career: career).padding(.top, 6) }
+            if !isLarge { LevelFader(data: data, weapon: weapon, career: career).padding(.top, 9) }
         }
         .padding(.horizontal, Space.margin)
         .padding(.top, 16)

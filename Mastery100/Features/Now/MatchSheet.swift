@@ -13,7 +13,7 @@ struct MatchSheet: View {
         SheetPage(title: "After the match") {
             VStack(alignment: .leading, spacing: 4) {
                 DisplayName(name: data.weapon(match.weapon)?.name ?? "", size: 54).accessibilityAddTraits(.isHeader)
-                Text(counters.isEmpty ? "Nothing is open on this weapon." : "Tap where each number stands now.").foregroundStyle(.inkSecondary)
+                Text(counters.isEmpty ? "Nothing is open on this weapon." : "Tap the new total.").foregroundStyle(.inkSecondary)
             }
             .padding(.horizontal, Space.margin)
             .padding(.top, 8)
@@ -53,6 +53,7 @@ private struct NumberRow: View {
                 HStack(alignment: .firstTextBaseline) {
                     Text(counter.name).headingFont().foregroundStyle(.ink)
                     Spacer(minLength: 12)
+                    if gained > 0 { Text("+\(gained)").font(.body.weight(.semibold)).foregroundStyle(.good).monospacedDigit() }
                     Text(counter.current >= counter.total ? "Done" : "\(counter.current) of \(counter.total)").font(.body.weight(.semibold)).foregroundStyle(counter.current >= counter.total ? Color.good : .inkSecondary).monospacedDigit()
                 }
                 if let task = counter.task { Text(task.text).font(.subheadline).foregroundStyle(.inkSecondary) }
