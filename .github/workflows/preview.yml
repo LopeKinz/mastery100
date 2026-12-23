@@ -25,6 +25,10 @@ jobs:
       matrix:
         runner: [macos-latest, macos-15-intel]
         device: [iPhone 17 Pro, iPhone SE (3rd generation)]
+        scheme: [Preview]
+        include:
+          # What Apple's model makes of sentences from players, if the Mac has it.
+          - { runner: macos-latest, device: iPhone 17 Pro, scheme: Model }
     steps:
       - uses: actions/checkout@v4
 
@@ -58,18 +62,18 @@ jobs:
           xcrun simctl boot "$UDID" && xcrun simctl bootstatus "$UDID" -b
           xcrun simctl status_bar "$UDID" override --time "9:41" --batteryState charged --batteryLevel 100
           CODE=0
-          xcodebuild test -project Mastery100.xcodeproj -scheme Preview -configuration Debug \
+          xcodebuild test -project Mastery100.xcodeproj -scheme ${{ matrix.scheme }} -configuration Debug \
             -destination "platform=iOS Simulator,id=$UDID" -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO > xcodebuild.log 2>&1 || CODE=$?
           grep -E "error:|warning: .*Mastery100/|PREVIEW:|Test Case|\*\*" xcodebuild.log || true
           ls /tmp/preview | head -200
-          test -n "$(ls /tmp/preview/*.png 2>/dev/null)" || { echo "::error::No pictures were taken."; exit 1; }
+          test -n "$(ls /tmp/preview 2>/dev/null)" || { echo "::error::Nothing was written."; exit 1; }
           exit $CODE
 
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: preview-${{ matrix.device }}-${{ matrix.runner }}
+          name: ${{ matrix.scheme }}-${{ matrix.device }}-${{ matrix.runner }}
           path: |
             /tmp/preview
             xcodebuild.log

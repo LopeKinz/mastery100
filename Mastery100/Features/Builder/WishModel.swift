@@ -1,5 +1,5 @@
+import Foundation
 import FoundationModels
-import Observation
 
 /// What Apple's on-device model makes of a sentence. It only fills in this form; the weapon is put together by
 /// `BuildMaker`, so the model can neither invent an attachment nor a number.
@@ -41,11 +41,8 @@ enum WishPart {
 }
 
 @available(iOS 26.0, *)
-@MainActor @Observable
-final class WishModel {
-    private(set) var isThinking = false
-    @ObservationIgnored private var warm: LanguageModelSession?
-
+@MainActor
+enum WishModel {
     static var isAvailable: Bool { SystemLanguageModel.default.isAvailable }
 
     // Fixed text only: instructions outrank the prompt, so the player's sentence never belongs in here.
@@ -56,45 +53,22 @@ final class WishModel {
         under wanted if it should be on the weapon, under unwanted if it should not, nowhere if either will do. Never explain anything.
         """
 
-    func prepare() {
-        guard warm == nil, Self.isAvailable else { return }
-        let session = LanguageModelSession(instructions: Self.instructions)
+    /// Loading the model takes a while, so one session is made ready before there is a sentence. Every sentence gets its own.
+    private static var ready: LanguageModelSession?
+
+    static func prepare() {
+        guard ready == nil, isAvailable else { return }
+        let session = LanguageModelSession(instructions: instructions)
         session.prewarm()
-        warm = session
+        ready = session
     }
 
-    /// What the model reads otherwise than `WishReader`, which goes by single words.
-    struct Opinion: Sendable {
-        let added: [WishReader.Item]
-        /// Labels of what it takes for a misunderstanding.
-        let denied: Set<String>
-    }
-
-    /// Where the model says nothing about a word that the app knows, the word counts. Where it says the opposite, it has read
-    /// the sentence as a whole. nil if it cannot answer.
-    func read(_ sentence: String, known: WishReader.Reading) async -> Opinion? {
-        guard Self.isAvailable, !isThinking else { return nil }
-        isThinking = true
-        defer { isThinking = false }
-        let session = warm ?? LanguageModelSession(instructions: Self.instructions)
-        warm = nil
+    static func read(_ sentence: String) async throws -> WishReader.Draft {
+        let session = ready ?? LanguageModelSession(instructions: instructions)
+        ready = nil
         let text = String(sentence.trimmingCharacters(in: .whitespacesAndNewlines).prefix(300))
-        guard let draft = try? await session.respond(to: "PLAYER: \(text)", generating: WishDraft.self, options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 200)).content else { return nil }
-        let levels = Dictionary(uniqueKeysWithValues: zip(Bar.allCases, [draft.damage, draft.range, draft.accuracy, draft.mobility, draft.handling].map { min(max($0, 0), 3) }))
-        let wanted = Set(draft.wanted.map(\.trait)), unwanted = Set(draft.unwanted.map(\.trait)).subtracting(wanted)
-        let denied = Set(known.items.filter { item in
-            switch item.effect {
-            case .more(let weights): return weights.filter { $0.value == .most }.keys.allSatisfy { levels[$0] == 0 }
-            case .with(let trait): return unwanted.contains(trait)
-            case .without(let trait): return wanted.contains(trait)
-            case .empty, .bonus, .noApex: return false
-            }
-        }.map(\.label))
-        let kept = known.wish(without: denied)
-        var wish = BuildWish()
-        wish.weights = levels.filter { $0.value > 1 }.mapValues { $0 == 2 ? .important : .most }
-        wish.must = wanted.subtracting(kept.never).subtracting(kept.without.contains("laser") ? ["visible-laser"] : [])
-        wish.never = unwanted.subtracting(kept.must)
-        return Opinion(added: WishReader.Item.added(by: wish, to: kept), denied: denied)
+        let draft = try await session.respond(to: "PLAYER: \(text)", generating: WishDraft.self, options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 200)).content
+        let levels = zip(Bar.allCases, [draft.damage, draft.range, draft.accuracy, draft.mobility, draft.handling].map { min(max($0, 0), 3) })
+        return WishReader.Draft(levels: Dictionary(uniqueKeysWithValues: levels), wanted: Set(draft.wanted.map(\.trait)), unwanted: Set(draft.unwanted.map(\.trait)))
     }
 }

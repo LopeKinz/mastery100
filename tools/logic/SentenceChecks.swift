@@ -20,6 +20,20 @@ func testSentences() {
     check(plain.right * 100 >= plain.all * 95 && plain.turned <= 4, "of the plain ones \(plain.right) of \(plain.all), \(plain.turned) turned around \(plain.examples)")
 }
 
+/// Apple's model reads the same sentence as well (WishModel). It may add to what the app has read and turn it around, no more.
+func testOpinion() {
+    print("what Apple's model makes of it")
+    let known = WishReader.read("fast for small maps, no laser, with a suppressor", data: data)
+    func opinion(_ levels: [Bar: Int], with wanted: Set<String> = [], without unwanted: Set<String> = []) -> WishReader.Opinion {
+        WishReader.opinion(of: WishReader.Draft(levels: levels, wanted: wanted, unwanted: unwanted), on: known)
+    }
+    check(opinion([.mobility: 3, .handling: 3]) == WishReader.Opinion(added: [], denied: []), "whoever reads the same has nothing to say")
+    check(opinion([.mobility: 3, .handling: 2, .accuracy: 3]).added.map(\.label) == ["more accuracy"], "what the words did not say comes on top")
+    check(opinion([.mobility: 0, .handling: 0]).denied.contains("fast"), "a wish it does not see at all was a misunderstanding")
+    check(opinion([.mobility: 3], without: ["suppressor"]).denied == ["suppressor"], "a part that is not wanted as well")
+    check(opinion([.mobility: 3], with: ["visible-laser"]).added.isEmpty, "a slot that was ruled out stays empty")
+}
+
 private func score(_ path: String) -> (all: Int, right: Int, turned: Int, examples: [String]) {
     let letters: [Character: String] = ["s": "suppressor", "x": "scope", "b": "bipod", "m": "large-magazine", "l": "launcher", "v": "visible-laser", "r": "laser", "o": "optic"]
     let fast: Set<Bar> = [.mobility, .handling]

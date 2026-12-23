@@ -186,7 +186,12 @@ final class PreviewTests: XCTestCase {
         for way in ["In your words", "By what matters", "For a camo", "Improve mine", "Three to compare"] {
             try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]], ["builder": ["weapon": "han-86"]]])
             reach(way, inRowOf: "In your words")
-            if way == "In your words" { app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(6) }
+            if way == "In your words" {
+                app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(1)
+                try picture("builder-while-reading")
+                XCTAssert(app.buttons["Put it together"].isEnabled, "nobody has to wait for Apple's model")
+                XCTAssert(app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", "is reading it")).firstMatch.waitForNonExistence(timeout: 30), "and it does not read forever")
+            }
             if way == "By what matters" { app.buttons["Accuracy: Most of all"].firstMatch.tap(); sleep(1) }
             try pictures("builder-\(way.lowercased().replacingOccurrences(of: " ", with: "-"))", pages: 3)
         }

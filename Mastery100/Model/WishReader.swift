@@ -59,13 +59,21 @@ enum WishReader {
             guard !word.isEmpty else { return }
             // "Unsuppressed", "scopeless"
             if ["unsuppress", "unsilenc", "ungedampf"].contains(where: word.hasPrefix) { list += ["no", "suppressor"]; return }
-            if zip(zip(word, word.dropFirst()), word.dropFirst(2)).contains(where: { $0.0 == $0.1 && $0.1 == $1 }) {
-                // "Faaast", "speeeed"
-                func short(_ most: Int) -> String { word.reduce(into: "") { text, letter in if !text.hasSuffix(String(repeating: letter, count: most)) { text.append(letter) } } }
-                word = [short(2), short(1)].first { one in words.contains { $0.phrases.contains { fits($0, [one]) } } } ?? short(1)
+            let letters = Array(word)
+            if letters.indices.dropFirst(2).contains(where: { letters[$0] == letters[$0 - 1] && letters[$0] == letters[$0 - 2] }) {
+                // "Faaast", "speeeed": the same letter once or twice in a row, whichever is a word.
+                func short(_ most: Int) -> String {
+                    var text = "", run = 0
+                    for (i, letter) in letters.enumerated() {
+                        run = i > 0 && letters[i - 1] == letter ? run + 1 : 1
+                        if run <= most { text.append(letter) }
+                    }
+                    return text
+                }
+                word = isKnown(short(2)) ? short(2) : short(1)
             }
             let stem = String(word.dropLast(4))
-            if word.hasSuffix("less"), words.contains(where: { $0.phrases.contains { fits($0, [stem]) } }) { list += ["no", stem]; return }
+            if word.hasSuffix("less"), isKnown(stem) { list += ["no", stem]; return }
             list.append(word)
         }
         for (i, letter) in text.enumerated() where !"'’‘`´".contains(letter) {
@@ -79,6 +87,8 @@ enum WishReader {
         end()
         return list
     }
+
+    private static func isKnown(_ one: String) -> Bool { words.contains { word in word.phrases.contains { fits($0, [one]) } } }
 
     private static func fits(_ phrase: [Substring], _ list: ArraySlice<String>) -> Bool {
         phrase.count <= list.count && zip(phrase, list).allSatisfy { $0.hasSuffix("*") ? $1.hasPrefix($0.dropLast()) : $1 == $0 }
@@ -221,6 +231,40 @@ enum WishReader {
             if let seat = seats[trait] { reading.items.removeAll { if case .empty(let slots) = $0.effect { return slots.contains(seat) } else { return false } } }
         }
         return reading
+    }
+
+    /// What Apple's model makes of the same sentence (`WishModel`): how much each bar matters from 0 to 3, and the parts by their trait.
+    struct Draft: Equatable, Sendable {
+        var levels: [Bar: Int] = [:]
+        var wanted: Set<String> = []
+        var unwanted: Set<String> = []
+    }
+
+    /// What it reads otherwise than the app.
+    struct Opinion: Equatable, Sendable {
+        let added: [Item]
+        /// Labels of what it takes for a misunderstanding.
+        let denied: Set<String>
+    }
+
+    /// Where the model says nothing about a word that the app knows, the word counts. Where it says the opposite, it has read
+    /// the sentence as a whole.
+    static func opinion(of draft: Draft, on known: Reading) -> Opinion {
+        let unwanted = draft.unwanted.subtracting(draft.wanted)
+        let denied = Set(known.items.filter { item in
+            switch item.effect {
+            case .more(let weights): return weights.filter { $0.value == .most }.keys.allSatisfy { draft.levels[$0] == 0 }
+            case .with(let trait): return unwanted.contains(trait)
+            case .without(let trait): return draft.wanted.contains(trait)
+            case .empty, .bonus, .noApex: return false
+            }
+        }.map(\.label))
+        let kept = known.wish(without: denied)
+        var wish = BuildWish()
+        wish.weights = draft.levels.filter { $0.value > 1 }.mapValues { $0 == 2 ? .important : .most }
+        wish.must = draft.wanted.subtracting(kept.never).subtracting(kept.without.contains("laser") ? ["visible-laser"] : [])
+        wish.never = unwanted.subtracting(kept.must)
+        return Opinion(added: Item.added(by: wish, to: kept), denied: denied)
     }
 
     /// What the single words say, and the words for the network. The tool that prepares its training calls this as well.

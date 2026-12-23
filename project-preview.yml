@@ -13,7 +13,28 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.mastery100.preview
         GENERATE_INFOPLIST_FILE: "YES"
         TEST_TARGET_NAME: Mastery100
+  # Runs inside the app, because only there it can ask Apple's model.
+  ModelTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - path: tools/preview/ModelTests.swift
+    dependencies:
+      - target: Mastery100
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.mastery100.model
+        GENERATE_INFOPLIST_FILE: "YES"
 schemes:
+  Model:
+    build:
+      targets:
+        Mastery100: all
+        ModelTests: [test]
+    test:
+      config: Debug
+      targets:
+        - ModelTests
   Preview:
     build:
       targets:

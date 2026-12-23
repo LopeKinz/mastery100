@@ -161,7 +161,8 @@ private struct WordsField: View {
     @Binding var sentence: String
     @Binding var struckText: String
     @Binding var reading: WishReader.Reading?
-    @State private var isThinking = false
+    /// Apple's model, while it reads.
+    @State private var asking: Task<Void, Never>?
     @State private var usedModel = false
     @FocusState private var isTyping: Bool
     @Environment(Router.self) private var router
@@ -185,18 +186,27 @@ private struct WordsField: View {
             } else if let reading {
                 Text(reading.items.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no laser." : "Understood. Tap what you meant differently.").font(.subheadline).foregroundStyle(.inkSecondary)
                 FlowRow(spacing: 8) { ForEach(reading.items) { item in Chip(text: item.label.prefix(1).uppercased() + item.label.dropFirst(), isOn: !isStruck(item)) { strike(item) }.accessibilityHint("Leaves it out or takes it in again") } }
-                if isThinking { Label("Apple's model on this iPhone is reading it", systemImage: "ellipsis").font(.footnote).foregroundStyle(.inkTertiary) }
+                if asking != nil { Label("Apple's model on this iPhone is reading it", systemImage: "ellipsis").font(.footnote).foregroundStyle(.inkTertiary) }
                 if usedModel { Text("Apple's model on this iPhone has read it as well and reads some of it differently. The parts and numbers never come from it.").font(.footnote).foregroundStyle(.inkTertiary) }
                 if let other = reading.weapon.flatMap(data.weapon), other.id != weapon.id, !other.slots.isEmpty {
                     Button("Do it for the \(other.name)") { router.open(.builder(weapon: other.id)) }.buttonStyle(.secondary)
                 }
             }
-            Button("Put it together", action: start).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isThinking)
+            Button("Put it together", action: start).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.margin)
         // Another page of the build maker may have changed the sentence meanwhile.
-        .onAppear { if reading?.sentence != sentence.trimmingCharacters(in: .whitespacesAndNewlines) { read() } }
+        .onAppear {
+            if reading?.sentence != sentence.trimmingCharacters(in: .whitespacesAndNewlines) { read() }
+            if #available(iOS 26.0, *), asking == nil { WishModel.prepare() }
+        }
+        // The app has long put a weapon together itself, so nobody waits for the model for longer than this.
+        .task(id: asking) {
+            guard let slow = asking, (try? await Task.sleep(for: .seconds(20))) != nil else { return }
+            slow.cancel()
+            asking = nil
+        }
     }
 
     private func isStruck(_ item: WishReader.Item) -> Bool { struckText.split(separator: "\n").contains { $0 == item.label } }
@@ -219,17 +229,19 @@ private struct WordsField: View {
         usedModel = false
         let known = WishReader.read(text, data: data)
         reading = known
-        if #available(iOS 26.0, *), WishModel.isAvailable {
-            isThinking = true
-            Task {
-                let opinion = await WishModel().read(text, known: known)
-                isThinking = false
-                guard let opinion, reading == known else { return }
-                // Both can be seen and turned around with a tap. After a restart the player may have done that already.
-                reading?.items += opinion.added.filter { new in !known.items.contains { $0.label == new.label } }
-                if isNew { struckText = opinion.denied.sorted().joined(separator: "\n") }
-                usedModel = !opinion.added.isEmpty || !opinion.denied.isEmpty
-            }
+        asking?.cancel()
+        asking = nil
+        guard #available(iOS 26.0, *), WishModel.isAvailable else { return }
+        asking = Task {
+            let draft = try? await WishModel.read(text)
+            guard !Task.isCancelled else { return }
+            asking = nil
+            guard let draft, reading == known else { return }
+            // Both can be seen and turned around with a tap. After a restart the player may have done that already.
+            let opinion = WishReader.opinion(of: draft, on: known)
+            reading?.items += opinion.added.filter { new in !known.items.contains { $0.label == new.label } }
+            if isNew { struckText = opinion.denied.union(struckText.split(separator: "\n").map(String.init)).sorted().joined(separator: "\n") }
+            usedModel = !opinion.added.isEmpty || !opinion.denied.isEmpty
         }
     }
 }
