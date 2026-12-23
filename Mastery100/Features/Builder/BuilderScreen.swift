@@ -22,6 +22,8 @@ struct BuilderScreen: View {
     // It holds for the next weapon as well.
     @AppStorage("builderWay") private var way = Way.words
     @AppStorage("builderSentence") private var sentence = ""
+    /// What the player struck out of it because it was meant differently, one label a line.
+    @AppStorage("builderStruck") private var struckText = ""
     @AppStorage("builderWish") private var wishText = ""
     /// The camo whose task the build is for.
     @AppStorage("builderCamo") private var camo = ""
@@ -33,6 +35,8 @@ struct BuilderScreen: View {
     @State private var answer: Answer?
     /// "Also use locked ones" is meant for this one answer, not for every weapon from now on.
     @State private var isExploring = false
+
+    private var struck: Set<String> { Set(struckText.split(separator: "\n").map(String.init)) }
 
     private var wish: Binding<BuildWish> {
         Binding(get: { (try? JSONDecoder().decode(BuildWish.self, from: Data(wishText.utf8))) ?? BuildWish() },
@@ -65,7 +69,7 @@ struct BuilderScreen: View {
             .padding(.top, 20)
             Group {
                 switch way {
-                case .words: WordsField(data: data, weapon: weapon, sentence: $sentence, reading: $reading)
+                case .words: WordsField(data: data, weapon: weapon, sentence: $sentence, struckText: $struckText, reading: $reading)
                 case .goals, .improve: GoalFields(wish: wish)
                 case .camo: CamoChoice(career: career, weapon: weapon, chosen: $camo)
                 case .compare: TraitFields(wish: wish)
@@ -88,7 +92,7 @@ struct BuilderScreen: View {
         var asked: BuildWish?
         let wish = wish.wrappedValue
         switch way {
-        case .words: asked = reading?.understood.isEmpty == false ? reading?.wish : nil
+        case .words: asked = reading.flatMap { $0.items.allSatisfy { struck.contains($0.label) } ? nil : $0.wish(without: struck) }
         case .goals: asked = wish == BuildWish() ? nil : wish
         case .compare: asked = wish
         case .improve: asked = career.state(weapon).build == nil ? nil : wish
@@ -153,6 +157,7 @@ private struct WordsField: View {
     let data: GameData
     let weapon: Weapon
     @Binding var sentence: String
+    @Binding var struckText: String
     @Binding var reading: WishReader.Reading?
     @State private var isThinking = false
     @State private var usedModel = false
@@ -167,28 +172,42 @@ private struct WordsField: View {
                 .lineLimit(1...4)
                 .focused($isTyping)
                 .submitLabel(.go)
-                .onSubmit(read)
+                .onSubmit(start)
                 .onChange(of: sentence) {
-                    if sentence.isEmpty { reading = nil } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() }
+                    if sentence.isEmpty { reading = nil } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); start() }
                 }
                 .padding(14)
                 .background(Color.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             if reading == nil {
-                FlowRow(spacing: 8) { ForEach(Self.examples, id: \.self) { text in Chip(text: text, isOn: false) { sentence = text; read() } } }
+                FlowRow(spacing: 8) { ForEach(Self.examples, id: \.self) { text in Chip(text: text, isOn: false) { sentence = text; start() } } }
             } else if let reading {
-                Text(reading.understood.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no laser." : "Understood: \(reading.understood.joined(separator: ", ")).").font(.subheadline).foregroundStyle(.inkSecondary)
+                Text(reading.items.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no laser." : "Understood. Tap what you meant differently.").font(.subheadline).foregroundStyle(.inkSecondary)
+                FlowRow(spacing: 8) { ForEach(reading.items) { item in Chip(text: item.label.prefix(1).uppercased() + item.label.dropFirst(), isOn: !isStruck(item)) { strike(item) }.accessibilityHint("Leaves it out or takes it in again") } }
                 if isThinking { Label("Apple's model on this iPhone is reading it", systemImage: "ellipsis").font(.footnote).foregroundStyle(.inkTertiary) }
                 if usedModel { Text("Apple's model on this iPhone has read it as well. It only sets the goals; the parts and numbers come from the data.").font(.footnote).foregroundStyle(.inkTertiary) }
                 if let other = reading.weapon.flatMap(data.weapon), other.id != weapon.id, !other.slots.isEmpty {
                     Button("Do it for the \(other.name)") { router.open(.builder(weapon: other.id)) }.buttonStyle(.secondary)
                 }
             }
-            Button("Put it together", action: read).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isThinking)
+            Button("Put it together", action: start).buttonStyle(.primary).disabled(sentence.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty || isThinking)
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.margin)
         // Another page of the build maker may have changed the sentence meanwhile.
         .onAppear { if reading?.sentence != sentence.trimmingCharacters(in: .whitespacesAndNewlines) { read() } }
+    }
+
+    private func isStruck(_ item: WishReader.Item) -> Bool { struckText.split(separator: "\n").contains { $0 == item.label } }
+
+    private func strike(_ item: WishReader.Item) {
+        let others = struckText.split(separator: "\n").filter { $0 != item.label }.map(String.init)
+        struckText = (isStruck(item) ? others : others + [item.label]).joined(separator: "\n")
+    }
+
+    /// A new sentence starts with everything that is understood of it. The one from before a restart keeps what was struck out.
+    private func start() {
+        struckText = ""
+        read()
     }
 
     private func read() {
@@ -205,18 +224,10 @@ private struct WordsField: View {
                 isThinking = false
                 guard let wish, reading == known, wish != known.wish else { return }
                 usedModel = true
-                reading?.wish = wish
-                // What it has added is said as well, or nobody would know where a part comes from.
-                reading?.understood += wish.inWords.filter { !known.wish.inWords.contains($0) }
+                // What it has added can be seen and struck out like everything else.
+                reading?.items += WishReader.Item.added(by: wish, to: known.wish).filter { new in !known.items.contains { $0.label == new.label } }
             }
         }
-    }
-}
-
-extension BuildWish {
-    /// "more accuracy, suppressor, no scope"
-    var inWords: [String] {
-        Bar.allCases.filter { weight($0) >= Weight.important.rawValue }.map { "more \($0.name.lowercased())" } + must.sorted().map { SearchIndex.slotName($0).lowercased() } + (never.sorted() + without.sorted() + (apex ? [] : ["apex"])).map { "no \(SearchIndex.slotName($0).lowercased())" }
     }
 }
 

@@ -42,6 +42,7 @@ import Foundation
     store.setDone(false, smoke.id, task: smoke.task, on: han, name: smoke.name)
     check(!Career(data: data, profile: store.active).isDone("smoke", on: han), "a full counter can be opened again")
     store.setDone(true, smoke.id, task: smoke.task, on: han, name: smoke.name); check(store.active == full, "and a second tap gives back exactly what was there")
+    check(store.history.last?.message == "Smoke done", "the notice speaks of this tap"); store.undo(); check(!store.active.weapons["han-86"]!.done.contains("smoke"), "and takes back this one"); store.undo()
     store.setDone(false, smoke.id, task: smoke.task, on: han, name: smoke.name); store.setLevel(29, of: han); store.setDone(true, smoke.id, task: smoke.task, on: han, name: smoke.name)
     check(store.active.weapons["han-86"]!.level == 29, "but nothing that came in between")
 
@@ -54,6 +55,11 @@ import Foundation
     store.setLevel(300, of: m4); check(store.active.weapons["m4"]!.level == 250, "and it goes on past the highest one")
     store.setPrestiged(false, m4); check(store.active.weapons["m4"]!.level == 72 && store.active.weapons["m4"]!.best == 72, "a prestige that was a mistake can be taken back")
     store.setPrestiged(true, m4); check(store.active.weapons["m4"]!.level == 250, "and if that was the mistake, the level is there again"); store.setPrestiged(false, m4)
+    // A wrong tick is often noticed only after the next entry, or after a restart.
+    store.setLevel(72, of: m4); store.setPrestiged(true, m4); store.setCount(3, of: "myriad", task: m4.special[0].task, on: m4, name: "Myriad"); store.setPrestiged(false, m4)
+    check(store.active.weapons["m4"]!.level == 72 && store.active.weapons["m4"]!.best == 72 && store.active.weapons["m4"]!.counts["myriad"] == 3, "a wrong tick on Weapon Prestige costs nothing, also when it is noticed late")
+    store.setLevel(120, of: m4); store.setPrestiged(false, m4); store.setPrestiged(true, m4, isTick: false); check(store.active.weapons["m4"]!.level == 1, "who confirms the prestige starts at level 1, whatever was tapped before")
+    store.setPrestiged(false, m4, isTick: false)
     store.setLevel(180, of: m4); check(store.active.weapons["m4"]!.isPrestiged(m4) && store.active.weapons["m4"]!.prestige == 0, "a level past the highest one says the same without a tick")
     store.setLevel(18, of: m4); check(!store.active.weapons["m4"]!.isPrestiged(m4) && store.active.weapons["m4"]!.best == 18, "and a slip of the finger leaves nothing behind")
     store.setLevel(20, of: m4); store.setPrestiged(true, m4); check(store.active.weapons["m4"]!.level == 20 && store.active.weapons["m4"]!.best == 72, "one from before the app: level 20 now, everything up to 72 is there")

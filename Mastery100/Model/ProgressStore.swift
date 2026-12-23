@@ -122,9 +122,10 @@ final class ProgressStore {
     }
 
     /// Whoever taps the same tick again right away gets back exactly what was there, with everything the first tap had changed.
-    private func takesBack(_ mark: Mark) -> Bool {
-        guard history.last?.mark == mark else { return false }
-        undo()
+    /// That is a step of its own, so the notice speaks of this tap and not of an older one.
+    private func takesBack(_ mark: Mark, _ message: String) -> Bool {
+        guard let last = history.last, last.mark == mark else { return false }
+        change(message) { $0 = last.before }
         return true
     }
 
@@ -161,9 +162,9 @@ final class ProgressStore {
 
     /// A tick leaves the counter alone, so a wrong one can be taken back without losing the number.
     func setDone(_ isDone: Bool, _ id: String, task: Challenge?, on weapon: Weapon, name: String) {
-        let mark = Mark.tick("\(weapon.id)-\(id)")
-        if takesBack(mark) { return }
-        edit(weapon, isDone ? "\(name) done" : "\(name) open again", mark: mark) {
+        let mark = Mark.tick("\(weapon.id)-\(id)"), message = isDone ? "\(name) done" : "\(name) open again"
+        if takesBack(mark, message) { return }
+        edit(weapon, message, mark: mark) {
             if isDone { $0.done.insert(id) } else { $0.done.remove(id) }
             // A full counter would finish it again at once.
             if !isDone, let amount = task?.amount, $0.counts[id] ?? 0 >= amount { $0.counts[id] = 0 }
@@ -172,13 +173,15 @@ final class ProgressStore {
 
     /// Weapon Prestige: the level starts over, finished camos stay. Also for a weapon that did it before it was entered here:
     /// then its level is that of now, unless it is the highest one, from which it starts.
-    func setPrestiged(_ isPrestiged: Bool, _ weapon: Weapon) {
-        let mark = Mark.tick("prestige-\(weapon.id)")
-        if takesBack(mark) { return }
-        edit(weapon, "\(weapon.name) \(isPrestiged ? "prestiged" : "not prestiged")", mark: mark) {
+    /// `isTick`: a row that was tapped, and not the player who confirms that he does it now.
+    func setPrestiged(_ isPrestiged: Bool, _ weapon: Weapon, isTick: Bool = true) {
+        let mark = Mark.tick("prestige-\(weapon.id)"), message = "\(weapon.name) \(isPrestiged ? "prestiged" : "not prestiged")"
+        if isTick, takesBack(mark, message) { return }
+        edit(weapon, message, mark: isTick ? mark : nil) {
             $0.prestige = isPrestiged ? 1 : 0
             if isPrestiged, $0.level == weapon.maxLevel { $0.level = 1 }
-            if !isPrestiged { $0.level = $0.level.map { min($0, weapon.maxLevel) } }
+            // Without a prestige it still stands where it would have started from.
+            if !isPrestiged { $0.level = $0.level.map { $0 == 1 ? weapon.maxLevel : min($0, weapon.maxLevel) } }
             // Nobody gets there below the highest level.
             $0.best = isPrestiged ? weapon.maxLevel : $0.level ?? 0
         }
@@ -208,8 +211,9 @@ final class ProgressStore {
     }
 
     func setDone(_ isDone: Bool, _ id: String, name: String) {
-        if takesBack(.tick(id)) { return }
-        change(isDone ? "\(name) done" : "\(name) open again", mark: .tick(id)) { if isDone { $0.done.insert(id) } else { $0.done.remove(id) } }
+        let message = isDone ? "\(name) done" : "\(name) open again"
+        if takesBack(.tick(id), message) { return }
+        change(message, mark: .tick(id)) { if isDone { $0.done.insert(id) } else { $0.done.remove(id) } }
     }
 
     func setMissed(_ isMissed: Bool, _ id: String, name: String) {

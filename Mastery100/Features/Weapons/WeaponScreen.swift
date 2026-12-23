@@ -72,7 +72,7 @@ private struct CamoLadder: View {
         .padding(.horizontal, Space.margin)
         .padding(.top, 24)
         .alert("Prestige the \(weapon.name)?", isPresented: $isAskingPrestige) {
-            Button("Prestige") { progress.setPrestiged(true, weapon) }
+            Button("Prestige") { progress.setPrestiged(true, weapon, isTick: false) }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(prestigeWarning)

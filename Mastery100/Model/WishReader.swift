@@ -6,114 +6,43 @@ enum WishReader {
     struct Reading: Equatable, Sendable {
         /// What was read.
         var sentence = ""
-        var wish = BuildWish()
+        var items: [Item] = []
         /// Id of the weapon or the class that was named.
         var weapon: String?
         var group: String?
         /// In the player's words: "fast", "no visible laser".
-        var understood: [String] = []
+        var understood: [String] { items.map(\.label) }
+        var wish: BuildWish { wish(without: []) }
+
+        /// What is left if the player strikes some of it out.
+        func wish(without struck: Set<String>) -> BuildWish { items.filter { !struck.contains($0.label) }.reduce(into: BuildWish()) { $1.apply(to: &$0) } }
     }
 
-    private struct Word: Sendable {
+    /// One thing that was understood. A sentence can be misread, so the screen shows them one by one.
+    struct Item: Equatable, Sendable, Identifiable {
+        enum Effect: Equatable, Sendable { case more([Bar: BuildWish.Weight]), with(String), without(String), empty([String]), bonus(String), noApex }
         let label: String
-        /// Phrases, word by word; "aim*" stands for everything that begins with "aim".
-        let phrases: [[Substring]]
-        var weights: [Bar: BuildWish.Weight] = [:]
-        var trait: String?
-        /// Slots that can be ruled out as a whole. "With a grip" says nothing: every build has one if it helps.
-        var slots: [String] = []
-        /// Welcome if the weapon has such a part.
-        var bonus: String?
-        /// Ruled out by these words, although no "no" stands before them.
-        var bans: String?
+        let effect: Effect
+        var id: String { label }
 
-        init(_ label: String, _ phrases: [String], weights: [Bar: BuildWish.Weight] = [:], trait: String? = nil, slots: [String] = [], bonus: String? = nil, bans: String? = nil) {
-            self.label = label
-            self.phrases = phrases.map { $0.split(separator: " ") }
-            self.weights = weights
-            self.trait = trait
-            self.slots = slots
-            self.bonus = bonus
-            self.bans = bans
+        fileprivate func apply(to wish: inout BuildWish) {
+            switch effect {
+            case .more(let weights): for (bar, weight) in weights where (wish.weights[bar] ?? .none).rawValue < weight.rawValue { wish.weights[bar] = weight }
+            case .with(let trait): wish.must.insert(trait)
+            case .without(let trait): wish.never.insert(trait)
+            case .empty(let slots): wish.without.formUnion(slots)
+            case .bonus(let trait): wish.ifPossible.insert(trait)
+            case .noApex: wish.apex = false
+            }
         }
 
-        /// It names a part and not what the weapon should be good at.
-        var isPart: Bool { trait != nil || !slots.isEmpty }
+        /// What a wish has more than another one.
+        static func added(by wish: BuildWish, to old: BuildWish) -> [Item] {
+            wish.weights.filter { $0.value.rawValue > (old.weights[$0.key] ?? .none).rawValue }.sorted { $0.key.rawValue < $1.key.rawValue }.map { Item(label: "more \($0.key.name.lowercased())", effect: .more([$0.key: $0.value])) }
+                + wish.must.subtracting(old.must).sorted().map { Item(label: SearchIndex.slotName($0).lowercased(), effect: .with($0)) }
+                + wish.never.subtracting(old.never).sorted().map { Item(label: "no \(SearchIndex.slotName($0).lowercased())", effect: .without($0)) }
+        }
     }
-
-    private static let words: [Word] = [
-        Word("fast to aim", ["ads", "ads speed", "ads time", "ads fast*", "fast* ads", "quick* ads", "schnell* ads", "fast* to ads", "quick* to ads", "aim* speed", "aim* down sight* speed", "fast* handling", "sprint to fire*", "schnell* visier*", "schnell* im visier", "aim fast*", "fast* aim*", "quick* aim*", "aim* quick*", "aim* down", "quick* to aim", "fast* to aim", "schnell* ziel*", "schnell* anvis*", "schnell* zu ziel*", "anvisier*", "handling", "quickscop*", "snap*"], weights: [.handling: .most]),
-        Word("fast on your feet", ["movement", "mobility", "mobil*", "move fast*", "run fast*", "speed", "strafe*", "strafing", "beweglich*", "laufen", "tempo", "lauftempo", "bewegung*", "light weapon", "lightweight", "leichte waffe", "leichtgewicht*"], weights: [.mobility: .most]),
-        Word("fast", ["fast", "faster", "fsat", "too slow", "so slow", "zu langsam", "so langsam", "short barrel*", "kurz* lauf", "quick*", "rush*", "aggressi*", "agile", "schnell*", "flink*", "flott*", "wendig*"], weights: [.mobility: .most, .handling: .most]),
-        Word("steady", ["steady", "stable", "stability", "recoil", "kick", "control", "controllable", "easy to control", "accura*", "precis*", "laser beam*", "laserbeam*", "like a laser*", "wie ein laser*", "ruhig*", "stabil*", "ruckstoss*", "genau", "genauer", "genauigkeit", "prazis*", "kontrollier*", "kontrolle", "treffsicher*"], weights: [.accuracy: .most]),
-        Word("mounted", ["mount*", "aufgelegt*", "auflegen"], weights: [.accuracy: .most, .range: .important]),
-        Word("close range", ["close range*", "short range*", "close quarter*", "close combat", "close", "near", "small* map*", "tight*", "cqb", "cqc", "point blank", "nah", "nahkampf*", "nahe", "kurz* distanz*", "kurz* reichweite*", "kurz* entfernung*", "klein* map*", "klein* karte*", "eng* map*", "eng* karte*"], weights: [.handling: .most, .mobility: .important]),
-        Word("medium range", ["mid* range*", "medium range*", "medium distance*", "mittler* distanz*", "mittler* reichweite*", "mittler* entfernung*"], weights: [.range: .important, .accuracy: .important, .handling: .important]),
-        Word("long range", ["long range*", "long distance*", "bullet speed", "bullet velocity", "long barrel*", "lang* lauf", "range", "far", "distance*", "longshot*", "big* map*", "large* map*", "open map*", "reichweite*", "weit", "weite", "distanz*", "entfernung*", "gross* map*", "gross* karte*", "offen* map*", "offen* karte*"], weights: [.range: .most, .accuracy: .important]),
-        Word("from the hip", ["hipfire*", "hip fire*", "from the hip", "hufte", "huftfeuer"], weights: [.handling: .most, .accuracy: .important]),
-        Word("damage", ["damage", "power*", "hard hitting", "ttk", "schaden", "durchschlag*", "stark*", "wucht*"], weights: [.damage: .most, .range: .important]),
-        Word("balanced", ["balanced", "allround*", "all round*", "versatile", "ausgewogen*", "ausgeglichen*", "vielseitig*"], weights: BuildMaker.Style.balanced.weights),
-        Word("suppressor", ["suppress*", "supress*", "surpress*", "suppres*", "silenc*", "quiet*", "silent*", "stealth*", "schalld*", "schald*", "schallged*", "schalli*", "supp", "not loud", "too loud", "no noise", "nicht laut", "zu laut", "kein larm", "undetected", "off the radar", "off the minimap", "not on the minimap", "dont show* on the minimap", "dont show* on radar", "dont show* up on*", "nicht auf der minimap", "nicht auf dem radar", "nicht auf der karte", "leise*", "lautlos*", "heimlich*"], trait: "suppressor"),
-        Word("scope", ["scope*", "zoom*", "acog*", "optic* with zoom*", "sight* with zoom*", "visier* mit zoom*", "visier* mit vergrosser*", "magnif*", "zielfernrohr*", "vergrosser*"], trait: "scope"),
-        Word("bipod", ["bipod*", "zweibein*"], trait: "bipod"),
-        Word("large magazine", ["big* mag*", "large* mag*", "extended mag*", "big* clip*", "large* clip*", "erweitert* mag*", "more ammo", "more rounds", "more bullets", "mehr kugeln", "mehr patronen", "viel* kugeln", "viel* schuss", "drum*", "gross* mag*", "mehr munition", "viel munition", "mehr schuss", "trommel*"], trait: "large-magazine"),
-        Word("launcher", ["grenade launcher*", "launcher*", "grenade*", "granat*", "werfer*"], trait: "launcher"),
-        Word("thermal scope", ["thermal scope*", "thermal optic*", "thermal sight*", "thermal*", "warmebild*"], trait: "thermal"),
-        Word("akimbo", ["akimbo", "dual wield*", "beidhandig*"], trait: "akimbo"),
-        Word("visible laser", ["visible laser*", "sichtbar* laser*"], trait: "visible-laser"),
-        Word("no visible laser", ["invisible laser*", "hidden laser*", "unsichtbar* laser*", "laser* not visible*", "laser* but not visible*", "laser* is not visible*", "laser* that is not visible*", "laser* only if it is not visible*", "not see my laser*",
-                                  "laser* nicht sichtbar*", "laser* aber nicht sichtbar*", "laser* der nicht sichtbar*", "laser* nicht sehen"], bans: "visible-laser"),
-        Word("laser", ["laser*", "lazer*", "lasr"], slots: ["laser"]),
-        Word("optic", ["optic*", "sight*", "red dot*", "reflex*", "holo*", "visier*", "optik*", "rotpunkt*"], slots: ["optic"]),
-        Word("", ["muzzle flash*", "mundungsfeuer*", "scope glint*"]),
-        Word("muzzle", ["muzzle*", "mundung*"], slots: ["muzzle"]),
-        Word("barrel", ["barrel*", "lauf"], slots: ["barrel"]),
-        Word("grip", ["grip*", "griff*"], slots: ["underbarrel", "rear-grip"]),
-        Word("underbarrel", ["underbarrel*", "under barrel*", "foregrip*", "fore grip*", "vordergriff*", "unterlauf*"], slots: ["underbarrel"]),
-        Word("rear grip", ["rear grip*", "pistol grip*", "hintergriff*"], slots: ["rear-grip"]),
-        Word("magazine", ["mag", "mags", "magazin*"], slots: ["magazine"]),
-        Word("stock", ["stock*", "schaft*", "schulterstutz*"], slots: ["stock"]),
-        // An attachment of that name takes the stock off. An empty slot would leave it on.
-        Word("no stock", ["no stock*", "without a stock", "without stock*", "stockless", "ohne schaft*", "ohne schulterstutz*", "kein* schaft*", "kein* schulterstutz*"], bonus: "no-stock"),
-        Word("iron sights", ["iron sight*", "ironsight*", "kimme*"], slots: ["optic"]),
-        Word("apex", ["apex*"], slots: ["apex"]),
-        // No bar says how fast a weapon reloads, so this is no wish for a fast one.
-        Word("", ["reload speed", "reload time", "fast* reload*", "quick* reload*", "schnell* nachlad*", "schnell* nachzuladen"])
-    ]
-    private static let groups: [(id: String, phrases: [[Substring]])] = [
-        ("ar", ["assault rifle*", "sturmgewehr*", "ar"]), ("smg", ["smg*", "submachine*", "maschinenpistole*", "mp"]), ("shotgun", ["shotgun*", "schrotflinte*", "flinte*"]), ("lmg", ["lmg*", "machine gun*", "maschinengewehr*", "mg"]),
-        ("marksman", ["marksman*", "dmr*", "prazisionsgewehr*"]), ("sniper", ["sniper*", "scharfschutz*"]), ("pistol", ["pistol*", "handgun*", "revolver*"])
-    ].map { ($0.0, $0.1.map { $0.split(separator: " ") }) }
-
-    private static let no: Set = ["no", "not", "non", "nope", "without", "never", "neither", "dont", "doesnt", "isnt", "arent", "wont", "cant", "cannot", "shouldnt", "avoid", "remove", "exclude", "skip", "hate", "except", "than", "off",
-                                  "ohne", "kein", "keine", "keinen", "keinem", "keiner", "keins", "keinerlei", "nicht", "nichts", "nie", "niemals", "nein", "weder", "ausser", "statt", "anstatt", "anstelle", "verzicht", "verzichte", "verzichten", "hasse", "weg", "runter", "raus"]
-    /// These go on over an "and": "I don't want a scope and a laser".
-    private static let lasting: Set = ["without", "ohne", "dont", "wont", "cant", "cannot", "avoid", "remove", "exclude", "hate", "hasse"]
-    /// Said with a "no", but none: "no doubt", "not only fast", "why not", "not fast enough".
-    private static let idioms: Set = ["problem", "doubt", "zweifel", "idea", "question", "frage", "only", "just", "nur", "bloss"], why: Set = ["why", "warum", "wieso"], enough: Set = ["enough", "genug"], must: Set = ["must", "muss"]
-    private static let praise: Set = ["nice", "good", "great", "fine", "ok", "okay", "cool", "perfect", "gut", "super", "schon", "toll", "perfekt", "gern", "gerne"]
-    /// Two of them take each other back: "not without a suppressor".
-    private static let without: Set = ["without", "ohne"]
-    /// "Range doesn't matter", "Reichweite ist egal": no wish, and nothing is ruled out either.
-    private static let idle: Set = ["egal", "unwichtig", "unimportant", "irrelevant", "whatever"], care: Set = ["care", "cares", "matter", "matters", "important", "wichtig", "interessiert", "problem"]
-    /// Between "I don't care" and what it is about.
-    private static let about: Set = ["about", "if", "how", "whether", "for", "wie", "ob", "um", "was"]
-    private static let or: Set = ["or", "nor", "oder", "noch"], and: Set = ["and", "und"], with: Set = ["with", "mit"], articles: Set = ["a", "an", "the", "any", "some", "ein", "eine", "einen", "einem", "einer", "der", "die", "das", "den"]
-    /// A new thought begins: a "no" before it does not reach further.
-    private static let breaks: Set = ["but", "however", "aber", "sondern", "doch"]
-    /// Words that add nothing. Only if a "no" stands among them and nothing else does it belong to the word before:
-    /// "scope is not needed" rules it out, "suppressor so I don't show up on radar" does not.
-    private static let fillers: Set = [
-        "i", "we", "you", "it", "its", "is", "are", "be", "this", "that", "them", "one", "do", "to", "for", "me", "my", "at", "all", "really", "actually", "need", "needs", "needed", "necessary", "required", "want", "wanted", "wants", "use", "used", "using",
-        "have", "having", "like", "please", "thanks", "thank", "either", "too", "anymore", "on", "there", "here", "would", "should", "will", "must", "yes",
-        "ich", "wir", "man", "er", "sie", "es", "mir", "mich", "uns", "ist", "sind", "sein", "wird", "werden", "brauch", "brauche", "brauchen", "braucht", "gebraucht", "will", "wollen", "mag", "mochte", "muss", "mussen", "soll", "sollen", "haben", "habe",
-        "notig", "benotigt", "erforderlich", "bitte", "danke", "unbedingt", "gar", "auch", "mehr", "dabei", "drauf", "dran", "drin", "rein", "dafur", "eigentlich", "wirklich", "sehen", "sichtbar", "nutzen", "benutzen", "verwenden", "ja"
-    ]
-    /// Everyday words that are one letter away from a wish.
-    private static let familiar: Set = ["wenig", "weniger", "wenigen", "schade", "schafft", "schaffen", "schaffe", "werfen", "laufend", "launched", "precious"]
-    private static let forget: Set = ["forget", "vergessen", "vergiss"]
-    /// Words of weapon names that also mean something else.
-    private static let everyday: Set = ["type", "burst", "edge", "carbon", "signal"]
 
     /// Small letters without accents; "|" where a thought ends.
     private static func split(_ sentence: String) -> [String] {
@@ -124,6 +53,11 @@ enum WishReader {
             guard !word.isEmpty else { return }
             // "Unsuppressed", "scopeless"
             if ["unsuppress", "unsilenc", "ungedampf"].contains(where: word.hasPrefix) { list += ["no", "suppressor"]; return }
+            if zip(zip(word, word.dropFirst()), word.dropFirst(2)).contains(where: { $0.0 == $0.1 && $0.1 == $1 }) {
+                // "Faaast", "speeeed"
+                func short(_ most: Int) -> String { word.reduce(into: "") { text, letter in if !text.hasSuffix(String(repeating: letter, count: most)) { text.append(letter) } } }
+                word = [short(2), short(1)].first { one in words.contains { $0.phrases.contains { fits($0, [one]) } } } ?? short(1)
+            }
             let stem = String(word.dropLast(4))
             if word.hasSuffix("less"), words.contains(where: { $0.phrases.contains { fits($0, [stem]) } }) { list += ["no", stem]; return }
             list.append(word)
@@ -161,16 +95,46 @@ enum WishReader {
 
     private static func tokens(_ list: [String]) -> [Token] {
         var result: [Token] = [], i = 0
-        func isEnd(_ i: Int) -> Bool { i >= list.count || list[i] == "|" || breaks.contains(list[i]) }
+        func isEnd(_ i: Int) -> Bool {
+            if i >= list.count || list[i] == "|" || breaks.contains(list[i]) || starts.contains(list[i]) { return true }
+            guard i > 0 else { return false }
+            if opens.contains(list[i]) { return !no.contains(list[i - 1]) && !["ever", "even", "to", "please", "bitte", "wieder", "is", "ist"].contains(list[i - 1]) }
+            return ["i", "ich"].contains(list[i]) && i + 1 < list.count && ["want", "need", "like", "rush", "will", "brauche", "brauch", "mochte"].contains(list[i + 1]) && !["think", "if", "why", "when", "that", "dass", "ob", "warum", "wenn", "was", "what"].contains(list[i - 1])
+        }
         /// Whether one of these words came before in the same thought.
-        func said(_ words: Set<String>) -> Bool { list[..<i].reversed().prefix { $0 != "|" && !breaks.contains($0) }.contains(where: words.contains) }
+        func said(_ words: Set<String>) -> Bool { (0..<i).reversed().prefix { !isEnd($0) }.contains { words.contains(list[$0]) } }
         while i < list.count {
             let word = list[i], next = i + 1 < list.count ? list[i + 1] : "|"
+            if let phrase = settled.first(where: { fits($0, list[i...]) }) {
+                result.append(.other("egal"))
+                i += phrase.count
+                continue
+            }
+            // "I can't aim with scopes" is about the scopes, "I can't aim" about the weapon.
+            if word == "cant", i + 2 < list.count, with.contains(list[i + 2]) {
+                result.append(.no(word))
+                i += 1
+                continue
+            }
+            // German for close, English for no.
+            if word == "nah", no.contains(next) || isEnd(i + 1) && (result.last?.isPart == true || i > 1 && isEnd(i - 1) && result.dropLast().last?.isPart == true) {
+                if !no.contains(next) { result.append(.no(word)) }
+                i += 1
+                continue
+            }
             // The longest phrase wins: "close range" is no "range", and a small magazine is no large one.
             let hits = words.compactMap { word in word.phrases.filter { fits($0, list[i...]) }.map(\.count).max().map { (word: word, count: $0) } }
             if let hit = hits.max(by: { $0.count < $1.count }) {
-                result.append(.wish(hit.word, said: word))
+                // "Reichweitenverlust" is what nobody wants.
+                if word.hasSuffix("verlust") { result.append(.other("verlust")) }
+                result.append(.wish(hit.word, said: list[i..<i + hit.count].first(where: isEvil) ?? word))
                 i += hit.count
+                continue
+            }
+            if let opposite = opposites.first(where: { $0.words.contains(where: word.hasPrefix) }), said(no.union(["nothing", "nobody", "niemand"])), let wish = words.first(where: { $0.label == opposite.label }) {
+                // "I play slow" is no wish, "nothing slow" is one.
+                result.append(.wish(wish, said: "too"))
+                i += 1
                 continue
             }
             let isNo: Bool
@@ -180,18 +144,33 @@ enum WishReader {
             case "instead": isNo = next == "of"
             case "over": isNo = result.last?.isWish == true
             case "als": isNo = said(["lieber", "eher", "mehr", "wichtiger"])
+            case "away": isNo = said(["take"])
+            case "ab": isNo = isEnd(i + 1) && ["nimm", "mach", "muss", "soll", "kann"].contains(where: list[..<i].contains)
+            case "forget", "screw", "vergiss": isNo = !said(no) && !list[i...].prefix { $0 != "|" }.contains("nicht")
             case "free": isNo = result.last?.isWish == true
-            case "drop", "lose", "ditch": isNo = ["the", "my", "that"].contains(next)
-            default: isNo = no.contains(word) && !idioms.contains(next) && !said(why)
+            case "drop", "lose", "ditch", "kill": isNo = ["the", "my", "that"].contains(next)
+            // "Bipod can go", "Laser aus", "bipod? nah": only as the last word.
+            case "go": isNo = isEnd(i + 1) && i > 0 && ["can", "to", "must", "should"].contains(list[i - 1])
+            case "aus": isNo = isEnd(i + 1) && result.last?.isPart == true
+            case "bad", "terrible", "schlecht", "mies": isNo = with.contains(next)
+            default: isNo = no.contains(word) && !(i > 0 && list[i - 1] == "weiss") && !idioms.contains(next) && !(word == "nicht" && said(["vergiss"])) && !said(why)
             }
-            if word == "no", next == "matter" {
+            if word == "no" && next == "matter" || word == "who" && ["needs", "wants", "uses"].contains(next) || word == "why" && ["would", "do", "should"].contains(next) {
                 // "No matter the recoil" is about what follows.
                 result += [.other("egal"), .other("about")]
                 i += 1
+            } else if ["no", "kein", "keine"].contains(word), ["problem", "rolle"].contains(next) {
+                // "No problem with recoil", "Rückstoß ist kein Problem".
+                result += [.other("egal")] + (i + 2 < list.count && with.contains(list[i + 2]) ? [.other("about")] : [])
+                i += i + 2 < list.count && with.contains(list[i + 2]) ? 2 : 1
             } else if isNo, let end = [i + 1, i + 2].first(where: { $0 < list.count && must.contains(list[$0]) }), isEnd(end + 1), end == i + 1 || articles.contains(next) {
                 // "Not a must": either will do.
                 result.append(.other("egal"))
                 i = end
+            } else if isNo, i + 2 < list.count && ["have", "need"].contains(next) && list[i + 2] == "to" || ["necessarily", "zwingend"].contains(next) || word == "nicht" && i > 0 && list[i - 1] == "muss" {
+                // "Doesn't have to be quiet", "muss nicht leise sein": either will do.
+                result.append(.other("egal"))
+                if !["sein", "unbedingt", "zwingend"].contains(next) { result.append(.other("about")) }
             } else if isNo { result.append(.no(word)) }
             else if isEnd(i) { result.append(.end) }
             else if or.contains(word) { result.append(.or) } else if and.contains(word) { result.append(.and) } else if with.contains(word) { result.append(.with) }
@@ -204,10 +183,15 @@ enum WishReader {
 
     /// One wrong letter in a long word, but not the first one: "recoill", "schnel", "silecner".
     private static func guess(_ word: String) -> Word? {
-        guard word.count > 5, !fillers.contains(word), !familiar.contains(word) else { return nil }
+        guard word.count > 3, !fillers.contains(word), !familiar.contains(word) else { return nil }
         return words.first { known in
             known.phrases.contains { phrase in
-                guard phrase.count == 1, let one = phrase.first, one.count > 5, one.first == word.first else { return false }
+                guard phrase.count == 1, let one = phrase.first, one.first == word.first else { return false }
+                // Short words only with two letters changed over: "later" is no laser, but "scpoe" is a scope.
+                guard word.count > 5, one.count > 5 else {
+                    let known = Array(one.hasSuffix("*") ? one.dropLast() : one), typed = Array(word), differ = zip(known, typed).enumerated().filter { $0.element.0 != $0.element.1 }.map(\.offset)
+                    return known.count == typed.count && differ.count == 2 && differ[1] == differ[0] + 1 && known[differ[0]] == typed[differ[1]] && known[differ[1]] == typed[differ[0]]
+                }
                 guard one.hasSuffix("*") else { return SearchIndex.isTypo(word, of: one) }
                 let stem = one.dropLast()
                 return stem.count > 5 && (stem.count - 1...stem.count + 1).contains { $0 <= word.count && SearchIndex.isTypo(String(word.prefix($0)), of: stem) }
@@ -233,7 +217,8 @@ enum WishReader {
 
         let tokens = Self.tokens(list)
         /// Where a "no" stands: it waits for its word, it has had it, or it goes on to the next one.
-        enum No { case none, waits(String), used(String), goesOn(String, isAnd: Bool) }
+        /// `wanted`: although a "no" is near, the next word is a wish.
+        enum No { case none, wanted, waits(String), used(String), goesOn(String, isAnd: Bool) }
         var state = No.none, wasPart = true, i = 0
         while i < tokens.count {
             let rest = tokens[(i + 1)...]
@@ -242,21 +227,26 @@ enum WishReader {
                 // "Scope with zoom": the same thing said twice.
                 if let trait = word.trait, i > 0, case .wish(let before, _) = (tokens[i - 1].isWith && i > 1 ? tokens[i - 2] : tokens[i - 1]), before.trait == trait { break }
                 // "No recoil" is a wish for control, not against it.
-                let isRecoil = ["recoil", "kick"].contains(said) || said.hasPrefix("ruckstoss")
+                let isRecoil = isEvil(said)
                 if isIdle(i, tokens) {
                     state = .none
                     i += near(i, tokens).count
+                    // "I don't care about recoil or range"
+                    while i + 2 < tokens.count, tokens[i + 1].isOr || tokens[i + 1].isAnd, tokens[i + 2].isWish { i += 2 }
                 } else if case .waits(let no) = state {
-                    take(word, isNo: !isRecoil, &reading)
+                    // "Never take the suppressor off".
+                    let isKept = denials.contains(no) && near(i, tokens).contains { if case .no(let word) = $0 { return off.contains(word) } else { return false } }
+                    take(word, said: said, isNo: !isRecoil && !isKept, &reading)
                     (state, wasPart) = (.used(isRecoil ? "" : no), word.isPart)
                 } else if case .goesOn(let no, let isAnd) = state {
                     // "No laser or fast" still wants to be fast, "neither fast nor steady" wants neither, and "without laser and quiet" wants to be quiet.
                     let isWish = word.isPart ? isAnd && ["quiet", "silent", "silenced", "suppressed", "stealth", "leise", "lautlos"].contains(where: said.hasPrefix) : wasPart
-                    take(word, isNo: !isWish, &reading)
+                    take(word, said: said, isNo: !isWish, &reading)
                     state = .used(no)
                 } else {
-                    let isOut = !isRecoil && isRuledOutBehind(i, tokens)
-                    take(word, isNo: isOut, &reading)
+                    let isWanted = if case .wanted = state { true } else { false }
+                    let isOut = !isRecoil && !isWanted && isRuledOutBehind(i, tokens)
+                    take(word, said: said, isNo: isOut, &reading)
                     state = .none
                     if isOut { i += near(i, tokens).count }
                 }
@@ -266,11 +256,14 @@ enum WishReader {
                     // "With or without a scope": either will do.
                     i = next
                     state = .none
-                } else if case .waits = state, without.contains(word) {
-                    state = .none
-                } else if part.contains(where: { $0.isIn(enough) }) || without.contains(word) && part.contains(where: { $0.isIn(["geht", "gehts", "works"]) }) && part.contains(where: \.isNo) {
-                    // "Not fast enough", "ohne Schalldämpfer geht nichts": exactly that is wanted.
-                    state = .none
+                } else if case .waits(let first) = state, without.contains(word) && !["no", "nope", "nein"].contains(first) || off.contains(word) && denials.contains(first) {
+                    state = .wanted
+                } else if !part.contains(where: { $0.isIn(["mind", "care"]) }), part.prefix(while: { !$0.isWish }).contains(where: { $0.isIn(losing) }) || part.contains(where: { $0.isIn(losing) }) && part.first(where: \.isWish)?.isPart == false {
+                    // "Without losing range"
+                    state = .wanted
+                } else if part.contains(where: { $0.isIn(enough) }) || without.contains(word) && (part.contains(where: { $0.isIn(["geht", "gehts", "works", "spiel", "spiele", "play"]) }) && part.contains(where: \.isNo) || part.contains(where: { $0.isIn(dislike) }) || i > 0 && tokens[i - 1].isIn(dislike)) {
+                    // "Not fast enough", "ohne Schalldämpfer geht nichts"
+                    state = .wanted
                 } else {
                     // If no word follows, it has done its work already. "Don't forget the suppressor" wants one.
                     state = part.contains(where: \.isWish) && !part.prefix { !$0.isWish }.contains { $0.isIn(forget) } ? .waits(word) : .none
@@ -293,8 +286,14 @@ enum WishReader {
             }
             i += 1
         }
+        // "Scope, no red dot": a slot that a part was asked for cannot stay empty.
+        for case .with(let trait) in reading.items.map(\.effect) {
+            if let seat = seats[trait] { reading.items.removeAll { if case .empty(let slots) = $0.effect { return slots.contains(seat) } else { return false } } }
+        }
         return reading
     }
+
+    private static let seats = ["scope": "optic", "thermal": "optic", "suppressor": "muzzle", "bipod": "underbarrel", "launcher": "underbarrel", "large-magazine": "magazine", "akimbo": "rear-grip"]
 
     /// Up to the next word that means something, or the end of the thought.
     private static func near(_ i: Int, _ tokens: [Token]) -> ArraySlice<Token> { tokens[(i + 1)...].prefix { !$0.isBreak && !$0.isWish } }
@@ -311,14 +310,26 @@ enum WishReader {
         // "Suppressor or not"
         if i + 2 < tokens.count, tokens[i + 1].isOr, tokens[i + 2].isNo, !tokens[(i + 3)...].prefix(while: { !$0.isBreak }).contains(where: \.isWish) { return true }
         let after = near(i, tokens), before = tokens[..<i].reversed().prefix { !$0.isBreak && !$0.isWish }
-        func says(_ list: some Sequence<Token>) -> Bool { let list = Array(list); return list.contains { $0.isIn(idle) } || list.contains(where: \.isNo) && list.contains { $0.isIn(care) } }
-        return says(after) && after.allSatisfy { $0.isNo || $0.isIn(fillers) || $0.isIn(care) || $0.isIn(idle) } || says(before) && before.contains { $0.isIn(about) }
+        func says(_ list: some Sequence<Token>) -> Bool { let list = Array(list); return list.contains { $0.isIn(idle) } || list.contains(where: { $0.isNo || $0.isIn(["who", "nobody", "niemand", "wen"]) }) && list.contains { $0.isIn(care) } }
+        // What comes behind it does not count ("recoil doesn't matter I can control it"), unless it says what does not matter: "fast don't care about the rest".
+        let end = after.firstIndex { $0.isIn(idle) || $0.isIn(care) } ?? after.endIndex, rest = after[min(end + 1, after.endIndex)...]
+        // "Recoil is fine", but not "long range would be fine".
+        if !tokens[i].isPart, let end = after.firstIndex(where: { $0.isIn(content) }), after[..<end].allSatisfy({ $0.isIn(fillers) && !$0.isIn(["would", "should"]) }) { return true }
+        return says(after) && after[..<end].allSatisfy { $0.isNo || $0.isIn(fillers) } && !rest.contains { $0.isIn(about.subtracting(["for", "um"])) || $0.isIn(["what", "wer"]) } || says(before) && (before.contains { $0.isIn(about) } || before.first.map { $0.isIn(["mind", "idc", "optional", "egal"]) } == true && !(i > before.count && tokens[i - before.count - 1].isWish))
     }
 
     /// "Scope not needed", "Schalldämpfer brauche ich nicht", "suppressor? No.", "laser and scope not needed".
     private static func isRuledOutBehind(_ i: Int, _ tokens: [Token]) -> Bool {
         let after = near(i, tokens), next = i + 1 + after.count
-        guard after.allSatisfy({ $0.isNo || $0.isIn(fillers) }) else { return false }
+        // "Scopes suck". Not "scopes are not useless", and slow aiming that is annoying is a wish.
+        if tokens[i].isPart, !after.contains(where: \.isNo) || after.first(where: { !$0.isIn(fillers) })?.isIn(dislike) == true {
+            if after.first(where: { !$0.isIn(fillers) })?.isIn(dislike) == true { return true }
+            // "The suppressor makes me slow", "der Schalldämpfer kostet zu viel Reichweite"
+            let isSlow = after.contains { token in if case .other(let word) = token { return ["slow", "langsam"].contains(where: word.hasPrefix) } else { return false } }
+            if after.contains(where: { $0.isIn(["makes", "make", "macht"]) }), isSlow || { if next < tokens.count, case .wish(_, let said) = tokens[next] { return ["too", "so", "zu"].contains(said) } else { return false } }() { return true }
+            if after.contains(where: { $0.isIn(["costs", "kostet"]) }), after.contains(where: { $0.isIn(["too", "zu"]) }) { return true }
+        }
+        guard after.allSatisfy({ $0.isNo || $0.isIn(fillers) }), after.filter(\.isNo).count < 2 else { return false }
         if after.contains(where: \.isNo) { return next >= tokens.count || !tokens[next].isWish }
         guard next < tokens.count - 1 else { return false }
         if tokens[next].isEnd {
@@ -334,45 +345,39 @@ enum WishReader {
         for count in stride(from: min(5, list.count), to: 0, by: -1) {
             for start in 0...(list.count - count) { if let weapon = names[list[start..<start + count].joined()] { return (weapon, start..<start + count) } }
         }
-        for (i, word) in list.enumerated() where word.count > 3 && word.allSatisfy(\.isLetter) && !everyday.contains(word) {
+        for (i, word) in list.enumerated() where word.count > 2 && word.allSatisfy(\.isLetter) && !everyday.contains(word) {
             let found = data.weapons.filter { split($0.name).contains(word) }
             if found.count == 1 { return (found[0], i..<i + 1) }
         }
         return nil
     }
 
-    private static func take(_ word: Word, isNo: Bool, _ reading: inout Reading) {
-        func note(_ text: String) { if !reading.understood.contains(text) { reading.understood.append(text) } }
-        if !word.slots.isEmpty {
-            // Iron sights are what is there without an optic.
-            guard isNo != (word.label == "iron sights") else { return }
-            if word.slots == ["apex"] { reading.wish.apex = false } else { reading.wish.without.formUnion(word.slots) }
-            note(isNo ? "no \(word.label)" : word.label)
-            return
-        }
-        if let bonus = word.bonus {
-            if !isNo { reading.wish.ifPossible.insert(bonus); note(word.label) }
-            return
-        }
+    private static func take(_ word: Word, said: String, isNo: Bool, _ reading: inout Reading) {
+        func add(_ label: String, _ effect: Item.Effect) { if !reading.items.contains(where: { $0.label == label }) { reading.items.append(Item(label: label, effect: effect)) } }
+        func drop(_ effect: Item.Effect) { reading.items.removeAll { $0.effect == effect } }
         if let trait = word.bans {
-            if !isNo { reading.wish.never.insert(trait); note(word.label) }
-            return
-        }
-        if let trait = word.trait {
-            if isNo {
-                reading.wish.never.insert(trait)
-                reading.wish.must.remove(trait)
-                note("no \(word.label)")
-            } else if trait != "visible-laser" {
-                reading.wish.must.insert(trait)
-                reading.wish.never.remove(trait)
-                note(word.label)
+            // "I don't want people to see my laser" says it as well.
+            add(word.label, .without(trait))
+        } else if !word.slots.isEmpty {
+            // "With a grip" says nothing: every build has one if it helps. Iron sights are what is there without an optic.
+            guard isNo != (word.label == "iron sights") else { return }
+            add(isNo ? "no \(word.label)" : word.label, word.slots == ["apex"] ? .noApex : .empty(word.slots))
+        } else if let bonus = word.bonus {
+            if !isNo { add(word.label, .bonus(bonus)) }
+        } else if let trait = word.trait {
+            let isThere = reading.items.contains { $0.effect == .with(trait) }
+            if !isNo {
+                drop(.without(trait))
+                // Nobody asks for one that gives him away.
+                if trait != "visible-laser" { add(word.label, .with(trait)) }
+            } else if !isThere || !["drum", "trommel", "zoom"].contains(where: said.hasPrefix) {
+                // "Big mag but not a drum" and "scope but not too much zoom" do not take back the part itself.
+                drop(.with(trait))
+                add("no \(word.label)", .without(trait))
             }
-            return
+        } else if !isNo, !word.label.isEmpty {
+            add(word.label, .more(word.weights))
         }
-        guard !isNo, !word.label.isEmpty else { return }
-        for (bar, weight) in word.weights where (reading.wish.weights[bar] ?? .none).rawValue < weight.rawValue { reading.wish.weights[bar] = weight }
-        note(word.label)
     }
 
     /// The wish that a camo task brings along: longshots want range, suppressed kills a suppressor.

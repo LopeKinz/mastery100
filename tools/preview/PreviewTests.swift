@@ -113,12 +113,17 @@ final class PreviewTests: XCTestCase {
 
     /// The finished list of parts is read next to the game, so it has to be there again as well.
     func testBuilderComesBack() throws {
-        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]], ["builder": ["weapon": "han-86"]]])
+        // By hand and not by a start argument: only what the player opens is written down.
+        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]]])
+        app.buttons["Attachments"].firstMatch.tap(); sleep(1); tap("Put one together")
         app.buttons["Fast for small maps, no laser"].firstMatch.tap()
-        XCTAssert(has("Understood: fast, close range, no laser"), "the sentence is understood")
+        XCTAssert(app.buttons["No laser"].waitForExistence(timeout: 5) && app.buttons["Close range"].exists, "the sentence is understood")
         XCTAssert(has("I put this on"), "and there is a weapon")
+        app.buttons["Close range"].firstMatch.tap(); sleep(1)
+        XCTAssertFalse(app.buttons["Close range"].isSelected, "what was meant differently can be struck out")
         restart()
-        XCTAssert(has("Understood: fast, close range, no laser") && has("I put this on"), "after the restart the sentence and the weapon are there again")
+        XCTAssert(app.buttons["No laser"].waitForExistence(timeout: 5) && has("I put this on"), "after the restart the sentence and the weapon are there again")
+        XCTAssertFalse(app.buttons["Close range"].isSelected, "and what was struck out still is")
         try picture("builder-restart")
     }
 

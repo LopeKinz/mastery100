@@ -1,0 +1,1145 @@
+yo can u make me a fast m4 pls || S w=m4
+need something that shreds up close || D
+i want zero recoil || A
+laser beam no recoil at all || A
+give me the no recoil m4 build || A w=m4
+quick scoping sniper build || H
+i keep losing gunfights at long range || R
+aim down sight speed is everything to me || H
+ads speed and nothing else || H
+sprint to fire speed plz || H
+i run around like crazy so make it light || M
+hip fire build for shipment || H
+hipfire monster with big mag || H +m
+silenced smg for flanking || +s g=smg
+suppressed, fast, no scope || +s S -x
+i want a suppressor but i dont want a scope || +s -x
+no scope but a silencer please || -x +s
+without a scope and with a silencer || -x +s
+silencer yes, scope no || +s -x
+scope yes silencer no || +x -s
+skip the suppressor || -s
+leave off the suppressor || -s
+take off the silencer || -s
+get rid of the silencer || -s
+drop the scope, i want ironsights || -x
+lose the scope || -x
+ditch the bipod || -b
+can we ditch the scope and add a silencer || -x +s
+i can't stand scopes || -x
+scopes suck || -x
+scopes are trash || -x
+silencers are useless || -s
+suppressors ruin my range so no thanks || -s
+i hate bipods || -b
+bipods are a waste of a slot || -b
+never put a bipod on it || -b
+anything but a bipod || -b
+anything except a scope || -x
+everything but a suppressor || -s
+all speed no control || S A0
+speed over control || S
+control over speed || A
+damage over everything || D
+range over damage || R
+i'd rather have range than mobility || R M0
+i prefer handling over damage || H D0
+more range than damage || R
+less recoil more speed || A S
+less recoil, less sway, less bounce || A
+less range is ok if its fast || S R0
+i dont mind recoil || A0
+i dont mind the recoil as long as it kills fast || D A0
+recoil isnt a problem for me i just want damage || D A0
+dont care about range, i play shipment all day || R0
+range is not important || R0
+idc about recoil || A0
+idc about mobility just max damage || D M0
+i couldn't care less about range || R0
+who cares about range || R0
+nobody cares about damage give me speed || S D0
+mobility doesnt matter im camping || M0
+not too slow please || S
+not so much recoil || A
+it kicks too much || A
+kicks like a mule, fix it || A
+the recoil is insane help || A
+this gun is way too slow || S
+my gun feels heavy || S
+why is my m4 so slow || S w=m4
+the ads is so slow on this thing || H
+takes forever to aim || H
+i can't hit anything past 30 meters || R
+i cant control it || A
+i cant control the recoil || A
+i can't see my target with irons, give me a scope || +x
+enemies see my laser all the time || -v
+my laser gives me away || -v
+i dont want people to see my laser || -v
+no laser || -v
+no lasers please || -v
+no visible laser but fast || -v S
+laser is fine as long as nobody sees it || -v
+hide my laser || -v
+kill the laser || -v
+no laser no scope || -v -x
+no scope no silencer no bipod || -x -s -b
+no scope, silencer or bipod || -x -s -b
+no scope or bipod || -x -b
+neither scope nor suppressor || -x -s
+neither a bipod nor a laser || -b -v
+suppressor and scope please || +s +x
+with suppressor and extended mag || +s +m
+suppressor + big mag + fast ads || +s +m H
+more bullets || +m
+i run out of ammo constantly || +m
+i always have to reload mid fight || +m
+bigger clip || +m
+bigger mag pls || +m
+drum mag || +m
+extended mags and low recoil || +m A
+i dont need a big mag || -m
+no drum mags || -m
+no extended mag, makes me slow || -m
+no big mags please they slow me down || -m
+60 rounds || +m
+as many rounds as possible || +m
+stay off the radar || +s
+i dont wanna show up on the minimap || +s
+don't show up on the radar when i shoot || +s
+i dont want to be seen on the radar || +s
+i want to stay hidden || +s
+stealth build || +s
+sneaky class || +s
+ninja build no footsteps || +s
+quiet || +s
+as quiet as possible || +s
+silent but deadly || +s D
+not silent || -s
+doesnt have to be quiet || s0
+it doesn't need to be silenced || s0
+no need for a suppressor || -s
+no need for a scope || -x
+suppressor not needed || -s
+i dont need a suppressor || -s
+don't really need a scope || -x
+dont need no scope || -x
+scope would be nice || +x
+suppressor would be nice but not necessary || s
+maybe a suppressor || +s
+a suppressor if possible || +s
+if possible with a bipod || +b
+without suppressor if possible || -s
+suppressor is a must || +s
+must have suppressor || +s
+gotta have a silencer on it || +s
+don't forget the silencer || +s
+dont take away my scope || +x
+keep the scope || +x
+keep my suppressor but make it faster || +s S
+don't remove the suppressor || +s
+can't live without a suppressor || +s
+can't play without a scope || +x
+not without a silencer || +s
+i never play without a suppressor || +s
+nothing beats a good scope || +x
+only with a suppressor || +s
+nothing but damage || D
+nothing but speed || S
+just speed || S
+only damage matters || D
+the only thing that matters is range || R
+all i want is damage || D
+all i care about is ads || H
+i only care about recoil || A
+one shot kill sniper || D g=sniper
+two tap build || D
+fastest ttk possible || D
+high ttk close range || D
+low ttk || D
+melts people || D
+hits like a truck || D
+hit harder || D
+kill faster || D
+kill people faster and dont care about recoil || D A0
+make it stronger || D
+more punch || D
+more stopping power || D
+more dmg less recoil || D A
+dmg + range || D R
+long range beam || R A
+sniper support for long lanes || R
+for big maps || R
+for small maps || S
+rushing || S
+rusher class || S
+i rush a lot || S
+run and gun || S
+running and gunning with an smg || S g=smg
+aggressive playstyle, always in their face || S
+i camp in windows || A
+camper build with bipod || +b
+headglitch with scope || +x
+i'm holding down lanes || R
+i wanna snipe || R
+i like to stay back and pick people off || R
+strafing is too slow || M
+strafe speed || M
+movement build || M
+slide cancel build || M
+max mobility max handling || M H
+jump shot and slide all day || M
+fast reload || H
+reload is too slow || H
+quick reloads and big mag || +m
+swap speed || H
+steady aim || A
+less sway || A
+no sway || A
+idle sway drives me nuts || A
+flinch is crazy || A
+no flinch || A
+no bounce no kick || A
+accurate af || A
+laser accurate || A
+laser accurate no attachments that show a laser || A -v
+stable at range || A R
+easy to control || A
+easy to use for a beginner || A
+im new and cant aim || A
+best build for m4 || w=m4
+best loadout for kastov || w=kastov-762
+balanced ||
+all round ||
+idk just make it good ||
+hi ||
+thank you so much ||
+thanks no worries ||
+no idea what i want ||
+whatever ||
+no problem with recoil || A0
+no slow stuff || S
+no slow aiming || H
+nothing slow || S
+nothing heavy || S
+nothing that slows me down || S
+nothing loud || +s
+nothing visible || -v
+not loud || +s
+not heavy || S
+not slow || S
+don't make it slow || S
+don't make me slow || S
+don't want to be slow || S
+don't want it to kick || A
+doesn't kick || A
+without recoil || A
+without losing speed || S
+without losing range || R
+without sacrificing damage || D
+suppressor without losing range || +s R
+silencer without the range loss || +s R
+low recoil but not slow || A S
+fast but not at the cost of range || S R
+fast but still accurate || S A
+damage but keep it mobile || D M
+damage and range but i dont want it to be sluggish || D R S
+high damage high range who cares about speed || D R M0
+range > mobility || R
+damage>range || D
+ads > sprint || H
+speed, speed, speed || S
+SPEEEED || S
+FAAAST || S
+FAST FAST FAST NO SCOPE || S -x
+scope? no || -x
+suppressor? yes please || +s
+bipod? hell no || -b
+bipod nah || -b
+nah no suppressor || -s
+suppressor optional || s0
+scope is optional || x0
+suppressor or not doesnt matter || s0
+with or without scope i dont care || x0
+dont care if its got a suppressor || s0
+i dont care about the scope || x0
+up to you if it has a scope || x0
+scope or bipod ||
+either a scope or a bipod ||
+is a suppressor worth it? ||
+does the suppressor cost range? ||
+what does a bipod do ||
+how do i get less recoil || A
+how do i make this faster || S
+can this thing get a scope? || +x
+could you put a scope on it || +x
+could you please not put a scope on it || -x
+please do not use a scope || -x
+please dont use scopes ever || -x
+do not add a suppressor || -s
+dont put a laser on || -v
+dont give me a scope || -x
+dont want scope || -x
+don't want a scope or suppressor just raw damage || -x -s D
+no suppressor cuz i want max range || -s R
+no suppressor because it costs range || -s R
+no scope because i need speed || -x S
+no silencer, damage first || -s D
+no attachments that slow me down || S
+no scope i play close quarters || -x
+no scope only irons || -x
+iron sights only || -x
+red dot no scope || -x
+just a red dot || -x
+i like red dots ||
+no thermal scope || -x
+no sniper glint || -x
+i dont like glint || -x
+4x zoom || +x
+acog || +x
+high zoom scope || +x
+high magnification || +x
+some zoom would be cool || +x
+no zoom || -x
+low zoom || x0
+i dont want zoom || -x
+no grip || ^underbarrel
+no foregrip || ^underbarrel
+no stock || ^stock
+no optic || ^optic
+no optics please || ^optic
+without a muzzle || ^muzzle
+no muzzle || ^muzzle
+no underbarrel || ^underbarrel
+fast no stock || S ^stock
+no underbarrel launcher || -l
+no grenade launcher please || -l
+no noob tube || -l
+with grenade launcher || +l
+noob tube || +l
+underbarrel grenade launcher and suppressor || +l +s
+i hate grenade launchers || -l
+suppresor and extendet mag || +s +m
+supressor no scpoe || +s -x
+silcencer || +s
+surpressed m4 fast || +s S w=m4
+no supressor || -s
+no silencers || -s
+accuarcy || A
+dammage and rang || D R
+moblity || M
+recoill control || A
+recoil control || A
+handeling || H
+handling || H
+mobilty and handling, no surpressor || M H -s
+i want to be able to move quick and shoot quick || S
+i want my shots to land || A
+want it to be snappy || H
+snappy || H
+snappy ads, no visible laser, big mag || H -v +m
+mobile suppressed vel 46 || M +s w=vel-46
+kastov with low recoil and scope, no suppressor || A +x -s w=kastov-762
+ppsh drum mag hip fire || +m H w=ppsh-41
+sniper that aims fast || H g=sniper
+sniper no scope || -x g=sniper
+shotgun with range || R g=shotgun
+pistol with suppressor || +s g=pistol
+oden damage build, dont care about anything else || D w=oden
+axion laser beam || A w=axion
+make the mosin quick || S w=mosin-nagant
+hey so i mainly play search and destroy and i want to be quiet and accurate, dont need much mobility || +s A M0
+i play hardpoint so mobility and a big mag matter most || M +m
+i play domination and mostly hold b flag so i want range and little recoil but no bipod || R A -b
+ok so basically i want something with a suppressor, not a lot of recoil, and i dont want a scope because i always play close || +s A -x
+so i was thinking maybe like a really fast gun with a silencer you know but without that laser that everybody can see || S +s -v
+i need a gun that kills quick from far away but i can still move with it || D R M
+hello can you build me something for long range with a scope and a bipod thanks || R +x +b
+thanks the last one was good but too slow || S
+good but too much recoil || A
+nice but i dont like the scope || -x
+the suppressor is annoying || -s
+the scope is annoying take it off || -x
+i hate the scope || -x
+i love suppressors || +s
+i love scopes hate bipods || +x -b
+like suppressors dislike scopes || +s -x
+not a fan of scopes || -x
+not a fan of suppressors || -s
+im not into suppressors || -s
+big fan of suppressors || +s
+im tired of recoil || A
+sick of recoil || A
+i hate recoil || A
+i hate slow guns || S
+i hate being slow || S
+i hate reloading || +m
+screw range give me speed || S R0
+forget range || R0
+forget about the scope || -x
+forget damage, i need handling || H D0
+who needs a scope || -x
+who needs recoil control anyway || A0
+why would i need a suppressor || -s
+schnell und leise || S +s
+ich will schnell sein || S
+mach mir die m4 schnell || S w=m4
+schnelles visier bitte || H
+schnelles anvisieren || H
+schnell zielen und kein rückstoß || H A
+kein rückstoß || A
+keinen rückstoß mehr || A
+wenig rückstoß viel schaden || A D
+weniger rückstoss || A
+ruckstoß muss weg || A
+der rückstoß nervt || A
+rückstoß ist mir egal || A0
+rückstoß egal hauptsache schaden || D A0
+egal wie viel rückstoß || A0
+reichweite ist mir wurscht || R0
+reichweite brauch ich nicht || R0
+reichweite interessiert mich nicht || R0
+reichweite spielt keine rolle || R0
+schaden spielt keine rolle || D0
+schaden schaden schaden || D
+hauptsache schaden || D
+maximaler schaden || D
+mehr dmg || D
+soll reinhauen || D
+haut richtig rein || D
+soll schnell töten || D
+ttk so niedrig wie möglich || D
+mit schalldämpfer || +s
+ohne schalldämpfer || -s
+schalldämpfer drauf || +s
+schalldämpfer weg || -s
+schalldämpfer runter || -s
+schalli drauf und großes magazin || +s +m
+schalli muss sein || +s
+schalli muss nicht sein || s0
+kein schalli || -s
+bitte keinen schalldämpfer || -s
+schalldämpfer brauch ich nicht || -s
+schalldämpfer brauche ich unbedingt || +s
+schalldämpfer ist pflicht || +s
+schalldämpfer wäre gut || +s
+schalldämpfer wäre cool aber kein muss || s
+einen schalldämpfer will ich auf keinen fall || -s
+auf keinen fall ein schalldämpfer || -s
+auf jeden fall schalldämpfer || +s
+bloß kein zielfernrohr || -x
+zielfernrohr nein danke || -x
+zielfernrohr ja schalldämpfer nein || +x -s
+kein zielfernrohr aber schalldämpfer || -x +s
+ohne zielfernrohr dafür mit schalldämpfer || -x +s
+mit zielfernrohr aber ohne zweibein || +x -b
+weder zielfernrohr noch schalldämpfer || -x -s
+ohne zweibein und ohne zielfernrohr || -b -x
+kein zweibein kein scope || -b -x
+kein scope, keine laser, kein zweibein || -x -v -b
+scope drauf || +x
+scope will ich keins || -x
+ich mag keine scopes || -x
+ich mag scopes nicht || -x
+ich mag keine zielfernrohre || -x
+ich hasse zielfernrohre || -x
+ich hasse schalldämpfer || -s
+ich liebe schalldämpfer || +s
+zielfernrohre finde ich scheiße || -x
+schalldämpfer sind müll || -s
+zweibein ist quatsch || -b
+zweibein nervt || -b
+zweibein kann weg || -b
+nimm das zweibein ab || -b
+nimm den schalldämpfer runter || -s
+mach den schalldämpfer ab || -s
+mach das scope weg || -x
+mach ein scope drauf || +x
+pack nen schalldämpfer drauf || +s
+pack bloß keinen schalldämpfer drauf || -s
+lass den schalldämpfer weg || -s
+lass das zielfernrohr weg || -x
+lass den schalldämpfer drauf || +s
+schalldämpfer behalten || +s
+schalldämpfer soll bleiben || +s
+nicht ohne schalldämpfer || +s
+nie ohne schalldämpfer || +s
+ohne schalldämpfer spiel ich nicht || +s
+ohne schalldämpfer geht gar nichts || +s
+vergiss den schalldämpfer nicht || +s
+den schalldämpfer bitte nicht vergessen || +s
+vergiss den schalldämpfer || -s
+ich brauche kein zielfernrohr || -x
+ich brauch nur schaden || D
+ich brauche nichts leises || s0
+nicht leise || -s
+muss nicht leise sein || s0
+soll nicht laut sein || +s
+nicht so laut || +s
+möglichst leise || +s
+leise || +s
+so leise wie möglich und unsichtbar || +s
+nicht auf dem radar || +s
+ich will nicht auf der minimap auftauchen || +s
+will nicht aufm radar zu sehen sein || +s
+niemand soll mich hören || +s
+gegner sollen mich nicht hören || +s
+schleichen || +s
+stealth || +s
+keiner soll meinen laser sehen || -v
+kein sichtbarer laser || -v
+ohne laser || -v
+laser stört mich || -v
+laser aus || -v
+laser weg || -v
+den laser sieht jeder das nervt || -v
+kein laser den man sieht || -v
+laser ja aber unsichtbar || -v
+bitte ohne sichtbaren laser und ohne scope || -v -x
+großes magazin || +m
+grosses magazin und wenig rückstoß || +m A
+mehr schuss || +m
+mehr schuss im magazin || +m
+viel munition || +m
+mehr munition || +m
+trommelmagazin || +m
+kein trommelmagazin || -m
+kein großes magazin || -m
+kein riesiges magazin das macht langsam || -m
+ich muss ständig nachladen || +m
+nie nachladen || +m
+nicht so oft nachladen || +m
+muss dauernd nachladen, nervt || +m
+schnell nachladen || H
+magazin ist immer leer || +m
+magazin zu klein || +m
+magazin egal || m0
+zu langsam || S
+nicht zu langsam || S
+nicht langsam || S
+nicht so langsam || S
+bloß nicht langsam || S
+soll nicht langsam sein || S
+ich will nicht langsam sein || S
+macht mich zu langsam || S
+die waffe ist zu lahm || S
+die waffe ist mir zu schwer || S
+nicht zu schwer || S
+leicht || S
+leichte waffe || S
+beweglich || M
+beweglichkeit || M
+mobilität vor allem || M
+mobilität ist unwichtig || M0
+mobilität brauche ich nicht || M0
+mobil bleiben || M
+schnell laufen || M
+schnell laufen und schnell zielen || M H
+ich renne viel || S
+ich rushe nur || S
+rusher || S
+rushen mit smg || S g=smg
+ich bin camper ||
+ich campe gern ||
+ich sitze hinten und snipe || R
+weit weg || R
+weite distanz || R
+auf distanz || R
+auf große entfernung || R
+fernkampf || R
+für lange wege || R
+nahkampf || S
+nahkampf shotgun || S g=shotgun
+für kleine maps || S
+für große karten || R
+reichweite || R
+viel reichweite wenig rückstoß || R A
+reichweite statt schaden || R D0
+lieber reichweite als schaden || R D0
+lieber schnell als genau || S A0
+lieber genau als schnell || A S0
+schneller statt genauer || S A0
+mehr reichweite als mobilität || R
+mehr reichweite weniger rückstoß kein zweibein || R A -b
+schaden wichtiger als reichweite || D R0
+reichweite ist wichtiger als beweglichkeit || R
+tempo ist nicht so wichtig || S0
+geschwindigkeit nicht so wichtig || S0
+geschwindigkeit ist das wichtigste || S
+präzise || A
+präzision || A
+genau || A
+genauigkeit und handling || A H
+handling || H
+handhabung || H
+stabil || A
+stabil auf distanz || A R
+ruhig || A
+nicht verziehen || A
+verzieht zu stark || A
+verzieht nicht || A
+die m4 verzieht mir zu viel || A w=m4
+springt zu viel || A
+ich treffe nichts || A
+ich treffe auf weite distanz nichts || R
+ich kann nicht zielen || A
+zielt zu langsam || H
+zielen dauert zu lange || H
+anvisieren dauert ewig || H
+schneller ins visier || H
+schnell im visier || H
+ads speed || H
+ads muss schnell sein || H
+hüftfeuer || H
+aus der hüfte || H
+hipfire ohne laser || H -v
+kein hüftfeuer ||
+ohne visier || ^optic
+kein visier || ^optic
+kein griff || ^underbarrel
+ohne griff || ^underbarrel
+ohne schaft || ^stock
+kein schaft || ^stock
+keine mündung || ^muzzle
+keinen granatwerfer || -l
+granatwerfer drunter || +l
+mit granatwerfer || +l
+ohne unterlauf granatwerfer || -l
+kimme und korn || -x
+ohne zoom || -x
+viel zoom || +x
+4x zoom || +x
+mit zoom || +x
+rotpunkt ||
+leuchtpunktvisier ||
+kein vergrößerndes visier || -x
+sniper schnell || S g=sniper
+sniper ohne zielfernrohr || -x g=sniper
+sniper mit schalldämpfer und schnellem visier || +s H g=sniper
+quickscope sniper || H g=sniper
+kastov ohne rückstoß || A w=kastov-762
+kastov mit schalldämfer || +s w=kastov-762
+schaldämpfer || +s
+schalldempfer || +s
+schaldämpfer nicht || -s
+zielfernror || +x
+zielfehrnrohr || +x
+rückstos || A
+reichweitte || R
+prezision || A
+schlldämpfer und viel reichweite || +s R
+schalldaempfer || +s
+ruckstoss || A
+mobilitaet || M
+grosses magasin || +m
+hallo ich hätte gerne eine waffe die schnell ist und leise und kein zielfernrohr hat danke || S +s -x
+ich spiele meistens suchen und zerstören deshalb brauche ich was leises genaues || +s A
+ich spiele viel stellung und brauche ein großes magazin und tempo || +m S
+also ich hätte gern wenig rückstoß und viel reichweite aber ohne dass die waffe langsam wird || A R S
+ich möchte schnell zielen können aber der laser soll nicht zu sehen sein || H -v
+kannst du mir was bauen womit ich auf distanz gut treffe || R A
+kannst du bitte das zielfernrohr weglassen || -x
+kannst du den schalldämpfer weglassen || -s
+kannst du mir einen schalldämpfer draufmachen || +s
+gib mir ein scope || +x
+gib mir kein scope || -x
+gib mir bitte nie wieder ein scope || -x
+hab keinen bock auf rückstoß || A
+hab keinen bock auf scopes || -x
+hab kein bock auf schalldämpfer || -s
+hab keine lust auf nachladen || +m
+keine ahnung ||
+keine ahnung mach irgendwas gutes ||
+kein plan ||
+kein problem ||
+kein problem mit rückstoß || A0
+rückstoß ist kein problem || A0
+rückstoß macht mir nichts aus || A0
+danke ||
+danke passt ||
+passt so aber weniger rückstoß || A
+gut aber zu langsam || S
+gut aber ohne scope || -x
+super aber der schalldämpfer muss weg || -s
+super aber der schalldämpfer muss runter || -s
+schön aber mehr schaden || D
+warum so viel rückstoß || A
+warum ist da ein zielfernrohr drauf || -x
+warum kein schalldämpfer || +s
+wieso ist die so langsam || S
+wie werde ich schneller || S
+wie kriege ich den rückstoß weg || A
+lohnt sich ein schalldämpfer ||
+mit oder ohne schalldämpfer egal || s0
+ob mit oder ohne scope ist mir egal || x0
+schalldämpfer ist optional || s0
+schalldämpfer egal || s0
+scope oder nicht ist egal || x0
+schalldämpfer falls möglich || +s
+wenn möglich mit zweibein || +b
+wenns geht ohne scope || -x
+zweibein für lmg || +b g=lmg
+lmg ohne zweibein aber beweglich || -b M g=lmg
+lmg die nicht so schwer ist || S g=lmg
+mit zweibein großem magazin und schalldämpfer || +b +m +s
+nur schalldämpfer sonst nichts || +s
+alles außer zielfernrohr || -x
+alles außer schalldämpfer || -s
+alles nur kein scope || -x
+nur kein scope || -x
+ohne scope ohne schalli ohne alles || -x -s
+keine scopes, schalldämpfer oder zweibeine || -x -s -b
+kein scope und kein schalldämpfer aber viel schaden || -x -s D
+kein scope und schalldämpfer || -x
+kein scope sondern schalldämpfer || -x +s
+nicht schnell sondern genau || A S0
+nicht genau aber schnell || S A0
+muss nicht schnell sein || S0
+muss nicht genau sein || A0
+muss nicht weit schießen || R0
+braucht keine reichweite || R0
+soll nicht wackeln || A
+wackelt zu viel || A
+ohne wackeln || A
+ohne schwanken || A
+gegner in einem schuss töten || D
+one shot || D
+mit zwei schuss tot || D
+soll weh tun || D
+muss ordentlich bumms haben || D
+bumms || D
+durchschlagskraft || D
+feuerkraft || D
+ich will gewinnen ||
+die beste m4 || w=m4
+beste klasse für die vel || w=vel-46
+schnellste smg || S g=smg
+striga leise und flott || +s S w=wz-55-striga
+flott || S
+zackig || S
+wendig || M
+wendig aber mit wumms || M D
+ich will flüssig spielen und sliden || M
+schneller bewegen beim zielen || M
+beim zielen schnell laufen || M
+schnell und trotzdem genau || S A
+schnell ohne reichweite zu verlieren || S R
+leise ohne reichweite zu verlieren || +s R
+leise aber ohne reichweitenverlust || +s R
+ohne schaden zu verlieren || D
+ohne langsamer zu werden || S
+nichts schweres || S
+nichts langsames || S
+nichts lautes || +s
+nichts was langsam macht || S
+nichts was man auf dem radar sieht || +s
+der rückstoß ist zu stark || A
+rückstoß zu stark || A
+zu starker rückstoß || A
+die waffe zieht zu stark nach oben || A
+hat zu starken rückstoß und ist zu langsam || A S
+no red dot scope || -x
+no sniper scope || -x
+no holo scope || -x
+no reflex scope || -x
+no laser sight || -v
+no optics or scopes || -x ^optic
+nimm den schalldämpfer nicht weg || +s
+don't get rid of the suppressor || +s
+please dont drop the scope || +x
+never take the suppressor off || +s
+don't take off the suppressor || +s
+take the scope off || -x
+take off the scope and give me a bigger mag || -x +m
+remove the scope and add a suppressor || -x +s
+remove the scope || -x
+replace the scope with a red dot || -x
+swap the scope for a suppressor || -x +s
+i want a suppressor instead of the scope || +s -x
+i dont care about recoil i want speed || A0 S
+dont care about recoil just make it fast || A0 S
+dont care about recoil or range just speed || A0 R0 S
+recoil doesnt matter to me at all || A0
+recoil doesnt matter i can control it || A0
+range doesnt matter on small maps || R0 S
+fast doesnt matter what else || S
+fast i dont care about the rest || S
+speed is not that important || S0
+range is not that important || R0
+range isnt super important || R0
+range isnt really a priority || R0
+range not so important || R0
+recoil is fine || A0
+recoil is ok i can handle it || A0
+the recoil is fine but its too slow || S A0
+range is fine but i need more damage || D R0
+reichweite passt aber mehr schaden || D R0
+reichweite ist nicht so wichtig || R0
+rückstoß ist nicht so schlimm || A0
+rückstoß stört mich nicht || A0
+der rückstoß stört mich || A
+rückstoß kann ich kontrollieren || A0
+reichweite ist zweitrangig || R0
+reichweite ist mir nicht so wichtig hauptsache schnell || R0 S
+schalldämpfer ist mir nicht so wichtig || s0
+ein schalldämpfer ist nicht zwingend nötig || s0
+schalldämpfer muss nicht unbedingt sein || s0
+not necessarily a suppressor || s0
+suppressor isnt a must || s0
+suppressor not necessary || s
+it doesnt have to have a scope || x
+doesn't need to be fast || S0
+doesnt have to be fast just accurate || A S0
+damage but not too slow || D S
+viel schaden aber nicht zu langsam || D S
+wenig rückstoß aber nicht zu langsam || A S
+suppressed but not too slow || +s S
+suppressor, big mag, not too heavy || +s +m S
+leise, großes magazin, nicht zu schwer || +s +m S
+high dmg, good range, low recoil || D R A
+good dmg and mobility || D M
+max dmg || D
+viel dmg und wenig recoil || D A
+dmg egal || D0
+i need more dmg and a scope || D +x
+more range without losing mobility || R M
+more damage without losing too much range || D R
+suppressor without hurting range || +s R
+suppressor ohne reichweite einzubüßen || +s R
+schnell ohne an genauigkeit zu verlieren || S A
+less recoil without making it slow || A S
+weniger rückstoß ohne dass sie langsamer wird || A S
+genau aber nicht langsam || A S
+accurate but not slow || A S
+quiet but still quick || +s S
+i love the m4 but it kicks so hard || A w=m4
+gun kicks like hell || A
+way too much kick || A
+zu viel rückstoß || A
+bisschen weniger rückstoß wäre nice || A
+kannst du den rückstoß etwas reduzieren || A
+reduce recoil || A
+recoil reduction || A
+reduce the recoil and increase the range || A R
+increase damage || D
+improve ads || H
+improve handling a bit || H
+bessere reichweite || R
+better range and better mobility || R M
+i always get outgunned at distance || R
+sniper build no scope sway || A g=sniper
+scope without glint || +x
+scope ohne reflexion || +x
+scope ohne spiegelung || +x
+scope that doesnt glint || +x
+suppressor that doesnt cost range || +s R
+suppressor that doesnt kill my range || +s R
+scope which is not too slow || +x S
+big mag that doesnt slow me down || +m S
+großes magazin das nicht langsam macht || +m S
+ein scope das nicht so langsam ist || +x S
+bipod but dont make it slow || +b S
+schalldämpfer aber nicht den schweren || +s
+suppressor but not the heavy one || +s
+suppressor but no heavy one || +s
+scope aber nicht zu viel zoom || +x
+scope but not too much zoom || +x
+not too much zoom || x
+big mag but not a drum || +m
+großes magazin aber keine trommel || +m
+großes magazin aber kein trommelmagazin || +m
+extended mag no drum || +m
+erweitertes magazin, keine trommel || +m
+i need a mag that lasts, not a drum ||
+stealthy but no suppressor || -s
+leise laufen aber kein schalldämpfer || -s
+quiet footsteps no suppressor || -s
+visible laser is fine ||
+laser is ok ||
+i dont mind a laser ||
+laser ist okay ||
+laser darf sein ||
+mit laser ||
+with a laser for hipfire || H
+laser aber nicht sichtbar || -v
+laser ja, sichtbar nein || -v
+hipfire with laser but not visible || H -v
+no laser pointing at my face || -v
+i don't use lasers || -v
+i never use scopes || -x
+i rarely use scopes || -x
+ich benutze nie scopes || -x
+ich spiele immer ohne scope || -x
+ich spiele immer mit schalldämpfer || +s
+ich spiele nie mit scope || -x
+i always run suppressors || +s
+i usually run a suppressor || +s
+im terrible with scopes || -x
+im bad with scopes || -x
+mit scopes komm ich nicht klar || -x
+ich komm mit scopes nicht klar || -x
+mit scope treffe ich nichts || -x
+ich kann mit scopes nichts anfangen || -x
+i can't aim with scopes || -x
+i cant use scopes || -x
+scope blocks my view || -x
+the suppressor makes me slow || -s
+suppressor makes it too slow || -s S
+der schalldämpfer macht mich zu langsam || -s S
+das zielfernrohr macht mich langsam || -x
+ein schalldämpfer kostet zu viel reichweite || -s
+schalldämpfer raus || -s
+schalldämpfer rein || +s
+schalldämpfer kann raus || -s
+scope kann runter || -x
+bipod can go || -b
+scope has to go || -x
+schalldämpfer muss ab || -s
+schalldämpfer muss dran || +s
+schalldämpfer soll weg || -s
+scope soll weg bitte || -x
+scope entfernen || -x
+entferne das scope || -x
+bitte zielfernrohr entfernen || -x
+schalldämpfer weglassen || -s
+scope weglassen bitte || -x
+zweibein weglassen || -b
+lieber kein scope || -x
+lieber ohne schalldämpfer || -s
+besser ohne scope || -x
+am liebsten ohne scope || -x
+am liebsten mit schalldämpfer || +s
+wichtig ist mir reichweite || R
+wichtig: kein scope || -x
+ganz wichtig schalldämpfer || +s
+most important thing is ads speed || H
+reichweite ist wichtig || R
+mir ist reichweite wichtig || R
+mir ist reichweite nicht wichtig || R0
+mir ist rückstoß egal || A0
+mir egal ob schalldämpfer || s0
+mir is der rückstoß egal ich will schaden || A0 D
+is mir egal wie viel rückstoß hauptsache schaden || A0 D
+rückstoß egal schaden wichtig || A0 D
+reichweite egal mobilität wichtig || R0 M
+range idc speed yes || R0 S
+ads over sprint speed || H
+prefer suppressor over muzzle brake || +s
+i prefer no scope || -x
+i prefer without a suppressor || -s
+i prefer irons || -x
+ich bevorzuge kimme und korn || -x
+i would like it suppressed || +s
+make it suppressed || +s
+unsuppressed || -s
+unsuppressed and fast || -s S
+nicht gedämpft || -s
+gedämpft || +s
+fast smg no suppressor long barrel || S R -s g=smg
+no suppressor long barrel || -s R
+no scope big mag fast || -x +m S
+kein scope großes magazin schnell || -x +m S
+kein schalldämpfer viel reichweite wenig rückstoß || -s R A
+kein zielfernrohr schalldämpfer großes magazin || -x +s +m
+no scope suppressor big mag || -x +s +m
+without scope low recoil fast ads || -x A H
+no bipod low recoil || -b A
+ohne zweibein wenig rückstoß || -b A
+no laser suppressor extended mag || -v +s +m
+fast ads no scope suppressor on || H -x +s
+yo i play mostly nuketown so i need smth fast with a big mag and no scope obviously || S +m -x
+need a sniper for quickscoping, no suppressor cuz it slows the ads, no bipod obviously || H -s -b g=sniper
+hey ich brauch was für kleine maps, viel mobilität, schnelles visier und auf keinen fall einen sichtbaren laser || S -v
+hallo ich spiele erst seit kurzem und verziehe immer, bitte wenig rückstoß und ein großes magazin damit ich nicht so oft nachladen muss || A +m
+moin baue mir bitte eine kastov mit wenig rückstoß, schalldämpfer ist mir egal, aber kein zielfernrohr || A s0 -x w=kastov-762
+bro the oden is so slow can you make it faster i dont care about range || S R0 w=oden
+i like my guns suppressed because i flank a lot, recoil is whatever, but speed is king || +s S A0
+my aim is bad so i need low recoil and i dont want to reload all the time so a big mag would be great || A +m
+i cant aim so give me a scope || +x
+i cant see far so i need a scope || +x
+i dont like reloading so big mag please || +m
+i dont want to reload so give me a big mag || +m
+i never hit anything so make it stable || A
+i dont want to die so i need a suppressor || +s
+i hate camping i want to be fast || S
+i dont camp i rush || S
+i dont camp so make it fast || S
+i dont like to camp i like to run fast || S
+i cant hit anything give me a scope || +x
+i cant hit anything because of the recoil || A
+im not good so i need something accurate || A
+im not a camper i want something fast || S
+im not very good with recoil || A
+im not good at long range || R
+i dont play shipment so i want range || R
+i dont want them to see me so put a suppressor on || +s
+i dont want to get spotted so a suppressor would be nice || +s
+i dont like this gun make it faster || S
+this gun is not good make it more accurate || A
+i dont know maybe a suppressor || +s
+i dont know something fast || S
+not sure maybe something with a scope || +x
+i dont think i need a scope || -x
+i dont think a suppressor is needed || -s
+i dont want anything heavy i want speed || S
+i dont really know what i want but fast would be good || S
+ich will nicht nachladen deshalb großes magazin || +m
+ich will nicht ständig nachladen gib mir ein großes magazin || +m
+ich treffe nichts gib mir ein scope || +x
+ich treffe nichts mach sie genauer || A
+ich kann nicht gut zielen deshalb brauche ich ein scope || +x
+ich will nicht gesehen werden also schalldämpfer drauf || +s
+ich will nicht gesehen werden deswegen schalldämpfer || +s
+ich bin nicht so gut deshalb wenig rückstoß || A
+ich bin kein camper ich brauche was schnelles || S
+ich bin kein camper ich will schnell sein || S
+ich campe nicht ich brauche tempo || S
+ich spiele nicht auf shipment ich brauche reichweite || R
+ich weiß nicht irgendwas mit schalldämpfer || +s
+keine ahnung was schnelles halt || S
+keine ahnung irgendwas mit scope || +x
+kein plan mach schnell || S
+no idea just something fast || S
+no idea maybe with a suppressor || +s
+ich will nicht dass man mich sieht mit schalldämpfer bitte || +s
+ich glaube nicht dass ich ein scope brauche || -x
+ich denke ein scope brauche ich nicht || -x
+ich will nicht viel rückstoß || A
+ich komme nicht klar mit dem rückstoß || A
+ich komm nicht klar zu viel rückstoß || A
+i dont like it when enemies hear me so suppressor || +s
+i dont want a scope i want speed || -x S
+i dont want a scope i want a suppressor || -x +s
+i dont want a scope give me a suppressor || -x +s
+ich will kein scope ich will einen schalldämpfer || -x +s
+nothing special just low recoil || A
+nothing fancy just a suppressor || +s
+nothing fancy suppressor and big mag || +s +m
+nichts besonderes nur schalldämpfer || +s
+nichts besonderes einfach schnell || S
+no worries just make it fast || S
+no preference but fast || S
+no rush just a stable gun || A
+not much to say i need range || R
+i have no clue give me damage || D
+i dont have a scope yet ||
+cant decide between scope and suppressor ||
+i dont like that it is slow || S
+i dont like how slow it is || S
+i dont like the recoil || A
+i dont like the slow ads || H
+i dont want slow ads || H
+no more recoil please || A
+kein bock mehr auf langsames visier || H
+i dont want you to give me a scope || -x
+please dont ever put a suppressor on it || -s
+do not just give me a scope || +x
+i never ever want a scope || -x
+i just dont want a scope || -x
+i dont really want a scope so leave it off || -x
+no scope because i hate them || -x
+no scope just irons || -x
+no scope just a suppressor || -x +s
+no suppressor just a scope || -s +x
+no suppressor because range matters || -s R
+not so much zoom || x
+nicht so viel zoom || x
+kein so großes magazin || -m
+gib mir keinen schalldämpfer || -s
+gib mir nichts mit scope || -x
+gib mir nicht so viel zoom || x
+mach keinen schalldämpfer drauf || -s
+mach bloß keinen schalldämpfer drauf || -s
+mach mir nie einen schalldämpfer drauf || -s
+i dont need you to put a suppressor on || -s
+i told you not to put a scope on it || -x
+i dont understand why i need a scope || -x
+i dont want one of those builds with a scope || -x
+ich will keine waffe mit scope || -x
+ich will auf gar keinen fall ein scope || -x
+ich will nicht dass du ein scope drauf machst || -x
+ich will nicht immer ein scope || -x
+ich will wirklich kein scope || -x
+i dont want a gun with a scope || -x
+i dont want my gun to have a scope || -x
+i dont play well with a scope || -x
+suppressor so i can flank || +s
+suppressor so they dont hear me || +s
+big mag so i dont have to reload || +m
+scope so i can see || +x
+suppressor because i dont want to be seen || +s
+suppressor weil ich nicht gesehen werden will || +s
+großes magazin weil ich nicht gern nachlade || +m
+scope weil ich sonst nichts sehe || +x
+fast because i dont like it slow || S
+suppressor can't hurt || +s
+schalldämpfer kann nicht schaden || +s
+suppressor is not useless || +s
+scopes dont suck || +x
+it sucks without a suppressor || +s
+my aim sucks give me a scope || +x
+ohne schalldämpfer nervt es || +s
+schnell ist egal || S0
+fast is whatever || S0
+leise ist wichtig || +s
+range is most important || R
+range matters most || R
+recoil matters to me || A
+recoil is important || A
+i care about recoil || A
+i care about range and damage not mobility || R D M0
+kills from far away || R
+take me far away from the enemy || R
+fast but i dont care about anything else || S
+fast and i dont mind recoil || S A0
+suppressor and i dont mind losing range || +s R0
+no losing range please || R
+no suppressor it costs range || -s
+no suppressor because i dont want to lose range || -s R
+no suppressor i dont want to lose range || -s R
+dont lose the suppressor || +s
+dont lose any range || R
+i play slow ||
+i play slow and careful ||
+langsam und genau || A S0
+slow but strong || D S0
+schnell ab level 5 || S
+schnelles nachladen ab level 10 ||
+i have a problem with recoil || A
+problem with recoil || A
+the problem is the recoil || A
+my problem is range || R
+kein scope und auch kein schalldämpfer || -x -s
+no scope and dont add a suppressor || -x -s
+no scope and dont remove the suppressor || -x +s
+dont remove the scope but remove the suppressor || +x -s
+remove the scope dont remove the suppressor || -x +s
+no drop the scope || -x
+nein mach das scope weg || -x
+nein nimm den schalldämpfer runter || -s
+nee kein schalldämpfer || -s
+nein ohne schalldämpfer || -s
+no without a scope || -x
+nein doch ohne scope || -x
+starker schaden || D
+sehr stark || D
+muss stark sein || D
+strong and fast || S
+powerful || D
+i want to forget about recoil || A
+forget scopes || -x
+vergiss nicht den schalldämpfer || +s
+do i have to use a suppressor ||
+i dont have to be fast || S0
+it needs to be quiet || +s
+it has to be fast || S
+muss schnell sein || S
+muss leise sein und schnell || +s S
+ich muss nicht schnell sein aber genau || A S0
+optional a suppressor || s0
+red dot ||
+holographic scope ||
+reflex scope ||
+drum mag no scope || +m -x
+no drum || -m
+scope with less zoom || +x

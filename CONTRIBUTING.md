@@ -25,5 +25,5 @@ Code signing is off. For a real iPhone, delete the three lines that start with `
 
 ## Checks that need no release
 
-- `bash tools/logic/run.sh data` compiles the app's rules (ladders, what to play next, building a weapon, reading a wish, saving) and runs them against the data you cloned into `data`, on any computer with Swift.
+- `bash tools/logic/run.sh data` compiles the app's rules (ladders, what to play next, building a weapon, reading a wish, saving) and runs them against the data you cloned into `data`, on any computer with Swift. It also counts how many of the sentences in `tools/logic/sentences.txt` are read as they are meant. If the app misread yours, add it there.
 - [`preview.yml`](.github/workflows/preview.yml) walks through the app in the simulator on two iPhone sizes. It keeps pictures of the main screens and an accessibility report, and publishes nothing. Start it by hand or push to the branch `preview`.

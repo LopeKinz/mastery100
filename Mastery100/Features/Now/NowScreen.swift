@@ -187,7 +187,7 @@ private struct QuestionCard: View {
                 Button("Enter where it is") { router.sheet = .enter(weapon: id) }.buttonStyle(.primary)
                 Button("Choose another goal") { router.sheet = .goal }.buttonStyle(.secondary)
             case .locked(let id):
-                if let weapon = data.weapon(id) { Button("I have it already") { progress.edit(weapon, "\(weapon.name) open") { $0.access = .open } }.buttonStyle(.primary) }
+                if let weapon = data.weapon(id) { Button("I have it already") { progress.setAccess(.open, of: weapon, in: data) }.buttonStyle(.primary) }
                 another(.secondary)
             case .later:
                 Button("Start over") { progress.change("All weapons back") { $0.passed = [:]; $0.later = [:] } }.buttonStyle(.primary)
