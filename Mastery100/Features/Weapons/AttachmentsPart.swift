@@ -1,0 +1,134 @@
+import SwiftUI
+
+/// What is on the weapon, what that does, and everything that fits, slot by slot.
+struct AttachmentsPart: View {
+    let data: GameData
+    let weapon: Weapon
+    let career: Career
+    @AppStorage("attachmentSlot") private var chosen = ""
+    @Environment(ProgressStore.self) private var progress
+    @Environment(Router.self) private var router
+    @State private var note: String?
+
+    private var slots: [String] { (weapon.apex.isEmpty ? [] : ["apex"]) + weapon.slots }
+
+    var body: some View {
+        if let maker = BuildMaker(weapon: weapon, career: career) {
+            let mine = career.state(weapon).build ?? [], build = maker.own(mine), slot = slots.contains(chosen) ? chosen : slots[0]
+            VStack(alignment: .leading, spacing: 16) {
+                if let build { BarsView(bars: maker.knowsBars ? build.bars : [nil, nil, nil, nil, nil], change: build.change) }
+                if !mine.isEmpty { chosenParts(mine) }
+                Button("Put one together") { router.open(.builder(weapon: weapon.id)) }.buttonStyle(.primary).padding(.horizontal, Space.margin)
+                if let note { Text(note).font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).transition(.opacity) }
+                slotBar(slot)
+            }
+            .padding(.top, 24)
+            list(slot, maker, mine)
+            BasisSection(data: data, weapon: weapon, maker: maker)
+        } else {
+            Text("Its attachments have not been confirmed yet.").foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 24)
+        }
+    }
+
+    private func chosenParts(_ mine: [String]) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            FlowRow(spacing: 8) { ForEach(mine, id: \.self) { id in Chip(text: name(id), isOn: true) { tap(id) }.accessibilityHint("Takes it off") } }
+            Button("Take all off") { progress.setBuild([], of: weapon, "all attachments off") }.font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary).frame(minHeight: 44)
+        }
+        .padding(.horizontal, Space.margin)
+    }
+
+    private func slotBar(_ slot: String) -> some View {
+        ScrollView(.horizontal) {
+            HStack(spacing: 8) { ForEach(slots, id: \.self) { id in Chip(text: id == "apex" ? "Apex" : SearchIndex.slotName(id), isOn: id == slot) { chosen = id } } }.padding(.horizontal, Space.margin)
+        }
+        .scrollIndicators(.hidden)
+        .sensoryFeedback(.selection, trigger: slot)
+    }
+
+    @ViewBuilder private func list(_ slot: String, _ maker: BuildMaker, _ mine: [String]) -> some View {
+        VStack(spacing: 0) {
+            if slot == "apex" {
+                ForEach(weapon.apex) { apex in PartRow(name: apex.name, kind: apex.text, change: changeText(apex.change), level: apex.how ?? "Level \(weapon.maxLevel)", isOn: mine.contains(apex.id), isUnlocked: career.has(apex, on: weapon), open: nil) { tap(apex.id) } }
+            } else {
+                let fits = (data.fits(weapon)?.attachments ?? []).filter { data.attachment($0.id)?.slot == slot }.enumerated().sorted { ($0.element.level ?? 999, $0.offset) < ($1.element.level ?? 999, $1.offset) }.map(\.element)
+                ForEach(fits) { fit in
+                    if let part = data.attachment(fit.id) {
+                        PartRow(name: part.name, kind: [part.type, part.text].compactMap { $0 }.joined(separator: ". "), change: changeText(fit.change) ?? "Values not known yet", level: part.how != nil ? "Event" : fit.level.map { "Level \($0)" }, isOn: mine.contains(part.id), isUnlocked: career.isUnlocked(part.id, on: weapon), open: { router.open(.attachment(part.id)) }) { tap(part.id) }
+                    }
+                }
+            }
+        }
+        .padding(.top, 8)
+    }
+
+    private func name(_ id: String) -> String { weapon.apex.first { $0.id == id }?.name ?? data.partName(id) ?? id }
+
+    private func tap(_ id: String) {
+        guard let maker = BuildMaker(weapon: weapon, career: career) else { return }
+        let mine = career.state(weapon).build ?? [], tap = maker.tap(id, in: mine)
+        withAnimation(.snappy(duration: 0.25)) {
+            note = tap.isFull ? "Five attachments are the most. Take one off first." : tap.gone.isEmpty && tap.came.isEmpty ? nil : [tap.gone.isEmpty ? nil : "\(tap.gone.map(name).joined(separator: ", ")) came off.", tap.came.isEmpty ? nil : "\(tap.came.map(name).joined(separator: ", ")) came along."].compactMap { $0 }.joined(separator: " ")
+            if !tap.isFull { progress.setBuild(tap.ids, of: weapon, "\(name(id)) \(tap.ids.contains(id) ? "on" : "off")") }
+        }
+    }
+}
+
+/// One attachment: a tap puts it on or takes it off, the arrow opens its page.
+private struct PartRow: View {
+    let name: String
+    let kind: String
+    let change: String?
+    let level: String?
+    let isOn: Bool
+    let isUnlocked: Bool
+    let open: (() -> Void)?
+    let toggle: () -> Void
+
+    var body: some View {
+        HStack(spacing: 4) {
+            Button(action: toggle) {
+                HStack(alignment: .top, spacing: 14) {
+                    Image(systemName: isOn ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(isOn ? Color.accent : .track)
+                    VStack(alignment: .leading, spacing: 3) {
+                        Text(name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                        Text(kind).font(.subheadline).foregroundStyle(.inkSecondary)
+                        if let change { Text(change).font(.subheadline.weight(.semibold)).foregroundStyle(.ink) }
+                        HStack(spacing: 6) {
+                            Image(systemName: isUnlocked ? "lock.open.fill" : "lock.fill").font(.caption2)
+                            Text(isUnlocked ? "Unlocked" : level ?? "Another weapon opens it").font(.footnote)
+                        }
+                        .foregroundStyle(.inkTertiary)
+                    }
+                    .multilineTextAlignment(.leading)
+                    Spacer(minLength: 0)
+                }
+                .padding(.vertical, 10)
+            }
+            .buttonStyle(.row)
+            .accessibilityElement(children: .combine)
+            .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
+            if let open {
+                Button(action: open) { Label("More about \(name)", systemImage: "chevron.right").labelStyle(.iconOnly).font(.footnote.weight(.semibold)).foregroundStyle(.inkTertiary).frame(width: 44, height: 44).contentShape(Rectangle()) }.buttonStyle(.plain)
+            }
+        }
+        .padding(.leading, Space.margin)
+        .padding(.trailing, open == nil ? Space.margin : 6)
+        .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin + 42) }
+    }
+}
+
+/// Where the numbers of the attachments come from; the same words under the list and in the builder.
+struct BasisSection: View {
+    let data: GameData
+    let weapon: Weapon
+    let maker: BuildMaker
+
+    var body: some View {
+        if let fits = data.fits(weapon) {
+            SourceSection(evidence: Evidence(standing: fits.standing, note: fits.note, sources: fits.sources, checked: fits.asOf), exceptions: weapon.exceptions.filter { ["Bars", "Slots"].contains($0.name) }, patch: data.patch(after: fits.asOf, affecting: ["attachments", weapon.id]))
+        } else if case .typical(let other) = maker.basis {
+            Text("Nobody has listed the attachments of this weapon yet. These are the values such parts have on the \(other).").font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, Space.section)
+        }
+    }
+}

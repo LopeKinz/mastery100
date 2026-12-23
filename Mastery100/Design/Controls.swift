@@ -1,0 +1,124 @@
+import SwiftUI
+
+/// One line, or two at accessibility sizes, where no shrinking would make the words fit.
+private struct ButtonText: ViewModifier {
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    func body(content: Content) -> some View {
+        content
+            .font(.headline)
+            .multilineTextAlignment(.center)
+            .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+            .minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 0.8)
+    }
+}
+
+/// Main action of a screen, one per screen.
+struct PrimaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { Face(configuration: configuration) }
+
+    private struct Face: View {
+        let configuration: Configuration
+        @Environment(\.isEnabled) private var isEnabled
+
+        var body: some View {
+            configuration.label
+                .modifier(ButtonText())
+                .foregroundStyle(isEnabled ? Color.inkOnAccent : .inkSecondary)
+                .padding(.horizontal, 18)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .background(isEnabled ? Color.accent : .surface, in: Capsule())
+                .opacity(configuration.isPressed ? 0.75 : 1)
+                .contentShape(Capsule())
+        }
+    }
+}
+
+/// Everything next to the main action.
+struct SecondaryButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label
+            .modifier(ButtonText())
+            .foregroundStyle(.ink)
+            .padding(.horizontal, 16)
+            .frame(maxWidth: .infinity, minHeight: 52)
+            .background(Color.surface, in: Capsule())
+            .opacity(configuration.isPressed ? 0.6 : 1)
+            .contentShape(Capsule())
+    }
+}
+
+extension ButtonStyle where Self == PrimaryButtonStyle { static var primary: PrimaryButtonStyle { PrimaryButtonStyle() } }
+extension ButtonStyle where Self == SecondaryButtonStyle { static var secondary: SecondaryButtonStyle { SecondaryButtonStyle() } }
+
+/// Rows that lead somewhere: dim while pressed instead of the list grey.
+struct RowButtonStyle: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View {
+        configuration.label.contentShape(Rectangle()).opacity(configuration.isPressed ? 0.55 : 1)
+    }
+}
+
+extension ButtonStyle where Self == RowButtonStyle { static var row: RowButtonStyle { RowButtonStyle() } }
+
+/// One of several values in a row. Selected ones are filled.
+struct Chip: View {
+    let text: String
+    let isOn: Bool
+    var minWidth: CGFloat = 0
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text(text)
+                .font(.body.weight(.semibold))
+                .monospacedDigit()
+                .foregroundStyle(isOn ? Color.inkOnAccent : .ink)
+                .padding(.horizontal, 14)
+                .frame(minWidth: max(44, minWidth), minHeight: 44)
+                .background(isOn ? Color.accent : .surface, in: Capsule())
+                .contentShape(Capsule())
+        }
+        .buttonStyle(.plain)
+        .accessibilityAddTraits(isOn ? .isSelected : [])
+    }
+}
+
+private struct FloatingGlass<S: Shape>: ViewModifier {
+    let shape: S
+    @Environment(\.accessibilityReduceTransparency) private var isOpaque
+
+    func body(content: Content) -> some View {
+        #if compiler(>=6.2)
+        if #available(iOS 26.0, *) { content.glassEffect(.regular.interactive(), in: shape) } else { fallback(content) }
+        #else
+        fallback(content)
+        #endif
+    }
+
+    private func fallback(_ content: Content) -> some View {
+        content
+            .background(isOpaque ? AnyShapeStyle(Color.surface) : AnyShapeStyle(.ultraThinMaterial), in: shape)
+            .overlay(shape.stroke(Color.white.opacity(0.12), lineWidth: 1))
+    }
+}
+
+extension View {
+    /// Liquid Glass on iOS 26, material before. Only for what floats over a page.
+    func floatingGlass<S: Shape>(in shape: S) -> some View { modifier(FloatingGlass(shape: shape)) }
+
+    func pageBackground() -> some View { scrollContentBackground(.hidden).background(Color.page.ignoresSafeArea()) }
+}
+
+struct Hairline: View {
+    var body: some View { Rectangle().fill(.hairline).frame(height: 1).accessibilityHidden(true) }
+}
+
+struct EmptyHint: View {
+    let title: String
+    let text: String
+    let symbol: String
+
+    var body: some View {
+        ContentUnavailableView { Label(title, systemImage: symbol).foregroundStyle(.ink) } description: { Text(text).foregroundStyle(.inkSecondary) }
+    }
+}

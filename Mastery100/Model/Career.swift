@@ -184,7 +184,7 @@ struct Career: Sendable {
     var parts: [Part] {
         let ladders = best(stepsDone).reduce(0) { $0 + stepsDone($1) }
         let finals = (hasDivergence ? 1 : 0) + data.stages.filter { $0.group == "mastery" && profile.done.contains($0.id) }.count
-        let leveled = best { 1_000 * min(state($0).best, $0.maxLevel) / $0.maxLevel }
+        let leveled = best { 1_000 * min(state($0).best, $0.maxLevel) / max(1, $0.maxLevel) }
         let levelsDone = leveled.reduce(0) { $0 + min(state($1).best, $1.maxLevel) }, levelsTotal = leveled.reduce(0) { $0 + $1.maxLevel }
         var list = [
             Part(id: "camos", name: "Camos", done: ladders + finals, total: GameData.needed * 14 + 1 + data.stages.filter { $0.group == "mastery" }.count, weight: 50),

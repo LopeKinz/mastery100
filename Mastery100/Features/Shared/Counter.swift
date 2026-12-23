@@ -1,0 +1,105 @@
+import SwiftUI
+
+/// Minus, number, plus. The number itself opens a field, because nobody taps "plus" ninety times.
+struct CounterRow: View {
+    let name: String
+    var detail: String?
+    let value: Int?
+    let range: ClosedRange<Int>
+    /// Written behind the number: "of 72".
+    var total: Int?
+    let set: (Int) -> Void
+    @State private var isTyping = false
+    @State private var draft = ""
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    var body: some View {
+        let line = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8)) : AnyLayout(HStackLayout(spacing: 12))
+        line {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(name).font(.body.weight(.semibold)).foregroundStyle(.ink)
+                if let detail { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }
+            }
+            .fixedSize(horizontal: false, vertical: true)
+            if !typeSize.isAccessibilitySize { Spacer(minLength: 0) }
+            HStack(spacing: 0) {
+                step("minus", -1)
+                Button {
+                    draft = value.map(String.init) ?? ""
+                    isTyping = true
+                } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 4) {
+                        Text(value.map(String.init) ?? "–").font(.title3.weight(.bold)).foregroundStyle(.ink)
+                        if let total { Text("of \(total)").font(.footnote).foregroundStyle(.inkSecondary) }
+                    }
+                    .monospacedDigit()
+                    .frame(minWidth: 56, minHeight: 44)
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                step("plus", 1)
+            }
+            .background(Color.surface, in: Capsule())
+        }
+        .padding(.vertical, 8)
+        .padding(.horizontal, Space.margin)
+        .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
+        .alert(name, isPresented: $isTyping) {
+            TextField("\(range.lowerBound) to \(range.upperBound)", text: $draft).keyboardType(.numberPad)
+            Button("Save") { if let number = Int(draft.trimmingCharacters(in: .whitespaces)) { set(min(max(number, range.lowerBound), range.upperBound)) } }
+            Button("Cancel", role: .cancel) {}
+        }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([name, detail].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityValue(value.map { "\($0)\(total.map { " of \($0)" } ?? "")" } ?? "Not entered")
+        .accessibilityAdjustableAction { change($0 == .increment ? 1 : -1) }
+        .accessibilityAction(named: "Type a number") { draft = value.map(String.init) ?? ""; isTyping = true }
+    }
+
+    private func change(_ by: Int) {
+        let new = min(max((value ?? range.lowerBound - max(by, 0)) + by, range.lowerBound), range.upperBound)
+        if new != value { set(new) }
+    }
+
+    private func step(_ symbol: String, _ by: Int) -> some View {
+        Button { change(by) } label: {
+            Image(systemName: symbol).font(.body.weight(.bold)).foregroundStyle(.ink).frame(width: 48, height: 44).contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .buttonRepeatBehavior(.enabled)
+        .disabled(value == (by < 0 ? range.lowerBound : range.upperBound))
+        .opacity(value == (by < 0 ? range.lowerBound : range.upperBound) ? 0.35 : 1)
+    }
+}
+
+/// Finished or not, for one thing in a list.
+struct DoneRow: View {
+    let name: String
+    var detail: String?
+    let isDone: Bool
+    let toggle: () -> Void
+
+    var body: some View {
+        Button(action: toggle) {
+            HStack(spacing: 14) {
+                Image(systemName: isDone ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(isDone ? Color.good : .track)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(name).font(.body.weight(.semibold)).foregroundStyle(isDone ? Color.inkTertiary : .ink)
+                    if let detail, !detail.isEmpty { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }
+                }
+                .multilineTextAlignment(.leading)
+                Spacer(minLength: 0)
+            }
+            .padding(.vertical, 8)
+            .frame(minHeight: 56)
+        }
+        .buttonStyle(.row)
+        .padding(.horizontal, Space.margin)
+        .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin + 42) }
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel([name, detail].compactMap { $0 }.joined(separator: ", "))
+        .accessibilityValue(isDone ? "Done" : "Not done")
+        .accessibilityAddTraits(.isToggle)
+        .accessibilityAction { toggle() }
+    }
+}

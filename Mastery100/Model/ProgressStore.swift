@@ -130,6 +130,11 @@ final class ProgressStore {
         }
     }
 
+    /// Attachments and Apex that are on the weapon right now.
+    func setBuild(_ ids: [String], of weapon: Weapon, _ message: String) {
+        edit(weapon, "\(weapon.name): \(message)") { $0.build = ids.isEmpty ? nil : ids }
+    }
+
     // MARK: - Counters of the account
 
     /// Mastery camos, operators, events, sets of cards, reticles.

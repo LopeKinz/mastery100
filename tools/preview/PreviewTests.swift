@@ -1,0 +1,173 @@
+import XCTest
+
+/// Walks through the app in the simulator and leaves pictures and an accessibility report in /tmp/preview. Somebody looks
+/// at the pictures; what has to be true whatever it looks like is asserted and turns the run red.
+@MainActor
+final class PreviewTests: XCTestCase {
+    private let output = URL(fileURLWithPath: ProcessInfo.processInfo.environment["PREVIEW_OUTPUT"] ?? "/tmp/preview")
+    private let states = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("states")
+    private var app: XCUIApplication!
+    private static let large = "UICTContentSizeCategoryAccessibilityL"
+
+    override func setUp() async throws {
+        continueAfterFailure = true
+        try FileManager.default.createDirectory(at: output, withIntermediateDirectories: true)
+    }
+
+    /// Starts the app with a prepared profile on a certain screen (the format of Router.save()).
+    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil) throws {
+        let progress = FileManager.default.temporaryDirectory.appendingPathComponent("progress-\(UUID().uuidString).json")
+        if let state { try FileManager.default.copyItem(at: states.appendingPathComponent(state + ".json"), to: progress) }
+        var place: [String: Any] = ["tab": tab, "paths": [tab, path]]
+        if let sheet { place["sheet"] = sheet }
+        let hex = try JSONSerialization.data(withJSONObject: place).map { String(format: "%02x", $0) }.joined()
+        app = XCUIApplication()
+        app.launchEnvironment["PREVIEW_PROGRESS"] = progress.path
+        app.launchArguments = ["-lastPlace", "<\(hex)>", "-lastPlaceTrying", "NO"]
+        if let textSize { app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize] }
+        app.launch()
+        XCTAssert(app.wait(for: .runningForeground, timeout: 20))
+        sleep(5)  // pictures come from the network
+    }
+
+    private func picture(_ name: String) throws { try XCUIScreen.main.screenshot().pngRepresentation.write(to: output.appendingPathComponent(name + ".png")) }
+
+    /// The first view and the next ones further down.
+    private func pictures(_ name: String, pages: Int = 1) throws {
+        try picture(name + "-1")
+        guard pages > 1 else { return }
+        for page in 2...pages {
+            app.swipeUp(velocity: .slow)
+            sleep(2)
+            try picture("\(name)-\(page)")
+        }
+    }
+
+    /// The report is a by-product: on a slow machine the audit gives up with an error, and the pictures after it still count.
+    private func audit(_ name: String) {
+        var lines: [String] = []
+        do {
+            try app.performAccessibilityAudit { issue in
+                lines.append("\(name): \(issue.compactDescription) | \(issue.element?.label ?? "-") | \(issue.element?.frame.debugDescription ?? "-")")
+                return true
+            }
+        } catch {
+            lines.append("\(name): audit incomplete, \(error.localizedDescription)")
+        }
+        let file = output.appendingPathComponent("accessibility.txt"), old = (try? String(contentsOf: file, encoding: .utf8)) ?? ""
+        try? (old + lines.joined(separator: "\n") + "\n").write(to: file, atomically: true, encoding: .utf8)
+    }
+
+    /// Scrolls to a button and taps it.
+    @discardableResult private func tap(_ label: String) -> Bool {
+        let button = app.buttons[label].firstMatch
+        for _ in 0..<8 where !(button.exists && button.isHittable) { app.swipeUp(velocity: .slow) }
+        guard button.exists, button.isHittable else { XCTFail("no button “\(label)”"); return false }
+        button.tap()
+        sleep(1)
+        return true
+    }
+
+    private func has(_ text: String) -> Bool { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 5) }
+
+    // MARK: - What has to be true
+
+    /// iOS ends the app while the game runs. Hours later the same sheet is there with the same numbers, and the match can still be taken back.
+    func testComesBackWhereItWas() throws {
+        try open("middle", tab: "now")
+        tap("Enter result")
+        XCTAssert(has("After the match"), "the sheet opens")
+        app.buttons["Stormwave 38"].firstMatch.tap()
+        sleep(1)
+        XCTAssert(has("38 of 50"), "a tap counts at once")
+        try picture("restart-before")
+        app.terminate()
+        // Without the arguments of the first start it finds only what it has saved itself.
+        app.launchArguments = []
+        app.launch()
+        sleep(5)
+        try picture("restart-after")
+        XCTAssert(has("After the match") && has("38 of 50"), "after the restart the same sheet with the same number")
+        XCTAssert(app.buttons["Stormwave 31, as before"].firstMatch.exists, "the row still starts where it started")
+        tap("Undo this match")
+        XCTAssert(has("31 of 50"), "and the match can be taken back")
+    }
+
+    /// In airplane mode everything but the pictures works. The data is in the app, so nothing here waits for the network.
+    func testStartsWithoutWaiting() throws {
+        try open(nil, tab: "now")
+        XCTAssert(has("Which weapon do you play?"), "the first start asks for a weapon")
+        try open("early", tab: "now")
+        XCTAssertFalse(app.buttons["Axion"].exists, "a locked weapon is not suggested")
+        XCTAssert(has("more weapon levels"), "with nothing to count it says how many levels are missing")
+    }
+
+    // MARK: - Pictures
+
+    func testNow() throws {
+        try open(nil, tab: "now"); try pictures("now-first-start")
+        try open("middle", tab: "now"); try pictures("now", pages: 3); audit("now")
+        try open("gold", tab: "now"); try picture("now-gold")
+        try open("mastery", tab: "now"); try picture("now-mastery")
+        try open("early", tab: "now"); try picture("now-levels")
+        try open("no-level", tab: "now"); try picture("now-question")
+        try open("middle", tab: "now", textSize: Self.large); try pictures("now-large-text", pages: 3)
+    }
+
+    func testWeapons() throws {
+        try open("middle", tab: "weapons"); try pictures("weapons", pages: 3); audit("weapons")
+        for part in ["Camos", "Attachments", "Stats"] {
+            try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]]])
+            app.buttons[part].firstMatch.tap(); sleep(2)
+            try pictures("weapon-\(part.lowercased())", pages: 4); audit("weapon-\(part.lowercased())")
+        }
+        app.buttons["Camos"].firstMatch.tap()
+        try open("middle", tab: "weapons", [["weapon": ["_0": "pila"]]]); try pictures("weapon-launcher", pages: 2)
+        try open("middle", tab: "weapons", [["camos": [String: Any]()]]); try pictures("camos", pages: 3)
+        try open("middle", tab: "weapons", [["attachment": ["_0": "fss-is300"]]]); try pictures("attachment", pages: 2)
+        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]]], textSize: Self.large); try pictures("weapon-large-text", pages: 4)
+    }
+
+    func testBuilder() throws {
+        for way in ["In your words", "By what matters", "For a camo", "Improve mine", "Three to compare"] {
+            try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]], ["builder": ["weapon": "han-86"]]])
+            let chip = app.buttons[way].firstMatch
+            for _ in 0..<4 where !chip.isHittable { app.buttons["By what matters"].firstMatch.swipeLeft() }
+            chip.tap(); sleep(2)
+            if way == "In your words" { app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(6) }
+            if way == "By what matters" { app.buttons["Accuracy: Most of all"].firstMatch.tap(); sleep(1) }
+            try pictures("builder-\(way.lowercased().replacingOccurrences(of: " ", with: "-"))", pages: 3)
+        }
+        audit("builder")
+    }
+
+    func testMaps() throws {
+        try open("middle", tab: "maps"); try pictures("maps", pages: 3); audit("maps")
+        try open("middle", tab: "maps", [["map": ["_0": "cachette"]]]); try pictures("map", pages: 2)
+    }
+
+    func testProgress() throws {
+        try open("middle", tab: "progress"); try pictures("progress", pages: 4); audit("progress")
+        try open("mastery", tab: "progress"); try picture("progress-mastery")
+        for page in ["operators", "reticles", "levels"] { try open("middle", tab: "progress", [[page: [String: Any]()]]); try pictures(page, pages: 2) }
+        try open("middle", tab: "progress", [["cards": ["_0": "objective"]]]); try picture("cards")
+    }
+
+    func testSearch() throws {
+        try open("middle", tab: "search"); try picture("search"); audit("search")
+        let field = app.searchFields.firstMatch
+        if field.waitForExistence(timeout: 5) { field.tap(); field.typeText("stormwafe"); sleep(3); try picture("search-results") }
+        XCTAssert(has("Stormwave"), "one wrong letter is forgiven")
+        try open("middle", tab: "search", [["kind": ["_0": "mounted"]]]); try pictures("kind", pages: 3)
+        try open("middle", tab: "search", [["event": ["_0": "war-on-christmas"]]]); try pictures("event", pages: 2)
+    }
+
+    func testSheets() throws {
+        try open("middle", tab: "now", sheet: ["settings": [String: Any]()]); try pictures("settings", pages: 3); audit("settings")
+        try open(nil, tab: "now", sheet: ["start": [String: Any]()]); try pictures("start", pages: 2)
+        try open("middle", tab: "now", sheet: ["dailies": [String: Any]()]); try pictures("dailies", pages: 2)
+        try open("middle", tab: "now", sheet: ["goal": [String: Any]()]); try picture("goal")
+        try open("middle", tab: "weapons", sheet: ["enter": ["weapon": "m4"]]); try picture("enter")
+        try open("middle", tab: "now"); tap("Enter result"); try picture("match"); audit("match")
+    }
+}

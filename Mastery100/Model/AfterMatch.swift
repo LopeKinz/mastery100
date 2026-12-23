@@ -63,8 +63,8 @@ struct MatchCounter: Identifiable, Sendable {
         } else {
             let shared = id.hasPrefix("event-") ? career.data.events.first { "event-\($0.id)" == entry.id }.map { ($0.name, $0.task) } : career.data.stages.first { $0.id == entry.id && $0.group == "mastery" }.map { ($0.name, $0.task) }
             guard let found = shared ?? career.ladder(weapon).first(where: { $0.id == entry.id }).map({ ($0.name, $0.challenge) }), let task = found.1, let amount = task.amount else { return nil }
-            // Nobody gets "3 kills without dying" forty times in one match.
-            (name, self.task, isShared, total, reach) = (found.0, task, shared != nil, amount, (task.each ?? 1) > 1 ? 15 : 40)
+            // Nobody gets "3 kills without dying" forty times in one match, and "15 in one match" only once.
+            (name, self.task, isShared, total, reach) = (found.0, task, shared != nil, amount, task.kind == "in-one-match" ? 1 : (task.each ?? 1) > 1 ? 15 : 40)
             let isDone = shared != nil ? career.profile.done.contains(entry.id) : career.isDone(entry.id, on: weapon)
             current = isDone ? amount : (shared != nil ? career.profile.counts[entry.id] : career.state(weapon).counts[entry.id]) ?? 0
         }

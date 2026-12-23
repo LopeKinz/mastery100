@@ -243,6 +243,8 @@ struct Attachment: Decodable, Identifiable, Fact, Sendable {
     let blocks: [String]?
     /// It only fits together with one of these attachments.
     let needs: [String]?
+    /// How to get it if no weapon level opens it.
+    let how: String?
     let text: String?
     let pros: [String]
     let cons: [String]
@@ -296,6 +298,10 @@ struct Fit: Decodable, Identifiable, Sendable {
     let rounds: Int?
     let reserve: Int?
     let details: [Detail]?
+    /// On this weapon it only fits together with one of these: attachments or an Apex.
+    let needs: [String]?
+    /// This weapon never opens it itself.
+    let elsewhere: Bool?
 }
 
 // MARK: - Camos that all weapons share

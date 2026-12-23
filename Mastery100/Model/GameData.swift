@@ -101,10 +101,10 @@ final class GameData: Sendable {
         patches.first { $0.date > checked && !ids.union(["all"]).isDisjoint(with: $0.affects) }
     }
 
-    /// What the tunings since the release changed about a weapon, newest first.
+    /// What the tunings since the release changed about a weapon or its whole class, newest first.
     func tunings(of weapon: Weapon) -> [(patch: Patch, changes: [Patch.Change])] {
         patches.compactMap { patch in
-            let mine = (patch.changes ?? []).filter { $0.id == weapon.id }
+            let mine = (patch.changes ?? []).filter { $0.id == weapon.id || $0.id == "class-\(classByWeapon[weapon.id] ?? "")" }
             return mine.isEmpty ? nil : (patch, mine)
         }
     }

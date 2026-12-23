@@ -32,7 +32,7 @@ func testBuilds() {
     limit.atLeast = [.damage: 90]; check(maker.best(limit) == nil, "a wish that cannot be met has no answer")
     var bipod = BuildWish(); bipod.must = ["bipod"]; check(maker.best(bipod) == nil, "nor one for a part that does not exist")
     let barrel = Option(id: "quiet", slot: "barrel", change: [0, 10, 10, 0, 0], level: 1, traits: ["suppressor"], isUnlocked: true, blocks: ["muzzle"]), canted = Option(id: "canted", slot: "laser", change: [0, 0, 0, 0, 30], level: 1, traits: ["visible-laser"], isUnlocked: true, blocks: ["bipod"])
-    let legs = Option(id: "legs", slot: "underbarrel", change: [0, 0, 12, 0, 0], level: 1, traits: ["bipod"], isUnlocked: true), grip = Option(id: "grip", slot: "rear-grip", change: [0, 0, 14, 0, 0], level: 1, traits: [], isUnlocked: true, needs: ["pistol-stock"])
+    let legs = Option(id: "legs", slot: "underbarrel", change: [0, 0, 12, 0, 0], level: 1, traits: ["bipod"], isUnlocked: true), grip = Option(id: "grip", slot: "rear-grip", change: [0, 0, 14, 0, 0], level: 1, traits: [], isUnlocked: true, needs: [["pistol-stock"]])
     let picky = BuildMaker(base: [50, 50, 50, 50, 50], slots: ["muzzle", "barrel", "laser", "underbarrel", "rear-grip", "stock"], options: [barrel, canted, legs, grip, option("can", "muzzle", [0, 0, 8, 0, 0]), option("pistol-stock", "stock", [0, 0, -3, 0, 0]), option("pad", "stock", [0, 0, 2, 0, 0])], tops: [])
     var aim = BuildWish(); aim.weights = [.accuracy: .most]
     let fitting = picky.best(aim)!.attachments
@@ -46,10 +46,40 @@ func testBuilds() {
     print("making a build better")
     var quick = BuildWish(); quick.weights = [.handling: .most]
     let swaps = maker.improvements(of: ["brake", "long"], for: quick)
-    check(!swaps.isEmpty && swaps.map(\.gain) == swaps.map(\.gain).sorted(by: >), "best first: \(swaps.map { "\($0.out ?? "+") > \($0.into ?? "-") +\($0.gain)" })")
-    check(swaps[0].out == "long" && swaps[0].into == "short", "the long barrel goes first")
+    check(!swaps.isEmpty && swaps.map(\.gain) == swaps.map(\.gain).sorted(by: >), "best first: \(swaps.map { "\($0.out) > \($0.into ?? "-") +\($0.gain)" })")
+    check(swaps[0].out == ["long"] && swaps[0].into == "short", "the long barrel goes first")
     check(maker.improvements(of: maker.best({ var w = quick; w.apex = false; return w }())!.attachments, for: quick).isEmpty, "the best build cannot be improved")
-    quick.keep = ["long"]; check(!maker.improvements(of: ["brake", "long"], for: quick).contains { $0.out == "long" }, "what is kept is not swapped")
+    quick.keep = ["long"]; check(!maker.improvements(of: ["brake", "long"], for: quick).contains { $0.out.contains("long") }, "what is kept is not swapped")
+    var silent = quick; silent.keep = []; silent.must = ["suppressor"]
+    let first = maker.improvements(of: ["brake", "short"], for: silent)
+    check(first.first?.into == "can" && first.first?.out == ["brake"] && first[0].gain < 0, "a suppressor that was asked for comes first, although it slows the weapon down")
+    var dark = quick; dark.keep = []; dark.never = ["visible-laser"]
+    check(maker.improvements(of: ["dot"], for: dark).first?.out == ["dot"], "what was ruled out is what goes first")
+    var calm = BuildWish(); calm.weights = [.accuracy: .most]
+    check(picky.improvements(of: ["can"], for: calm).contains { $0.out == ["can"] && $0.into == "quiet" }, "a silenced barrel is offered in exchange for the muzzle it shuts out")
+    check(maker.build(["tape", "brake"])! == maker.build(["brake", "tape"])!, "the same parts are the same build, whatever the order")
+
+    print("tapping parts")
+    var mineNow = maker.tap("long", in: []).ids; mineNow = maker.tap("short", in: mineNow).ids
+    check(mineNow == ["short"], "another barrel takes the place of the first")
+    let top = maker.tap("apex", in: ["short", "holo", "brake"])
+    check(top.ids == ["brake", "apex"] && Set(top.gone) == ["short", "holo"], "an Apex takes off what it blocks, and it can be said")
+    check(maker.tap("holo", in: top.ids).ids == ["brake", "holo"], "a blocked part takes the Apex off again")
+    check(picky.tap("grip", in: ["pad"]).ids.sorted() == ["grip", "pistol-stock"] && picky.tap("grip", in: ["pad"]).came == ["pistol-stock"], "a part brings along what it needs")
+    check(picky.tap("pistol-stock", in: ["grip", "pistol-stock"]).ids.isEmpty, "and goes when that goes")
+    let five = ["brake", "short", "light", "dot", "drum"]
+    check(maker.tap("holo", in: five).isFull && maker.tap("holo", in: five).ids == five && !maker.tap("can", in: five).isFull, "a sixth part does not fit, another muzzle does")
+    check(maker.own(["brake", "apex"])?.apex == "apex" && maker.own([])?.change == [0, 0, 0, 0, 0], "attachments and Apex in one list")
+
+    print("parts without known values")
+    let odd = Option(id: "odd-scope", slot: "optic", change: [0, 0, 0, 0, 0], level: 1, traits: ["scope"], isUnlocked: true, isKnown: false)
+    let vague = BuildMaker(base: maker.base, slots: maker.slots, options: maker.options + [odd], tops: [])
+    var zoom = quick; zoom.keep = []; zoom.must = ["scope"]
+    check(vague.best(zoom)!.unknown == ["odd-scope"], "a scope that was asked for is on it, and it says that its values are not known")
+    check(vague.best(quick)!.unknown.isEmpty, "else nothing is used whose values nobody knows")
+    var kept = quick; kept.keep = ["odd-scope"]; check(vague.best(kept)!.attachments.contains("odd-scope"), "what is kept stays, known or not")
+    zoom.must = []; zoom.ifPossible = ["scope"]; check(vague.best(zoom)!.unknown.isEmpty, "nice to have is no reason to risk it")
+    zoom.ifPossible = ["bipod"]; check(vague.best(zoom) != nil, "nice to have, but there is none: then without")
     check(maker.build(["short", "long"]) == nil && maker.build(["holo"], apex: "apex") == nil, "two barrels or a blocked slot are no build")
 
     print("real weapons")
@@ -74,11 +104,15 @@ func testBuilds() {
         check(change.count == 5 && zip(change, wanted).allSatisfy { abs($0 - $1) <= 2 }, "\(id): \(change), published \(wanted)")
     }
     let kg7 = data.weapon("kg-7-vulcan")!, sniper = BuildMaker(weapon: kg7, career: career)!
-    check(sniper.basis == .calculated(asOf: "2026-12-15") && !sniper.knowsBars, "the KG-7 Vulcan has its attachments by name, but nobody has published its own bars")
-    check(!sniper.options.contains { $0.id == "slimline-elite" }, "a red dot on a sniper rifle: its effect is not known, so it is not offered")
+    check(sniper.basis == .calculated(asOf: "2026-12-15") && sniper.knowsBars && sniper.base == [85, 68, 78, 32, 23], "the KG-7 Vulcan has its attachments by name and its own five bars")
+    check(sniper.options.first { $0.id == "slimline-elite" }?.isKnown == false, "a red dot on a sniper rifle: its effect is not known")
+    check(data.weapons.allSatisfy { $0.slots.isEmpty || $0.stats?.list.contains(nil) == false }, "every firearm has its five bars")
+    let gs = BuildMaker(weapon: data.weapon("50-gs")!, career: career)!
+    check(gs.build(["vlk-trimmer"]) == nil && gs.build(["vlk-trimmer", "tt-iron-guard-kit"]) != nil && real.build(["vlk-trimmer"]) != nil, "a sight on the .50 GS needs the kit with the rail, on the Han 86 it does not")
+    let kastov = BuildMaker(weapon: data.weapon("kastov-762")!, career: career)!
+    check(kastov.build(["stovl-206mm-agro"]) == nil && kastov.build(["stovl-206mm-agro"], apex: "kastov-545") != nil, "a barrel of the Kastov 545 needs that Apex")
     check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in Set((data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id)?.slot }) == Set(weapon.slots) }, "every slot of every weapon has its attachments by name")
-    let quietest = data.weapon("han-86")!, silent = BuildMaker(weapon: quietest, career: career)!
-    check(silent.build(["han-86-silenced-413mm", "fss-is300"]) == nil, "the silenced barrel of the Han 86 takes no muzzle")
+    check(real.build(["han-86-silenced-413mm", "fss-is300"]) == nil, "the silenced barrel of the Han 86 takes no muzzle")
     check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in BuildMaker(weapon: weapon, career: career)?.best(small) != nil }, "every weapon with attachments gets an answer")
     check(BuildMaker(weapon: data.weapon("pila")!, career: career) == nil, "a launcher has nothing to put on")
 
@@ -90,7 +124,7 @@ func testBuilds() {
         let options = slots.flatMap { slot in (0..<Int.random(in: 1...3, using: &dice)).map { n in
             var one = option("\(slot)-\(n)", slot, (0..<5).map { _ in Int.random(in: -30...30, using: &dice) }, Set(traits.filter { _ in Int.random(in: 0..<4, using: &dice) == 0 }), open: Int.random(in: 0..<5, using: &dice) > 0)
             if Int.random(in: 0..<6, using: &dice) == 0 { one.blocks = [(slots.filter { $0 != slot } + ["scope"]).randomElement(using: &dice)!] }
-            if Int.random(in: 0..<8, using: &dice) == 0, let other = slots.filter({ $0 != slot }).randomElement(using: &dice) { one.needs = ["\(other)-0"] }
+            for _ in 0..<2 where Int.random(in: 0..<8, using: &dice) == 0 { one.needs.append(Set((0..<Int.random(in: 1...2, using: &dice)).compactMap { _ in slots.filter { $0 != slot }.randomElement(using: &dice).map { "\($0)-\(Int.random(in: 0...1, using: &dice))" } })) }
             return one
         } }
         let tops = Int.random(in: 0..<2, using: &dice) == 0 ? [] : [BuildMaker.Top(id: "top", change: (0..<5).map { _ in Int.random(in: -30...30, using: &dice) }, blocks: Set(slots.filter { _ in Int.random(in: 0..<3, using: &dice) == 0 }), isUnlocked: true)]
@@ -100,6 +134,8 @@ func testBuilds() {
         if Int.random(in: 0..<3, using: &dice) == 0 { wish.must = [traits.randomElement(using: &dice)!] }
         if Int.random(in: 0..<3, using: &dice) == 0 { wish.never = [traits.randomElement(using: &dice)!].filter { !wish.must.contains($0) }.reduce(into: []) { $0.insert($1) } }
         if Int.random(in: 0..<3, using: &dice) == 0 { wish.atLeast = [Bar.allCases.randomElement(using: &dice)!: Int.random(in: 10...80, using: &dice)] }
+        if Int.random(in: 0..<4, using: &dice) == 0 { wish.keep = [options.randomElement(using: &dice)!.id] }
+        if Int.random(in: 0..<4, using: &dice) == 0 { wish.without = [slots.randomElement(using: &dice)!] }
         // Every subset of up to five, the slow and simple way.
         var best: Int?
         func all(_ index: Int, _ ids: [String]) {
@@ -108,7 +144,7 @@ func testBuilds() {
                 for top in [nil] + tops.map({ Optional($0.id) }) {
                     guard let build = maker.build(ids, apex: top, for: wish) else { continue }
                     let have = options.filter { ids.contains($0.id) }
-                    guard have.allSatisfy({ $0.isUnlocked && $0.traits.isDisjoint(with: wish.never) }), wish.must.allSatisfy({ t in have.contains { $0.traits.contains(t) } }), wish.atLeast.allSatisfy({ build.bars[$0.key.rawValue] >= $0.value }) else { continue }
+                    guard wish.keep.isSubset(of: ids), have.allSatisfy({ !wish.without.contains($0.slot) && (wish.keep.contains($0.id) || $0.isUnlocked && $0.traits.isDisjoint(with: wish.never)) }), wish.must.allSatisfy({ t in have.contains { $0.traits.contains(t) } }), wish.atLeast.allSatisfy({ build.bars[$0.key.rawValue] >= $0.value }) else { continue }
                     best = max(best ?? .min, build.score)
                 }
                 return
@@ -121,6 +157,21 @@ func testBuilds() {
         if maker.best(wish)?.score != best { differences += 1 }
     }
     check(differences == 0, "\(tried) random weapons and wishes: the same score as trying every combination")
+
+    print("what is unlocked")
+    var mine = player(["m4": 1]); func now() -> Career { Career(data: data, profile: mine) }
+    let start4 = BuildMaker(weapon: m4, career: now())!
+    check(!start4.options.contains(where: \.isUnlocked), "the M4 at level 1: nothing is unlocked, also not what other weapons open")
+    mine.weapons["han-86"] = state(21); check(now().isUnlocked("mire-50-tac-grip", on: m4) == now().isUnlocked("mire-50-tac-grip", on: han), "what the Han 86 has opened is there on the M4")
+    mine.weapons["han-86"] = state(72); let shared = data.fits(m4)!.attachments.filter { part in data.fits(han)!.attachments.contains { $0.id == part.id } }.map(\.id)
+    check(shared.count > 20 && shared.allSatisfy { now().isUnlocked($0, on: m4) }, "a Han 86 at its highest level opens all \(shared.count) shared attachments for the M4")
+    mine.weapons["han-86"]!.prestige = 1; mine.weapons["han-86"]!.level = 1
+    check(!now().isUnlocked("sa-k556-16", on: han) && shared.allSatisfy { now().isUnlocked($0, on: m4) }, "Weapon Prestige locks them on the Han 86 again, on the M4 they stay")
+    let finn = data.weapon("finn-lmg")!; mine.weapons["finn-lmg"] = state(finn.maxLevel)
+    check(!now().isUnlocked("chainsaw-grip", on: finn) && !data.weapon("m4")!.apex.filter { $0.how != nil }.contains { now().has($0, on: m4) }, "rewards of events are not there by themselves")
+    mine = player(["han-86": 46]); let way = now().quickest("suppressor", for: han)
+    check(way?.part.id == "fss-is300" && way?.on.id == "m4" && way?.level == 4, "no suppressor yet on the Han 86: the M4 opens one at level 4")
+    mine.done = ["attachment-chainsaw-grip"]; check(now().isUnlocked("chainsaw-grip", on: finn), "but the player can say so")
 
     // As large as a real weapon: 23 optics, 8 muzzles, 6 barrels and so on.
     let sizes = ["optic": 23, "muzzle": 8, "barrel": 6, "underbarrel": 8, "magazine": 2, "rear-grip": 3, "stock": 4, "laser": 7, "ammunition": 5]

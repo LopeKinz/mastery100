@@ -30,7 +30,7 @@ func testCareer() {
     let han = data.weapon("han-86")!
     check(han.military == [10, 18, 25, 34, 42, 50, 57, 65] && han.special.map(\.level) == [25, 46, 72], "Han 86 as Activision prints it")
     check(han.special[2].task.killsLeft(after: 0) == 45, "15 times 3 kills without dying are 45 kills")
-    check(Stats.names.count == 5 && han.stats?.list == [27, 49, 57, 58, 62], "its five bars")
+    check(Stats.names.count == 5 && han.stats?.list == [27, 49, 55, 58, 62], "its five bars")
     check(han.damage?.amount(at: 20) == 23 && han.damage?.amount(at: 32) == 23 && han.damage?.amount(at: 40) == 19, "its damage by distance")
     let tunings = data.tunings(of: han)
     check(tunings.first?.patch.date == "2026-12-14" && tunings.first?.changes.contains { $0.name == "Damage to head" && $0.before == "1.3" && $0.after == "1.35" && $0.better == true } == true, "its last tuning: hits to the head count 1.35 instead of 1.3")
@@ -42,11 +42,18 @@ func testCareer() {
     func rung(_ id: String) -> Rung { career().ladder(han).first { $0.id == id }! }
     check(career().ladder(han).count == 14, "14 steps")
     check(rung("military-7").isDone && rung("military-8").state == .locked(.level(65)), "level 58: Military 7 done, 8 comes at 65")
-    let csg = data.weapon("csg-35")!
-    profile.weapons["csg-35"] = state(csg.maxLevel - 1)
-    check(career().ladder(csg)[0].state == .locked(.unconfirmed), "unknown Military levels are not claimed")
-    profile.weapons["csg-35"] = state(csg.maxLevel)
-    check(career().ladder(csg).prefix(8).allSatisfy(\.isDone), "but at the highest level they are all there")
+    // A new weapon whose Military levels nobody knows yet.
+    let gaps = try! GameData { name in
+        let body = try Data(contentsOf: folder.appendingPathComponent(name))
+        guard name == "weapons/smg.json", var file = try JSONSerialization.jsonObject(with: body) as? [String: Any], var list = file["weapons"] as? [[String: Any]] else { return body }
+        for i in list.indices { list[i]["military"] = [Int]() }
+        file["weapons"] = list
+        return try JSONSerialization.data(withJSONObject: file)
+    }
+    let csg = gaps.weapon("csg-35")!
+    func ladder(_ level: Int) -> [Rung] { Career(data: gaps, profile: player(["csg-35": level])).ladder(csg) }
+    check(ladder(csg.maxLevel - 1)[0].state == .locked(.unconfirmed), "unknown Military levels are not claimed")
+    check(ladder(csg.maxLevel).prefix(8).allSatisfy(\.isDone), "but at the highest level they are all there")
     check(rung("stormwave").state == .open(count: 0) && rung("red").state == .locked(.level(72)), "Stormwave is open, Red opens at 72")
     check(rung("gold").state == .locked(.steps(done: 7, of: 11)), "Gold waits for 11 steps, 7 are done")
     profile.weapons["han-86"]!.done = ["smoke", "stormwave", "red"]; profile.weapons["han-86"]!.level = 72; profile.weapons["han-86"]!.best = 72

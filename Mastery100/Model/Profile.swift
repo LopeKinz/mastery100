@@ -19,6 +19,9 @@ struct WeaponState: Codable, Equatable, Sendable {
 
     enum Access: String, Codable, Sendable { case open, locked }
 
+    /// The highest level ever, also from before a Weapon Prestige; nil if none was entered.
+    var reached: Int? { level.map { max($0, best) } }
+
     init() {}
 
     /// Every field may be missing, so files from older and newer builds stay readable. They can be

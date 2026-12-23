@@ -12,101 +12,137 @@ enum WishReader {
         var understood: [String] = []
     }
 
-    private struct Word {
+    private struct Word: Sendable {
         let label: String
-        let words: [String]
+        /// Phrases, word by word; "aim*" stands for everything that begins with "aim".
+        let phrases: [[Substring]]
         var weights: [Bar: BuildWish.Weight] = [:]
         var trait: String?
+
+        init(_ label: String, _ phrases: [String], weights: [Bar: BuildWish.Weight] = [:], trait: String? = nil) {
+            self.label = label
+            self.phrases = phrases.map { $0.split(separator: " ") }
+            self.weights = weights
+            self.trait = trait
+        }
     }
 
     private static let words: [Word] = [
-        Word(label: "fast to aim", words: ["ads", "aim fast", "fast aim", "quick aim", "aim down", "schnell ziel", "schnell anvis", "schneller ziel", "schneller anvis", "anvisier", "handling", "quickscope", "snap"], weights: [.handling: .most]),
-        Word(label: "fast on your feet", words: ["movement", "mobility", "mobil", "move fast", "run fast", "speed", "strafe", "beweglich", "laufen", "lauftempo", "bewegung", "leicht"], weights: [.mobility: .most]),
-        Word(label: "fast", words: ["fast", "quick", "rush", "aggressive", "agile", "schnell", "flink", "flott", "aggressiv", "wendig"], weights: [.mobility: .most, .handling: .most]),
-        Word(label: "steady", words: ["steady", "stable", "recoil", "control", "accura", "precis", "laser beam", "no kick", "ruhig", "stabil", "ruckstoss", "genau", "prazis", "kontroll", "treffsicher"], weights: [.accuracy: .most]),
-        Word(label: "long range", words: ["long range", "range", "far", "distance", "longshot", "big map", "large map", "open map", "reichweite", "weit", "distanz", "entfernung", "grosse map", "grosse karte", "offene map"], weights: [.range: .most, .accuracy: .important]),
-        Word(label: "close range", words: ["close", "near", "small map", "tight", "cqb", "point blank", "nah", "kleine map", "kleine karte", "enge map", "enge karte"], weights: [.handling: .most, .mobility: .important]),
-        Word(label: "from the hip", words: ["hipfire", "hip fire", "from the hip", "hufte", "huftfeuer"], weights: [.handling: .most, .accuracy: .important]),
-        Word(label: "damage", words: ["damage", "power", "hard hitting", "ttk", "schaden", "durchschlag", "stark", "wucht"], weights: [.damage: .most, .range: .important]),
-        Word(label: "balanced", words: ["balanced", "allround", "all round", "versatile", "ausgewogen", "ausgeglichen", "allrounder", "vielseitig"], weights: BuildMaker.Style.balanced.weights),
-        Word(label: "suppressor", words: ["suppress", "silenc", "quiet", "silent", "stealth", "schalldampf", "leise", "lautlos", "heimlich"], trait: "suppressor"),
-        Word(label: "scope", words: ["scope", "zoom", "magnif", "zielfernrohr", "vergrosser"], trait: "scope"),
-        Word(label: "bipod", words: ["bipod", "mount", "zweibein", "aufleg"], trait: "bipod"),
-        Word(label: "large magazine", words: ["magazin", "big mag", "large mag", "more ammo", "more rounds", "drum", "mehr munition", "viel munition", "mehr schuss", "trommel"], trait: "large-magazine"),
-        Word(label: "launcher", words: ["launcher", "grenade", "granat", "werfer"], trait: "launcher"),
-        Word(label: "visible laser", words: ["laser"], trait: "visible-laser")
+        Word("fast to aim", ["ads", "aim fast*", "fast* aim*", "quick* aim*", "aim* quick*", "aim* down", "quick* to aim", "fast* to aim", "schnell* ziel*", "schnell* anvis*", "schnell* zu ziel*", "anvisier*", "handling", "quickscop*", "snap*"], weights: [.handling: .most]),
+        Word("fast on your feet", ["movement", "mobility", "mobil*", "move fast*", "run fast*", "speed", "strafe*", "strafing", "beweglich*", "laufen", "lauftempo", "bewegung*", "light weapon", "lightweight", "leichte waffe", "leichtgewicht*"], weights: [.mobility: .most]),
+        Word("fast", ["fast", "faster", "quick*", "rush*", "aggressi*", "agile", "schnell*", "flink*", "flott*", "wendig*"], weights: [.mobility: .most, .handling: .most]),
+        Word("steady", ["steady", "stable", "stability", "recoil", "kick", "control", "controllable", "easy to control", "accura*", "precis*", "laser beam*", "ruhig*", "stabil*", "ruckstoss*", "genau", "genauer", "genauigkeit", "prazis*", "kontrollier*", "kontrolle", "treffsicher*"], weights: [.accuracy: .most]),
+        Word("mounted", ["mount*", "aufgelegt*", "auflegen"], weights: [.accuracy: .most, .range: .important]),
+        Word("close range", ["close range*", "short range*", "close quarter*", "close combat", "close", "near", "small* map*", "tight*", "cqb", "cqc", "point blank", "nah", "nahkampf*", "nahe", "kurz* distanz*", "kurz* reichweite*", "kurz* entfernung*", "klein* map*", "klein* karte*", "eng* map*", "eng* karte*"], weights: [.handling: .most, .mobility: .important]),
+        Word("medium range", ["mid* range*", "medium range*", "medium distance*", "mittler* distanz*", "mittler* reichweite*", "mittler* entfernung*"], weights: [.range: .important, .accuracy: .important, .handling: .important]),
+        Word("long range", ["long range*", "long distance*", "range", "far", "distance*", "longshot*", "big* map*", "large* map*", "open map*", "reichweite*", "weit", "weite", "distanz*", "entfernung*", "gross* map*", "gross* karte*", "offen* map*", "offen* karte*"], weights: [.range: .most, .accuracy: .important]),
+        Word("from the hip", ["hipfire*", "hip fire*", "from the hip", "hufte", "huftfeuer"], weights: [.handling: .most, .accuracy: .important]),
+        Word("damage", ["damage", "power*", "hard hitting", "ttk", "schaden", "durchschlag*", "stark*", "wucht*"], weights: [.damage: .most, .range: .important]),
+        Word("balanced", ["balanced", "allround*", "all round*", "versatile", "ausgewogen*", "ausgeglichen*", "vielseitig*"], weights: BuildMaker.Style.balanced.weights),
+        Word("suppressor", ["suppress*", "silenc*", "quiet*", "silent*", "stealth*", "schalldampf*", "leise*", "lautlos*", "heimlich*"], trait: "suppressor"),
+        Word("scope", ["scope*", "zoom*", "magnif*", "zielfernrohr*", "vergrosser*"], trait: "scope"),
+        Word("bipod", ["bipod*", "zweibein*"], trait: "bipod"),
+        Word("large magazine", ["big* mag*", "large* mag*", "extended mag*", "more ammo", "more rounds", "more bullets", "drum*", "gross* mag*", "mehr munition", "viel munition", "mehr schuss", "trommel*"], trait: "large-magazine"),
+        Word("launcher", ["launcher*", "grenade*", "granat*", "werfer*"], trait: "launcher"),
+        Word("visible laser", ["laser*"], trait: "visible-laser")
     ]
-    private static let groups: [String: [String]] = [
-        "ar": ["assault rifle", "sturmgewehr", " ar "], "smg": ["smg", "submachine", "maschinenpistole", " mp "], "shotgun": ["shotgun", "schrotflinte", "flinte"], "lmg": ["lmg", "machine gun", " mg "],
-        "marksman": ["marksman", "dmr", "prazisionsgewehr"], "sniper": ["sniper", "scharfschutz"], "pistol": ["pistol", "handgun", "revolver"]
-    ]
-    private static let no = ["no", "not", "without", "ohne", "kein", "keine", "keinen", "nicht", "never", "nie"]
+    private static let longest = words.flatMap(\.phrases).map(\.count).max() ?? 1
+    private static let groups: [(id: String, phrases: [[Substring]])] = [
+        ("ar", ["assault rifle*", "sturmgewehr*", "ar"]), ("smg", ["smg*", "submachine*", "maschinenpistole*", "mp"]), ("shotgun", ["shotgun*", "schrotflinte*", "flinte*"]), ("lmg", ["lmg*", "machine gun*", "maschinengewehr*", "mg"]),
+        ("marksman", ["marksman*", "dmr*", "prazisionsgewehr*"]), ("sniper", ["sniper*", "scharfschutz*"]), ("pistol", ["pistol*", "handgun*", "revolver*"])
+    ].map { ($0.0, $0.1.map { $0.split(separator: " ") }) }
 
-    static func plain(_ text: String) -> String {
-        let folded = text.lowercased().map { $0 == "ß" ? "ss" : String($0) }.joined().folding(options: .diacriticInsensitive, locale: nil)
-        return " " + folded.map { $0.isLetter || $0.isNumber ? String($0) : " " }.joined().split(separator: " ").joined(separator: " ") + " "
+    private static let no: Set = ["no", "not", "without", "ohne", "kein", "keine", "keinen", "keinem", "keiner", "nicht", "never", "nie", "dont", "doesnt", "avoid"], joins: Set = ["or", "and", "nor", "oder", "und", "noch"]
+    /// A new thought begins: a "no" before it does not reach further.
+    private static let breaks: Set = ["but", "with", "however", "aber", "mit", "sondern", "doch"]
+    /// Words of weapon names that also mean something else.
+    private static let everyday: Set = ["type", "burst", "edge", "carbon", "signal"]
+
+    /// Small letters without accents; "|" where a thought ends.
+    private static func split(_ sentence: String) -> [String] {
+        let text = Array(sentence.lowercased().map { $0 == "ß" ? "ss" : String($0) }.joined().folding(options: .diacriticInsensitive, locale: nil))
+        var list: [String] = [], word = ""
+        func end() {
+            if !word.isEmpty { list.append(breaks.contains(word) ? "|" : word) }
+            word = ""
+        }
+        for (i, letter) in text.enumerated() where !"'’‘`´".contains(letter) {
+            if letter.isLetter || letter.isNumber { word.append(letter); continue }
+            end()
+            // The dot in "WZ.55", "8.6" and ".50" ends no thought.
+            let isInName = letter == "." && i + 1 < text.count && (text[i + 1].isLetter || text[i + 1].isNumber)
+            if ",;:!?()\n".contains(letter) || letter == "." && !isInName { list.append("|") }
+        }
+        end()
+        return list
+    }
+
+    private static func fits(_ phrase: [Substring], _ list: ArraySlice<String>) -> Bool {
+        phrase.count <= list.count && zip(phrase, list).allSatisfy { $0.hasSuffix("*") ? $1.hasPrefix($0.dropLast()) : $1 == $0 }
     }
 
     static func read(_ sentence: String, data: GameData) -> Reading {
-        var reading = Reading()
-        var text = plain(sentence)
-        // Names first: "Silkworm" and "Type 73" must not be read as wishes. The longest name wins ("Cronen Squall", not "Cronen").
-        let compact: (String) -> String = { $0.filter { $0.isLetter || $0.isNumber } }
-        for weapon in data.weapons.sorted(by: { $0.name.count > $1.name.count }) where reading.weapon == nil {
-            let name = plain(weapon.name)
-            if text.contains(name) || compact(name).count > 2 && text.split(separator: " ").contains(where: { compact(String($0)) == compact(name) }) || compact(name).count > 4 && compact(text).contains(compact(name)) {
-                reading.weapon = weapon.id
-                reading.group = data.weaponClass(of: weapon).id
-                text = text.replacingOccurrences(of: name, with: " ")
-            }
+        var reading = Reading(), list = split(sentence)
+        // Names first: "Silkworm" and "Type 73" must not be read as wishes.
+        if let (weapon, place) = find(in: list, data) {
+            reading.weapon = weapon.id
+            reading.group = data.weaponClass(of: weapon).id
+            list.removeSubrange(place)
         }
-        if reading.weapon == nil {
-            // "Striga" or "Mosin" is enough, "Cronen" is not: there are two.
-            let said = text.split(separator: " ").map(String.init).filter { $0.count > 3 && $0.allSatisfy(\.isLetter) }
-            let hits = said.compactMap { word -> (String, Weapon)? in
-                let found = data.weapons.filter { plain($0.name).split(separator: " ").contains(Substring(word)) }
-                return found.count == 1 ? (word, found[0]) : nil
-            }
-            if let (word, weapon) = hits.first {
-                reading.weapon = weapon.id
-                reading.group = data.weaponClass(of: weapon).id
-                text = text.replacingOccurrences(of: " \(word) ", with: " ")
-            }
+        for map in data.maps {
+            let name = split(map.name)
+            guard let start = list.indices.first(where: { list[$0...].starts(with: name) }) else { continue }
+            list.replaceSubrange(start..<start + name.count, with: map.kind == "small" || map.kind == "gunfight" ? ["small", "map"] : map.kind == "ground-war" ? ["big", "map"] : [])
         }
-        if reading.group == nil { reading.group = groups.filter { $0.value.contains { text.contains($0) } }.keys.min() }
-        for map in data.maps where text.contains(plain(map.name)) {
-            text = text.replacingOccurrences(of: plain(map.name), with: map.kind == "small" || map.kind == "gunfight" ? " small map " : map.kind == "ground-war" ? " big map " : " ")
-        }
+        if reading.group == nil { reading.group = list.indices.lazy.compactMap { i in groups.first { $0.phrases.contains { fits($0, list[i...]) } }?.id }.first }
 
-        // Part by part: a "no" only turns around what follows it in the same part.
-        var used = Set<String>()
-        for word in words {
-            guard let (hit, range) = word.words.lazy.compactMap({ w in text.range(of: w.hasPrefix(" ") ? w : " " + w).map { (w, $0) } }).first else { continue }
-            let before = text[..<range.lowerBound].split(separator: " ").suffix(2).map(String.init), isNegated = before.contains { no.contains($0) }
-            if let trait = word.trait {
-                if isNegated {
-                    reading.wish.never.insert(trait)
-                    reading.understood.append("no \(word.label)")
-                } else if trait != "visible-laser" {
-                    reading.wish.must.insert(trait)
-                    reading.understood.append(word.label)
-                }
-            } else if isNegated, word.label == "steady", hit.hasPrefix("recoil") || hit.hasPrefix("ruckstoss") || hit == "no kick" {
-                // "no recoil" is a wish for control, not against it.
-                merge(word, &reading)
-            } else if !isNegated {
-                // "fast to aim" already says what "fast" would say again.
-                if word.label == "fast", !used.isDisjoint(with: ["fast to aim", "fast on your feet"]) { continue }
-                merge(word, &reading)
-            }
-            used.insert(word.label)
+        var isNo = false, isCarried = false, i = 0
+        while i < list.count {
+            if list[i] == "|" { (isNo, isCarried) = (false, false); i += 1; continue }
+            if no.contains(list[i]) { (isNo, isCarried) = (true, false); i += 1; continue }
+            // The longest phrase wins: "close range" is no "range", and a small magazine is no large one.
+            let hits = words.compactMap { word in word.phrases.filter { fits($0, list[i...]) }.map(\.count).max().map { (word: word, count: $0) } }
+            guard let hit = hits.max(by: { $0.count < $1.count }) else { i += 1; continue }
+            take(hit.word, said: list[i], isNo: isNo, isCarried: isCarried, &reading)
+            i += hit.count
+            // "no laser or scope" rules out both.
+            isCarried = isNo && i < list.count && joins.contains(list[i])
+            isNo = isCarried
         }
         return reading
     }
 
-    private static func merge(_ word: Word, _ reading: inout Reading) {
+    /// The weapon that is named, written together or not: "kastov762", "x58 nyx". One word of the name is enough if only one weapon has it.
+    private static func find(in list: [String], _ data: GameData) -> (Weapon, Range<Int>)? {
+        let names = Dictionary(data.weapons.map { (split($0.name).joined(), $0) }, uniquingKeysWith: { a, _ in a })
+        for count in stride(from: min(5, list.count), to: 0, by: -1) {
+            for start in 0...(list.count - count) { if let weapon = names[list[start..<start + count].joined()] { return (weapon, start..<start + count) } }
+        }
+        for (i, word) in list.enumerated() where word.count > 3 && word.allSatisfy(\.isLetter) && !everyday.contains(word) {
+            let found = data.weapons.filter { split($0.name).contains(word) }
+            if found.count == 1 { return (found[0], i..<i + 1) }
+        }
+        return nil
+    }
+
+    private static func take(_ word: Word, said: String, isNo: Bool, isCarried: Bool, _ reading: inout Reading) {
+        func note(_ text: String) { if !reading.understood.contains(text) { reading.understood.append(text) } }
+        if let trait = word.trait {
+            if isNo {
+                reading.wish.never.insert(trait)
+                reading.wish.must.remove(trait)
+                note("no \(word.label)")
+            } else if trait != "visible-laser" {
+                reading.wish.must.insert(trait)
+                reading.wish.never.remove(trait)
+                note(word.label)
+            }
+            return
+        }
+        // "no recoil" is a wish for control, not against it, and "no laser and fast" still wants to be fast.
+        guard !isNo || isCarried || ["recoil", "kick"].contains(said) || said.hasPrefix("ruckstoss") else { return }
         for (bar, weight) in word.weights where (reading.wish.weights[bar] ?? .none).rawValue < weight.rawValue { reading.wish.weights[bar] = weight }
-        reading.understood.append(word.label)
+        note(word.label)
     }
 
     /// The wish that a camo task brings along: longshots want range, suppressed kills a suppressor.
@@ -115,12 +151,13 @@ enum WishReader {
         switch kind {
         case "longshot": wish.weights = [.range: .most, .accuracy: .most]
         case "point-blank", "sliding", "jumping", "moving", "from-behind": wish.weights = [.mobility: .most, .handling: .most]
-        case "hipfire", "akimbo": wish.weights = [.accuracy: .important, .mobility: .important, .handling: .most]
+        case "hipfire": wish.weights = [.accuracy: .important, .mobility: .important, .handling: .most]
+        case "akimbo": wish.weights = [.accuracy: .important, .mobility: .important, .handling: .important]; wish.must = ["akimbo"]
         case "suppressed": wish.weights = BuildMaker.Style.balanced.weights; wish.must = ["suppressor"]
         case "headshot", "one-shot", "focused": wish.weights = [.accuracy: .most, .handling: .important]
-        case "quickscope": wish.weights = [.handling: .most]; wish.must = ["scope"]
+        case "quickscope": wish.weights = [.handling: .most]; wish.ifPossible = ["scope"]
         case "prone", "mounted", "crouched", "stationary": wish.weights = [.accuracy: .most, .range: .important]
-        case "double-kill", "rapid", "without-reloading", "without-releasing": wish.weights = [.accuracy: .important, .handling: .important]; wish.must = ["large-magazine"]
+        case "double-kill", "rapid", "without-reloading", "without-releasing": wish.weights = [.accuracy: .important, .handling: .important]; wish.ifPossible = ["large-magazine"]
         case "grenade-launcher": wish.must = ["launcher"]
         default: wish.weights = BuildMaker.Style.balanced.weights
         }

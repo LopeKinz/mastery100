@@ -42,8 +42,8 @@ import Foundation
     check(match().entries.map(\.id) == ["red"] && rows(match())[0].choices == Array(8...15), "highest level: only what is open, no level any more")
     profile.weapons["han-86"] = state(72, done: ["harmonic-break"]); profile.counts["harmonic-all"] = 33; set(profile)
     let shared = match()
-    check(shared.entries.map(\.id) == ["mercurial-drift"] && rows(shared)[0].isShared, "everything done and Divergence there: the mastery camo of the account")
-    store.enter(40, for: rows(shared)[0], of: shared, in: data); check(store.active.counts["mercurial-drift"] == 40, "it is counted for the account")
+    check(shared.entries.map(\.id) == ["mercurial-drift"] && rows(shared)[0].isShared && rows(shared)[0].choices == [0, 1], "everything done and Divergence there: the mastery camo of the account, once a match")
+    store.enter(1, for: rows(shared)[0], of: shared, in: data); check(store.active.counts["mercurial-drift"] == 1, "it is counted for the account")
     profile.done = ["mercurial-drift", "polyatomic-reforged", "orion-reforged"]; set(profile)
     check(match().entries.isEmpty, "nothing left: nothing is asked")
     for weapon in data.weapons { set(player([weapon.id: weapon.maxLevel])); let one = PlayedMatch(weapon, career: Career(data: data, profile: store.active), now: now); if one.entries.count > 3 || store.counters(of: one, in: data).count != one.entries.count { failures += 1; print("  FAIL", weapon.name) } }
@@ -92,4 +92,20 @@ func testSearch() {
     check(Set(hits.map(\.id)).count == hits.count, "no hit twice")
     let begin = Date(); for query in ["s", "st", "sto", "stor", "storm", "stormw", "stormwa", "stormwav", "stormwave", "round", "barrel", "xyzxyz"] { _ = index.search(query) }
     print("      12 searches take \(Int(Date().timeIntervalSince(begin) * 1000)) ms over \(index.count) entries")
+}
+
+func testWords() {
+    print("in words")
+    func rest(_ text: String, _ amount: Int, _ count: Int, each: Int? = nil) -> String { Challenge(kind: nil, amount: amount, each: each, text: text, equip: nil, bug: nil).rest(after: count) }
+    check(rest("Get 50 kills with a suppressor", 50, 31) == "19 more kills with a suppressor" && rest("Get 50 kills with a suppressor", 50, 49) == "1 more kill with a suppressor", "31 of 50: 19 more kills")
+    check(rest("Get 3 kills without dying, 15 times", 15, 8, each: 3) == "3 kills without dying, 7 more times" && rest("Get 2 kills within 5 seconds, 25 times", 25, 24, each: 2) == "2 kills within 5 seconds, 1 more time", "in sets: 7 more times")
+    check(rest("Get 20 longshots", 20, 19) == "1 more longshot" && rest("Destroy 30 killstreaks or vehicles", 30, 10) == "Destroy 20 more killstreaks or vehicles", "longshots, killstreaks")
+    check(rest("Get 50 kills with a suppressor", 50, 0) == "50 kills with a suppressor" && rest("Get 15 eliminations in one match", 1, 0, each: 15) == "15 eliminations in one match", "nothing done yet: the whole task")
+    var odd: [String] = []
+    let all = data.weapons.flatMap { $0.special.map(\.task) } + data.classes.flatMap { [$0.platinum, $0.harmonic] } + data.stages.compactMap(\.task) + (data.operators?.operators.compactMap(\.task) ?? [])
+    for task in all { if let amount = task.amount, amount > 2, !task.rest(after: 1).contains("\(amount - 1) more ") { odd.append(task.text) } }
+    check(odd.isEmpty, "every task of the game can be said that way \(odd)")
+    let now = day("2026-12-24 12:00"), late = day("2027-02-01 12:00")
+    check(data.place(for: "suppressed", now: late).map { name in !data.playlists.playlists.contains { $0.name == name } } ?? true, "an old list of playlists is not named any more")
+    print("      suppressed: \(data.place(for: "suppressed", now: now) ?? "-"), longshot: \(data.place(for: "longshot", now: now) ?? "-")")
 }

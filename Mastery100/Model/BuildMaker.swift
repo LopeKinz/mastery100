@@ -18,6 +18,8 @@ struct BuildWish: Equatable, Sendable {
     /// Traits that have to be there ("suppressor") or must not be ("visible-laser").
     var must: Set<String> = []
     var never: Set<String> = []
+    /// Traits that are welcome if the weapon has such a part, like a larger magazine for double kills.
+    var ifPossible: Set<String> = []
     /// Slots that stay empty.
     var without: Set<String> = []
     /// Attachments that stay on.
@@ -38,6 +40,8 @@ struct Build: Equatable, Sendable, Identifiable {
     let bars: [Int]
     let base: [Int]
     let score: Int
+    /// Parts whose values nobody knows. They count as no change.
+    let unknown: [String]
 
     var id: String { ([apex ?? ""] + attachments).joined(separator: "+") }
     var change: [Int] { zip(bars, base).map { $0 - $1 } }
@@ -57,8 +61,10 @@ struct BuildMaker: Sendable {
         let isUnlocked: Bool
         /// Slots it leaves empty, or traits it does not go with.
         var blocks: Set<String> = []
-        /// It only fits together with one of these.
-        var needs: Set<String> = []
+        /// From each of these lists one has to be on the weapon as well, an attachment or an Apex.
+        var needs: [Set<String>] = []
+        /// If not, it is only taken when the player keeps it or when nothing else has what the wish asks for.
+        var isKnown = true
 
         func clashes(with other: Option) -> Bool {
             blocks.contains(other.slot) || other.blocks.contains(slot) || !blocks.isDisjoint(with: other.traits) || !other.blocks.isDisjoint(with: traits)
@@ -70,6 +76,7 @@ struct BuildMaker: Sendable {
         let change: [Int]
         let blocks: Set<String>
         let isUnlocked: Bool
+        var isKnown = true
     }
 
     /// Where the numbers come from.
@@ -93,22 +100,21 @@ struct BuildMaker: Sendable {
     /// nil for weapons without attachments, and if the data has no values at all.
     init?(weapon: Weapon, career: Career) {
         guard !weapon.slots.isEmpty else { return nil }
-        let state = career.state(weapon), level = max(state.level ?? 0, state.best)
         func list(_ stats: Stats?) -> [Int] { stats.map { $0.list.map { $0 ?? 0 } } ?? [0, 0, 0, 0, 0] }
-        let tops = weapon.apex.map { Top(id: $0.id, change: list($0.change), blocks: Set($0.blocks), isUnlocked: $0.how == nil && level >= weapon.maxLevel) }
+        let tops = weapon.apex.map { Top(id: $0.id, change: list($0.change), blocks: Set($0.blocks), isUnlocked: career.has($0, on: weapon), isKnown: $0.change != nil) }
         let fits = career.data.fits(weapon), types = career.data.types
         let named = (fits?.attachments ?? []).compactMap { fit -> Option? in
-            guard let change = fit.change, let part = career.data.attachment(fit.id) else { return nil }
-            return Option(id: fit.id, slot: part.slot, change: list(change), level: fit.level, traits: Set(part.traits ?? []), isUnlocked: fit.level == nil || career.isUnlocked(fit.id), blocks: Set(part.blocks ?? []), needs: Set(part.needs ?? []))
+            guard let part = career.data.attachment(fit.id) else { return nil }
+            return Option(id: fit.id, slot: part.slot, change: list(fit.change), level: fit.level, traits: Set(part.traits ?? []), isUnlocked: career.isUnlocked(fit.id, on: weapon), blocks: Set(part.blocks ?? []), needs: [part.needs, fit.needs].compactMap { $0 }.map(Set.init), isKnown: fit.change != nil)
         }
         // Slots whose attachments nobody has listed for this weapon yet offer the kinds instead.
         let open = Set(weapon.slots).subtracting((fits?.attachments ?? []).compactMap { career.data.attachment($0.id)?.slot })
         let kinds = (types?.types ?? []).filter { open.contains($0.slot) }.compactMap { kind in
             kind.change.map { Option(id: kind.id, slot: kind.slot, change: list($0), level: nil, traits: Set(kind.traits ?? []), isUnlocked: true) }
         }
-        guard !(named + kinds).isEmpty else { return nil }
+        guard (named + kinds).contains(where: \.isKnown) else { return nil }
         // Without its own bars a weapon starts in the middle, so that nothing runs into their ends.
-        self.init(base: weapon.stats.map(list) ?? [50, 50, 50, 50, 50], slots: weapon.slots, options: named + kinds, tops: tops.filter { top in weapon.apex.first { $0.id == top.id }?.change != nil })
+        self.init(base: weapon.stats.map(list) ?? [50, 50, 50, 50, 50], slots: weapon.slots, options: named + kinds, tops: tops)
         knowsBars = weapon.stats != nil
         if let types, !kinds.isEmpty { basis = .typical(on: career.data.weapon(types.measuredOn)?.name ?? types.measuredOn) }
         else if let fits { basis = fits.standing == .estimated ? .calculated(asOf: fits.asOf) : .measured(asOf: fits.asOf) }
@@ -125,7 +131,16 @@ struct BuildMaker: Sendable {
 
     /// nil if the wish cannot be met, for example a suppressor that is not unlocked yet.
     func best(_ wish: BuildWish) -> Build? {
-        let apexes: [Top?] = [nil] + (wish.apex ? tops.filter { $0.isUnlocked || !wish.onlyUnlocked } : [])
+        if !wish.ifPossible.isEmpty {
+            var plain = wish
+            plain.ifPossible = []
+            var all = plain
+            all.must.formUnion(wish.ifPossible)
+            // Nice to have is no reason to take something with unknown values.
+            if let build = best(all), wish.keep.isSuperset(of: build.unknown) { return build }
+            return best(plain)
+        }
+        let apexes: [Top?] = [nil] + (wish.apex ? tops.filter { $0.isKnown && ($0.isUnlocked || !wish.onlyUnlocked) } : [])
         return apexes.compactMap { search(wish, apex: $0) }.max(by: isWorse)
     }
 
@@ -140,9 +155,11 @@ struct BuildMaker: Sendable {
         let kept = options.filter { wish.keep.contains($0.id) }
         guard kept.allSatisfy({ !blocked.contains($0.slot) }), Set(kept.map(\.slot)).count == kept.count, kept.count <= Self.places, !hasClash(kept) else { return nil }
         let open = slots.filter { slot in !blocked.contains(slot) && !kept.contains { $0.slot == slot } }
+        // Values that nobody knows are only risked for something that no other part can do.
+        let allowed = options.filter { isAllowed($0, wish) }, scarce = wish.must.filter { trait in !allowed.contains { $0.isKnown && $0.traits.contains(trait) } }
         // The slots that can add the most come first: a good build is found early, and most of the rest can be skipped.
         let groups = open.map { slot in
-            sensible(options.filter { $0.slot == slot && $0.traits.isDisjoint(with: wish.never) && ($0.isUnlocked || !wish.onlyUnlocked) }, wish).sorted { gain($0.change, wish) > gain($1.change, wish) }
+            sensible(allowed.filter { $0.slot == slot && ($0.isKnown || !$0.traits.isDisjoint(with: scarce)) }, wish).sorted { gain($0.change, wish) > gain($1.change, wish) }
         }
         .sorted { gain($0.first?.change ?? [0, 0, 0, 0, 0], wish) > gain($1.first?.change ?? [0, 0, 0, 0, 0], wish) }
         var sum = apex.map { zip(base, $0.change).map(+) } ?? base
@@ -156,9 +173,8 @@ struct BuildMaker: Sendable {
         let most = groups.map { max(0, $0.map { option in gain(option.change.indices.map { sinks[$0] ? max(0, option.change[$0]) : option.change[$0] }, wish) }.max() ?? 0) }
         func visit(_ index: Int, _ sum: [Int]) {
             if index == groups.count || chosen.count == Self.places {
-                guard isComplete(chosen), wish.must.allSatisfy({ trait in chosen.contains { $0.traits.contains(trait) } }), Bar.allCases.allSatisfy({ clamp(sum[$0.rawValue]) >= wish.atLeast[$0] ?? 0 }) else { return }
-                let bars = sum.map(clamp), order = Dictionary(slots.enumerated().map { ($1, $0) }, uniquingKeysWith: { a, _ in a })
-                let build = Build(apex: apex?.id, attachments: chosen.sorted { (order[$0.slot] ?? 99) < (order[$1.slot] ?? 99) }.map(\.id), bars: bars, base: base, score: gain(zip(bars, base).map { $0 - $1 }, wish))
+                guard isComplete(chosen, apex), wish.must.allSatisfy({ trait in chosen.contains { $0.traits.contains(trait) } }), !knowsBars || Bar.allCases.allSatisfy({ clamp(sum[$0.rawValue]) >= wish.atLeast[$0] ?? 0 }) else { return }
+                let build = total(chosen, apex, wish)
                 if best.map({ isWorse($0, build) }) ?? true { best = build }
                 return
             }
@@ -176,15 +192,25 @@ struct BuildMaker: Sendable {
     }
 
     private func hasClash(_ parts: [Option]) -> Bool { parts.enumerated().contains { n, a in parts[(n + 1)...].contains { $0.clashes(with: a) } } }
-    private func isComplete(_ parts: [Option]) -> Bool { parts.allSatisfy { part in part.needs.isEmpty || parts.contains { part.needs.contains($0.id) } } }
+    private func isComplete(_ parts: [Option], _ apex: Top?) -> Bool { parts.allSatisfy { $0.needs.allSatisfy { list in apex.map { list.contains($0.id) } ?? false || parts.contains { list.contains($0.id) } } } }
+    private func isAllowed(_ option: Option, _ wish: BuildWish) -> Bool { option.traits.isDisjoint(with: wish.never) && !wish.without.contains(option.slot) && (option.isUnlocked || !wish.onlyUnlocked) }
+
+    /// What the parts add up to. A bar ends at 0 and at 100.
+    private func total(_ parts: [Option], _ apex: Top?, _ wish: BuildWish) -> Build {
+        var sum = base
+        for change in parts.map(\.change) + [apex?.change].compactMap({ $0 }) { for i in sum.indices { sum[i] += change[i] } }
+        let bars = sum.map(clamp), place = { (option: Option) in slots.firstIndex(of: option.slot) ?? slots.count }
+        return Build(apex: apex?.id, attachments: parts.sorted { place($0) < place($1) }.map(\.id), bars: bars, base: base, score: gain(zip(bars, base).map { $0 - $1 }, wish), unknown: parts.filter { !$0.isKnown }.map(\.id) + (apex.map { $0.isKnown ? [] : [$0.id] } ?? []))
+    }
 
     /// Options that another one in the same slot beats in everything can never be part of the best build.
     private func sensible(_ all: [Option], _ wish: BuildWish) -> [Option] {
         // What others need stays, and one that goes with fewer parts beats nobody.
-        let wanted = options.reduce(into: Set<String>()) { $0.formUnion($1.needs) }, blocked = options.reduce(into: Set<String>()) { $0.formUnion($1.blocks) }
+        let wanted = options.reduce(into: Set<String>()) { set, option in option.needs.forEach { set.formUnion($0) } }, blocked = options.reduce(into: Set<String>()) { $0.formUnion($1.blocks) }
         return all.enumerated().filter { n, a in
             wanted.contains(a.id) || !all.enumerated().contains { m, b in
-                m != n && b.blocks.isSubset(of: a.blocks) && b.needs.isSubset(of: a.needs) && b.traits.intersection(blocked).isSubset(of: a.traits) && a.traits.intersection(wish.must).isSubset(of: b.traits) && Bar.allCases.allSatisfy { worth(b.change, $0, wish) >= worth(a.change, $0, wish) }
+                // Whatever lets a part have what it needs has to do for the other one as well.
+                m != n && b.blocks.isSubset(of: a.blocks) && b.needs.allSatisfy({ list in a.needs.contains { $0.isSubset(of: list) } }) && b.traits.intersection(blocked).isSubset(of: a.traits) && a.traits.intersection(wish.must).isSubset(of: b.traits) && Bar.allCases.allSatisfy { worth(b.change, $0, wish) >= worth(a.change, $0, wish) }
                     && (Bar.allCases.contains { worth(b.change, $0, wish) > worth(a.change, $0, wish) } || m < n)
             }
         }.map(\.element)
@@ -199,48 +225,90 @@ struct BuildMaker: Sendable {
 
     func build(_ ids: [String], apex: String? = nil, for wish: BuildWish = BuildWish()) -> Build? {
         let parts = ids.compactMap { id in options.first { $0.id == id } }, top = apex.flatMap { id in tops.first { $0.id == id } }
-        guard parts.count == ids.count, parts.count <= Self.places, Set(parts.map(\.slot)).count == parts.count, !hasClash(parts), isComplete(parts), (apex == nil) == (top == nil), parts.allSatisfy({ !(top?.blocks.contains($0.slot) ?? false) }) else { return nil }
-        var sum = base
-        for change in parts.map(\.change) + [top?.change].compactMap({ $0 }) { for i in sum.indices { sum[i] += change[i] } }
-        let bars = sum.map(clamp)
-        return Build(apex: top?.id, attachments: ids, bars: bars, base: base, score: gain(zip(bars, base).map { $0 - $1 }, wish))
+        guard parts.count == ids.count, parts.count <= Self.places, Set(parts.map(\.slot)).count == parts.count, !hasClash(parts), isComplete(parts, top), (apex == nil) == (top == nil), parts.allSatisfy({ !(top?.blocks.contains($0.slot) ?? false) }) else { return nil }
+        return total(parts, top, wish)
     }
 
     /// One change to a build: what goes, what comes, and what that brings.
     struct Swap: Equatable, Sendable {
-        let out: String?
+        let out: [String]
         let into: String?
         let result: Build
+        /// Below 0 if the build first has to get what was asked for, and that costs something.
         let gain: Int
     }
 
-    /// The single changes that bring the most, best first.
+    /// The single changes that bring the most, best first. As long as something is missing that was asked for, that comes first.
     func improvements(of ids: [String], apex: String? = nil, for wish: BuildWish, limit: Int = 3) -> [Swap] {
         guard let now = build(ids, apex: apex, for: wish) else { return [] }
-        let mine = ids.compactMap { id in options.first { $0.id == id } }
-        var swaps: [Swap] = []
-        func add(_ out: String?, _ into: String?, _ new: [String]) {
-            guard let result = build(new, apex: apex, for: wish), result.score > now.score, meets(result, wish) else { return }
-            swaps.append(Swap(out: out, into: into, result: result, gain: result.score - now.score))
+        let mine = ids.compactMap { id in options.first { $0.id == id } }, missing = misses(now, wish)
+        var swaps: [(missing: Int, swap: Swap)] = []
+        func add(_ out: [Option], _ new: Option?) {
+            let gone = Set(out.map(\.id))
+            guard gone.isDisjoint(with: wish.keep), let result = build(ids.filter { !gone.contains($0) } + (new.map { [$0.id] } ?? []), apex: apex, for: wish) else { return }
+            let left = misses(result, wish)
+            guard left < missing || left == missing && result.score > now.score else { return }
+            swaps.append((left, Swap(out: out.map(\.id), into: new?.id, result: result, gain: result.score - now.score)))
         }
-        for old in mine where !wish.keep.contains(old.id) { add(old.id, nil, ids.filter { $0 != old.id }) }
-        for new in options where !ids.contains(new.id) && !wish.without.contains(new.slot) && new.traits.isDisjoint(with: wish.never) && (new.isUnlocked || !wish.onlyUnlocked) {
-            if let old = mine.first(where: { $0.slot == new.slot }) {
-                if !wish.keep.contains(old.id) { add(old.id, new.id, ids.map { $0 == old.id ? new.id : $0 }) }
-            } else if ids.count < Self.places {
-                add(nil, new.id, ids + [new.id])
-            } else {
-                for old in mine where !wish.keep.contains(old.id) { add(old.id, new.id, ids.filter { $0 != old.id } + [new.id]) }
-            }
+        for old in mine { add([old], nil) }
+        for new in options where !ids.contains(new.id) && new.isKnown && isAllowed(new, wish) {
+            // What sits in its slot or does not go with it makes room; else it takes a free place, or that of any other part.
+            let out = mine.filter { $0.slot == new.slot || $0.clashes(with: new) }
+            if !out.isEmpty || mine.count < Self.places { add(out, new) } else { mine.forEach { add([$0], new) } }
         }
         // Several ways to the same place: only the best use of each new part is worth a line.
         var seen = Set<String>()
-        return Array(swaps.sorted { ($0.gain, $1.result.id) > ($1.gain, $0.result.id) }.filter { seen.insert($0.into ?? "-\($0.out ?? "")").inserted }.prefix(limit))
+        let sorted = swaps.sorted { a, b in a.missing != b.missing ? a.missing < b.missing : a.swap.gain != b.swap.gain ? a.swap.gain > b.swap.gain : a.swap.result.id < b.swap.result.id }.map(\.swap)
+        return Array(sorted.filter { seen.insert($0.into ?? "-\($0.out)").inserted }.prefix(limit))
     }
 
-    private func meets(_ build: Build, _ wish: BuildWish) -> Bool {
-        let traits = build.attachments.reduce(into: Set<String>()) { set, id in set.formUnion(options.first { $0.id == id }?.traits ?? []) }
-        return wish.must.isSubset(of: traits) && Bar.allCases.allSatisfy { build.bars[$0.rawValue] >= wish.atLeast[$0] ?? 0 }
+    /// How many of the conditions a build does not meet. What the player keeps is never wrong.
+    private func misses(_ build: Build, _ wish: BuildWish) -> Int {
+        let parts = build.attachments.compactMap { id in options.first { $0.id == id } }, loose = parts.filter { !wish.keep.contains($0.id) }
+        return wish.must.filter { trait in !parts.contains { $0.traits.contains(trait) } }.count + loose.filter { !$0.traits.isDisjoint(with: wish.never) || wish.without.contains($0.slot) }.count
+            + (knowsBars ? Bar.allCases.filter { build.bars[$0.rawValue] < wish.atLeast[$0] ?? 0 }.count : 0)
+    }
+
+    // MARK: - The player's own build, as one list: attachments and perhaps an Apex
+
+    func own(_ ids: [String], for wish: BuildWish = BuildWish()) -> Build? {
+        build(ids.filter { id in !tops.contains { $0.id == id } }, apex: ids.first { id in tops.contains { $0.id == id } }, for: wish)
+    }
+
+    /// What becomes of a build when a part is tapped: it comes or goes, and so does what cannot stay.
+    struct Tap: Equatable, Sendable {
+        let ids: [String]
+        var gone: [String] = []
+        var came: [String] = []
+        /// Five are on already, and the new one replaces none of them.
+        var isFull = false
+    }
+
+    func tap(_ id: String, in ids: [String]) -> Tap {
+        let new = options.first { $0.id == id }, top = tops.first { $0.id == id }
+        guard new != nil || top != nil else { return Tap(ids: ids) }
+        // Parts that an update of the data has removed are dropped here.
+        var now = ids.filter { i in options.contains { $0.id == i } || tops.contains { $0.id == i } }
+        if now.contains(id) {
+            now.removeAll { $0 == id }
+        } else {
+            now.removeAll { i in
+                if let old = options.first(where: { $0.id == i }) { return new.map { $0.slot == old.slot || $0.clashes(with: old) } ?? top!.blocks.contains(old.slot) }
+                return new.map { new in tops.contains { $0.id == i && $0.blocks.contains(new.slot) } } ?? true
+            }
+            now.append(id)
+            // What it needs comes along.
+            for list in new?.needs ?? [] where list.isDisjoint(with: now) {
+                if let need = (options.map(\.id) + tops.map(\.id)).first(where: list.contains) {
+                    let more = tap(need, in: now).ids
+                    if more.contains(id) { now = more }
+                }
+            }
+        }
+        // And what has lost the part it needs goes as well.
+        while let lost = options.first(where: { option in now.contains(option.id) && option.needs.contains { $0.isDisjoint(with: now) } }) { now.removeAll { $0 == lost.id } }
+        if now.filter({ i in options.contains { $0.id == i } }).count > Self.places { return Tap(ids: ids, isFull: true) }
+        return Tap(ids: now, gone: ids.filter { $0 != id && !now.contains($0) }, came: now.filter { $0 != id && !ids.contains($0) })
     }
 
     // MARK: - Three to compare
@@ -270,12 +338,34 @@ struct BuildMaker: Sendable {
 }
 
 extension Career {
-    /// An attachment is unlocked once for all weapons that take it, so the level of any of them will do.
-    func isUnlocked(_ attachment: String) -> Bool {
-        data.weapons.contains { weapon in
-            let state = state(weapon)
-            guard state.level != nil, let fit = data.fits(weapon)?.attachments.first(where: { $0.id == attachment }), let level = fit.level else { return false }
-            return max(state.best, state.level ?? 0) >= level
+    /// An attachment is unlocked once for all weapons that take it. Weapon Prestige locks everything on that weapon again, on the others it stays.
+    func isUnlocked(_ id: String, on weapon: Weapon) -> Bool {
+        if profile.done.contains("attachment-\(id)") { return true }
+        guard data.attachment(id)?.how == nil else { return false }
+        let mine = state(weapon)
+        return mine.prestige > 0 ? opens(id, weapon, at: mine.level) : data.weapons.contains { opens(id, $0, at: state($0).reached) }
+    }
+
+    /// Where nobody knows the level, it is open at the highest one at the latest.
+    private func opens(_ id: String, _ weapon: Weapon, at level: Int?) -> Bool {
+        guard let level, let fit = data.fits(weapon)?.attachments.first(where: { $0.id == id }), fit.elsewhere != true else { return false }
+        return level >= fit.level ?? weapon.maxLevel
+    }
+
+    /// The way to a first suppressor and so on: the part, the weapon that opens it and at what level, with the fewest levels to go.
+    func quickest(_ trait: String, for weapon: Weapon) -> (part: Attachment, on: Weapon, level: Int)? {
+        let parts = (data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id) }.filter { $0.traits?.contains(trait) == true && $0.how == nil }
+        let ways = parts.flatMap { part in
+            data.weapons.compactMap { other -> (part: Attachment, on: Weapon, level: Int, left: Int)? in
+                guard let level = data.fits(other)?.attachments.first(where: { $0.id == part.id })?.level, state(weapon).prestige == 0 || other.id == weapon.id, access(other) == .open else { return nil }
+                return (part, other, level, max(0, level - (state(other).reached ?? 1)))
+            }
         }
+        // As many levels on the weapon itself are worth more than on another one.
+        return ways.enumerated().min { ($0.element.left, $0.element.on.id == weapon.id ? 0 : 1, $0.offset) < ($1.element.left, $1.element.on.id == weapon.id ? 0 : 1, $1.offset) }.map { ($0.element.part, $0.element.on, $0.element.level) }
+    }
+
+    func has(_ apex: Apex, on weapon: Weapon) -> Bool {
+        profile.done.contains("attachment-\(weapon.id).\(apex.id)") || apex.how == nil && state(weapon).reached ?? 0 >= weapon.maxLevel
     }
 }
