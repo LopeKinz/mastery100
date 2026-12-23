@@ -13,3 +13,4 @@ tools/preview/states/
 
 # Type-check against stand-ins of Apple's frameworks; stays on the computer it was made on.
 tools/typecheck/
+tools/wish/cache/

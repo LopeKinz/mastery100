@@ -26,5 +26,5 @@ Code signing is off. For a real iPhone, delete the three lines that start with `
 ## Checks that need no release
 
 - `bash tools/logic/run.sh data` compiles the app's rules (ladders, what to play next, building a weapon, reading a wish, saving) and runs them against the data you cloned into `data`, on any computer with Swift.
-- `python tools/wish/train.py data` trains the small network that reads a wish in the player's own words. It learns from the sentences in `tools/wish/sentences/train` and is measured with those in `test`, which it never sees. If the app misread yours, add it to `train`.
+- `python tools/wish/train.py data` trains the small network that reads a wish in the player's own words (needs an NVIDIA graphics card). It learns from the sentences in `tools/wish/sentences/train` and is measured with those in `test`, which it never sees. If the app misread yours, add it to `train` and open a pull request; you do not have to train it yourself.
 - [`preview.yml`](.github/workflows/preview.yml) walks through the app in the simulator on two iPhone sizes. It keeps pictures of the main screens and an accessibility report, and publishes nothing. Start it by hand or push to the branch `preview`.

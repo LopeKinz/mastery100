@@ -3,7 +3,7 @@
 In the build maker a player says in his own words what a weapon should be good at: "quiet m4 for small maps", "my shots go everywhere", "zielfernrohr weg, großes magazin dran". The app reads that in two steps, both on the iPhone and without a connection:
 
 1. [`WishReader`](../../Mastery100/Model/WishReader.swift) goes by the words it knows ([`WishWords`](../../Mastery100/Model/WishWords.swift)): fast, recoil, suppressor, and a "no" before, behind or between them.
-2. [`WishNet`](../../Mastery100/Model/WishNet.swift), a small network, reads the sentence as a whole and corrects the first step. It is 0.7 MB large and takes about two milliseconds.
+2. [`WishNet`](../../Mastery100/Model/WishNet.swift), a small network, reads the sentence as a whole and corrects the first step. It is 1.2 MB large and takes about three milliseconds.
 
 What comes out are goals for the build maker, never an attachment or a number. The screen shows every single thing that was understood, and a tap crosses out what was meant differently.
 
@@ -13,16 +13,16 @@ Measured with 2,098 sentences in English and German that neither step had ever s
 
 | Sentences | Single words | With the network |
 |---|---|---|
-| Short, as typed on a phone | 83% | 92% |
-| A mix of everything | 65% | 86% |
-| Chat, English and German | 48% | 74% |
-| Parts wanted and ruled out in every way | 47% | 71% |
-| Dictated, long | 48% | 69% |
-| Weighing things up | 45% | 61% |
-| Complaints that name no wish | 15% | 51% |
-| **All** | **57%** | **77%** |
+| Short, as typed on a phone | 83% | 94% |
+| A mix of everything | 65% | 92% |
+| Chat, English and German | 48% | 82% |
+| Parts wanted and ruled out in every way | 47% | 79% |
+| Dictated, long | 48% | 78% |
+| Weighing things up | 45% | 63% |
+| Complaints that name no wish | 15% | 57% |
+| **All** | **57%** | **83%** |
 
-Fewer than four in a hundred are turned around: a part is put on that was not wanted, or the other way round.
+About two in a hundred are turned around: a part is put on that was not wanted, or the other way round.
 
 ## Apple's model
 
@@ -38,4 +38,10 @@ The sentences are in [`sentences/train`](sentences/train) and [`sentences/test`]
 python tools/wish/train.py data
 ```
 
-It needs torch, numpy and swiftc and takes about a quarter of an hour. The words are turned into numbers by the app's own code, so whoever changes `WishWords` has to train as well. `tools/logic/run.sh` then checks the result with the same code as on the iPhone. Never move sentences from `test` to `train`: they are the only honest measure.
+A small network cannot learn from 11,000 sentences what "roommate" or "jackhammer" means, so it has teachers ([`teach.py`](teach.py)):
+
+1. Three large language models ([XLM-RoBERTa](https://huggingface.co/FacebookAI/xlm-roberta-base), MIT licence) learn from the sentences. They had learnt from 2.5 terabytes of text from the web before and together got 86% of the unknown ones right in a trial, but each of them is 900 times as large as the network in the app.
+2. A fourth one makes 360,000 variations of the sentences by filling in other words, and the three say what they think of each.
+3. The small network learns from all of that. In the plain ways to say it (`known.txt`) only the codes count.
+
+It needs an NVIDIA graphics card, torch, transformers, numpy and swiftc, and takes about an hour. The words are turned into numbers by the app's own code, so whoever changes `WishWords` has to train as well; the teachers' part is kept for that in `cache/`, and the rest takes a quarter of an hour. `tools/logic/run.sh` then checks the result with the same code as on the iPhone. Never move sentences from `test` to `train`: they are the only honest measure.

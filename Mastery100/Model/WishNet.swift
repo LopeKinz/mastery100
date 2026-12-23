@@ -2,7 +2,7 @@ import Foundation
 
 /// A small network that reads a sentence as a whole, where `WishReader` goes by single words: "my shots go everywhere",
 /// "cut the suppressor, keep the big mag". It has learnt from thousands of sentences in English and German (tools/wish),
-/// needs about a millisecond and no connection, and runs on every iPhone.
+/// needs a few milliseconds and no connection, and runs on every iPhone.
 ///
 /// Every word is a sum of learnt vectors: one for the word, one for what the app knows about it, and one for every three and
 /// four letters in a row, so a typing mistake changes little. Two layers with a memory (GRU) go over them, one from each end.

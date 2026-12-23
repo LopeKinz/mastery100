@@ -14,10 +14,10 @@ func testSentences() {
         all += result.all; right += result.right; turned += result.turned
     }
     let share = Double(right) / Double(max(1, all)), took = Date().timeIntervalSince(start) / Double(max(1, all)) * 1_000
-    check(share >= 0.77 && Double(turned) <= Double(all) * 0.04, "\(right) of \(all) unknown sentences are read as they are meant (\(Int((share * 100).rounded())) percent), \(turned) turned around")
+    check(share >= 0.83 && Double(turned) <= Double(all) * 0.025, "\(right) of \(all) unknown sentences are read as they are meant (\(Int((share * 100).rounded())) percent), \(turned) turned around")
     print(String(format: "      %.1f ms for a sentence", took))
     let plain = score(folder + "train/known.txt")
-    check(plain.right * 100 >= plain.all * 95 && plain.turned <= 4, "of the plain ones \(plain.right) of \(plain.all), \(plain.turned) turned around \(plain.examples)")
+    check(plain.right * 100 >= plain.all * 98 && plain.turned <= 2, "of the plain ones \(plain.right) of \(plain.all), \(plain.turned) turned around \(plain.examples)")
 }
 
 /// Apple's model reads the same sentence as well (WishModel). It may offer something, but it turns nothing around.
