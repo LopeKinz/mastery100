@@ -21,7 +21,7 @@ struct SettingsSheet: View {
                     Section {
                         if let step = progress.history.last { Button { progress.undo() } label: { Label("Undo: \(step.message)", systemImage: "arrow.uturn.backward") } }
                         Button { router.sheet = .start(weapon: nil) } label: { Label("Level, prestige and a weapon", systemImage: "person.crop.circle") }
-                        Button { router.sheet = .goal } label: { Label("Your goal", systemImage: "scope") }
+                        Button { router.sheet = .goal } label: { Label("Your goal", systemImage: "flag") }
                         Toggle("Keep the screen on", isOn: $keepAwake).tint(.good)
                     } footer: {
                         SettingsNote("The phone stays awake next to your TV while the app is open.")

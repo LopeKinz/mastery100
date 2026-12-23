@@ -61,7 +61,7 @@ private struct NextMatch: View {
                     .buttonStyle(.row)
                     .accessibilityHint("Opens the weapons")
                     .padding(.horizontal, Space.margin)
-                    .padding(.top, 14)
+                    .padding(.top, 10)
             }
             switch answer {
             case .play(let suggestion): NextMatchCard(data: data, career: career, suggestion: suggestion, now: now, isRoomy: isRoomy)
@@ -107,7 +107,10 @@ private struct NextMatchCard: View {
         }
         guard case .levels(let to, let name) = suggestion.step else { return nil }
         let level = career.state(weapon).level ?? 1, left = to - level
-        return Count(what: "Weapon levels", spoken: "\(left) more weapon \(left == 1 ? "level" : "levels")", done: level, total: to, unit: left == 1 ? "level to go" : "levels to go", name: "Weapon level", note: comingUp(name, at: to, from: level))
+        // The next task after that, so nobody wonders how long the levelling goes on.
+        let task = career.ladder(weapon).filter { $0.isSpecial && !$0.isDone && $0.level ?? 0 > level }.min { $0.level! < $1.level! }
+        let note = task == nil ? "No task opens before that." : task!.level == to ? nil : "The next task, \(task!.name), opens at \(task!.level!)."
+        return Count(what: "Weapon levels until \(task?.level == to ? task!.name : name)", spoken: "\(left) more weapon \(left == 1 ? "level" : "levels") until \(task?.level == to ? task!.name : name)", done: level, total: to, unit: "to go", name: "Weapon level", note: note)
     }
 
     private var facts: [(name: String, value: String)] {
@@ -124,10 +127,10 @@ private struct NextMatchCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Button(action: openWeapon) { WeaponPicture(picture: weapon.picture, maxHeight: isRoomy ? 128 : 96) }.buttonStyle(.row).accessibilityHidden(true)
+            Button(action: openWeapon) { WeaponPicture(picture: weapon.picture, maxHeight: isRoomy ? 112 : 96) }.buttonStyle(.row).accessibilityHidden(true)
             if let counted {
                 headline(counted)
-                Lamps(counted.done, of: counted.total).padding(.top, 14)
+                if counted.total > 1 { Lamps(counted.done, of: counted.total).padding(.top, 12) }
                 HStack(alignment: .firstTextBaseline) {
                     Text(counted.name)
                     Spacer(minLength: 12)
@@ -139,11 +142,11 @@ private struct NextMatchCard: View {
                 .accessibilityHidden(true)
                 if let note = counted.note { Text(note).font(.subheadline).foregroundStyle(.inkSecondary).padding(.top, 2) }
             }
-            VStack(alignment: .leading, spacing: 6) { ForEach(facts, id: \.name) { FactLine(name: $0.name, value: $0.value) } }.padding(.top, 14)
+            VStack(alignment: .leading, spacing: 6) { ForEach(facts, id: \.name) { FactLine(name: $0.name, value: $0.value) } }.padding(.top, 12)
             if let bug = task?.challenge.bug {
                 Label("\(bug.text) Known since \(dayName(bug.since)).", systemImage: "ladybug.fill").font(.subheadline).foregroundStyle(.caution).padding(.top, 10)
             }
-            buttons.padding(.top, 16)
+            buttons.padding(.top, 14)
         }
         .padding(.horizontal, Space.margin)
         .padding(.top, 4)
@@ -194,13 +197,6 @@ private struct NextMatchCard: View {
     }
 
     private func openWeapon() { router.open(.weapon(weapon.id), in: .weapons) }
-
-    /// "Military 1 comes at 10. The next task, Smoke, opens at 25."
-    private func comingUp(_ name: String, at to: Int, from level: Int) -> String {
-        let task = career.ladder(weapon).filter { $0.isSpecial && !$0.isDone && $0.level ?? 0 > level }.min { $0.level! < $1.level! }
-        if let task, task.level == to { return "Then the next task opens: \(task.name)." }
-        return "\(name) comes at \(to). " + (task.map { "The next task, \($0.name), opens at \($0.level!)." } ?? "No task opens before that.")
-    }
 }
 
 /// "Equip   Any suppressor", under each other when the text is large.

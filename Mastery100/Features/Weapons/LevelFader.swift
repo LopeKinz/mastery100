@@ -42,7 +42,8 @@ struct LevelFader: View {
             .floatingGlass(in: Capsule())
             .contentShape(Rectangle().inset(by: -6))
             .highPriorityGesture(
-                DragGesture(minimumDistance: 0)
+                // In the space of the screen, because the knob itself moves along.
+                DragGesture(minimumDistance: 0, coordinateSpace: .global)
                     .onChanged { move in
                         // A finger that only trembles means a tap.
                         guard dragged != nil || abs(move.translation.height) > 4 else { return }
@@ -99,7 +100,10 @@ private struct FaderLayout: Layout {
     let top: Int
     private static let marks: CGFloat = 112, tube: CGFloat = 18, wire: CGFloat = 16, length: CGFloat = 372, above: CGFloat = 18
 
-    static func y(_ level: Int, top: Int) -> CGFloat { above + length * (1 - CGFloat(min(level, top) - 1) / CGFloat(max(1, top - 1))) }
+    static func y(_ level: Int, top: Int) -> CGFloat {
+        let share = CGFloat(min(level, top) - 1) / CGFloat(max(1, top - 1))
+        return above + length * (1 - share)
+    }
 
     static func level(at y: CGFloat, top: Int) -> Int {
         let share = 1 - (y - above) / length
@@ -162,7 +166,6 @@ struct CamoCard: View {
     let career: Career
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
-    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var count: Int? { if case .open(let count) = rung.state { return count } else { return nil } }
 
@@ -174,7 +177,7 @@ struct CamoCard: View {
             guard let amount = rung.challenge?.amount, amount > 1 else { return ("Open", "Open") }
             return ("\(amount - count) to go", "\(count) of \(amount)")
         case .locked(.level(let level)): return ("Level \(level)", "Opens at level \(level)")
-        case .locked(.steps(let done, let all)): return ("\(done) of \(all)", "\(done) of \(all) steps")
+        case .locked(.steps(let done, let all)): return ("\(done) of \(all) steps", "\(done) of \(all) steps")
         case .locked(.gold(let have, let need)): return ("\(have) of \(need) gold", "\(have) of \(need) gold")
         case .locked(.platinum(let have, let need)): return ("\(have) of \(need) Platinum", "\(have) of \(need) Platinum")
         case .locked(.unconfirmed): return ("Not confirmed", "Not confirmed yet")
@@ -204,13 +207,27 @@ struct CamoCard: View {
     }
 
     private var heading: some View {
-        let isLarge = typeSize.isAccessibilitySize, isLit = rung.isDone || count != nil
-        let line = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 8))
-        return line {
-            PictureView(picture: rung.picture, width: 44).frame(width: 40, height: 26).clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous)).opacity(isLit ? 1 : 0.45)
-            Text(rung.name).nameFont().foregroundStyle(.ink).lineLimit(2).minimumScaleFactor(0.75)
-            if !isLarge { Spacer(minLength: 0) }
-            Text(state.short).titleFont(20).foregroundStyle(rung.isDone ? Color.good : count == nil ? .inkSecondary : .accent).fixedSize()
+        let name = Text(rung.name).nameFont().foregroundStyle(.ink)
+        let place = Text(state.short).titleFont(20).foregroundStyle(rung.isDone ? Color.good : count == nil ? .inkSecondary : .accent)
+        return ViewThatFits(in: .horizontal) {
+            HStack(spacing: 8) {
+                thumb
+                name.fixedSize()
+                Spacer(minLength: 0)
+                place.fixedSize()
+            }
+            // On a small iPhone beside the fader, and with large letters, there is no room for both.
+            VStack(alignment: .leading, spacing: 2) {
+                HStack(spacing: 8) { thumb; name.lineLimit(2).minimumScaleFactor(0.75) }
+                place
+            }
+        }
+    }
+
+    /// Of some camos nobody has published a picture.
+    @ViewBuilder private var thumb: some View {
+        if let picture = rung.picture {
+            PictureView(picture: picture, width: 44).frame(width: 40, height: 26).clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous)).opacity(rung.isDone || count != nil ? 1 : 0.45)
         }
     }
 

@@ -33,7 +33,7 @@ struct AttachmentsPart: View {
 
     private func chosenParts(_ mine: [String]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            FlowRow(spacing: 8) { ForEach(mine, id: \.self) { id in Chip(text: name(id), isOn: true) { tap(id) }.accessibilityHint("Takes it off") } }
+            FlowRow(spacing: 8) { ForEach(mine, id: \.self) { id in Chip(text: name(id), isOn: false, symbol: "xmark") { tap(id) }.accessibilityHint("Takes it off") } }
             Button {
                 note = nil
                 progress.setBuild([], of: weapon, "all attachments off")

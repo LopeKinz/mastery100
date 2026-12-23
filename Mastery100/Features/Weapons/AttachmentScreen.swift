@@ -3,10 +3,10 @@ import SwiftUI
 /// "+3", "−4" or "0": the sign is part of the number.
 func signed(_ value: Int) -> String { value > 0 ? "+\(value)" : value < 0 ? "\u{2212}\(-value)" : "0" }
 
-/// What an attachment changes, in one line: "Range +6, Handling −3". nil if nobody knows it yet.
+/// What an attachment changes, in one line: "Range +6, Handling −3". A name and its number stay together. nil if nobody knows it yet.
 func changeText(_ change: Stats?) -> String? {
     guard let change else { return nil }
-    let parts = zip(Stats.names, change.list).compactMap { name, value in value.flatMap { $0 == 0 ? nil : "\(name) \(signed($0))" } }
+    let parts = zip(Stats.names, change.list).compactMap { name, value in value.flatMap { $0 == 0 ? nil : "\(name)\u{A0}\(signed($0))" } }
     return parts.isEmpty ? "Changes none of the five bars" : parts.joined(separator: ", ")
 }
 
@@ -15,7 +15,7 @@ func changeWords(_ change: Stats) -> Text {
     var all = Text(""), isFirst = true
     for (name, value) in zip(Stats.names, change.list) {
         guard let value, value != 0 else { continue }
-        let word = Text("\(name) \(signed(value))").foregroundStyle(value > 0 ? Color.good : .bad)
+        let word = Text("\(name)\u{A0}\(signed(value))").foregroundStyle(value > 0 ? Color.good : .bad)
         all = isFirst ? word : Text("\(all)   \(word)")
         isFirst = false
     }

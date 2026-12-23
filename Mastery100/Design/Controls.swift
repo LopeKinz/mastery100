@@ -25,7 +25,7 @@ struct PrimaryButtonStyle: ButtonStyle {
             configuration.label
                 .modifier(ButtonText())
                 .foregroundStyle(isEnabled ? Color.inkOnAccent : .inkSecondary)
-                .padding(.horizontal, 18)
+                .padding(.horizontal, 12)
                 .frame(maxWidth: .infinity, minHeight: 50)
                 .background(isEnabled ? Color.accent : .surface, in: .button)
                 .opacity(configuration.isPressed ? 0.75 : 1)
@@ -43,7 +43,7 @@ struct SecondaryButtonStyle: ButtonStyle {
         configuration.label
             .modifier(ButtonText())
             .foregroundStyle(.ink)
-            .padding(.horizontal, 14)
+            .padding(.horizontal, isNarrow ? 11 : 14)
             .frame(maxWidth: isNarrow ? nil : .infinity, minHeight: 50)
             .background(Color.surface, in: .button)
             .opacity(configuration.isPressed ? 0.6 : 1)
@@ -76,19 +76,24 @@ extension ButtonStyle where Self == RowButtonStyle { static var row: RowButtonSt
 struct Chip: View {
     let text: String
     let isOn: Bool
+    /// A sign behind the words, for what else a tap does.
+    var symbol: String?
     var minWidth: CGFloat = 0
     let action: () -> Void
 
     var body: some View {
         Button(action: action) {
-            Text(text)
-                .font(.body.weight(.semibold))
-                .monospacedDigit()
-                .foregroundStyle(isOn ? Color.inkOnAccent : .ink)
-                .padding(.horizontal, 14)
-                .frame(minWidth: max(44, minWidth), minHeight: 44)
-                .background(isOn ? Color.accent : .surface, in: .chip)
-                .contentShape(.chip)
+            HStack(spacing: 8) {
+                Text(text)
+                if let symbol { Image(systemName: symbol).font(.footnote.weight(.bold)).foregroundStyle(.inkSecondary) }
+            }
+            .font(.body.weight(.semibold))
+            .monospacedDigit()
+            .foregroundStyle(isOn ? Color.inkOnAccent : .ink)
+            .padding(.horizontal, 14)
+            .frame(minWidth: max(44, minWidth), minHeight: 44)
+            .background(isOn ? Color.accent : .surface, in: .chip)
+            .contentShape(.chip)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])

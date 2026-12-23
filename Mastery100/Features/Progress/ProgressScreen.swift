@@ -16,6 +16,8 @@ struct ProgressScreen: View {
                 Legend()
             }
             .padding(.horizontal, Space.margin)
+            // Room for the light around the number.
+            .padding(.top, 14)
             PageSection("Core Multiplayer") { VStack(spacing: 0) { ForEach(career.parts) { PartLine(part: $0) } } }
             PageSection("The last camos") {
                 VStack(spacing: 0) {

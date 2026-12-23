@@ -72,12 +72,13 @@ struct Lamps: View, Animatable {
     var body: some View {
         let halo = LampPainter.halo
         Canvas { context, size in
-            let columns = (number + rows - 1) / rows, across = size.width - 2 * halo
-            let width = (across - gap * CGFloat(columns - 1)) / CGFloat(columns), each = Double(total) / Double(number)
-            let lamps = (0..<number).map { i in
-                let origin = CGPoint(x: halo + CGFloat(i % columns) * (width + gap), y: halo + CGFloat(i / columns) * (height + gap))
-                let isNew = before.map { Double(i) * each >= Double($0) } ?? false
-                return LampPainter.Lamp(box: CGRect(origin: origin, size: CGSize(width: width, height: height)), share: min(1, max(0, count / each - Double(i))), tint: isNew ? .good : .accent)
+            // Step by step, because older compilers give up on long sums.
+            let columns = (number + rows - 1) / rows, gaps: CGFloat = gap * CGFloat(columns - 1)
+            let width: CGFloat = (size.width - halo - halo - gaps) / CGFloat(columns), each = Double(total) / Double(number)
+            let lamps = (0..<number).map { i -> LampPainter.Lamp in
+                let x: CGFloat = halo + CGFloat(i % columns) * (width + gap), y: CGFloat = halo + CGFloat(i / columns) * (height + gap)
+                let share = min(1, max(0, count / each - Double(i))), isNew = before.map { Double(i) * each >= Double($0) } ?? false
+                return LampPainter.Lamp(box: CGRect(x: x, y: y, width: width, height: height), share: share, tint: isNew ? .good : .accent)
             }
             LampPainter(glows: contrast != .increased).draw(lamps, in: context)
         }
@@ -102,15 +103,23 @@ struct Meter: View, Animatable {
     var body: some View {
         let halo = LampPainter.halo, low = min(value, value - Double(delta)), high = max(value, value - Double(delta))
         Canvas { context, size in
-            let count = 20, length = (isUpright ? size.height : size.width) - 2 * halo, thick = (isUpright ? size.width : size.height) - 2 * halo, gap: CGFloat = isUpright ? 2.5 : 3
-            let step = (length + gap) / CGFloat(count)
+            let count = 20, gap: CGFloat = isUpright ? 2.5 : 3
+            let length: CGFloat = (isUpright ? size.height : size.width) - halo - halo, thick: CGFloat = (isUpright ? size.width : size.height) - halo - halo
+            let step: CGFloat = (length + gap) / CGFloat(count), long: CGFloat = step - gap
+            func middle(_ i: Int) -> Double { (Double(i) + 0.5) * 5 }
             // The smallest change still turns one lamp over.
-            let turned = (0..<count).filter { let middle = (Double($0) + 0.5) * 5; return middle >= low && middle < high }
+            let turned = (0..<count).filter { middle($0) >= low && middle($0) < high }
             let changed = delta == 0 ? [] : turned.isEmpty ? [min(count - 1, Int(low / 5))] : turned
-            let lamps = (0..<count).map { i in
-                let box = isUpright ? CGRect(x: halo, y: size.height - halo - CGFloat(i + 1) * step + gap, width: thick, height: step - gap) : CGRect(x: halo + CGFloat(i) * step, y: halo, width: step - gap, height: thick)
-                let isOn = (Double(i) + 0.5) * 5 < low || changed.contains(i)
-                return LampPainter.Lamp(box: box, share: isOn ? 1 : 0, tint: changed.contains(i) ? (delta > 0 ? .good : .bad) : .lit)
+            let lamps = (0..<count).map { i -> LampPainter.Lamp in
+                let box: CGRect
+                if isUpright {
+                    let top: CGFloat = size.height - halo - CGFloat(i + 1) * step + gap
+                    box = CGRect(x: halo, y: top, width: thick, height: long)
+                } else {
+                    box = CGRect(x: halo + CGFloat(i) * step, y: halo, width: long, height: thick)
+                }
+                let isNew = changed.contains(i), tint: Color = isNew ? (delta > 0 ? .good : .bad) : .lit
+                return LampPainter.Lamp(box: box, share: isNew || middle(i) < low ? 1 : 0, tint: tint)
             }
             var painter = LampPainter()
             painter.glows = false
@@ -135,9 +144,11 @@ struct LadderLamps: View {
     var body: some View {
         Canvas { context, size in
             // A little more room between the four kinds.
-            let gap: CGFloat = 3, extra: CGFloat = 4, breaks = [8, 11], width = min(13, (size.width - gap * CGFloat(shares.count - 1) - extra * CGFloat(breaks.count)) / CGFloat(shares.count))
-            let lamps = shares.enumerated().map { i, share in
-                LampPainter.Lamp(box: CGRect(x: CGFloat(i) * (width + gap) + extra * CGFloat(breaks.filter { $0 <= i }.count), y: 0, width: width, height: height), share: share, tint: Self.tints[min(i, Self.tints.count - 1)])
+            let gap: CGFloat = 3, extra: CGFloat = 4, breaks = [8, 11], number = CGFloat(max(1, shares.count))
+            let room: CGFloat = size.width - gap * (number - 1) - extra * CGFloat(breaks.count), width: CGFloat = room / number
+            let lamps = shares.enumerated().map { i, share -> LampPainter.Lamp in
+                let before = CGFloat(breaks.filter { $0 <= i }.count), x: CGFloat = CGFloat(i) * (width + gap) + extra * before
+                return LampPainter.Lamp(box: CGRect(x: x, y: 0, width: width, height: height), share: share, tint: Self.tints[min(i, Self.tints.count - 1)])
             }
             var painter = LampPainter()
             painter.glows = false
@@ -171,12 +182,15 @@ struct Board: View {
             guard !columns.isEmpty else { return }
             let gap: CGFloat = 2.1, wide: CGFloat = 5, down: CGFloat = 2
             let breaks = zip(columns, columns.dropFirst()).filter { $0.group.id != $1.group.id }.count
-            let width = (size.width - 2 * halo - gap * CGFloat(columns.count - 1) - wide * CGFloat(breaks)) / CGFloat(columns.count), height = (lamp + down) * 14 - down
+            let gaps: CGFloat = gap * CGFloat(columns.count - 1) + wide * CGFloat(breaks)
+            let width: CGFloat = (size.width - halo - halo - gaps) / CGFloat(columns.count), height: CGFloat = (lamp + down) * 14 - down
             var x = halo, start = halo, dim: [LampPainter.Lamp] = [], bright: [LampPainter.Lamp] = []
             let mine = columns.first { $0.id == current }?.group.id
             for (n, column) in columns.enumerated() {
-                let lamps = column.shares.enumerated().map { i, share in
-                    LampPainter.Lamp(box: CGRect(x: x, y: halo + height - CGFloat(i) * (lamp + down) - lamp, width: width, height: lamp), share: share, tint: LadderLamps.tints[min(i, LadderLamps.tints.count - 1)])
+                let left = x
+                let lamps = column.shares.enumerated().map { i, share -> LampPainter.Lamp in
+                    let y: CGFloat = halo + height - lamp - CGFloat(i) * (lamp + down)
+                    return LampPainter.Lamp(box: CGRect(x: left, y: y, width: width, height: lamp), share: share, tint: LadderLamps.tints[min(i, LadderLamps.tints.count - 1)])
                 }
                 if column.id == current { bright += lamps } else { dim += lamps }
                 x += width + gap
@@ -191,7 +205,7 @@ struct Board: View {
             LampPainter(glows: false).draw(dim, in: quiet, fromBelow: true)
             LampPainter(glows: contrast != .increased).draw(bright, in: context, fromBelow: true)
         }
-        .frame(height: (lamp + 2) * 14 - 2 + 8 + min(letters, 20) + 2 * halo)
+        .frame(height: (lamp + 2) * 14 + 6 + min(letters, 20) + 2 * halo)
         .padding(-halo)
         .accessibilityElement(children: .ignore)
         .accessibilityLabel("All \(columns.count) weapons")
