@@ -13,6 +13,8 @@ testPlanner()
 testBuilds()
 testReader()
 testWishes()
-MainActor.assumeIsolated { testStore() }
+testEvents()
+testSearch()
+MainActor.assumeIsolated { testStore(); testAfterMatch() }
 print(failures == 0 ? "ALL PASSED" : "\(failures) FAILED")
 exit(failures == 0 ? 0 : 1)

@@ -4,7 +4,11 @@ func testPlanner() {
     print("what to play next")
     let now = day("2026-12-22 20:00"), today = Planner.day(now)
     var profile = Profile(name: "Test")
-    func planner(_ passed: Set<String> = []) -> Planner { Planner(career: Career(data: data, profile: profile), now: now, passed: passed) }
+    func planner(_ passed: Set<String> = []) -> Planner {
+        var copy = profile
+        copy.passed = passed
+        return Planner(career: Career(data: data, profile: copy), now: now)
+    }
     func play(_ passed: Set<String> = []) -> Planner.Suggestion? { if case .play(let s) = planner(passed).answer { return s } else { return nil } }
     func question() -> Planner.Question? { if case .ask(let q) = planner().answer { return q } else { return nil } }
     func task(_ s: Planner.Suggestion?) -> String? { if case .task(let id, _, _, _, _)? = s?.step { return id } else { return nil } }

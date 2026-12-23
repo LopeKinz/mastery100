@@ -332,8 +332,9 @@ struct Event: Decodable, Identifiable, Fact, Sendable {
     /// What moves it anyway: xp, kills, tasks or leaderboard.
     let counts: String?
     let rewards: [String]
-    /// "Every Friday", for one that comes back.
+    /// "Every Friday", for one that comes back, and after how many days.
     let repeats: String?
+    let every: Int?
     let standing: Standing
     let checked: String
     let sources: [Source]
@@ -354,10 +355,20 @@ struct Moment: Decodable, Hashable, Sendable {
         return Moment.parse("\(date) \(time)", "yyyy-MM-dd HH:mm", zone)
     }
 
+    /// Where a day ends last.
+    static let zone = TimeZone(identifier: "America/Los_Angeles")!
+
     /// The last moment of that day anywhere in America, for sorting and for "is it over".
     var latest: Date? {
         if let exact { return exact }
-        return date.flatMap { Moment.parse("\($0) 23:59", "yyyy-MM-dd HH:mm", TimeZone(identifier: "America/Los_Angeles")!) }
+        return date.flatMap { Moment.parse("\($0) 23:59", "yyyy-MM-dd HH:mm", Self.zone) }
+    }
+
+    func moved(by days: Int) -> Moment {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = Self.zone
+        guard days != 0, let day = date.flatMap({ Moment.parse("\($0) 12:00", "yyyy-MM-dd HH:mm", Self.zone) }), let other = calendar.date(byAdding: .day, value: days, to: day) else { return self }
+        return Moment(date: Planner.day(other, calendar: calendar), time: time, zone: zone, standing: standing, note: note)
     }
 
     private static func parse(_ text: String, _ format: String, _ zone: TimeZone) -> Date? {

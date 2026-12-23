@@ -10,8 +10,6 @@ import Foundation
 struct Planner: Sendable {
     let career: Career
     let now: Date
-    /// "Other gun": weapons that were passed over just now.
-    var passed: Set<String> = []
 
     struct Suggestion: Sendable {
         let weapon: Weapon
@@ -70,7 +68,7 @@ struct Planner: Sendable {
         guard !entered.isEmpty else { return .ask(.weapon) }
         // Whether a weapon is locked depends on the level: ask instead of guessing.
         if entered.contains(where: { career.access($0) == .unknown }) { return .ask(.level) }
-        let usable = entered.filter { career.access($0) == .open && !passed.contains($0.id) && career.profile.later[$0.id] != today }
+        let usable = entered.filter { career.access($0) == .open && !career.profile.passed.contains($0.id) && career.profile.later[$0.id] != today }
         guard !usable.isEmpty else { return .ask(.otherWeapon) }
         if let event = urgentEvent(usable) { return .play(event) }
         return candidates(usable).map(Answer.play) ?? .ask(.allDone)
@@ -204,8 +202,7 @@ struct Planner: Sendable {
             guard let task = person.task, let amount = task.amount, task.kind != nil, task.kind == kind, !career.profile.done.contains("operator-\(person.id)") else { continue }
             list.append(Along(sort: .person, text: "Operator \(person.name): \(max(0, amount - (career.profile.counts["operator-\(person.id)"] ?? 0))) left"))
         }
-        for event in career.data.events where event.counts == "xp" || event.counts == "kills" {
-            guard event.start?.latest.map({ $0 <= now }) ?? true, event.end.latest.map({ $0 > now }) ?? true, event.repeats == nil else { continue }
+        for event in career.data.events where (event.counts == "xp" || event.counts == "kills") && event.every == nil && event.time(at: now).isRunning {
             list.append(Along(sort: .event, text: event.name))
         }
         if case .task = step, case .levels(let to, let name)? = nextLevel(weapon) { list.append(Along(sort: .level, text: "Weapon level: \(name) at \(to)")) }

@@ -19,6 +19,8 @@ final class ProgressStore {
         /// Changes with the same mark are one step: everything that was entered after one match.
         fileprivate let mark: String?
         fileprivate let before: Profile
+
+        func isPart(of mark: String) -> Bool { self.mark == mark }
     }
 
     static let historyLimit = 40
@@ -72,7 +74,7 @@ final class ProgressStore {
         save()
     }
 
-    /// For what is not worth an "Undo": the weapon played last, or something put off for today.
+    /// For what is not worth an "Undo": a gun passed over, or one put off for today.
     func note(_ edit: (inout Profile) -> Void) {
         edit(&profiles[index])
         save()

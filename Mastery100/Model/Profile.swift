@@ -77,8 +77,8 @@ struct Profile: Codable, Identifiable, Equatable, Sendable {
     var dailiesDay = ""
     /// "Not today": weapon and the day it was said on.
     var later: [String: String] = [:]
-    /// The weapon of the last suggestion that was played, for "After the match".
-    var played: String?
+    /// "Other gun": passed over until the next match. Kept, so the same card is there after a restart.
+    var passed: Set<String> = []
 
     init(name: String) { self.name = name }
 
@@ -99,7 +99,7 @@ struct Profile: Codable, Identifiable, Equatable, Sendable {
         dailies = Array(((try? c.decodeIfPresent([Daily].self, forKey: .dailies)) ?? []).prefix(3))
         dailiesDay = try c.decodeIfPresent(String.self, forKey: .dailiesDay) ?? ""
         later = try c.decodeIfPresent([String: String].self, forKey: .later) ?? [:]
-        played = try c.decodeIfPresent(String.self, forKey: .played)
+        passed = try c.decodeIfPresent(Set<String>.self, forKey: .passed) ?? []
     }
 }
 
