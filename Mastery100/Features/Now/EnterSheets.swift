@@ -32,7 +32,7 @@ struct StartSheet: View {
                 .padding(.horizontal, Space.margin)
                 if let weapon {
                     if !Career(data: data, profile: progress.active).isEntered(weapon) {
-                        Text("Its level is still missing. Without it nothing can be suggested.").font(.subheadline.weight(.semibold)).foregroundStyle(.caution).padding(.horizontal, Space.margin)
+                        Text("Its level is still missing. Without it this weapon cannot be suggested.").font(.subheadline.weight(.semibold)).foregroundStyle(.caution).padding(.horizontal, Space.margin)
                     }
                     WeaponFields(data: data, weapon: weapon)
                 }
@@ -65,8 +65,8 @@ struct LevelRow: View {
     @Environment(ProgressStore.self) private var progress
 
     var body: some View {
-        let state = progress.active.weapons[weapon.id] ?? WeaponState(), isMaster = state.prestige > 0 && state.level ?? 0 >= weapon.maxLevel
-        CounterRow(name: "Weapon level", detail: isMaster ? "Weapon Prestige Master" : state.prestige > 0 ? "After Weapon Prestige" : nil, value: state.level, range: 1...Career.topLevel(weapon, state), total: isMaster ? Career.topLevel(weapon, state) : weapon.maxLevel) { progress.setLevel($0, of: weapon) }
+        let state = progress.active.weapons[weapon.id] ?? WeaponState(), isPrestiged = state.isPrestiged(weapon), isMaster = isPrestiged && state.level ?? 0 >= weapon.maxLevel
+        CounterRow(name: "Weapon level", detail: isMaster ? "Weapon Prestige Master" : isPrestiged ? "After Weapon Prestige" : nil, value: state.level, range: 1...max(weapon.maxLevel, GameData.masterLevel), total: isMaster ? GameData.masterLevel : weapon.maxLevel, reach: isPrestiged ? nil : weapon.maxLevel) { progress.setLevel($0, of: weapon) }
     }
 }
 
@@ -80,10 +80,10 @@ struct WeaponFields: View {
         let career = Career(data: data, profile: progress.active), state = career.state(weapon)
         VStack(alignment: .leading, spacing: 0) {
             LevelRow(weapon: weapon)
-            DoneRow(name: "Weapon Prestige", detail: "You have started it again at level 1", isDone: state.prestige > 0) { progress.setPrestiged(state.prestige == 0, weapon, state.prestige == 0 ? "\(weapon.name) prestiged" : "\(weapon.name) not prestiged") }
+            DoneRow(name: "Weapon Prestige", detail: "You have started it again at level 1", isDone: state.isPrestiged(weapon)) { progress.setPrestiged(!state.isPrestiged(weapon), weapon) }
             ForEach(career.ladder(weapon).filter { $0.isSpecial || [Career.gold, Career.platinum, Career.harmonic].contains($0.id) }) { rung in
                 DoneRow(name: rung.name, detail: rung.challenge?.text, isDone: rung.isDone) { progress.setDone(!rung.isDone, rung.id, task: rung.challenge, on: weapon, name: rung.name) }
-                    .disabled(rung.isDone && !state.done.contains(rung.id))
+                    .disabled(career.isImplied(rung.id, on: weapon))
             }
             Text("Tick what is finished. How far an open one is, you enter after a match.").font(.subheadline).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, Space.margin).padding(.top, 12)

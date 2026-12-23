@@ -19,6 +19,9 @@ struct WeaponState: Codable, Equatable, Sendable {
 
     enum Access: String, Codable, Sendable { case open, locked }
 
+    /// A level past the highest one only comes after Weapon Prestige, so it says the same.
+    func isPrestiged(_ weapon: Weapon) -> Bool { prestige > 0 || level ?? 0 > weapon.maxLevel }
+
     init() {}
 
     /// Every field may be missing, so files from older and newer builds stay readable. They can be
@@ -61,7 +64,7 @@ struct Profile: Codable, Identifiable, Equatable, Sendable {
     var created = Date()
     /// 1 to 55, from Prestige Master on 56 to 1,000. nil = not entered yet.
     var level: Int?
-    /// 0 to 10; Prestige Master is a level above 55.
+    /// 0 to 10, as it was entered. A level above 55 is Prestige Master, whatever stands here: see `Career.prestige`.
     var prestige = 0
     /// The last prestige was a Classic one, which locks weapons again.
     var classic = false
@@ -82,8 +85,9 @@ struct Profile: Codable, Identifiable, Equatable, Sendable {
     /// Weapons that came after the release count for Platinum and Harmonic Break. Nobody has confirmed it, so the player can say no.
     var countsSeasons = true
 
-    /// Nothing was ever entered here.
-    var isUntouched: Bool { level == nil && prestige == 0 && weapons.isEmpty && counts.isEmpty && done.isEmpty && missed.isEmpty }
+    static let firstName = "Player 1"
+    /// The profile of a fresh installation, in which nothing was ever entered.
+    var isUntouched: Bool { name == Self.firstName && level == nil && prestige == 0 && weapons.isEmpty && counts.isEmpty && done.isEmpty && missed.isEmpty && goal == .closest && dailies.isEmpty }
 
     init(name: String) { self.name = name }
 

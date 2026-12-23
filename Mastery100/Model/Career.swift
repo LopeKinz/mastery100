@@ -55,28 +55,40 @@ struct Career: Sendable {
     /// Its level is known, or it does not matter any more.
     func isEntered(_ weapon: Weapon) -> Bool { state(weapon).level != nil || isDone(Self.gold, on: weapon) }
 
-    /// Up to where the level of a weapon can go.
-    static func topLevel(_ weapon: Weapon, _ state: WeaponState) -> Int { state.prestige > 0 ? max(weapon.maxLevel, GameData.masterLevel) : max(weapon.maxLevel, 1) }
+    /// Whether a weapon can do this kind of kill at all: no knife does longshots, and suppressed kills need a suppressor that fits.
+    func canDo(_ kind: String, with weapon: Weapon) -> Bool {
+        if let classes = data.kind(kind)?.classes, !classes.contains(data.weaponClass(of: weapon).id) { return false }
+        let parts = data.fits(weapon)?.attachments ?? []
+        return WishReader.wish(for: kind).must.allSatisfy { trait in parts.contains { data.attachment($0.id)?.traits?.contains(trait) == true } }
+    }
 
     /// The highest level a weapon ever had, as far as that is known: a finished camo proves the level that opens its task.
     func reached(_ weapon: Weapon) -> Int {
         weapon.special.filter { isDone($0.id, on: weapon) }.compactMap(\.level).reduce(max(state(weapon).best, state(weapon).level ?? 0), max)
     }
 
+    /// Up to 10. A level above 55 is Prestige Master, which comes after the last one, whatever was entered as prestige.
+    var prestige: Int { profile.level ?? 0 > data.levels?.levels ?? 55 ? data.levels?.prestiges ?? 10 : profile.prestige }
+
     // MARK: - Locked or not
 
+    /// The level is 0 if the player said it by hand.
     enum Access: Equatable { case open, locked(level: Int), unknown }
 
-    /// Only a Classic prestige locks weapons again; until the first prestige the player level decides. What the player says by hand wins.
+    /// What the player says by hand wins.
     func access(_ weapon: Weapon) -> Access {
         switch state(weapon).access {
         case .open?: return .open
-        case .locked?: return .locked(level: weapon.unlockLevel ?? 0)
-        case nil: break
+        case .locked?: return .locked(level: 0)
+        case nil: return ownAccess(weapon)
         }
+    }
+
+    /// Only a Classic prestige locks weapons again; until the first prestige the player level decides.
+    func ownAccess(_ weapon: Weapon) -> Access {
         // From a battle pass or an event: whoever has entered its level owns it, and no prestige takes it away.
         guard let needed = weapon.unlockLevel else { return isEntered(weapon) ? .open : .unknown }
-        if profile.prestige > 0 && !profile.classic { return .open }
+        if prestige > 0 && !profile.classic { return .open }
         guard let level = profile.level else { return .unknown }
         return level >= needed ? .open : .locked(level: needed)
     }
@@ -92,6 +104,9 @@ struct Career: Sendable {
         // An update of the data can lower an amount below what is there already.
         return Self.isFull(challenge(id, on: weapon), state.counts[id])
     }
+
+    /// A later camo needs this one, so it is done as well and cannot be opened by itself.
+    func isImplied(_ id: String, on weapon: Weapon) -> Bool { !state(weapon).done.isDisjoint(with: Self.above(id)) }
 
     /// The same for what is counted once for the whole account: mastery camos, operators, events.
     func isDone(_ id: String, _ task: Challenge?) -> Bool { profile.done.contains(id) || Self.isFull(task, profile.counts[id]) }
@@ -217,7 +232,7 @@ struct Career: Sendable {
         ]
         if let levels = data.levels {
             let toMaster = levels.levels * (levels.prestiges + 1), total = toMaster + levels.masterMax - levels.levels, level = profile.level ?? 0
-            let reached = level > levels.levels ? toMaster + level - levels.levels : min(profile.prestige, levels.prestiges) * levels.levels + level
+            let reached = level > levels.levels ? toMaster + level - levels.levels : min(prestige, levels.prestiges) * levels.levels + level
             list.append(Part(id: "level", name: "Level and prestige", done: min(reached, total), total: total, weight: 15))
         }
         if !data.cardSets.isEmpty {

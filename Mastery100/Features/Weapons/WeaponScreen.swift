@@ -40,7 +40,7 @@ struct WeaponScreen: View {
         let way = weapon.unlockText ?? weapon.unlockLevel.map { "Opens at player level \($0)" }
         switch career.access(weapon) {
         case .open: return "\(group). Open"
-        case .locked(let level): return "\(group). Locked" + (level > 0 && progress.active.weapons[weapon.id]?.access == nil ? " until player level \(level)" : "")
+        case .locked(let level): return "\(group). Locked" + (level > 0 ? " until player level \(level)" : "")
         case .unknown: return [group, way].compactMap { $0 }.joined(separator: ". ")
         }
     }
@@ -65,14 +65,14 @@ private struct CamoLadder: View {
                 Button("Enter where it is") { router.sheet = .enter(weapon: weapon.id) }.buttonStyle(.primary)
             }
             access
-            if career.state(weapon).level == weapon.maxLevel, career.state(weapon).prestige == 0 {
+            if career.state(weapon).level == weapon.maxLevel, !career.state(weapon).isPrestiged(weapon) {
                 Button("Weapon Prestige") { isAskingPrestige = true }.buttonStyle(.secondary)
             }
         }
         .padding(.horizontal, Space.margin)
         .padding(.top, 24)
         .alert("Prestige the \(weapon.name)?", isPresented: $isAskingPrestige) {
-            Button("Prestige") { progress.prestige(weapon) }
+            Button("Prestige") { progress.setPrestiged(true, weapon) }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text(prestigeWarning)
@@ -84,7 +84,7 @@ private struct CamoLadder: View {
     private var access: some View {
         let isOpen = career.access(weapon) == .open
         return Button(isOpen ? "Mark as locked" : "I have it already") {
-            progress.edit(weapon, isOpen ? "\(weapon.name) locked" : "\(weapon.name) open") { $0.access = isOpen ? .locked : .open }
+            progress.setAccess(isOpen ? .locked : .open, of: weapon, in: data)
         }
         .buttonStyle(.secondary)
     }
@@ -92,7 +92,7 @@ private struct CamoLadder: View {
     /// Prestige locks every attachment again. Open tasks that need one are harder afterwards.
     private var prestigeWarning: String {
         let open = career.ladder(weapon).filter { if case .open = $0.state { return data.equipment(for: $0.challenge) != nil } else { return false } }
-        let base = "It starts again at level 1, and its attachments are locked until you earn them again. Finished camos stay."
+        let base = "It starts again at level 1, and its attachments are locked until you earn them again. Finished camos and the Apex stay."
         return open.isEmpty ? base : base + " Still open and in need of an attachment: \(open.map(\.name).joined(separator: ", "))."
     }
 }
@@ -118,15 +118,12 @@ private struct RungRow: View {
         }
     }
 
-    /// Gold needs everything below it. Opening one of those again would change nothing.
-    private var isImplied: Bool { rung.isDone && !career.state(weapon).done.contains(rung.id) && career.state(weapon).counts[rung.id] ?? 0 < rung.challenge?.amount ?? 1 }
-
     var body: some View {
         let isOpen = if case .open = rung.state { true } else { false }
         Menu {
             if let task = rung.challenge {
                 if let kind = task.kind, data.kind(kind) != nil { Button { router.open(.kind(kind)) } label: { Label("What counts", systemImage: "questionmark.circle") } }
-                if isImplied { Text("Done, because a later camo is done") } else {
+                if career.isImplied(rung.id, on: weapon) { Text("Done, because a later camo is done") } else {
                     Button { progress.setDone(!rung.isDone, rung.id, task: task, on: weapon, name: rung.name) } label: { Label(rung.isDone ? "Open again" : "Done", systemImage: rung.isDone ? "arrow.uturn.backward" : "checkmark") }
                 }
             } else if let level = rung.level {

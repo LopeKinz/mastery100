@@ -69,6 +69,8 @@ struct Planner: Sendable {
         case weapon
         /// The goal is about this one, and it has not been entered yet.
         case goal(weapon: String)
+        /// The goal is Platinum for a class, and none of its entered weapons is left to turn gold. Says how many are missing.
+        case goalClass(String)
         /// This one is still locked, and so is every other that was entered.
         case locked(weapon: String)
         /// Every weapon that is left was passed over or put off for today.
@@ -87,7 +89,7 @@ struct Planner: Sendable {
         if entered.contains(where: { career.access($0) == .unknown }) { return .ask(.level) }
         let open = entered.filter { career.access($0) == .open }, usable = open.filter { !isAway($0) }
         if !usable.isEmpty, let event = urgentEvent(usable) { return .play(event) }
-        if let question = question(open) { return .ask(question) }
+        if let question { return .ask(question) }
         guard !open.isEmpty else { return .ask(.locked(weapon: entered.min { $0.unlockLevel ?? 99 < $1.unlockLevel ?? 99 }!.id)) }
         return candidates(usable).map(Answer.play) ?? .ask(usable.count < open.count ? .later : missing(open))
     }
@@ -110,7 +112,7 @@ struct Planner: Sendable {
     // MARK: - What is missing
 
     /// The goal needs something that was not entered yet: it is asked for instead of quietly suggesting something else.
-    private func question(_ open: [Weapon]) -> Question? {
+    private var question: Question? {
         switch career.profile.goal {
         case .gold(let id):
             guard let weapon = career.data.weapon(id), !career.isEntered(weapon) else { return nil }
@@ -120,11 +122,19 @@ struct Planner: Sendable {
             default: return .goal(weapon: id)
             }
         case .platinum(let id):
-            guard let group = career.data.weaponClass(id), career.goldCount(in: group) < group.goldNeeded,
-                  !open.contains(where: { career.data.weaponClass(of: $0).id == id && !career.isDone(Career.gold, on: $0) }) else { return nil }
-            return .more(goldMissing(group))
+            guard let group = career.data.weaponClass(id), career.goldCount(in: group) < group.goldNeeded, unfinished(in: group).isEmpty else { return nil }
+            return .goalClass(goldMissing(group))
         default: return nil
         }
+    }
+
+    /// Entered weapons of a class that are not gold yet, open or not.
+    private func unfinished(in group: WeaponClass) -> [Weapon] { career.data.weapons(in: group).filter { career.isEntered($0) && !career.isDone(Career.gold, on: $0) } }
+
+    /// "The Axion opens at level 52. Until then the closest to Gold", if the goal waits for a weapon that is locked.
+    private func waiting(for weapon: Weapon) -> Reason? {
+        guard case .locked(let level) = career.access(weapon) else { return nil }
+        return .because("The \(weapon.name) \(level > 0 ? "opens at level \(level)" : "is locked"). Until then the closest to Gold")
     }
 
     private func goldMissing(_ group: WeaponClass) -> String {
@@ -172,8 +182,8 @@ struct Planner: Sendable {
         case .closest:
             chosen = closest(notGold, nearest)
         case .gold(let id):
-            if let weapon = career.data.weapon(id), case .locked(let level) = career.access(weapon) {
-                chosen = closest(notGold, .because(level > 0 ? "The \(weapon.name) opens at level \(level). Until then the closest to Gold" : "The \(weapon.name) is locked. Until then the closest to Gold"))
+            if let reason = career.data.weapon(id).flatMap(waiting) {
+                chosen = closest(notGold, reason)
             } else {
                 chosen = pick(notGold.filter { $0.id == id }, until: Career.gold, .goal("Gold"))
             }
@@ -182,13 +192,15 @@ struct Planner: Sendable {
             let members = usable.filter { career.data.weaponClass(of: $0).id == id }
             if career.goldCount(in: group) < group.goldNeeded {
                 chosen = closest(members.filter { !career.isDone(Career.gold, on: $0) }, .because(group.goldNeeded == 1 ? "One gold \(group.one) opens Platinum" : "\(group.goldNeeded) gold \(group.inSentence) open Platinum"))
+                    ?? unfinished(in: group).min { $0.unlockLevel ?? 99 < $1.unlockLevel ?? 99 }.flatMap(waiting).flatMap { closest(notGold, $0) }
             } else {
                 chosen = pick(members.filter { !career.isDone(Career.platinum, on: $0) }, until: Career.platinum, .goal("Platinum"))
             }
         case .divergence:
-            chosen = pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .goal("Divergence"))
+            // Once it is there the others are no longer needed for it.
+            chosen = career.hasDivergence ? nil : pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .goal("Divergence"))
         case .mastery:
-            chosen = mastery(usable) ?? pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .because("Divergence opens the mastery camos"))
+            chosen = career.hasDivergence ? mastery(usable) : pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .because("Divergence opens the mastery camos"))
         case .level:
             // Nobody has published how much XP a kill gives. Dailies are a fixed amount, so they come first.
             let all = sound(usable.flatMap { weapon in steps(weapon, until: Career.harmonic).map { suggestion(weapon, $0, .mostAtOnce) } })
@@ -267,7 +279,7 @@ struct Planner: Sendable {
         let kind = step.kind, group = career.data.weaponClass(of: weapon)
         for daily in dailies {
             switch daily {
-            case .kind(let id) where fits(id, with: kind): list.append(Along(sort: .daily, text: "Daily: \(career.data.kind(id)?.name ?? id)"))
+            case .kind(let id) where fits(id, with: kind) && career.canDo(id, with: weapon): list.append(Along(sort: .daily, text: "Daily: \(career.data.kind(id)?.name ?? id)"))
             case .group(let id) where id == group.id: list.append(Along(sort: .daily, text: "Daily: \(group.name)"))
             case .kills: list.append(Along(sort: .daily, text: "Daily: kills"))
             case .wins: list.append(Along(sort: .daily, text: "Daily: a win"))

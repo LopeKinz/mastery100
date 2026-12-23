@@ -180,6 +180,9 @@ private struct QuestionCard: View {
             case .level, .weapon:
                 // One that was begun but still has no level comes back.
                 Button("Enter where you are") { router.sheet = .start(weapon: data.weapons.first { career.profile.weapons[$0.id] != nil && !career.isEntered($0) }?.id) }.buttonStyle(.primary)
+            case .goalClass:
+                another(.primary)
+                Button("Choose another goal") { router.sheet = .goal }.buttonStyle(.secondary)
             case .goal(let id):
                 Button("Enter where it is") { router.sheet = .enter(weapon: id) }.buttonStyle(.primary)
                 Button("Choose another goal") { router.sheet = .goal }.buttonStyle(.secondary)
@@ -189,10 +192,7 @@ private struct QuestionCard: View {
             case .later:
                 Button("Start over") { progress.change("All weapons back") { $0.passed = [:]; $0.later = [:] } }.buttonStyle(.primary)
                 another(.secondary)
-            case .more:
-                another(.primary)
-                Button("Choose another goal") { router.sheet = .goal }.buttonStyle(.secondary)
-            case .allDone: another(.primary)
+            case .more, .allDone: another(.primary)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -209,7 +209,7 @@ private struct QuestionCard: View {
         case .goal(let id): return "How far is your \(data.weapon(id)?.name ?? "weapon")?"
         case .locked(let id): return "The \(data.weapon(id)?.name ?? "weapon") is locked"
         case .later: return "No weapon left for now"
-        case .more: return "Time for the next weapon"
+        case .more, .goalClass: return "Time for the next weapon"
         case .allDone: return "Nothing is open here"
         }
     }
@@ -223,6 +223,7 @@ private struct QuestionCard: View {
             guard let weapon = data.weapon(id), case .locked(let level) = career.access(weapon), level > 0 else { return "You said so yourself. A token or a blueprint can open it early." }
             return "It opens at player level \(level). A token, a blueprint or an event can open it early."
         case .later: return "The ones you entered are passed over or put off for today."
+        case .goalClass(let missing): return "\(missing) None that you entered is left for that."
         case .more(let missing): return "Nothing is left to do on the ones you entered. \(missing)"
         case .allDone: return "Every weapon you entered is finished as far as anybody knows."
         }

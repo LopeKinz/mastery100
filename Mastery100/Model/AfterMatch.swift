@@ -97,7 +97,8 @@ extension ProgressStore {
 
     /// Every number of the match as it was before, also after a restart, when there are no steps to take back any more.
     func takeBack(_ match: PlayedMatch, in data: GameData) {
-        if history.last?.isPart(of: .match(match.mark)) == true { return undo() }
+        if history.last?.isPart(of: .match(match.mark)) == true { undo() }
+        // What was entered before the app was closed in between is not in the history any more.
         for counter in counters(of: match, in: data) where counter.current != counter.before { enter(counter.before, for: counter, of: match, in: data) }
     }
 }

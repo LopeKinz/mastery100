@@ -56,13 +56,16 @@ func testBuilds() {
     var dark = quick; dark.keep = []; dark.never = ["visible-laser"]
     check(maker.improvements(of: ["dot"], for: dark).first?.out == ["dot"], "what was ruled out is what goes first")
     var calm = BuildWish(); calm.weights = [.accuracy: .most]
-    check(picky.improvements(of: ["can"], for: calm).contains { $0.out == ["can"] && $0.into == "quiet" }, "a silenced barrel is offered in exchange for the muzzle it shuts out")
+    check(picky.improvements(of: ["can"], for: calm, limit: 9).contains { $0.out == ["can"] && $0.into == "quiet" }, "a silenced barrel is offered in exchange for the muzzle it shuts out")
     check(maker.build(["tape", "brake"])! == maker.build(["brake", "tape"])!, "the same parts are the same build, whatever the order")
     let apexed = maker.improvements(of: ["brake", "long"], for: calm)
     check(apexed.first?.into == "apex" && apexed.first?.out == ["long"], "an Apex is offered as well, with what it shuts out: \(apexed.map { "\($0.out) > \($0.into ?? "-")" })")
     var slow = calm; slow.apex = false; check(!maker.improvements(of: ["brake", "long"], for: slow).contains { $0.into == "apex" }, "unless the player wants none")
     var nimble = BuildWish(); nimble.weights = [.handling: .most, .mobility: .most]
     check(maker.improvements(of: ["brake"], apex: "apex", for: nimble).contains { $0.out == ["apex"] && $0.into == nil && $0.result.apex == nil }, "and one that is in the way is taken off")
+    var laddered = BuildWish(); laddered.weights = [.accuracy: .most]; laddered.apex = false
+    check(picky.improvements(of: ["can"], for: laddered, limit: 9).contains { $0.into == "grip" && $0.came == ["pistol-stock"] }, "a part that needs another one is offered with it")
+    check(maker.improvements(of: ["brake"], apex: "apex", for: BuildWish()).allSatisfy { swap in maker.tap(swap.into ?? swap.out[0], in: ["brake", "apex"]).ids.sorted() == (swap.result.attachments + (swap.result.apex.map { [$0] } ?? [])).sorted() }, "what is offered is what a tap does")
     check(maker.lacks(maker.build(["brake"])!, silent) == ["suppressor"] && maker.lacks(maker.build(["can"])!, silent).isEmpty, "what was asked for and is missing can be said")
 
     print("tapping parts")
@@ -121,6 +124,11 @@ func testBuilds() {
     check(gs.build(["vlk-trimmer"]) == nil && gs.build(["vlk-trimmer", "tt-iron-guard-kit"]) != nil && real.build(["vlk-trimmer"]) != nil, "a sight on the .50 GS needs the kit with the rail, on the Han 86 it does not")
     var glass = BuildWish(); glass.must = ["scope"]
     check(gs.best(glass)?.unknown.isEmpty == false, "a .50 GS with a scope: possible, but its values are not known: \(gs.best(glass)?.attachments.compactMap(data.partName) ?? [])")
+    // Single changes towards a part that nobody has measured.
+    for id in ["50-gs", "mojave-357"] {
+        let one = BuildMaker(weapon: data.weapon(id)!, career: career)!, bare = one.improvements(of: [], for: glass)
+        check(bare.first.map { one.lacks($0.result, glass).isEmpty } == true, "\(data.weapon(id)!.name): a scope is offered although its values are not known: \(bare.first.map { [$0.into ?? "-"] + $0.came } ?? [])")
+    }
     let kastov = BuildMaker(weapon: data.weapon("kastov-762")!, career: career)!
     check(kastov.build(["stovl-206mm-agro"]) == nil && kastov.build(["stovl-206mm-agro"], apex: "kastov-545") != nil, "a barrel of the Kastov 545 needs that Apex")
     check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in Set((data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id)?.slot }) == Set(weapon.slots) }, "every slot of every weapon has its attachments by name")
@@ -192,6 +200,8 @@ func testBuilds() {
     check(!now().isUnlocked("sa-k556-16", on: han) && shared.allSatisfy { now().isUnlocked($0, on: m4) }, "Weapon Prestige locks them on the Han 86 again, on the M4 they stay")
     let finn = data.weapon("finn-lmg")!; mine.weapons["finn-lmg"] = state(finn.maxLevel)
     check(!now().isUnlocked("chainsaw-grip", on: finn) && !data.weapon("m4")!.apex.filter { $0.how != nil }.contains { now().has($0, on: m4) }, "rewards of events are not there by themselves")
+    let lonely = Career(data: data, profile: player(level: nil, ["m4": 1])).quickest("large-magazine", for: m4)
+    check(lonely?.on.id == "m4" && lonely?.level == 9, "without a player level the weapon itself still shows the way")
     mine = player(["han-86": 46]); let way = now().quickest("suppressor", for: han)
     check(way?.part.id == "fss-is300" && way?.on.id == "m4" && way?.level == 4, "no suppressor yet on the Han 86: the M4 opens one at level 4")
     mine = player([:]); for weapon in data.weapons { mine.weapons[weapon.id] = state(1); mine.weapons[weapon.id]!.best = weapon.maxLevel; mine.weapons[weapon.id]!.prestige = 1 }

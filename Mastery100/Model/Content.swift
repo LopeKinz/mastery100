@@ -98,6 +98,8 @@ struct TaskKindsFile: Decodable, Sendable { let kinds: [TaskKind] }
 struct TaskKind: Decodable, Identifiable, Fact, Sendable {
     let id: String
     let name: String
+    /// Classes that can do it at all; nil = all of them.
+    let classes: [String]?
     let counts: [String]
     let not: [String]
     let modes: [ModeHint]

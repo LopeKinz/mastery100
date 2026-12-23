@@ -10,6 +10,7 @@ let data = try GameData { try Data(contentsOf: folder.appendingPathComponent($0)
 
 testCareer()
 testPlanner()
+testAnyProfile()
 testBuilds()
 testWishes()
 testEvents()

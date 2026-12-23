@@ -35,6 +35,11 @@ import Foundation
     check(again == played && later.counters(of: again, in: data).map(\.current) == [50, 0, 61], "after a restart the same rows with the same numbers")
     later.takeBack(again, in: data)
     check(later.active.weapons["han-86"]!.level == 58 && later.active.weapons["han-86"]!.counts["stormwave"] == 31 && !later.active.weapons["han-86"]!.done.contains("stormwave"), "and the match can still be taken back")
+    // Closed in the middle: one number is in the history, the other only in the file.
+    let half = ProgressStore(fileURL: file); half.takeBack(again, in: data); let start = half.active.weapons["han-86"]!
+    let early = half.counters(of: again, in: data); half.enter(40, for: early[0], of: again, in: data); half.flush()
+    let rest = ProgressStore(fileURL: file); rest.enter(60, for: rest.counters(of: again, in: data)[2], of: again, in: data); rest.takeBack(again, in: data)
+    check(rest.active.weapons["han-86"]!.level == start.level && rest.active.weapons["han-86"]!.counts["stormwave"] == 31, "also if the app was closed between two numbers of the match")
     store.takeBack(played, in: data)
     check(store.active.weapons == profile.weapons && store.active.passed == ["m4": "2026-12-22"] && store.history.isEmpty, "without a restart it is the undo of the whole match")
 

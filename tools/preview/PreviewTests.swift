@@ -146,7 +146,7 @@ final class PreviewTests: XCTestCase {
 
     func testNow() throws {
         try open(nil, tab: "now"); try pictures("now-first-start")
-        try open("middle", tab: "now"); try pictures("now", pages: 3); audit("now")
+        try open("middle", tab: "now"); XCTAssert(has("Daily: Suppressed"), "the dailies of today count along"); try pictures("now", pages: 3); audit("now")
         try open("gold", tab: "now"); try picture("now-gold")
         try open("one-gold", tab: "now"); try picture("now-next-weapon"); XCTAssert(has("7 more gold ones"), "one gold weapon is not the end")
         try open("mastery", tab: "now"); try picture("now-mastery")

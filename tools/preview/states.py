@@ -4,12 +4,14 @@ import json
 import pathlib
 import sys
 import uuid
+import zoneinfo
 
 data, out = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2])
 load = lambda name: json.loads((data / name).read_text(encoding="utf-8"))
 weapons = [w for c in load("classes.json")["classes"] for w in load(f"weapons/{c['id']}.json")["weapons"]]
 by_id = {w["id"]: w for w in weapons}
-today = datetime.date.today().isoformat()
+# The app keeps the dailies until midnight in Los Angeles.
+today = datetime.datetime.now(zoneinfo.ZoneInfo("America/Los_Angeles")).date().isoformat()
 
 
 def weapon(level, done=(), build=None, prestige=0, **counts):

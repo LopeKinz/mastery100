@@ -144,8 +144,8 @@ private struct ProfileRow: View {
     let delete: () -> Void
 
     var body: some View {
-        let share = Career(data: data, profile: profile).overall.formatted(.percent.precision(.fractionLength(1)).locale(Locale(identifier: "en_US")))
-        let level = profile.level.map { "Level \($0)\(profile.prestige > 0 ? ", prestige \(profile.prestige)" : "")" } ?? "Level not entered yet"
+        let career = Career(data: data, profile: profile), share = career.overall.formatted(.percent.precision(.fractionLength(1)).locale(Locale(identifier: "en_US")))
+        let level = profile.level.map { "Level \($0)\(career.prestige > 0 ? ", prestige \(career.prestige)" : "")" } ?? "Level not entered yet"
         HStack(spacing: 8) {
             Button(action: select) {
                 HStack(spacing: 12) {

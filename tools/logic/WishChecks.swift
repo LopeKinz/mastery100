@@ -31,11 +31,47 @@ func testWishes() {
     let wished = ["No recoil and a suppressor", "I want a no recoil and silent M4", "kein Rückstoß und Schalldämpfer", "low recoil and suppressor", "without recoil and a suppressor"].filter { !(parts($0) == [["suppressor"], []] && most(read($0)).contains(.accuracy)) }
     check(wished.isEmpty, "“no recoil and …” wishes for what comes after it \(wished)")
     check(parts("no laser and suppressed") == [["suppressor"], ["laser"]] && parts("kein Laser und leise") == [["suppressor"], ["laser"]] && parts("ohne Laser und leise") == [["suppressor"], ["laser"]] && parts("no laser and a big mag") == [["large-magazine"], ["laser"]], "“no laser and …” too")
-    let ruled = ["Schalldämpfer brauche ich nicht", "suppressor isn't needed", "not with a suppressor", "nicht mit Schalldämpfer", "I don't want to play with a suppressor", "suppressor? no, thanks", "neither a suppressor"].filter { parts($0) != [[], ["suppressor"]] }
-    check(ruled == ["suppressor? no, thanks"], "a “no” behind the word, or far before it \(ruled)")
-    check(parts("weder Laser noch Zielfernrohr") == [[], ["laser", "scope"]] && parts("neither a scope nor a suppressor") == [[], ["scope", "suppressor"]] && parts("no laser, scope or suppressor") == [[], ["laser", "scope", "suppressor"]] && parts("kein Laser, Zielfernrohr oder Zweibein") == [[], ["laser", "scope", "bipod"]], "neither, weder, and a list with commas")
-    check(parts("no laser, I want a suppressor or a bipod") == [["suppressor", "bipod"], ["laser"]], "but a new sentence is no list")
+    // Sentence, parts that have to be there, parts and slots that must not. A wish turned into its opposite is the worst mistake.
+    let can: Set = ["suppressor"], table: [(String, Set<String>, Set<String>)] = [
+        // Behind the word, far before it, or alone in the next thought.
+        ("Schalldämpfer brauche ich nicht", [], can), ("suppressor isn't needed", [], can), ("not with a suppressor", [], can), ("nicht mit Schalldämpfer", [], can), ("I don't want to play with a suppressor", [], can),
+        ("suppressor? no, thanks", [], can), ("scope: no, suppressor: yes", can, ["scope"]), ("Schalldämpfer ja, Zielfernrohr nein", can, ["scope"]), ("cannot use a scope", [], ["scope"]), ("niemals ein Zielfernrohr", [], ["scope"]),
+        ("Zielfernrohr brauche ich keins", [], ["scope"]), ("remove the scope and make it faster", [], ["scope"]), ("take off the suppressor", [], can), ("take the suppressor off", [], can), ("anything but a scope", [], ["scope"]), ("i hate scopes", [], ["scope"]),
+        ("non-suppressed fast build", [], can), ("alles außer Zielfernrohr", [], ["scope"]), ("weg mit dem Laser", [], ["laser"]), ("enemies should not see my laser", [], ["visible-laser"]), ("Gegner sollen meinen Laser nicht sehen", [], ["visible-laser"]), ("laser that is not visible", [], ["visible-laser"]), ("unsichtbarer Laser", [], ["visible-laser"]),
+        ("Verzicht auf Zielfernrohr", [], ["scope"]), ("drop the suppressor", [], can), ("unsuppressed m4", [], can), ("scopeless", [], ["scope"]), ("suppressor-free", [], can), ("Schalldämpfer statt Laser", can, ["laser"]), ("scope rather than laser", ["scope"], ["laser"]),
+        // Lists.
+        ("weder Laser noch Zielfernrohr", [], ["laser", "scope"]), ("neither a scope nor a suppressor", [], ["scope", "suppressor"]), ("no laser, scope or suppressor", [], ["laser", "scope", "suppressor"]), ("no laser, scope, or suppressor", [], ["laser", "scope", "suppressor"]),
+        ("I don't want a scope, laser, or bipod", [], ["scope", "laser", "bipod"]), ("ohne Laser, Zielfernrohr und Schalldämpfer", [], ["laser", "scope", "suppressor"]), ("without laser, scope and suppressor", [], ["laser", "scope", "suppressor"]),
+        ("kein Laser, Zielfernrohr oder Zweibein", [], ["laser", "scope", "bipod"]), ("no scope or silencer", [], ["scope", "suppressor"]), ("without scope and silencer", [], ["scope", "suppressor"]), ("laser and suppressor not needed", [], ["laser", "suppressor"]),
+        ("no laser, I want a suppressor or a bipod", ["suppressor", "bipod"], ["laser"]), ("neither fast nor silent", [], can),
+        ("avoid scopes and lasers", [], ["scope", "laser"]), ("I don't want a scope, a laser, and a bipod", [], ["scope", "laser", "bipod"]), ("no laser/scope", [], ["laser", "scope"]), ("ohne Zielfernrohr und dafür Schalldämpfer", can, ["scope"]),
+        ("no scope, suppressor or big magazine would be nice", ["suppressor", "large-magazine"], ["scope"]), ("kein Laser, Schalldämpfer oder großes Magazin wäre super", ["suppressor", "large-magazine"], ["laser"]),
+        // A "no" that is none.
+        ("no doubt a suppressor", can, []), ("nicht nur leise sondern auch schnell", can, []), ("not just a suppressor, also a big mag", ["suppressor", "large-magazine"], []), ("why not a suppressor", can, []), ("ohne Schalldämpfer geht nichts", can, []),
+        ("Schalldämpfer damit ich nicht auf dem Radar bin", can, []), ("no problem with a laser", [], []), ("suppressor isn't a must", [], []), ("ob Schalldämpfer oder nicht ist egal", [], []), ("no muzzle flash", [], []), ("not loud", can, []),
+        // What only looks like a "no" to the word before.
+        ("suppressor no optic", can, ["optic"]), ("suppressor without a grip", can, ["underbarrel", "rear-grip"]), ("Schalldämpfer ohne Visier", can, ["optic"]), ("big mag no optic", ["large-magazine"], ["optic"]), ("big mag without slowing me down", ["large-magazine"], []),
+        ("großes Magazin damit ich nicht nachladen muss", ["large-magazine"], []), ("scope with no glint", ["scope"], []), ("scope not thermal", ["scope"], ["thermal"]), ("suppressor so I don't show up on radar", can, []), ("Schalldämpfer nicht vergessen", can, []),
+        ("don't forget the suppressor", can, []), ("suppressor that doesn't slow me down", can, []), ("Schalldämpfer rest ist egal", can, []), ("suppressor no flash", can, []),
+        // Twice no is a yes, twice the same is once.
+        ("nicht ohne Schalldämpfer", can, []), ("never without a suppressor", can, []), ("no grenade launcher", [], ["launcher"]), ("without a grenade launcher, fast", [], ["launcher"]), ("no scope zoom", [], ["scope"]), ("no silent suppressor", [], can), ("kein Zielfernrohr mit Zoom", [], ["scope"]), ("grenade launcher", ["launcher"], []),
+        // Either will do.
+        ("I don't care about the suppressor", [], []), ("Schalldämpfer ist mir egal", [], []), ("suppressor doesn't matter", [], []), ("with or without suppressor", [], []), ("mit oder ohne Schalldämpfer", [], []), ("suppressor egal, aber schnell", [], []),
+        // Whole slots, and the attachment that is called No Stock.
+        ("fast, no grip", [], ["underbarrel", "rear-grip"]), ("no foregrip", [], ["underbarrel"]), ("iron sights", [], ["optic"]), ("kein Visier", [], ["optic"]), ("fast, no stock", [], []), ("with a grip and a stock", [], []), ("no big mag", [], ["large-magazine"])
+    ]
+    let misread = table.filter { parts($0.0) != [$0.1, $0.2] }.map { "\($0.0) => \(parts($0.0))" }
+    check(misread.isEmpty, "\(table.count) ways to want a part or to rule it out \(misread)")
+    check(read("fast, no stock").wish.ifPossible == ["no-stock"] && read("schnell ohne Schaft").wish.ifPossible == ["no-stock"] && !read("steady, no apex").wish.apex && read("steady, no apex").understood == ["steady", "no apex"], "no stock is an attachment, no apex is none")
+    let bars: [(String, Set<Bar>)] = [("speed instead of accuracy", [.mobility]), ("range over mobility", [.range]), ("Tempo statt Präzision", [.mobility]), ("lieber schnell als genau", [.mobility, .handling]), ("fast, no matter the recoil", [.mobility, .handling]), ("long range no matter the mobility", [.range]),
+                                       ("not fast enough", [.mobility, .handling]), ("mein M4 ist nicht schnell genug", [.mobility, .handling]), ("not enough range", [.range]), ("shoots like a laser", [.accuracy]), ("recoil is not a problem", []), ("weniger Rückstoß", [.accuracy]), ("schade", []),
+                                       ("recoill", [.accuracy]), ("schnel", [.mobility, .handling]), ("acurate", [.accuracy])]
+    let bent = bars.filter { most(read($0.0)) != $0.1 }.map { "\($0.0) => \(read($0.0).understood)" }
+    check(bent.isEmpty, "one thing rather than another, complaints, and one wrong letter \(bent)")
+    let hurried = ["fast no apex", "schnell ohne Visier", "fast smg without a stock", "fast because I don't camp", "fast, no grip", "fast with a suppressor no optic", "remove the scope and make it faster"].filter { most(read($0)) != [.mobility, .handling] }
+    check(hurried.isEmpty && most(read("long range ohne Optik")) == [.range], "and the wish before it stays \(hurried)")
     check(most(read("Range doesn't matter, fast")) == [.mobility, .handling] && read("Reichweite ist egal").understood.isEmpty && read("schnell muss sie nicht sein").understood.isEmpty && read("recoil doesn't matter").understood.isEmpty && read("egal wie schnell").understood.isEmpty, "what does not matter is no wish")
+    check(read("recoil is not important").understood.isEmpty && read("Rückstoß ist nicht wichtig").understood.isEmpty && read("I don't care about recoil, fast").understood == ["fast"] && read("doesn't matter how fast it is, steady").understood == ["steady"] && read("nicht schnell oder ruhig").understood.isEmpty && read("no laser or fast").understood == ["no laser", "fast"], "not even recoil")
     check(most(read("low recoil, no laser, long range")) == [.accuracy, .range] && most(read("no laser, fast")) == [.mobility, .handling] && most(read("no laser and fast")) == [.mobility, .handling], "and nothing that was wished for gets lost")
 
     print("words that only look alike")

@@ -27,7 +27,7 @@ struct ProgressScreen: View {
             }
             PageSection("Weapon Prestige") {
                 VStack(spacing: 0) {
-                    ValueRow(name: "Prestiged weapons", value: "\(progress.active.weapons.values.filter { $0.prestige > 0 }.count) of \(data.weapons.count)")
+                    ValueRow(name: "Prestiged weapons", value: "\(data.weapons.filter { career.state($0).isPrestiged($0) }.count) of \(data.weapons.count)")
                     ForEach(data.stages.filter { $0.id == "deepfield" }, content: hidden)
                 }
                 note("A long-term goal of its own. It is not part of the 100 percent.")

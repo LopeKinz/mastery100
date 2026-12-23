@@ -27,7 +27,7 @@ private struct WeaponRow: View {
 
     private var detail: String {
         switch career.access(weapon) {
-        case .locked(let level): return level > 0 && career.state(weapon).access == nil ? "Locked until level \(level)" : "Locked"
+        case .locked(let level): return level > 0 ? "Locked until level \(level)" : "Locked"
         case .open, .unknown: return career.isEntered(weapon) ? "\(career.stepsDone(weapon)) of 14 camos" : "Not entered yet"
         }
     }

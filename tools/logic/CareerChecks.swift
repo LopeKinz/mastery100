@@ -88,9 +88,19 @@ func testCareer() {
     profile = player(level: nil); check(career().access(axion) == .unknown, "level unknown: nobody guesses")
     profile = player(level: 3, prestige: 2); check(career().access(axion) == .open, "Regular prestige keeps everything open")
     profile = player(level: 3, prestige: 2, classic: true); check(career().access(axion) == .locked(level: 52), "Classic locks it again")
+    profile = player(level: 511); check(career().prestige == 10 && career().access(axion) == .open, "a level above 55 is Prestige Master")
+    profile.level = 11; check(career().prestige == 0 && career().access(axion) == .locked(level: 52), "and after a slip everything is as before")
+    profile = player(level: 55); profile.weapons["axion"] = state(10); profile.weapons["axion"]!.access = .locked; check(career().access(axion) == .locked(level: 0), "locked by hand: no level opens it")
+    profile = player(level: 3, prestige: 2, classic: true)
     profile.weapons["axion"] = state(10); profile.weapons["axion"]!.access = .open; check(career().access(axion) == .open, "a token opens it by hand")
     check(career().access(osprey) == .unknown, "a battle pass weapon: only its owner knows"); profile.weapons["cronen-osprey"] = state(4)
     check(career().access(osprey) == .open, "whoever entered its level owns it, even after a Classic prestige")
+
+    print("what a weapon can do")
+    let can = { (kind: String, id: String) in career().canDo(kind, with: data.weapon(id)!) }
+    check(!can("longshot", "zlr-talonhawk") && !can("suppressed", "pila") && !can("akimbo", "han-86") && !can("quickscope", "m4") && !can("suppressed", "zlr-talonhawk"), "no longshots with a knife, no suppressor on a launcher")
+    check(can("akimbo", "sang-9mm") && can("suppressed", "m4") && can("longshot", "pila") && can("jumping", "zlr-talonhawk") && can("quickscope", "signal-50") && can("double-kill", "pila"), "but what it can do")
+    check(data.weapons.allSatisfy { weapon in weapon.special.allSatisfy { $0.task.kind.map { career().canDo($0, with: weapon) } ?? true } }, "every weapon can do its own tasks")
 
     print("100 percent")
     profile = player(level: 0); profile.level = nil

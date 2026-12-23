@@ -152,21 +152,19 @@ struct LevelFields: View {
 
     var body: some View {
         let profile = progress.active, top = data.levels?.masterMax ?? 1_000, normal = data.levels?.levels ?? 55, prestiges = data.levels?.prestiges ?? 10
+        // Past level 55 it is Prestige Master. What was entered as prestige stays, in case the level was a slip.
+        let prestige = Career(data: data, profile: profile).prestige, isMaster = profile.level ?? 0 > normal
         VStack(spacing: 0) {
-            CounterRow(name: "Player level", detail: profile.level ?? 0 > normal ? "Prestige Master" : nil, value: profile.level, range: 1...top) { level in
-                progress.change("Player level \(level)", mark: .counter("level")) {
-                    $0.level = level
-                    // Only Prestige Master goes past level 55, and that comes after the last prestige.
-                    if level > normal { $0.prestige = prestiges }
-                }
+            CounterRow(name: "Player level", detail: isMaster ? "Prestige Master" : nil, value: profile.level, range: 1...top, reach: prestige < prestiges ? normal : nil) { level in
+                progress.change("Player level \(level)", mark: .counter("level")) { $0.level = level }
             }
-            CounterRow(name: "Prestige", value: profile.prestige, range: (profile.level ?? 0 > normal ? prestiges : 0)...prestiges, total: prestiges) { value in
+            CounterRow(name: "Prestige", value: prestige, range: (isMaster ? prestiges : 0)...prestiges, total: prestiges) { value in
                 progress.change("Prestige \(value)", mark: .counter("prestige")) {
                     $0.prestige = value
                     if value == 0 { $0.classic = false }
                 }
             }
-            if profile.prestige > 0 {
+            if prestige > 0 {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your last prestige").font(.body.weight(.semibold)).foregroundStyle(.ink)
                     FlowRow(spacing: 8) {

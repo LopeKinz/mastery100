@@ -234,41 +234,55 @@ struct BuildMaker: Sendable {
     struct Swap: Equatable, Sendable {
         let out: [String]
         let into: String?
+        /// What the new part needs and brings along.
+        let came: [String]
         let result: Build
         /// Below 0 if the build first has to get what was asked for, and that costs something.
         let gain: Int
     }
 
     /// The single changes that bring the most, best first. As long as something is missing that was asked for, that comes first.
+    /// Every one of them is what a tap on that part does, so nothing is offered that does not fit.
     func improvements(of ids: [String], apex: String? = nil, for wish: BuildWish, limit: Int = 3) -> [Swap] {
-        guard let now = build(ids, apex: apex, for: wish) else { return [] }
-        let mine = ids.compactMap { id in options.first { $0.id == id } }, missing = misses(now, wish)
+        let all = ids + (apex.map { [$0] } ?? [])
+        guard let now = own(all, for: wish) else { return [] }
+        let missing = misses(now, wish)
         var swaps: [(missing: Int, swap: Swap)] = []
-        func add(_ out: [String], _ new: String?, _ result: Build?) {
-            guard let result, wish.keep.isDisjoint(with: out) else { return }
+        func add(_ out: [String], _ new: String?, _ tap: Tap) {
+            guard !tap.isFull, wish.keep.isDisjoint(with: out), tap.came.allSatisfy({ isAllowed($0, wish) }), let result = own(tap.ids, for: wish) else { return }
             let left = misses(result, wish)
             guard left < missing || left == missing && result.score > now.score else { return }
-            swaps.append((left, Swap(out: out, into: new, result: result, gain: result.score - now.score)))
+            swaps.append((left, Swap(out: out, into: new, came: tap.came, result: result, gain: result.score - now.score)))
         }
-        func add(_ out: [Option], _ new: Option?) {
-            let gone = Set(out.map(\.id))
-            add(out.map(\.id), new?.id, build(ids.filter { !gone.contains($0) } + (new.map { [$0.id] } ?? []), apex: apex, for: wish))
+        for old in all {
+            let tap = self.tap(old, in: all)
+            add([old] + tap.gone, nil, tap)
         }
-        // The Apex: another one, or none. What it shuts out goes, and so does what needs it.
-        for top in tops where top.id == apex || top.isKnown && wish.apex && (top.isUnlocked || !wish.onlyUnlocked) {
-            let tap = self.tap(top.id, in: ids + (apex.map { [$0] } ?? []))
-            add(top.id == apex ? [top.id] + tap.gone : tap.gone, top.id == apex ? nil : top.id, own(tap.ids, for: wish))
+        func offer(_ id: String) {
+            guard !all.contains(id), isAllowed(id, wish) else { return }
+            let tap = self.tap(id, in: all)
+            if !tap.isFull { return add(tap.gone, id, tap) }
+            // No place is free, so it comes instead of any other part.
+            for old in ids {
+                let tap = self.tap(id, in: all.filter { $0 != old })
+                add([old] + tap.gone, id, tap)
+            }
         }
-        for old in mine { add([old], nil) }
-        for new in options where !ids.contains(new.id) && new.isKnown && isAllowed(new, wish) {
-            // What sits in its slot or does not go with it makes room; else it takes a free place, or that of any other part.
-            let out = mine.filter { $0.slot == new.slot || $0.clashes(with: new) }
-            if !out.isEmpty || mine.count < Self.places { add(out, new) } else { mine.forEach { add([$0], new) } }
-        }
+        for option in options where option.isKnown { offer(option.id) }
+        for top in tops where top.isKnown { offer(top.id) }
+        // Values that nobody knows are only risked for something that was asked for and that nothing else brings.
+        let open = lacks(now, wish).filter { trait in !swaps.contains { !lacks($0.swap.result, wish).contains(trait) } }
+        for option in options where !option.isKnown && !option.traits.isDisjoint(with: open) { offer(option.id) }
         // Several ways to the same place: only the best use of each new part is worth a line.
         var seen = Set<String>()
         let sorted = swaps.sorted { a, b in a.missing != b.missing ? a.missing < b.missing : a.swap.gain != b.swap.gain ? a.swap.gain > b.swap.gain : a.swap.result.id < b.swap.result.id }.map(\.swap)
         return Array(sorted.filter { seen.insert($0.into ?? "-\($0.out)").inserted }.prefix(limit))
+    }
+
+    /// The same question for an id, which can also be that of an Apex.
+    private func isAllowed(_ id: String, _ wish: BuildWish) -> Bool {
+        if let top = tops.first(where: { $0.id == id }) { return wish.apex && (top.isUnlocked || !wish.onlyUnlocked) }
+        return options.first { $0.id == id }.map { isAllowed($0, wish) } ?? false
     }
 
     /// What was asked for by name and is not on it.
@@ -359,7 +373,7 @@ extension Career {
         if profile.done.contains("attachment-\(id)") { return true }
         guard data.attachment(id)?.how == nil else { return false }
         let mine = state(weapon)
-        return mine.prestige > 0 ? opens(id, weapon, at: mine.level) : data.weapons.contains { isEntered($0) && opens(id, $0, at: reached($0)) }
+        return mine.isPrestiged(weapon) ? opens(id, weapon, at: mine.level) : data.weapons.contains { isEntered($0) && opens(id, $0, at: reached($0)) }
     }
 
     /// Where nobody knows the level, it is open at the highest one at the latest.
@@ -370,12 +384,12 @@ extension Career {
 
     /// The way to a first suppressor and so on: the part, the weapon that opens it and at what level, with the fewest levels to go.
     func quickest(_ trait: String, for weapon: Weapon) -> (part: Attachment, on: Weapon, level: Int)? {
-        let parts = (data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id) }.filter { $0.traits?.contains(trait) == true && $0.how == nil }
+        let parts = (data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id) }.filter { $0.traits?.contains(trait) == true && $0.how == nil }, isPrestiged = state(weapon).isPrestiged(weapon)
         let ways = parts.flatMap { part in
             data.weapons.compactMap { other -> (part: Attachment, on: Weapon, level: Int, left: Int)? in
-                guard let level = data.fits(other)?.attachments.first(where: { $0.id == part.id })?.level, state(weapon).prestige == 0 || other.id == weapon.id, access(other) == .open else { return nil }
+                guard let level = data.fits(other)?.attachments.first(where: { $0.id == part.id })?.level, other.id == weapon.id || !isPrestiged && (isEntered(other) || access(other) == .open) else { return nil }
                 // After Weapon Prestige only the level of now counts.
-                return (part, other, level, max(0, level - (state(weapon).prestige > 0 ? state(other).level ?? 1 : reached(other))))
+                return (part, other, level, max(0, level - (isPrestiged ? state(other).level ?? 1 : reached(other))))
             }
         }
         // As many levels on the weapon itself are worth more than on another one.

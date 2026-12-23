@@ -27,7 +27,13 @@ final class ProgressStore {
 
         func isPart(of mark: Mark) -> Bool { self.mark == mark }
         /// A held button is one step, but not the same counter a minute later.
-        fileprivate var isRunning: Bool { if case .counter = mark { return Date().timeIntervalSince(changed) < 3 } else { return mark != nil } }
+        fileprivate var isRunning: Bool {
+            switch mark {
+            case .match: return true
+            case .counter: return Date().timeIntervalSince(changed) < 3
+            case .tick, nil: return false
+            }
+        }
     }
 
     /// Changes with the same mark are one step to take back.
@@ -36,6 +42,8 @@ final class ProgressStore {
         case match(String)
         /// The plus and minus of one counter, tapped quickly or held down.
         case counter(String)
+        /// A tick. Never one step with the next: a second tap on it takes the first one back.
+        case tick(String)
     }
 
     static let historyLimit = 40
@@ -53,7 +61,7 @@ final class ProgressStore {
 
     init(fileURL: URL = ProgressStore.defaultURL) {
         self.fileURL = fileURL
-        let first = Profile(name: "Player 1")
+        let first = Profile(name: Profile.firstName)
         profiles = [first]
         activeID = first.id
         open()
@@ -113,6 +121,13 @@ final class ProgressStore {
         save()
     }
 
+    /// Whoever taps the same tick again right away gets back exactly what was there, with everything the first tap had changed.
+    private func takesBack(_ mark: Mark) -> Bool {
+        guard history.last?.mark == mark else { return false }
+        undo()
+        return true
+    }
+
     // MARK: - Weapons
 
     func edit(_ weapon: Weapon, _ message: String, mark: Mark? = nil, _ edit: (inout WeaponState) -> Void) {
@@ -124,10 +139,10 @@ final class ProgressStore {
     }
 
     func setLevel(_ level: Int, of weapon: Weapon, mark: Mark? = nil) {
-        let level = min(max(level, 1), Career.topLevel(weapon, active.weapons[weapon.id] ?? WeaponState()))
+        let level = min(max(level, 1), max(weapon.maxLevel, GameData.masterLevel))
         edit(weapon, "\(weapon.name) level \(level)", mark: mark ?? .counter("level-\(weapon.id)")) {
             // A number typed too high and corrected is no level that was ever reached. Only Weapon Prestige sets it back.
-            if $0.prestige == 0 || level > $0.best { $0.best = level }
+            if $0.prestige == 0 || level > $0.best { $0.best = min(level, weapon.maxLevel) }
             $0.level = level
         }
     }
@@ -146,27 +161,34 @@ final class ProgressStore {
 
     /// A tick leaves the counter alone, so a wrong one can be taken back without losing the number.
     func setDone(_ isDone: Bool, _ id: String, task: Challenge?, on weapon: Weapon, name: String) {
-        edit(weapon, isDone ? "\(name) done" : "\(name) open again") {
+        let mark = Mark.tick("\(weapon.id)-\(id)")
+        if takesBack(mark) { return }
+        edit(weapon, isDone ? "\(name) done" : "\(name) open again", mark: mark) {
             if isDone { $0.done.insert(id) } else { $0.done.remove(id) }
             // A full counter would finish it again at once.
             if !isDone, let amount = task?.amount, $0.counts[id] ?? 0 >= amount { $0.counts[id] = 0 }
         }
     }
 
-    /// Weapon Prestige: the level starts over, finished camos stay.
-    func prestige(_ weapon: Weapon) {
-        setPrestiged(true, weapon, "\(weapon.name) prestiged") { $0.level = 1 }
+    /// Weapon Prestige: the level starts over, finished camos stay. Also for a weapon that did it before it was entered here:
+    /// then its level is that of now, unless it is the highest one, from which it starts.
+    func setPrestiged(_ isPrestiged: Bool, _ weapon: Weapon) {
+        let mark = Mark.tick("prestige-\(weapon.id)")
+        if takesBack(mark) { return }
+        edit(weapon, "\(weapon.name) \(isPrestiged ? "prestiged" : "not prestiged")", mark: mark) {
+            $0.prestige = isPrestiged ? 1 : 0
+            if isPrestiged, $0.level == weapon.maxLevel { $0.level = 1 }
+            if !isPrestiged { $0.level = $0.level.map { min($0, weapon.maxLevel) } }
+            // Nobody gets there below the highest level.
+            $0.best = isPrestiged ? weapon.maxLevel : $0.level ?? 0
+        }
     }
 
-    /// The same, for a weapon that has done it before it was entered here.
-    func setPrestiged(_ isPrestiged: Bool, _ weapon: Weapon, _ message: String, _ more: (inout WeaponState) -> Void = { _ in }) {
-        edit(weapon, message) {
-            $0.prestige = isPrestiged ? 1 : 0
-            $0.level = $0.level.map { isPrestiged ? $0 : min($0, weapon.maxLevel) }
-            // Nobody gets there below the highest level.
-            $0.best = isPrestiged ? max($0.best, weapon.maxLevel) : $0.level ?? 0
-            more(&$0)
-        }
+    /// Open or locked by hand. If the player level says the same, it decides again from now on.
+    func setAccess(_ access: WeaponState.Access, of weapon: Weapon, in data: GameData) {
+        let own = Career(data: data, profile: active).ownAccess(weapon)
+        let isSame = access == .open ? own == .open : { if case .locked = own { return true } else { return false } }()
+        edit(weapon, "\(weapon.name) \(access.rawValue)") { $0.access = isSame ? nil : access }
     }
 
     /// Attachments and Apex that are on the weapon right now.
@@ -186,7 +208,8 @@ final class ProgressStore {
     }
 
     func setDone(_ isDone: Bool, _ id: String, name: String) {
-        change(isDone ? "\(name) done" : "\(name) open again") { if isDone { $0.done.insert(id) } else { $0.done.remove(id) } }
+        if takesBack(.tick(id)) { return }
+        change(isDone ? "\(name) done" : "\(name) open again", mark: .tick(id)) { if isDone { $0.done.insert(id) } else { $0.done.remove(id) } }
     }
 
     func setMissed(_ isMissed: Bool, _ id: String, name: String) {
@@ -324,12 +347,13 @@ final class ProgressStore {
         let incoming = try ProgressFile.read(body)
         backUp("before-import")
         history = []
+        // The empty profile that every fresh installation starts with is in nobody's way afterwards.
+        let fresh = profiles.count == 1 && profiles[0].isUntouched ? profiles[0].id : nil
         for profile in incoming.profiles {
             if let i = profiles.firstIndex(where: { $0.id == profile.id }) { profiles[i] = profile } else { profiles.append(profile) }
         }
         if profiles.contains(where: { $0.id == incoming.activeID }) { activeID = incoming.activeID }
-        // The empty profile that every fresh installation starts with is in nobody's way any more.
-        profiles.removeAll { profile in profile.isUntouched && !incoming.profiles.contains { $0.id == profile.id } }
+        if let fresh, !incoming.profiles.contains(where: { $0.id == fresh }) { profiles.removeAll { $0.id == fresh } }
         save()
         return incoming.profiles.count
     }

@@ -8,6 +8,8 @@ struct CounterRow: View {
     let range: ClosedRange<Int>
     /// Written behind the number: "of 72".
     var total: Int?
+    /// As far as plus goes. Anything above has to be typed, so nobody gets there by holding the button too long.
+    var reach: Int?
     let set: (Int) -> Void
     @State private var isTyping = false
     @State private var draft = ""
@@ -59,8 +61,10 @@ struct CounterRow: View {
 
     private func change(_ by: Int) {
         let new = min(max((value ?? range.lowerBound - max(by, 0)) + by, range.lowerBound), range.upperBound)
-        if new != value { set(new) }
+        if new != value, canStep(by) { set(new) }
     }
+
+    private func canStep(_ by: Int) -> Bool { by < 0 ? value != range.lowerBound : (value ?? range.lowerBound - 1) < min(range.upperBound, reach ?? .max) }
 
     private func step(_ symbol: String, _ by: Int) -> some View {
         Button { change(by) } label: {
@@ -68,8 +72,8 @@ struct CounterRow: View {
         }
         .buttonStyle(.plain)
         .buttonRepeatBehavior(.enabled)
-        .disabled(value == (by < 0 ? range.lowerBound : range.upperBound))
-        .opacity(value == (by < 0 ? range.lowerBound : range.upperBound) ? 0.35 : 1)
+        .disabled(!canStep(by))
+        .opacity(canStep(by) ? 1 : 0.35)
     }
 }
 
