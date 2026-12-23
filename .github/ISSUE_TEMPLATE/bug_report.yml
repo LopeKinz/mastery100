@@ -1,0 +1,39 @@
+name: Bug report
+description: Something in the app is broken or behaves unexpectedly
+title: "Bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open a weapon
+        2. Enter its level
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect instead?
+  - type: input
+    id: device
+    attributes:
+      label: Device and iOS version
+      placeholder: iPhone 16 Pro, iOS 26.2
+  - type: input
+    id: build
+    attributes:
+      label: App build
+      description: The number in the app under Settings, About, e.g. "1.0 (7)".
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
