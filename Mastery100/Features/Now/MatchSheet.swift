@@ -12,7 +12,7 @@ struct MatchSheet: View {
         let career = Career(data: data, profile: progress.active), others = data.weapons.filter { $0.id != match.weapon && career.isEntered($0) }
         SheetPage(title: "After the match") {
             VStack(alignment: .leading, spacing: 4) {
-                Text(data.weapon(match.weapon)?.name ?? "").titleFont(30).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
+                DisplayName(name: data.weapon(match.weapon)?.name ?? "", size: 54).accessibilityAddTraits(.isHeader)
                 Text(counters.isEmpty ? "Nothing is open on this weapon." : "Tap where each number stands now.").foregroundStyle(.inkSecondary)
             }
             .padding(.horizontal, Space.margin)
@@ -56,6 +56,7 @@ private struct NumberRow: View {
                     Text(counter.current >= counter.total ? "Done" : "\(counter.current) of \(counter.total)").font(.body.weight(.semibold)).foregroundStyle(counter.current >= counter.total ? Color.good : .inkSecondary).monospacedDigit()
                 }
                 if let task = counter.task { Text(task.text).font(.subheadline).foregroundStyle(.inkSecondary) }
+                if counter.total > 1 { Lamps(counter.current, of: counter.total, before: counter.before).padding(.top, 8).animation(.snappy(duration: 0.4), value: counter.current) }
             }
             .padding(.horizontal, Space.margin)
             .accessibilityElement(children: .combine)

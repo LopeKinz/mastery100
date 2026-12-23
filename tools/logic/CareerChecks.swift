@@ -36,6 +36,12 @@ func testCareer() {
     check(tunings.first?.patch.date == "2026-12-14" && tunings.first?.changes.contains { $0.name == "Damage to head" && $0.before == "1.3" && $0.after == "1.35" && $0.better == true } == true, "its last tuning: hits to the head count 1.35 instead of 1.3")
     check(tunings.map(\.patch.date) == tunings.map(\.patch.date).sorted(by: >), "newest tuning first")
 
+    let tasks = data.weapons.flatMap { $0.special.map(\.task) } + data.classes.flatMap { [$0.platinum, $0.harmonic] } + data.stages.compactMap(\.task)
+    check(han.special[1].task.what == "Kills with a suppressor" && han.special[1].task.unit(after: 31) == "to go", "what has to be done, without how often: \(han.special[1].task.what)")
+    check(han.special[2].task.what == "3 kills without dying" && han.special[2].task.unit(after: 0) == "times to go" && han.special[2].task.unit(after: 14) == "time to go", "one time can be more than one kill: \(han.special[2].task.what)")
+    let clumsy = tasks.filter { task in task.what.hasPrefix("Get") || task.what.contains("  ") || (task.amount ?? 0) > 1 && task.what.range(of: "\\b\(task.amount!)\\b", options: .regularExpression) != nil || task.what.first?.isLowercase == true }
+    check(clumsy.isEmpty, "that reads well for all \(tasks.count) tasks \(clumsy.map(\.what))")
+
     print("ladder")
     var profile = player(["han-86": 58])
     func career() -> Career { Career(data: data, profile: profile) }
@@ -55,6 +61,9 @@ func testCareer() {
     check(ladder(csg.maxLevel - 1)[0].state == .locked(.unconfirmed), "unknown Military levels are not claimed")
     check(ladder(csg.maxLevel).prefix(8).allSatisfy(\.isDone), "but at the highest level they are all there")
     check(rung("stormwave").state == .open(count: 0) && rung("red").state == .locked(.level(72)), "Stormwave is open, Red opens at 72")
+    profile.weapons["han-86"]!.counts["stormwave"] = 31
+    check(career().lamps(han) == [1, 1, 1, 1, 1, 1, 1, 0, 0, 0.62, 0, 0, 0, 0], "as lamps: seven are on, and one as far as its task: \(career().lamps(han))")
+    profile.weapons["han-86"]!.counts["stormwave"] = nil
     check(rung("gold").state == .locked(.steps(done: 7, of: 11)), "Gold waits for 11 steps, 7 are done")
     profile.weapons["han-86"]!.done = ["smoke", "stormwave", "red"]; profile.weapons["han-86"]!.level = 72; profile.weapons["han-86"]!.best = 72
     check(rung("gold").state == .open(count: 0), "all eleven done: Gold is open")

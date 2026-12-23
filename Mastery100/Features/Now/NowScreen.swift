@@ -5,23 +5,28 @@ struct NowScreen: View {
     let data: GameData
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        // Every minute is enough for "Ends in 3 h", and for a new day.
-        TimelineView(.periodic(from: .now, by: 60)) { context in
-            RootPage(tab: .now) {
-                HStack(alignment: .firstTextBaseline) {
-                    Text("Next match").titleFont(30).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
-                    Spacer(minLength: 12)
-                    Button { router.sheet = .settings } label: { Label("Settings and profiles", systemImage: "person.crop.circle").labelStyle(.iconOnly).font(.title2).frame(width: 44, height: 44).contentShape(Rectangle()) }
-                        .foregroundStyle(.ink)
+        GeometryReader { proxy in
+            // On a small iPhone and with large text the next match needs the room for itself.
+            let isRoomy = proxy.size.height > 640 && !typeSize.isAccessibilitySize
+            // Every minute is enough for "Ends in 3 h", and for a new day.
+            TimelineView(.periodic(from: .now, by: 60)) { context in
+                RootPage(tab: .now) {
+                    HStack {
+                        Text("Next match").titleFont(40).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
+                        Spacer(minLength: 12)
+                        Button { router.sheet = .settings } label: { Label("Settings and profiles", systemImage: "person.fill").labelStyle(.iconOnly).font(.body.weight(.semibold)).frame(width: 44, height: 44).background(Color.surface, in: Circle()).contentShape(Circle()) }
+                            .buttonStyle(.row)
+                            .foregroundStyle(.ink)
+                    }
+                    .padding(.horizontal, Space.margin)
+                    if progress.hasProblem { ProblemLine() }
+                    NextMatch(data: data, now: context.date, isRoomy: isRoomy)
+                    EndsSoon(data: data, now: context.date)
+                    Basis(data: data, now: context.date)
                 }
-                .padding(.horizontal, Space.margin)
-                .padding(.top, 8)
-                if progress.hasProblem { ProblemLine() }
-                NextMatch(data: data, now: context.date)
-                EndsSoon(data: data, now: context.date)
-                Basis(data: data, now: context.date)
             }
         }
     }
@@ -44,16 +49,28 @@ private struct ProblemLine: View {
 private struct NextMatch: View {
     let data: GameData
     let now: Date
+    let isRoomy: Bool
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
 
     var body: some View {
-        let career = Career(data: data, profile: progress.active)
-        switch Planner(career: career, now: now).answer {
-        case .play(let suggestion): NextMatchCard(data: data, career: career, suggestion: suggestion, now: now)
-        case .ask(let question): QuestionCard(data: data, career: career, question: question)
+        let career = Career(data: data, profile: progress.active), answer = Planner(career: career, now: now).answer
+        VStack(alignment: .leading, spacing: 0) {
+            if isRoomy {
+                Button { router.home(.weapons) } label: { Board(career: career, current: weapon(answer)) }
+                    .buttonStyle(.row)
+                    .accessibilityHint("Opens the weapons")
+                    .padding(.horizontal, Space.margin)
+                    .padding(.top, 14)
+            }
+            switch answer {
+            case .play(let suggestion): NextMatchCard(data: data, career: career, suggestion: suggestion, now: now, isRoomy: isRoomy)
+            case .ask(let question): QuestionCard(data: data, career: career, question: question)
+            }
         }
     }
+
+    private func weapon(_ answer: Planner.Answer) -> String? { if case .play(let suggestion) = answer { return suggestion.weapon.id } else { return nil } }
 }
 
 /// Exactly one suggestion, readable without scrolling.
@@ -62,11 +79,36 @@ private struct NextMatchCard: View {
     let career: Career
     let suggestion: Planner.Suggestion
     let now: Date
+    let isRoomy: Bool
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    /// What is counted: the task, or the weapon levels up to the next step.
+    private struct Count {
+        let what: String
+        /// The whole in words, for VoiceOver.
+        let spoken: String
+        let done: Int
+        let total: Int
+        let unit: String
+        let name: String
+        var note: String?
+        var kind: String?
+        var left: Int { max(0, total - done) }
+    }
 
     private var weapon: Weapon { suggestion.weapon }
     private var task: (id: String, name: String, challenge: Challenge, count: Int)? { if case .task(let id, let name, let challenge, let count, _) = suggestion.step { return (id, name, challenge, count) } else { return nil } }
+
+    private var counted: Count? {
+        if let task {
+            return Count(what: task.challenge.what, spoken: task.challenge.rest(after: task.count), done: task.count, total: task.challenge.amount ?? 1, unit: task.challenge.unit(after: task.count), name: task.name, kind: task.challenge.kind)
+        }
+        guard case .levels(let to, let name) = suggestion.step else { return nil }
+        let level = career.state(weapon).level ?? 1, left = to - level
+        return Count(what: "Weapon levels", spoken: "\(left) more weapon \(left == 1 ? "level" : "levels")", done: level, total: to, unit: left == 1 ? "level to go" : "levels to go", name: "Weapon level", note: comingUp(name, at: to, from: level))
+    }
 
     private var facts: [(name: String, value: String)] {
         [("Equip", equipment), ("Play", data.place(for: task?.challenge.kind, now: now)), ("Also counts", suggestion.also.isEmpty ? nil : suggestion.also.map(\.text).joined(separator: "\n")), ("Why", suggestion.reasonText)].compactMap { name, value in value.map { (name, $0) } }
@@ -81,61 +123,77 @@ private struct NextMatchCard: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Button { router.open(.weapon(weapon.id), in: .weapons) } label: {
-                VStack(alignment: .leading, spacing: 6) {
-                    WeaponPicture(picture: weapon.picture, maxHeight: 150)
-                    Text(weapon.name).titleFont(34).foregroundStyle(.ink)
+        VStack(alignment: .leading, spacing: 0) {
+            Button(action: openWeapon) { WeaponPicture(picture: weapon.picture, maxHeight: isRoomy ? 128 : 96) }.buttonStyle(.row).accessibilityHidden(true)
+            if let counted {
+                headline(counted)
+                Lamps(counted.done, of: counted.total).padding(.top, 14)
+                HStack(alignment: .firstTextBaseline) {
+                    Text(counted.name)
+                    Spacer(minLength: 12)
+                    if counted.total > 1 { Text("\(counted.done) of \(counted.total)").monospacedDigit() }
                 }
-                .frame(maxWidth: .infinity, alignment: .leading)
+                .font(.subheadline.weight(.semibold))
+                .foregroundStyle(.inkSecondary)
+                .padding(.top, 8)
+                .accessibilityHidden(true)
+                if let note = counted.note { Text(note).font(.subheadline).foregroundStyle(.inkSecondary).padding(.top, 2) }
             }
-            .buttonStyle(.row)
-            .accessibilityHint("Opens the weapon")
-            goal
-            VStack(alignment: .leading, spacing: 8) { ForEach(facts, id: \.name) { FactLine(name: $0.name, value: $0.value) } }
+            VStack(alignment: .leading, spacing: 6) { ForEach(facts, id: \.name) { FactLine(name: $0.name, value: $0.value) } }.padding(.top, 14)
             if let bug = task?.challenge.bug {
-                Label("\(bug.text) Known since \(dayName(bug.since)).", systemImage: "ladybug.fill").font(.subheadline).foregroundStyle(.caution)
+                Label("\(bug.text) Known since \(dayName(bug.since)).", systemImage: "ladybug.fill").font(.subheadline).foregroundStyle(.caution).padding(.top, 10)
             }
-            Button("Enter result") { router.sheet = .match(PlayedMatch(weapon, career: career, first: task?.id, now: now)) }.buttonStyle(.primary)
-            HStack(spacing: 12) {
-                Button("Other gun") { progress.change("\(weapon.name) passed over") { $0.passed[weapon.id] = Planner.day(now) } }.buttonStyle(.secondary)
-                Button("Not today") { progress.change("\(weapon.name) not today") { $0.later[weapon.id] = Planner.day(now) } }.buttonStyle(.secondary)
-            }
+            buttons.padding(.top, 16)
         }
         .padding(.horizontal, Space.margin)
-        .padding(.top, 12)
+        .padding(.top, 4)
+        .animation(.snappy(duration: 0.5), value: counted?.done)
         .sensoryFeedback(.selection, trigger: weapon.id)
     }
 
-    @ViewBuilder private var goal: some View {
-        if let task {
-            let words = task.challenge.rest(after: task.count), amount = task.challenge.amount ?? 1
-            Button { if let kind = task.challenge.kind { router.open(.kind(kind)) } } label: {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(words.prefix(1).uppercased() + words.dropFirst()).font(.title3.weight(.bold)).foregroundStyle(.ink).multilineTextAlignment(.leading)
-                    ProgressLine(share: Double(task.count) / Double(max(1, amount)))
-                    HStack {
-                        Text(task.name)
-                        Spacer(minLength: 12)
-                        if amount > 1 { Text("\(task.count) of \(amount)").monospacedDigit() }
+    /// The weapon and what is left to do with it, the largest number on the screen.
+    private func headline(_ counted: Count) -> some View {
+        let line = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 6)) : AnyLayout(HStackLayout(alignment: .bottom, spacing: 12))
+        return line {
+            VStack(alignment: .leading, spacing: 4) {
+                Button(action: openWeapon) { DisplayName(name: weapon.name, size: isRoomy ? 66 : 54) }.buttonStyle(.row).accessibilityHint("Opens the weapon")
+                Button { if let kind = counted.kind { router.open(.kind(kind)) } } label: {
+                    HStack(alignment: .firstTextBaseline, spacing: 6) {
+                        Text(counted.what).multilineTextAlignment(.leading)
+                        if counted.kind != nil { Image(systemName: "chevron.right").font(.footnote.weight(.bold)).foregroundStyle(.track) }
                     }
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(.inkSecondary)
+                    .font(.headline)
+                    .foregroundStyle(.ink)
+                    .fixedSize(horizontal: false, vertical: true)
                 }
+                .buttonStyle(.row)
+                .accessibilityLabel("\(counted.spoken). \(counted.name)\(counted.total > 1 ? ", \(counted.done) of \(counted.total)" : "")")
+                .accessibilityHint(counted.kind == nil ? "" : "Shows what counts")
             }
-            .buttonStyle(.row)
-            .accessibilityElement(children: .combine)
-            .accessibilityHint("Shows what counts")
-        } else if case .levels(let to, let name) = suggestion.step {
-            let level = career.state(weapon).level ?? 1
-            VStack(alignment: .leading, spacing: 8) {
-                Text("\(to - level) more weapon \(to - level == 1 ? "level" : "levels")").font(.title3.weight(.bold)).foregroundStyle(.ink)
-                ProgressLine(share: Double(level) / Double(max(1, to)))
-                Text("Level \(level). \(comingUp(name, at: to, from: level))").font(.subheadline).foregroundStyle(.inkSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if counted.total > 1 {
+                VStack(alignment: typeSize.isAccessibilitySize ? .leading : .trailing, spacing: 2) {
+                    BigNumber(number: counted.left, size: isRoomy ? 104 : 84)
+                    Text(counted.unit).font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary)
+                }
+                .fixedSize()
+                .accessibilityHidden(true)
             }
-            .accessibilityElement(children: .combine)
         }
     }
+
+    @ViewBuilder private var buttons: some View {
+        let enter = Button("Enter result") { router.sheet = .match(PlayedMatch(weapon, career: career, first: task?.id, now: now)) }
+        let other = Button("Other gun") { progress.change("\(weapon.name) passed over") { $0.passed[weapon.id] = Planner.day(now) } }
+        let later = Button("Not today") { progress.change("\(weapon.name) not today") { $0.later[weapon.id] = Planner.day(now) } }
+        if typeSize.isAccessibilitySize {
+            VStack(spacing: 10) { enter.buttonStyle(.primary); other.buttonStyle(.secondary); later.buttonStyle(.secondary) }
+        } else {
+            HStack(spacing: 8) { enter.buttonStyle(.primary); other.buttonStyle(.narrow); later.buttonStyle(.narrow) }
+        }
+    }
+
+    private func openWeapon() { router.open(.weapon(weapon.id), in: .weapons) }
 
     /// "Military 1 comes at 10. The next task, Smoke, opens at 25."
     private func comingUp(_ name: String, at to: Int, from level: Int) -> String {
@@ -150,7 +208,7 @@ struct FactLine: View {
     let name: String
     let value: String
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .subheadline) private var column: CGFloat = 92
+    @ScaledMetric(relativeTo: .subheadline) private var column: CGFloat = 88
 
     var body: some View {
         let line = typeSize.isAccessibilitySize ? AnyLayout(VStackLayout(alignment: .leading, spacing: 2)) : AnyLayout(HStackLayout(alignment: .firstTextBaseline, spacing: 12))
@@ -174,7 +232,7 @@ private struct QuestionCard: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 14) {
-            Text(title).font(.title3.weight(.bold)).foregroundStyle(.ink)
+            Text(title).titleFont(36).foregroundStyle(.ink)
             Text(text).foregroundStyle(.inkSecondary)
             switch question {
             case .level, .weapon:

@@ -9,22 +9,19 @@ struct WeaponScreen: View {
     let weapon: Weapon
     @AppStorage(partKey) private var part = Part.camos
     @Environment(ProgressStore.self) private var progress
-    @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     private var parts: [Part] { weapon.slots.isEmpty ? [.camos, .stats] : Part.allCases }
 
     var body: some View {
         let career = Career(data: data, profile: progress.active), shown = parts.contains(part) ? part : .camos
         DetailPage(title: weapon.name, report: weapon.id) {
-            VStack(alignment: .leading, spacing: 12) {
-                WeaponPicture(picture: weapon.picture)
-                VStack(alignment: .leading, spacing: 4) {
-                    Text(weapon.name).titleFont(34).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
-                    Text(accessText(career)).font(.subheadline).foregroundStyle(.inkSecondary)
-                }
-                .padding(.horizontal, Space.margin)
-                LevelRow(weapon: weapon)
-                Picker("Part", selection: Binding(get: { shown }, set: { part = $0 })) { ForEach(parts, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).padding(.horizontal, Space.margin)
+            VStack(alignment: .leading, spacing: 0) {
+                WeaponPicture(picture: weapon.picture, maxHeight: 150)
+                heading(career)
+                // The fader needs room that large letters take.
+                if typeSize.isAccessibilitySize { LevelRow(weapon: weapon).padding(.top, 8) }
+                Picker("Part", selection: Binding(get: { shown }, set: { part = $0 })) { ForEach(parts, id: \.self) { Text($0.rawValue).tag($0) } }.pickerStyle(.segmented).padding(.horizontal, Space.margin).padding(.top, 18)
             }
         } content: {
             switch shown {
@@ -33,6 +30,30 @@ struct WeaponScreen: View {
             case .stats: StatsPart(data: data, weapon: weapon)
             }
         }
+    }
+
+    private func heading(_ career: Career) -> some View {
+        let isLarge = typeSize.isAccessibilitySize, state = career.state(weapon)
+        let line = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(alignment: .lastTextBaseline, spacing: 12))
+        return line {
+            VStack(alignment: .leading, spacing: 6) {
+                DisplayName(name: weapon.name, size: 60).accessibilityAddTraits(.isHeader)
+                Text(accessText(career)).font(.subheadline).foregroundStyle(.inkSecondary)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            VStack(alignment: isLarge ? .leading : .trailing, spacing: 2) {
+                if let level = state.level { Text(levelText(level, state)).font(.subheadline.weight(.semibold)).foregroundStyle(.ink) }
+                Text("\(career.stepsDone(weapon)) of 14 camos").font(.subheadline).foregroundStyle(.inkSecondary)
+            }
+            .monospacedDigit()
+            .fixedSize()
+        }
+        .padding(.horizontal, Space.margin)
+    }
+
+    private func levelText(_ level: Int, _ state: WeaponState) -> String {
+        guard state.isPrestiged(weapon) else { return "Level \(level) of \(weapon.maxLevel)" }
+        return level >= weapon.maxLevel ? "Prestige Master \(level)" : "Prestige, level \(level)"
     }
 
     private func accessText(_ career: Career) -> String {
@@ -54,9 +75,17 @@ private struct CamoLadder: View {
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
     @State private var isAskingPrestige = false
+    @Environment(\.dynamicTypeSize) private var typeSize
 
     var body: some View {
-        VStack(spacing: 0) { ForEach(career.ladder(weapon).reversed()) { RungRow(data: data, weapon: weapon, rung: $0, career: career) } }.padding(.top, 16)
+        let ladder = Array(career.ladder(weapon).reversed()), isLarge = typeSize.isAccessibilitySize
+        VStack(spacing: 8) {
+            // What has no level stands above the fader. With large letters all of them stand below each other.
+            ForEach(ladder.filter { isLarge || $0.level == nil }) { CamoCard(data: data, weapon: weapon, rung: $0, career: career) }
+            if !isLarge { LevelFader(data: data, weapon: weapon, career: career).padding(.top, 6) }
+        }
+        .padding(.horizontal, Space.margin)
+        .padding(.top, 16)
         VStack(alignment: .leading, spacing: 12) {
             if career.isEntered(weapon) {
                 Button("Enter a match") { router.sheet = .match(PlayedMatch(weapon, career: career)) }.buttonStyle(.primary)
@@ -95,65 +124,4 @@ private struct CamoLadder: View {
         let base = "It starts again at level 1, and its attachments are locked until you earn them again. Finished camos and the Apex stay."
         return open.isEmpty ? base : base + " Still open and in need of an attachment: \(open.map(\.name).joined(separator: ", "))."
     }
-}
-
-private struct RungRow: View {
-    let data: GameData
-    let weapon: Weapon
-    let rung: Rung
-    let career: Career
-    @Environment(ProgressStore.self) private var progress
-    @Environment(Router.self) private var router
-    @Environment(\.dynamicTypeSize) private var typeSize
-
-    private var state: String {
-        switch rung.state {
-        case .done: return "Done"
-        case .open(let count): return rung.challenge?.amount.map { $0 > 1 ? "\(count) of \($0)" : "Open" } ?? "Open"
-        case .locked(.level(let level)): return "Level \(level)"
-        case .locked(.steps(let done, let all)): return "\(done) of \(all) steps"
-        case .locked(.gold(let have, let need)): return "\(have) of \(need) gold"
-        case .locked(.platinum(let have, let need)): return "\(have) of \(need) Platinum"
-        case .locked(.unconfirmed): return "Not confirmed yet"
-        }
-    }
-
-    var body: some View {
-        let isOpen = if case .open = rung.state { true } else { false }
-        Menu {
-            if let task = rung.challenge {
-                if let kind = task.kind, data.kind(kind) != nil { Button { router.open(.kind(kind)) } label: { Label("What counts", systemImage: "questionmark.circle") } }
-                if career.isImplied(rung.id, on: weapon) { Text("Done, because a later camo is done") } else {
-                    Button { progress.setDone(!rung.isDone, rung.id, task: task, on: weapon, name: rung.name) } label: { Label(rung.isDone ? "Open again" : "Done", systemImage: rung.isDone ? "arrow.uturn.backward" : "checkmark") }
-                }
-            } else if let level = rung.level {
-                if rung.isDone { Text("Came at level \(level)") } else { Button { progress.setLevel(level, of: weapon) } label: { Label("Set the weapon to level \(level)", systemImage: "arrow.up") } }
-            }
-        } label: {
-            HStack(spacing: 14) {
-                PictureView(picture: rung.picture, width: 72).frame(width: 72, height: 44).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
-                VStack(alignment: .leading, spacing: 2) {
-                    Text(rung.name).font(.body.weight(isOpen ? .heavy : .semibold)).foregroundStyle(rung.isDone ? Color.inkTertiary : .ink)
-                    if let task = rung.challenge, !rung.isDone { Text(task.text).font(.subheadline).foregroundStyle(.inkSecondary) }
-                    if case .open(let count) = rung.state, let amount = rung.challenge?.amount, amount > 1 { ProgressLine(share: Double(count) / Double(amount)).padding(.top, 4) }
-                    if typeSize.isAccessibilitySize { stateText(isOpen) }
-                }
-                .multilineTextAlignment(.leading)
-                Spacer(minLength: 0)
-                if !typeSize.isAccessibilitySize { stateText(isOpen).multilineTextAlignment(.trailing) }
-            }
-            .padding(.vertical, 8)
-            .frame(minHeight: 60)
-            .contentShape(Rectangle())
-            // On the label, not on the menu: that has to stay a button for VoiceOver.
-            .accessibilityElement(children: .ignore)
-            .accessibilityLabel([rung.name, rung.challenge?.text].compactMap { $0 }.joined(separator: ", "))
-            .accessibilityValue(state)
-        }
-        .buttonStyle(.row)
-        .padding(.horizontal, Space.margin)
-        .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
-    }
-
-    private func stateText(_ isOpen: Bool) -> some View { Text(state).font(.subheadline.weight(isOpen ? .bold : .regular)).foregroundStyle(rung.isDone ? Color.good : isOpen ? .ink : .inkSecondary).monospacedDigit() }
 }

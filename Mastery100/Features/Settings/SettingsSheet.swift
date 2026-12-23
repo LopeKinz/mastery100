@@ -57,7 +57,7 @@ struct SettingsHeader: View {
     let title: String
     init(_ title: String) { self.title = title }
 
-    var body: some View { Text(title).headingFont(17).foregroundStyle(.ink).textCase(nil).accessibilityAddTraits(.isHeader) }
+    var body: some View { Text(title).titleFont(22).foregroundStyle(.ink).textCase(nil).accessibilityAddTraits(.isHeader) }
 }
 
 struct SettingsNote: View {

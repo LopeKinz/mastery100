@@ -1,6 +1,23 @@
 import Foundation
 
 extension Challenge {
+    /// What has to be done, without how often: "Kills with a suppressor", "2 kills within 5 seconds".
+    var what: String {
+        var words = text.hasPrefix("Get ") ? String(text.dropFirst(4)) : text
+        if let amount, amount > 1 {
+            if let times = words.range(of: ", \(amount) times") { words.removeSubrange(times) }
+            else if words.hasPrefix("\(amount) ") { words = String(words.dropFirst("\(amount) ".count)) }
+            else if let number = words.range(of: " \(amount) ") { words.replaceSubrange(number, with: " ") }
+        }
+        return words.prefix(1).uppercased() + words.dropFirst()
+    }
+
+    /// What stands below the number of what is left. One time can be more than one kill.
+    func unit(after count: Int) -> String {
+        guard let amount, text.hasSuffix(", \(amount) times") else { return "to go" }
+        return amount - count == 1 ? "time to go" : "times to go"
+    }
+
     /// What is still missing, in words: "19 more kills with a suppressor", "3 kills without dying, 7 more times".
     func rest(after count: Int) -> String {
         let words = text.hasPrefix("Get ") ? String(text.dropFirst(4)) : text

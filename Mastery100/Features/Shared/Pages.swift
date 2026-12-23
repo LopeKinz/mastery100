@@ -126,7 +126,7 @@ struct PageTitle: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            Text(title).titleFont(30).foregroundStyle(.ink).accessibilityAddTraits(.isHeader)
+            DisplayName(name: title, size: 48).accessibilityAddTraits(.isHeader)
             if let text { Text(text).font(.body).foregroundStyle(.inkSecondary) }
         }
         .fixedSize(horizontal: false, vertical: true)

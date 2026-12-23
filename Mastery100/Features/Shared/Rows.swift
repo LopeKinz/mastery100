@@ -89,20 +89,3 @@ struct PointList: View {
         .padding(.horizontal, Space.margin)
     }
 }
-
-/// How far something is. The number stands next to it, so VoiceOver skips it.
-struct ProgressLine: View {
-    let share: Double
-    var height: CGFloat = 6
-
-    var body: some View {
-        GeometryReader { proxy in
-            ZStack(alignment: .leading) {
-                Capsule().fill(.track.opacity(0.6))
-                Capsule().fill(.accent).frame(width: share <= 0 ? 0 : max(height, proxy.size.width * min(1, share)))
-            }
-        }
-        .frame(height: height)
-        .accessibilityHidden(true)
-    }
-}

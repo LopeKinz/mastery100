@@ -25,19 +25,41 @@ private struct WeaponRow: View {
     let career: Career
     @Environment(Router.self) private var router
 
-    private var detail: String {
-        switch career.access(weapon) {
-        case .locked(let level): return level > 0 ? "Locked until level \(level)" : "Locked"
-        case .open, .unknown: return career.isEntered(weapon) ? "\(career.stepsDone(weapon)) of 14 camos" : "Not entered yet"
-        }
+    /// nil once there is a ladder to show.
+    private var missing: String? {
+        if case .locked(let level) = career.access(weapon) { return level > 0 ? "Locked until level \(level)" : "Locked" }
+        return career.isEntered(weapon) ? nil : "Not entered yet"
     }
 
+    private var hasConflict: Bool { weapon.exceptions.contains { $0.evidence.standing == .conflict } || weapon.special.contains { $0.standing == .conflict } }
+
     var body: some View {
-        let level = career.state(weapon).level
-        LinkRow(title: weapon.name, detail: detail, value: level.map { "Level \($0)" }, isDone: career.isDone(Career.harmonic, on: weapon), hasConflict: weapon.exceptions.contains { $0.evidence.standing == .conflict } || weapon.special.contains { $0.standing == .conflict }) {
-            router.open(.weapon(weapon.id))
-        } leading: {
-            PictureView(picture: weapon.picture, width: 72).frame(width: 72, height: 40).clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
+        let steps = [career.state(weapon).level.map { "Level \($0)" }, "\(career.stepsDone(weapon)) of 14 camos"].compactMap { $0 }
+        Button { router.open(.weapon(weapon.id)) } label: { face }
+            .buttonStyle(.row)
+            .padding(.horizontal, Space.margin)
+            .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel(hasConflict ? "\(weapon.name), sources disagree" : weapon.name)
+            .accessibilityValue(missing ?? steps.joined(separator: ", "))
+            .accessibilityAddTraits(.isButton)
+            .accessibilityAction { router.open(.weapon(weapon.id)) }
+    }
+
+    private var face: some View {
+        HStack(spacing: 14) {
+            PictureView(picture: weapon.picture, width: 80).frame(width: 80, height: 44).clipShape(RoundedRectangle(cornerRadius: 7, style: .continuous)).opacity(missing == nil ? 1 : 0.6)
+            VStack(alignment: .leading, spacing: 7) {
+                HStack(alignment: .firstTextBaseline, spacing: 6) {
+                    Text(weapon.name).titleFont(24).foregroundStyle(.ink).multilineTextAlignment(.leading)
+                    if hasConflict { ConflictSign() }
+                    Spacer(minLength: 8)
+                    if missing == nil, let level = career.state(weapon).level { Text("Level \(level)").font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit() }
+                }
+                if let missing { Text(missing).font(.subheadline).foregroundStyle(.inkSecondary) } else { LadderLamps(shares: career.lamps(weapon)) }
+            }
         }
+        .padding(.vertical, 9)
+        .frame(minHeight: 60)
     }
 }

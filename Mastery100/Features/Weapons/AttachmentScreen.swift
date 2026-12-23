@@ -10,6 +10,18 @@ func changeText(_ change: Stats?) -> String? {
     return parts.isEmpty ? "Changes none of the five bars" : parts.joined(separator: ", ")
 }
 
+/// The same with a colour for better and for worse.
+func changeWords(_ change: Stats) -> Text {
+    var all = Text(""), isFirst = true
+    for (name, value) in zip(Stats.names, change.list) {
+        guard let value, value != 0 else { continue }
+        let word = Text("\(name) \(signed(value))").foregroundStyle(value > 0 ? Color.good : .bad)
+        all = isFirst ? word : Text("\(all)   \(word)")
+        isFirst = false
+    }
+    return isFirst ? Text("Changes none of the five bars").foregroundStyle(Color.inkSecondary) : all
+}
+
 /// One attachment and every weapon it fits on.
 struct AttachmentScreen: View {
     let data: GameData

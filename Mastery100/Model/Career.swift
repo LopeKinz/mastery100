@@ -171,6 +171,9 @@ struct Career: Sendable {
         return steps
     }
 
+    /// The 14 steps as lamps: on, off, or on as far as an open task has come.
+    func lamps(_ weapon: Weapon) -> [Double] { ladder(weapon).map { if case .locked = $0.state { return 0 } else { return $0.share(level: 0) } } }
+
     func stepsDone(_ weapon: Weapon) -> Int { data.stages.filter { $0.group == "military" || $0.group == "completionist" }.filter { isDone($0.id, on: weapon) }.count + weapon.special.filter { isDone($0.id, on: weapon) }.count }
 
     /// How close a weapon is to Gold, 0 to 1: the share of the eleven steps before it.

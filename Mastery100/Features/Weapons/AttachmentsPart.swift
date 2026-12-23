@@ -53,24 +53,25 @@ struct AttachmentsPart: View {
     }
 
     @ViewBuilder private func list(_ slot: String, _ maker: BuildMaker, _ mine: [String]) -> some View {
-        VStack(spacing: 0) {
+        VStack(spacing: 8) {
             if slot == "apex" {
-                ForEach(weapon.apex) { apex in PartRow(name: apex.name, kind: apex.text, change: changeText(apex.change), level: apex.how ?? "Level \(weapon.maxLevel)", isOn: mine.contains(apex.id), isUnlocked: career.has(apex, on: weapon), open: nil) { tap(apex.id) } }
+                ForEach(weapon.apex) { apex in PartRow(name: apex.name, kind: apex.text, change: apex.change, level: apex.how ?? "Level \(weapon.maxLevel)", isOn: mine.contains(apex.id), isUnlocked: career.has(apex, on: weapon), open: nil) { tap(apex.id) } }
                 // No level opens these, so only the player knows.
                 ForEach(weapon.apex.filter { $0.how != nil }) { apex in
                     let id = "attachment-\(weapon.id).\(apex.id)", isMine = progress.active.done.contains(id)
-                    DoneRow(name: "I have the \(apex.name)", isDone: isMine) { progress.setDone(!isMine, id, name: apex.name) }
+                    DoneRow(name: "I have the \(apex.name)", isDone: isMine) { progress.setDone(!isMine, id, name: apex.name) }.padding(.horizontal, -Space.margin)
                 }
             } else {
                 let fits = (data.fits(weapon)?.attachments ?? []).filter { data.attachment($0.id)?.slot == slot }.enumerated().sorted { ($0.element.level ?? 999, $0.offset) < ($1.element.level ?? 999, $1.offset) }.map(\.element)
                 ForEach(fits) { fit in
                     if let part = data.attachment(fit.id) {
-                        PartRow(name: part.name, kind: [part.type, part.text].compactMap { $0 }.joined(separator: ". "), change: changeText(fit.change) ?? "Values not known yet", level: part.how != nil ? "Event" : fit.level.map { "Level \($0)" }, isOn: mine.contains(part.id), isUnlocked: career.isUnlocked(part.id, on: weapon), open: { router.open(.attachment(part.id)) }) { tap(part.id) }
+                        PartRow(name: part.name, kind: [part.type, part.text].compactMap { $0 }.joined(separator: ". "), change: fit.change, level: part.how != nil ? "Event" : fit.level.map { "Level \($0)" }, isOn: mine.contains(part.id), isUnlocked: career.isUnlocked(part.id, on: weapon), open: { router.open(.attachment(part.id)) }) { tap(part.id) }
                     }
                 }
             }
         }
-        .padding(.top, 8)
+        .padding(.horizontal, Space.margin)
+        .padding(.top, 14)
     }
 
     private func name(_ id: String) -> String { weapon.apex.first { $0.id == id }?.name ?? data.partName(id) ?? id }
@@ -85,11 +86,12 @@ struct AttachmentsPart: View {
     }
 }
 
-/// One attachment: a tap puts it on or takes it off, the arrow opens its page.
+/// One attachment: a tap puts it on or takes it off, the sign in the corner opens its page.
 private struct PartRow: View {
     let name: String
     let kind: String
-    let change: String?
+    /// nil = not known yet.
+    let change: Stats?
     let level: String?
     let isOn: Bool
     let isUnlocked: Bool
@@ -97,35 +99,51 @@ private struct PartRow: View {
     let toggle: () -> Void
 
     var body: some View {
-        HStack(spacing: 4) {
-            Button(action: toggle) {
-                HStack(alignment: .top, spacing: 14) {
-                    Image(systemName: isOn ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(isOn ? Color.accent : .track)
-                    VStack(alignment: .leading, spacing: 3) {
-                        Text(name).font(.body.weight(.semibold)).foregroundStyle(.ink)
-                        Text(kind).font(.subheadline).foregroundStyle(.inkSecondary)
-                        if let change { Text(change).font(.subheadline.weight(.semibold)).foregroundStyle(.ink) }
-                        HStack(spacing: 6) {
-                            Image(systemName: isUnlocked ? "lock.open.fill" : "lock.fill").font(.caption2)
-                            Text(isUnlocked ? "Unlocked" : level ?? "Another weapon opens it").font(.footnote)
-                        }
-                        .foregroundStyle(.inkTertiary)
-                    }
-                    .multilineTextAlignment(.leading)
-                    Spacer(minLength: 0)
+        Button(action: toggle) {
+            HStack(alignment: .top, spacing: 12) {
+                VStack(alignment: .leading, spacing: 4) {
+                    Text(name).titleFont(24).foregroundStyle(.ink)
+                    Text(kind).font(.subheadline).foregroundStyle(.inkSecondary)
+                    if let change { changeWords(change).font(.subheadline.weight(.semibold)).padding(.top, 2) } else { Text("Values not known yet").font(.subheadline).foregroundStyle(.inkTertiary) }
+                    Label(isUnlocked ? "Unlocked" : level ?? "Another weapon opens it", systemImage: isUnlocked ? "lock.open.fill" : "lock.fill").font(.footnote).foregroundStyle(.inkTertiary).padding(.top, 2)
                 }
-                .padding(.vertical, 10)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                Spacer(minLength: 0)
+                CheckBox(isOn: isOn)
             }
-            .buttonStyle(.row)
-            .accessibilityElement(children: .combine)
-            .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
+            .padding(12)
+            .background(Color.surface, in: .card)
+            .overlay { if isOn { RoundedRectangle.card.strokeBorder(Color.accent, lineWidth: 1.5) } }
+        }
+        .buttonStyle(.row)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isOn ? [.isToggle, .isSelected] : .isToggle)
+        .overlay(alignment: .bottomTrailing) {
             if let open {
-                Button(action: open) { Label("More about \(name)", systemImage: "chevron.right").labelStyle(.iconOnly).font(.footnote.weight(.semibold)).foregroundStyle(.inkTertiary).frame(width: 44, height: 44).contentShape(Rectangle()) }.buttonStyle(.plain)
+                Button(action: open) { Label("More about \(name)", systemImage: "info.circle").labelStyle(.iconOnly).font(.body).foregroundStyle(.inkSecondary).frame(width: 52, height: 44).contentShape(Rectangle()) }.buttonStyle(.plain)
             }
         }
-        .padding(.leading, Space.margin)
-        .padding(.trailing, open == nil ? Space.margin : 6)
-        .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin + 42) }
+    }
+}
+
+/// A box that is ticked or open.
+struct CheckBox: View {
+    let isOn: Bool
+    var tint = Color.accent
+
+    var body: some View {
+        let box = RoundedRectangle(cornerRadius: 8, style: .continuous)
+        ZStack {
+            if isOn {
+                box.fill(tint)
+                Image(systemName: "checkmark").font(.system(size: 14, weight: .heavy)).foregroundStyle(.inkOnAccent)
+            } else {
+                box.strokeBorder(Color.track, lineWidth: 2)
+            }
+        }
+        .frame(width: 28, height: 28)
+        .accessibilityHidden(true)
     }
 }
 

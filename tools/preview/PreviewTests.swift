@@ -158,6 +158,23 @@ final class PreviewTests: XCTestCase {
         try picture("builder-model")
     }
 
+    /// The knob of the fader follows the finger, and a tap on it asks for the number.
+    func testFader() throws {
+        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]]])
+        app.buttons["Camos"].firstMatch.tap(); sleep(1)
+        let knob = app.descendants(matching: .any)["Weapon level"].firstMatch
+        for _ in 0..<4 where !(knob.exists && knob.isHittable) { app.swipeUp(velocity: .slow); sleep(1) }
+        guard knob.exists, let before = knob.value as? String else { return XCTFail("there is no knob") }
+        let place = knob.frame, middle = knob.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+        middle.press(forDuration: 0.1, thenDragTo: middle.withOffset(CGVector(dx: 0, dy: -52)))
+        sleep(1)
+        try picture("fader")
+        XCTAssertNotEqual(knob.value as? String, before, "the level follows the finger")
+        XCTAssert(knob.frame.midY < place.midY - 30, "the knob moves, and not the page")
+        knob.tap(); sleep(1)
+        XCTAssert(app.alerts["Weapon level"].waitForExistence(timeout: 5), "a tap asks for the number")
+    }
+
     /// The first start: choosing a weapon keeps the sheet open, and it says what is still missing.
     func testFirstWeapon() throws {
         try open(nil, tab: "now", sheet: ["start": [String: Any]()])

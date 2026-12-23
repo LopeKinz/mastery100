@@ -9,8 +9,13 @@ struct ProgressScreen: View {
     var body: some View {
         let career = Career(data: data, profile: progress.active)
         RootPage(tab: .progress) {
-            PageTitle(title: career.overall.formatted(.percent.precision(.fractionLength(1)).locale(Locale(identifier: "en_US"))), text: "of everything in Multiplayer that is lasting, countable and free")
-            ProgressLine(share: career.overall, height: 10).padding(.horizontal, Space.margin).padding(.top, 14)
+            VStack(alignment: .leading, spacing: 8) {
+                Text(career.overall.formatted(.percent.precision(.fractionLength(1)).locale(Locale(identifier: "en_US")))).titleFont(96).foregroundStyle(.accent).glow().padding(.vertical, -10).accessibilityAddTraits(.isHeader)
+                Text("of everything in Multiplayer that is lasting, countable and free").foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true)
+                Board(career: career, lamp: 8).padding(.top, 14)
+                Legend()
+            }
+            .padding(.horizontal, Space.margin)
             PageSection("Core Multiplayer") { VStack(spacing: 0) { ForEach(career.parts) { PartLine(part: $0) } } }
             PageSection("The last camos") {
                 VStack(spacing: 0) {
@@ -68,6 +73,23 @@ struct ProgressScreen: View {
     }
 }
 
+/// What the colours of the board stand for.
+private struct Legend: View {
+    private static let kinds: [(name: String, tint: Color)] = [("Military", .military), ("Special", .accent), ("Gold", .gold), ("Platinum", .platinum), ("Harmonic Break", .harmonic)]
+
+    var body: some View {
+        FlowRow(spacing: 14) {
+            ForEach(Self.kinds, id: \.name) { kind in
+                HStack(spacing: 6) {
+                    RoundedRectangle(cornerRadius: 3, style: .continuous).fill(kind.tint).frame(width: 11, height: 11)
+                    Text(kind.name).font(.footnote).foregroundStyle(.inkSecondary)
+                }
+            }
+        }
+        .accessibilityHidden(true)
+    }
+}
+
 private struct PartLine: View {
     let part: Career.Part
     @Environment(Router.self) private var router
@@ -95,7 +117,7 @@ private struct PartLine: View {
                 Text(part.count ?? part.share.formatted(.percent.precision(.fractionLength(0)).locale(Locale(identifier: "en_US")))).font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit()
                 if route != nil { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.track) }
             }
-            ProgressLine(share: part.share)
+            Lamps(share: part.share).padding(.vertical, 2)
             Text("\(part.weight) percent of the whole").font(.footnote).foregroundStyle(.inkTertiary)
         }
         .padding(.vertical, 12)

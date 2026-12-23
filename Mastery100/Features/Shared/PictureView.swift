@@ -1,16 +1,27 @@
 import SwiftUI
 
-/// A whole weapon, never cut off. Its place is there before the picture is, so nothing moves.
+/// A whole weapon, never cut off. Its dark background melts into the page. Its place is there before the picture is, so nothing moves.
 struct WeaponPicture: View {
     let picture: Picture?
-    var maxHeight: CGFloat = 190
+    var maxHeight: CGFloat = 170
 
     var body: some View {
         if let picture, picture.crop.count == 4, picture.crop[3] > 0 {
             PictureView(picture: picture, width: 430)
+                .brightness(0.04)
+                .contrast(1.18)
+                .blendMode(.screen)
                 .aspectRatio(CGFloat(picture.crop[2]) / CGFloat(picture.crop[3]), contentMode: .fit)
+                .background { Color.page }
+                .compositingGroup()
+                .mask(fade(.vertical))
+                .mask(fade(.horizontal))
                 .frame(maxWidth: .infinity, maxHeight: maxHeight)
         }
+    }
+
+    private func fade(_ axis: Axis) -> some View {
+        LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 0.12), .init(color: .black, location: 0.88), .init(color: .clear, location: 1)], startPoint: axis == .vertical ? .top : .leading, endPoint: axis == .vertical ? .bottom : .trailing)
     }
 }
 

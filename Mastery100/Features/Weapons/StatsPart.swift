@@ -1,61 +1,50 @@
 import SwiftUI
 
-/// The five bars of the Gunsmith. With a change, what it adds is green and what it takes away is red; the numbers say it as well.
+/// The five bars of the Gunsmith as level meters. With a change, what it adds is green and what it takes away is red; the numbers say it as well.
 struct BarsView: View {
     let bars: [Int?]
     var change: [Int]?
     @Environment(\.dynamicTypeSize) private var typeSize
-    @ScaledMetric(relativeTo: .subheadline) private var column: CGFloat = 92
 
     var body: some View {
-        VStack(spacing: 10) {
+        // Beside large words no room is left for five of them next to each other.
+        let isLarge = typeSize.isAccessibilitySize
+        let line = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 14)) : AnyLayout(HStackLayout(alignment: .top, spacing: 12))
+        line {
             ForEach(Array(zip(Stats.names, bars).enumerated()), id: \.offset) { index, bar in
                 let (name, value) = bar, delta = change?[index] ?? 0
-                Group {
-                    if typeSize.isAccessibilitySize {
-                        // Beside large words no room is left for the bar.
-                        VStack(alignment: .leading, spacing: 6) {
-                            HStack(alignment: .firstTextBaseline, spacing: 12) {
-                                label(name)
-                                Spacer(minLength: 0)
-                                numbers(value, delta)
-                            }
-                            track(value, delta)
-                        }
-                    } else {
-                        HStack(spacing: 12) {
-                            label(name).frame(width: column, alignment: .leading)
-                            track(value, delta)
-                            numbers(value, delta)
-                        }
-                    }
-                }
-                .accessibilityElement(children: .ignore)
-                .accessibilityLabel(name)
-                .accessibilityValue("\(value.map(String.init) ?? "Not known")\(delta == 0 ? "" : ", \(delta > 0 ? "plus" : "minus") \(abs(delta))")")
+                Group { if isLarge { row(name, value, delta) } else { column(name, value, delta) } }
+                    .accessibilityElement(children: .ignore)
+                    .accessibilityLabel(name)
+                    .accessibilityValue("\(value.map(String.init) ?? "Not known")\(delta == 0 ? "" : ", \(delta > 0 ? "plus" : "minus") \(abs(delta))")")
             }
         }
         .padding(.horizontal, Space.margin)
+        .animation(.snappy(duration: 0.4), value: bars)
     }
 
-    private func label(_ name: String) -> some View { Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(.ink) }
-
-    private func track(_ value: Int?, _ delta: Int) -> some View {
-        GeometryReader { proxy in
-            let width = proxy.size.width / 100, base = CGFloat((value ?? 0) - max(0, delta))
-            ZStack(alignment: .leading) {
-                Rectangle().fill(.track.opacity(0.5))
-                Rectangle().fill(.ink).frame(width: max(0, base) * width)
-                if delta != 0 { Rectangle().fill(delta > 0 ? Color.good : .bad).frame(width: CGFloat(abs(delta)) * width).offset(x: max(0, base) * width) }
-            }
+    private func column(_ name: String, _ value: Int?, _ delta: Int) -> some View {
+        VStack(spacing: 0) {
+            Meter(value: Double(value ?? 0), delta: delta).frame(height: 124)
+            Text(value.map(String.init) ?? "–").titleFont(36).foregroundStyle(.ink).monospacedDigit().contentTransition(.numericText(value: Double(value ?? 0))).padding(.top, 4)
+            if change != nil { Text(delta == 0 ? " " : signed(delta)).font(.subheadline.weight(.bold)).foregroundStyle(delta > 0 ? Color.good : .bad).monospacedDigit() }
+            Text(name).font(.footnote.weight(.medium)).foregroundStyle(.inkSecondary).lineLimit(1).minimumScaleFactor(0.75)
         }
-        .frame(height: 8)
-        .clipped()
+        .frame(maxWidth: .infinity)
     }
 
-    @ViewBuilder private func numbers(_ value: Int?, _ delta: Int) -> some View {
-        Text(value.map(String.init) ?? "–").font(.subheadline.weight(.bold)).foregroundStyle(.ink).monospacedDigit().fixedSize().frame(minWidth: 28, alignment: .trailing)
-        if change != nil { Text(delta == 0 ? "" : signed(delta)).font(.subheadline.weight(.bold)).foregroundStyle(delta > 0 ? Color.good : .bad).monospacedDigit().fixedSize().frame(minWidth: 34, alignment: .trailing) }
+    private func row(_ name: String, _ value: Int?, _ delta: Int) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                Text(name).foregroundStyle(.ink)
+                Spacer(minLength: 0)
+                Text(value.map(String.init) ?? "–").foregroundStyle(.ink)
+                if delta != 0 { Text(signed(delta)).foregroundStyle(delta > 0 ? Color.good : .bad) }
+            }
+            .font(.subheadline.weight(.semibold))
+            .monospacedDigit()
+            Meter(value: Double(value ?? 0), delta: delta, isUpright: false).frame(height: 14)
+        }
     }
 }
 

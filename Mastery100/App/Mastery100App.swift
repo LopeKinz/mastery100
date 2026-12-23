@@ -9,6 +9,14 @@ struct Mastery100App: App {
     @AppStorage("keepAwake") private var keepAwake = false
     @Environment(\.scenePhase) private var phase
 
+    init() {
+        // SwiftUI has no words for the colours of a segmented control.
+        let bar = UISegmentedControl.appearance()
+        bar.selectedSegmentTintColor = UIColor(Color.ink)
+        bar.setTitleTextAttributes([.foregroundColor: UIColor(Color.inkSecondary)], for: .normal)
+        bar.setTitleTextAttributes([.foregroundColor: UIColor(Color.page)], for: .selected)
+    }
+
     var body: some Scene {
         WindowGroup {
             RootView()

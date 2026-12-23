@@ -1,0 +1,232 @@
+import SwiftUI
+
+/// The level of a weapon as a fader. On the left the Military camos, which come by themselves; on the right the tasks, each
+/// where it opens. The knob is moved or tapped to set the level.
+struct LevelFader: View {
+    let data: GameData
+    let weapon: Weapon
+    let career: Career
+    @Environment(ProgressStore.self) private var progress
+    /// While the knob is being moved.
+    @State private var dragged: Int?
+    @State private var isTyping = false
+    @State private var draft = ""
+
+    var body: some View {
+        let own = career.state(weapon).level, level = dragged ?? own, rungs = career.ladder(weapon).reversed().filter { $0.level != nil }
+        FaderLayout(top: weapon.maxLevel) {
+            Capsule().fill(.off).place(.tube)
+            Capsule().fill(LinearGradient(colors: [Color(hex: 0x5A6FC4), .accent], startPoint: .bottom, endPoint: .top)).glow().opacity(level == nil ? 0 : 1).place(.light(level ?? 1))
+            ForEach(rungs.filter { $0.challenge == nil }) { rung in Mark(rung: rung) { progress.setLevel(rung.level ?? 1, of: weapon) }.place(.mark(rung.level ?? 1)) }
+            ForEach(rungs.filter { $0.challenge != nil }) { rung in
+                Rectangle().fill(.track).place(.wire(rung.level ?? 1))
+                CamoCard(data: data, weapon: weapon, rung: rung, career: career).place(.card(rung.level ?? 1))
+            }
+            knob(level, own: own).place(.knob(level ?? 1))
+        }
+        .animation(.snappy(duration: 0.35), value: own)
+        .sensoryFeedback(.selection, trigger: dragged)
+        .alert("Weapon level", isPresented: $isTyping) {
+            TextField("1 to \(highest)", text: $draft).keyboardType(.numberPad)
+            Button("Save") { if let number = Int(draft.trimmingCharacters(in: .whitespaces)) { progress.setLevel(min(max(number, 1), highest), of: weapon) } }
+            Button("Cancel", role: .cancel) {}
+        }
+    }
+
+    /// After Weapon Prestige it goes on past the highest level.
+    private var highest: Int { career.state(weapon).isPrestiged(weapon) ? GameData.masterLevel : weapon.maxLevel }
+
+    private func knob(_ level: Int?, own: Int?) -> some View {
+        Text(level.map(String.init) ?? "–").titleFont(28).foregroundStyle(.ink).monospacedDigit()
+            .frame(width: 60, height: 38)
+            .floatingGlass(in: Capsule())
+            .contentShape(Rectangle().inset(by: -6))
+            .highPriorityGesture(
+                DragGesture(minimumDistance: 0)
+                    .onChanged { move in
+                        // A finger that only trembles means a tap.
+                        guard dragged != nil || abs(move.translation.height) > 4 else { return }
+                        dragged = FaderLayout.level(at: FaderLayout.y(own ?? 1, top: weapon.maxLevel) + move.translation.height, top: weapon.maxLevel)
+                    }
+                    .onEnded { _ in
+                        if let dragged { if dragged != own { progress.setLevel(dragged, of: weapon) } } else { type() }
+                        dragged = nil
+                    }
+            )
+            .accessibilityElement()
+            .accessibilityLabel("Weapon level")
+            .accessibilityValue(level.map { "\($0) of \(weapon.maxLevel)" } ?? "Not entered")
+            .accessibilityAdjustableAction { progress.setLevel(min(max((own ?? 0) + ($0 == .increment ? 1 : -1), 1), highest), of: weapon) }
+            .accessibilityAction { type() }
+    }
+
+    private func type() {
+        draft = career.state(weapon).level.map(String.init) ?? ""
+        isTyping = true
+    }
+
+    /// A Military camo beside its level.
+    private struct Mark: View {
+        let rung: Rung
+        let set: () -> Void
+
+        var body: some View {
+            Menu {
+                if rung.isDone { Text("Came at level \(rung.level ?? 1)") } else { Button(action: set) { Label("Set the weapon to level \(rung.level ?? 1)", systemImage: "arrow.up") } }
+            } label: {
+                HStack(spacing: 8) {
+                    PictureView(picture: rung.picture, width: 44).frame(width: 44, height: 24).clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous)).opacity(rung.isDone ? 1 : 0.45)
+                    Text("\(rung.level ?? 1)").titleFont(20).foregroundStyle(rung.isDone ? Color.ink : .inkSecondary)
+                    Rectangle().fill(.track).frame(height: 2)
+                }
+                .frame(height: 28)
+                .contentShape(Rectangle())
+                .accessibilityElement(children: .ignore)
+                .accessibilityLabel("\(rung.name), level \(rung.level ?? 1)")
+                .accessibilityValue(rung.isDone ? "Done" : "Not yet")
+            }
+            .buttonStyle(.row)
+        }
+    }
+}
+
+/// Puts everything beside the level it belongs to. A card that has no room there moves down, and its wire with it.
+private struct FaderLayout: Layout {
+    enum Place { case tube, light(Int), mark(Int), wire(Int), card(Int), knob(Int) }
+    struct Key: LayoutValueKey { static let defaultValue = Place.tube }
+
+    /// The highest level of the weapon.
+    let top: Int
+    private static let marks: CGFloat = 112, tube: CGFloat = 18, wire: CGFloat = 16, length: CGFloat = 372, above: CGFloat = 18
+
+    static func y(_ level: Int, top: Int) -> CGFloat { above + length * (1 - CGFloat(min(level, top) - 1) / CGFloat(max(1, top - 1))) }
+
+    static func level(at y: CGFloat, top: Int) -> Int {
+        let share = 1 - (y - above) / length
+        return min(max(1 + Int((share * CGFloat(top - 1)).rounded()), 1), top)
+    }
+
+    /// The cards from above, each where its level is or below the one before.
+    private func cards(_ subviews: Subviews, in width: CGFloat) -> [Int: CGRect] {
+        var frames: [Int: CGRect] = [:], end: CGFloat = 0
+        let left = Self.marks + Self.tube + Self.wire, room = ProposedViewSize(width: max(0, width - left), height: nil)
+        for view in subviews {
+            guard case .card(let level) = view[Key.self] else { continue }
+            let y = max(end, Self.y(level, top: top) - Self.above), height = view.sizeThatFits(room).height
+            frames[level] = CGRect(x: left, y: y, width: max(0, width - left), height: height)
+            end = y + height + 8
+        }
+        return frames
+    }
+
+    func sizeThatFits(proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) -> CGSize {
+        let width = proposal.width ?? 360, lowest = cards(subviews, in: width).values.map(\.maxY).max() ?? 0
+        return CGSize(width: width, height: max(Self.above + Self.length + 14, lowest))
+    }
+
+    func placeSubviews(in bounds: CGRect, proposal: ProposedViewSize, subviews: Subviews, cache: inout ()) {
+        let frames = cards(subviews, in: bounds.width), foot = Self.above + Self.length + 10
+        func put(_ view: LayoutSubview, _ frame: CGRect) {
+            view.place(at: CGPoint(x: bounds.minX + frame.minX, y: bounds.minY + frame.minY), proposal: ProposedViewSize(frame.size))
+        }
+        for view in subviews {
+            switch view[Key.self] {
+            case .tube:
+                put(view, CGRect(x: Self.marks, y: Self.above - 10, width: Self.tube, height: foot - Self.above + 10))
+            case .light(let level):
+                let y = Self.y(level, top: top) - 9
+                put(view, CGRect(x: Self.marks, y: y, width: Self.tube, height: foot - y))
+            case .mark(let level):
+                put(view, CGRect(x: 0, y: Self.y(level, top: top) - 14, width: Self.marks, height: 28))
+            case .wire(let level):
+                let card = frames[level] ?? .zero, y = min(max(Self.y(level, top: top), card.minY + 16), card.maxY - 16)
+                put(view, CGRect(x: Self.marks + Self.tube, y: y - 1, width: Self.wire, height: 2))
+            case .card(let level):
+                if let frame = frames[level] { put(view, frame) }
+            case .knob(let level):
+                view.place(at: CGPoint(x: bounds.minX + Self.marks + Self.tube / 2, y: bounds.minY + Self.y(level, top: top)), anchor: .center, proposal: .unspecified)
+            }
+        }
+    }
+}
+
+private extension View {
+    func place(_ place: FaderLayout.Place) -> some View { layoutValue(key: FaderLayout.Key.self, value: place) }
+}
+
+/// One camo with its task: how far it is, and what can be done with it.
+struct CamoCard: View {
+    let data: GameData
+    let weapon: Weapon
+    let rung: Rung
+    let career: Career
+    @Environment(ProgressStore.self) private var progress
+    @Environment(Router.self) private var router
+    @Environment(\.dynamicTypeSize) private var typeSize
+
+    private var count: Int? { if case .open(let count) = rung.state { return count } else { return nil } }
+
+    /// In a few words, and for VoiceOver in full.
+    private var state: (short: String, spoken: String) {
+        switch rung.state {
+        case .done: return ("Done", "Done")
+        case .open(let count):
+            guard let amount = rung.challenge?.amount, amount > 1 else { return ("Open", "Open") }
+            return ("\(amount - count) to go", "\(count) of \(amount)")
+        case .locked(.level(let level)): return ("Level \(level)", "Opens at level \(level)")
+        case .locked(.steps(let done, let all)): return ("\(done) of \(all)", "\(done) of \(all) steps")
+        case .locked(.gold(let have, let need)): return ("\(have) of \(need) gold", "\(have) of \(need) gold")
+        case .locked(.platinum(let have, let need)): return ("\(have) of \(need) Platinum", "\(have) of \(need) Platinum")
+        case .locked(.unconfirmed): return ("Not confirmed", "Not confirmed yet")
+        }
+    }
+
+    var body: some View {
+        Menu { actions } label: {
+            VStack(alignment: .leading, spacing: 4) {
+                heading
+                if let task = rung.challenge { Text(words(task)).font(.footnote).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true) }
+                if let count, let amount = rung.challenge?.amount, amount > 1 { Lamps(count, of: amount, height: 6).padding(.vertical, 4) }
+            }
+            .multilineTextAlignment(.leading)
+            .padding(.horizontal, 11)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .background(Color.surface, in: .card)
+            .overlay { if count != nil { RoundedRectangle.card.strokeBorder(Color.accent, lineWidth: 1.5) } }
+            .contentShape(.card)
+            // On the label, not on the menu: that has to stay a button for VoiceOver.
+            .accessibilityElement(children: .ignore)
+            .accessibilityLabel([rung.name, rung.challenge?.text].compactMap { $0 }.joined(separator: ", "))
+            .accessibilityValue(state.spoken)
+        }
+        .buttonStyle(.row)
+    }
+
+    private var heading: some View {
+        let isLarge = typeSize.isAccessibilitySize, isLit = rung.isDone || count != nil
+        let line = isLarge ? AnyLayout(VStackLayout(alignment: .leading, spacing: 4)) : AnyLayout(HStackLayout(spacing: 8))
+        return line {
+            PictureView(picture: rung.picture, width: 44).frame(width: 40, height: 26).clipShape(RoundedRectangle(cornerRadius: 5, style: .continuous)).opacity(isLit ? 1 : 0.45)
+            Text(rung.name).titleFont(23).foregroundStyle(.ink).lineLimit(2).minimumScaleFactor(0.75)
+            if !isLarge { Spacer(minLength: 0) }
+            Text(state.short).titleFont(20).foregroundStyle(rung.isDone ? Color.good : count == nil ? .inkSecondary : .accent).fixedSize()
+        }
+    }
+
+    private func words(_ task: Challenge) -> String {
+        let all = task.rest(after: 0)
+        return all.prefix(1).uppercased() + all.dropFirst()
+    }
+
+    @ViewBuilder private var actions: some View {
+        if let task = rung.challenge {
+            if let kind = task.kind, data.kind(kind) != nil { Button { router.open(.kind(kind)) } label: { Label("What counts", systemImage: "questionmark.circle") } }
+            if career.isImplied(rung.id, on: weapon) { Text("Done, because a later camo is done") } else {
+                Button { progress.setDone(!rung.isDone, rung.id, task: task, on: weapon, name: rung.name) } label: { Label(rung.isDone ? "Open again" : "Done", systemImage: rung.isDone ? "arrow.uturn.backward" : "checkmark") }
+            }
+        } else if let level = rung.level {
+            if rung.isDone { Text("Came at level \(level)") } else { Button { progress.setLevel(level, of: weapon) } label: { Label("Set the weapon to level \(level)", systemImage: "arrow.up") } }
+        }
+    }
+}

@@ -42,7 +42,7 @@ struct CounterRow: View {
                 .buttonStyle(.plain)
                 step("plus", 1)
             }
-            .background(Color.surface, in: Capsule())
+            .background(Color.surface, in: .button)
         }
         .padding(.vertical, 8)
         .padding(.horizontal, Space.margin)
@@ -87,7 +87,7 @@ struct DoneRow: View {
     var body: some View {
         Button(action: toggle) {
             HStack(spacing: 14) {
-                Image(systemName: isDone ? "checkmark.circle.fill" : "circle").font(.title2).foregroundStyle(isDone ? Color.good : .track)
+                CheckBox(isOn: isDone, tint: .good)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(name).font(.body.weight(.semibold)).foregroundStyle(isDone ? Color.inkTertiary : .ink)
                     if let detail, !detail.isEmpty { Text(detail).font(.subheadline).foregroundStyle(.inkSecondary) }

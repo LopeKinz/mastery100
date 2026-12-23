@@ -27,7 +27,7 @@ struct StartSheet: View {
                     .foregroundStyle(.ink)
                     .padding(.horizontal, 16)
                     .frame(minHeight: 52)
-                    .background(Color.surface, in: Capsule())
+                    .background(Color.surface, in: .button)
                 }
                 .padding(.horizontal, Space.margin)
                 if let weapon {

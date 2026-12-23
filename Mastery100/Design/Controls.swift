@@ -6,7 +6,7 @@ private struct ButtonText: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .font(.headline)
+            .font(.callout.weight(.bold))
             .multilineTextAlignment(.center)
             .lineLimit(2)
             .minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 0.8)
@@ -26,30 +26,42 @@ struct PrimaryButtonStyle: ButtonStyle {
                 .modifier(ButtonText())
                 .foregroundStyle(isEnabled ? Color.inkOnAccent : .inkSecondary)
                 .padding(.horizontal, 18)
-                .frame(maxWidth: .infinity, minHeight: 52)
-                .background(isEnabled ? Color.accent : .surface, in: Capsule())
+                .frame(maxWidth: .infinity, minHeight: 50)
+                .background(isEnabled ? Color.accent : .surface, in: .button)
                 .opacity(configuration.isPressed ? 0.75 : 1)
-                .contentShape(Capsule())
+                .contentShape(.button)
         }
     }
 }
 
 /// Everything next to the main action.
 struct SecondaryButtonStyle: ButtonStyle {
+    /// Beside another button it takes only the room of its words.
+    var isNarrow = false
+
     func makeBody(configuration: Configuration) -> some View {
         configuration.label
             .modifier(ButtonText())
             .foregroundStyle(.ink)
-            .padding(.horizontal, 16)
-            .frame(maxWidth: .infinity, minHeight: 52)
-            .background(Color.surface, in: Capsule())
+            .padding(.horizontal, 14)
+            .frame(maxWidth: isNarrow ? nil : .infinity, minHeight: 50)
+            .background(Color.surface, in: .button)
             .opacity(configuration.isPressed ? 0.6 : 1)
-            .contentShape(Capsule())
+            .contentShape(.button)
     }
 }
 
+@MainActor extension Shape where Self == RoundedRectangle {
+    static var button: RoundedRectangle { RoundedRectangle(cornerRadius: 13, style: .continuous) }
+    static var card: RoundedRectangle { RoundedRectangle(cornerRadius: 12, style: .continuous) }
+    static var chip: RoundedRectangle { RoundedRectangle(cornerRadius: 10, style: .continuous) }
+}
+
 extension ButtonStyle where Self == PrimaryButtonStyle { static var primary: PrimaryButtonStyle { PrimaryButtonStyle() } }
-extension ButtonStyle where Self == SecondaryButtonStyle { static var secondary: SecondaryButtonStyle { SecondaryButtonStyle() } }
+extension ButtonStyle where Self == SecondaryButtonStyle {
+    static var secondary: SecondaryButtonStyle { SecondaryButtonStyle() }
+    static var narrow: SecondaryButtonStyle { SecondaryButtonStyle(isNarrow: true) }
+}
 
 /// Rows that lead somewhere: dim while pressed instead of the list grey.
 struct RowButtonStyle: ButtonStyle {
@@ -75,8 +87,8 @@ struct Chip: View {
                 .foregroundStyle(isOn ? Color.inkOnAccent : .ink)
                 .padding(.horizontal, 14)
                 .frame(minWidth: max(44, minWidth), minHeight: 44)
-                .background(isOn ? Color.accent : .surface, in: Capsule())
-                .contentShape(Capsule())
+                .background(isOn ? Color.accent : .surface, in: .chip)
+                .contentShape(.chip)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isOn ? .isSelected : [])

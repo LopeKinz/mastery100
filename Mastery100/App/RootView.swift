@@ -96,9 +96,9 @@ private extension AppTab {
     var symbol: String {
         switch self {
         case .now: return "play.fill"
-        case .weapons: return "square.stack.3d.up.fill"
+        case .weapons: return "slider.vertical.3"
         case .maps: return "map.fill"
-        case .progress: return "chart.pie.fill"
+        case .progress: return "chart.bar.fill"
         case .search: return "magnifyingglass"
         }
     }

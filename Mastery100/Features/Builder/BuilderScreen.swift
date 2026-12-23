@@ -181,7 +181,7 @@ private struct WordsField: View {
                     if sentence.isEmpty { (known, kept) = (nil, WishReader.Kept()) } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() }
                 }
                 .padding(14)
-                .background(Color.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
+                .background(Color.surface, in: .button)
             if known == nil {
                 FlowRow(spacing: 8) { ForEach(Self.examples, id: \.self) { text in Chip(text: text, isOn: false) { sentence = text; read() } } }
             } else if let reading = known?.with(kept) {
