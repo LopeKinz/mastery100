@@ -8,7 +8,7 @@ o optic. With a 0 behind it a bar or a part does not matter, which is the same a
 learnt from: only they say how good it is.
 
 Needs swiftc, numpy, transformers and torch with an NVIDIA graphics card. The first time it fetches XLM-RoBERTa (1.1 GB) and
-takes about an hour; as long as the sentences stay the same (teach.py keeps its part) a quarter of an hour.
+takes about an hour; as long as the sentences and their codes stay the same (teach.py keeps its part) a quarter of an hour.
 """
 import io
 import json
@@ -40,6 +40,11 @@ def lines(file): return [line.rstrip("\n") for line in io.open(file, encoding="u
 
 
 def text(line): return line.split("||")[0].strip()
+
+
+def bare(sentence):
+    """Without capitals and signs, as the network sees it."""
+    return " ".join(re.findall(r"\w+", sentence.lower()))
 
 
 def meaning(line):
@@ -193,17 +198,18 @@ if __name__ == "__main__":
     import teach
     signals = Signals(sys.argv[1])
     tests = {file.stem: lines(file) for file in sorted((HERE / "sentences" / "test").glob("*.txt"))}
-    unknown = [text(line) for rows in tests.values() for line in rows]; seen, never = signals(unknown), set(unknown)
+    unknown = [text(line) for rows in tests.values() for line in rows]; seen, never = signals(unknown), set(map(bare, unknown))
     report("single words", np.concatenate([seen.hints[:, :5], seen.hints[:, 10:18] - seen.hints[:, 18:26]], 1).astype(int), tests)
 
     known = [line for file in sorted((HERE / "sentences" / "train").glob("*.txt")) for line in lines(file)]
     # The plain ways to say it. They must never go wrong, so here only the codes count, and more than the rest.
     plain, dice = set(lines(HERE / "sentences" / "train" / "known.txt")), random.Random(5)
     known += [f"{new} || {' '.join(codes)}" for line in known for new, codes in augment.variants(text(line), line.split("||")[1].split(), 3, dice)]
+    # What is in a test, or was made up like it by chance, is not learnt from.
+    known = [line for line in known if bare(text(line)) not in never]
     texts, wanted = [text(line) for line in known], torch.tensor(np.stack([meaning(line)[0] for line in known]))
     more, thoughts = teach.lesson(texts, wanted, by_codes, OUTPUTS, signals, HERE / "cache")
-    # What is in a test, or was made up like it by chance, is not learnt from.
-    kept = [n for n, one in enumerate(more) if one not in never]
+    kept = [n for n, one in enumerate(more) if bare(one) not in never]
     more, thoughts = [more[n] for n in kept], torch.cat([thoughts[:len(texts)], thoughts[len(texts):][kept]])
     agreed = [is_right(found, *meaning(line)) for found, line in zip(decide(thoughts), known)]
     trust = torch.tensor([0 if line in plain else 0.7 if ok else 0.4 for line, ok in zip(known, agreed)] + [1.0] * len(more))

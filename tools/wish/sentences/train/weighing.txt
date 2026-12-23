@@ -1216,3 +1216,353 @@ a longer kill distance is worth a smaller magazine || R m0
 eine größere reichweite ist mir ein kleineres magazin wert || R m0
 i'm torn between quiet and quick, so try to give me both || +s S
 zwischen ruhig schießen und hart treffen kann ich mich nicht entscheiden, also beides || A D
+damage first, everything else can wait || D
+i'd rather have it steady than quick || A S0
+range over mobility every single time || R M0
+give up some speed if it means i finally stop missing at distance || A R
+lieber langsam laufen als dauernd daneben schießen || A M0
+zuerst schaden, dann reichweite, tempo an letzter stelle || D R S0
+hauptsache leise, der rest ist zweitrangig || +s
+trade the range for faster aiming || H R0
+keep it silent even if the bullets drop off early || +s R0
+ich opfere gerne reichweite wenn ich dafür schneller im visier bin || H R0
+schalldämpfer ja, aber nicht auf kosten vom schaden || +s D
+suppressor yes but not at the cost of range || +s R
+big mag please, as long as i can still run fast || +m M
+only add a scope if it doesn't slow down my aim || H
+großes magazin auch wenn die waffe dadurch träge wird || +m S0
+dann eben kein schalldämpfer, hauptsache die kugeln kommen weit || -s R
+sacrifice whatever you want just don't touch the recoil control || A
+i can live with kick as long as two bullets are enough || D A0
+rather than a zoom scope give me a simple red dot || +o -x
+statt visier mit zoom lieber ein rotpunkt || +o -x
+iron sights are fine, spend the slot on something that calms the gun || -o -x A
+kimme und korn reicht mir, dafür soll sie schneller hochkommen || -o -x H
+i want to fly around the map, damage is secondary || M D0
+rennen ist mir wichtiger als treffen || M A0
+accuracy before damage before anything else || A D
+first quiet, second accurate, last fast || +s A S0
+an erster stelle leise, dann ruhig beim schiessen, dann vielleicht noch weit || +s A R
+drop the laser, i'd rather stay hidden || -r
+no laser if people can see it, otherwise go ahead || -v
+laser nur wenn ihn keiner sieht || -v
+lieber ohne laser, dafür mit schalldämpfer || -r +s
+make the M4 snappy, it can bounce all it wants || H A0
+die M4 darf ruhig wackeln solange ich als erster ziele || H A0
+i'll take slower movement over a slow scope in || H M0
+beim laufen darf sie schwer sein, beim anvisieren nicht || H M0
+bipod even if i have to crawl with it || +b M0
+zweibein muss dran, beweglichkeit ist mir wurscht || +b M0
+skip the bipod, i move too much for that || -b M
+kein zweibein, ich will lieber mobil bleiben || -b M
+grenade launcher over grip, always || +l
+granatwerfer drunter, auch wenn das zielen dann länger dauert || +l H0
+no launcher, i want the weight gone so i can sprint || -l M
+verzichte auf den granatwerfer und mach sie dafür flinker || -l S
+small mag is ok if it makes me faster || m0 S
+kleines magazin ist okay, dafür will ich schneller ans zielen kommen || m0 H
+i would give up ten rounds for a quicker draw || H
+long range is the point here, stealth is optional || R s0
+weit schießen ist das ziel, ob laut oder leise ist egal || R s0
+don't make it slower, but a bit less kick would be nice || S A
+nicht langsamer machen aber etwas weniger rückstoß bitte || S A
+more punch without losing range || D R
+mehr wumms ohne das ich reichweite verliere || D R
+hit harder, and if it costs me accuracy so be it || D A0
+wenns auf kosten der genauigkeit geht dann eben so, ich will schaden || D A0
+strength up close matters, past twenty meters i don't care || H M R0
+im nahkampf muss sie glänzen, auf distanz darf sie schlecht sein || H M R0
+make it good across the whole map even if i'm a snail || R M0
+über die ganze karte treffen, auch wenn ich dabei eine schnecke bin || R M0
+suppressor instead of the compensator, i flank a lot || +s
+schalldämpfer statt mündungsbremse, ich komme immer von hinten || +s
+loud is fine, just give me the distance || s0 R
+laut ist kein problem solange sie weit trägt || s0 R
+i need zoom more than i need speed || +x S0
+zoom ist mir wichtiger als tempo || +x S0
+scope first, then a bipod, speed is dead last || +x +b S0
+erst das zielfernrohr, dann ein zweibein, laufen ist unwichtig || +x +b M0
+Rezi 12 with fast handling, forget about range || H R0
+bei der Rezi 12 zählt nur das schnelle anlegen, weite brauch ich nicht || H R0
+the Signal 50 should kill in one, take your time with everything else || D
+Signal 50 bitte so das ein treffer reicht, geschwindigkeit ist nebensache || D S0
+FiNN LMG: huge belt first, stability second, mobility never || +m A M0
+FiNN LMG mit riesigem magazin, ruhig im dauerfeuer, laufen kann ich vergessen || +m A M0
+VEL 46 for running, i'm not shooting anyone past ten meters || M R0
+die VEL 46 zum rennen, alles über zehn meter interessiert mich nicht || M R0
+quickness yes, but not if it starts jumping around || S A
+schnell ja, aber nur solange sie nicht rumspringt || S A
+if you have to pick between aim speed and damage pick damage || D
+wenn du dich entscheiden musst zwischen laufen und zielen, nimm zielen || H
+steady beats strong in my book || A
+lieber dreimal treffen als einmal hart || A
+one hard hit beats ten soft ones || D
+lieber ein harter treffer als zehn weiche || D
+trade sprint speed for a tighter spray || A M0
+tausch lauftempo gegen ein ruhigeres spritzen || A M0
+rather lose the optic than lose my speed || S
+lieber visier weg als dass sie langsam wird || S
+extended mag before suppressor, and no laser at all || +m -r
+großes magazin geht vor, laser brauch ich gar nicht || +m -r
+i want both quiet and far, handling can suffer || +s R H0
+leise und weit soll sie sein, das handling darf leiden || +s R H0
+quiet and quick, let the range go || +s S R0
+leise und schnell, reichweite kann weg || +s S R0
+don't sacrifice damage for silence || D
+opfer bitte keinen schaden nur damit sie leiser ist || D
+never mind the noise, i want a scope and less climb || s0 +x A
+der lärm stört mich nicht, gib mir lieber zoom und weniger hochziehen || s0 +x A
+as long as it stays on target i'll carry any weight || A M0
+solange sie auf dem ziel bleibt schlepp ich jedes gewicht || A M0
+first i want to win the gunfight up close, distance comes last || H M R0
+zuerst will ich auf kurze distanz gewinnen, fernkampf kommt ganz zum schluss || H M R0
+the Krait P68 needs less bounce, i'd pay for it with mobility || A M0
+Krait P68 weniger hüpfen, dafür geb ich beweglichkeit her || A M0
+swap the red dot for something with real zoom || +x
+rotpunkt runter und dafür ein ordentlicher zoom drauf || +x
+get rid of the scope, it takes forever to come up || -x H
+zielfernrohr weg, das dauert mir zu lange bis ich drin bin || -x H
+keep the suppressor on no matter what it costs me || +s
+der schalldämpfer bleibt drauf, egal was es kostet || +s
+i'll go loud if that buys me more damage || -s D
+dann bin ich eben laut, wenn sie dafür mehr reinhaut || -s D
+mobility over firepower, i play the objective || M D0
+beweglichkeit vor feuerkraft, ich renn immer zur flagge || M D0
+range matters most, recoil a close second, the rest is whatever || R A
+reichweite ist das wichtigste, rückstoß knapp dahinter, rest wurst || R A
+only a laser if it's invisible, and only a mag if it's big || -v +m
+ein laser höchstens wenn er unsichtbar ist, dafür schnelles anvisieren || -v H
+visible laser is fine, i just want to hip fire faster || v0 H
+der sichtbare laser stört nicht, hauptsache ich bin schneller am schuss || v0 H
+even if everyone sees the beam, put the laser on || +v
+auch wenn mich jeder sieht, der sichtbare laser muss drauf || +v
+better a slow gun that lands than a fast one that sprays || A S0
+lieber ne lahme waffe die trifft als eine schnelle die streut || A S0
+speed at the cost of everything || S
+tempo auf kosten von allem anderen || S
+i can do without zoom but not without a red dot || x0 +o
+auf zoom kann ich verzichten, auf den rotpunkt nicht || x0 +o
+bipod only if it doesn't kill my running || M
+zweibein nur wenn ich damit noch rennen kann || M
+the Kastov 762 kicks like hell, i'd happily lose some damage to fix that || A D0
+die Kastov 762 tritt wie ein esel, dafür würd ich auch schaden hergeben || A D0
+dont care how it handles as long as they drop fast || D H0
+mir egal wie sie sich anfühlt, die gegner sollen schnell umfallen || D
+instead of a bigger mag make me quicker || S
+statt mehr patronen mach mich schneller || S
+aiming fast is the must, moving fast is the bonus || H M
+schnell zielen ist pflicht, schnell laufen ist kür || H M
+hold a lane first, rush never || R A M0
+ich halte lieber eine linie als zu rushen || R A M0
+small maps come first, but don't ruin the recoil || H M A
+kleine karten gehen vor, aber der rückstoß darf nicht schlimmer werden || H M A
+Han 86 with punch, quiet if there is room left || D +s
+Han 86 mit ordentlich wumms, und wenn noch platz ist leise || D +s
+cut the grenade launcher, use that spot for stability || -l A
+granatwerfer raus, den platz lieber für stabilität nutzen || -l A
+i want more bullets rather than stronger bullets || +m D0
+lieber mehr kugeln als stärkere kugeln || +m D0
+stronger rounds, not more rounds || D
+stärkere munition statt mehr munition || D
+let it be heavy, let it be loud, just let it reach || R M0 s0
+darf schwer sein, darf laut sein, muss nur weit kommen || R M0 s0
+mosin-nagant without glass, i want it up in a blink || -x H
+Mosin-Nagant ohne zielfernrohr, dafür ruckzuck im anschlag || -x H
+glass on the mosin nagant is a must, quickscoping isn't || +x H0
+auf der Mosin-Nagant muss ein zoom sein, schnelles anvisieren ist kein muss || +x H0
+no suppressor if it shortens my range || R
+schalldämpfer nur wenn die reichweite nicht drunter leidet || R
+nobody on the other team should hear me, and if that makes me slow, fine || +s S0
+wer zuerst zielt gewinnt, darum anvisieren vor allem anderen || H
+i'd swap every bit of reach i have for a gun that doesn't shake || A R0
+reichweite brauch ich weniger als eine waffe die stillhält || A R0
+sprinting past people is my thing so weight goes before anything else || M
+erst das gewicht runter, über den rest reden wir danach || M
+please no launcher, a suppressor would help me more || -l +s
+ein schalldämpfer bringt mir mehr als der granatwerfer, also tauschen || +s -l
+my shots fade out at distance, fix that even if she gets heavy || R M0
+auf weite kommt nix mehr an, das zuerst beheben, auch wenn sie schwerer wird || R M0
+seventy bullets and a bipod, comfort over style, no running planned || +m +b M0
+zoom only as long as the gun still comes up quickly || +x H
+rotpunkt ja, solange ich damit genauso schnell im anschlag bin || +o H
+let me keep the visible laser, i'd sooner drop the suppressor || +v s0
+den sichtbaren laser behalten, eher kommt der schalldämpfer weg || +v s0
+no one needs to fear my bullets, they just need to land || A D0
+die kugeln müssen nicht stark sein, nur ankommen || A D0
+speed is worthless to me while camping, precision is everything || A S0
+beim campen bringt mir tempo nichts, präzision ist alles || A S0
+what good is power if i can't hit, so control goes first || A
+was bringt mir wucht wenn nichts trifft, also erst mal ruhig machen || A
+i already move quick enough, now it needs to hurt || D
+schnell genug bin ich schon, jetzt soll sie auch wehtun || D
+put reach at the top of the list and agility at the bottom || R S0
+ganz oben auf der liste steht reichweite, ganz unten beweglichkeit || R M0
+quiet matters more to me than winning long shots || +s R0
+unbemerkt bleiben zählt mehr als auf weite treffen || +s R0
+i'm fine with a slower scope in, not fine with slower legs || M H0
+langsamer ins visier geht klar, langsamer laufen auf keinen fall || M H0
+fewer bullets, less weight, more running || M
+weniger patronen, weniger gewicht, dafür mehr laufen || M
+the mag can stay standard but the kick has to go || m0 A
+magazin kann normal bleiben, aber das gewackel muss weg || m0 A
+if silence costs damage then leave the can off || -s D
+wenn leise weniger schaden heisst, dann lass den dämpfer weg || -s D
+could you take a bit of speed away and put it into range || R
+nimm ein bisschen tempo weg und steck es in die reichweite || R
+i dont mind losing the last few meters if i win every corner || H M R0
+die letzten meter sind mir egal, ich will jede ecke gewinnen || H M R0
+damage and range, in that order, nothing after that || D R
+schaden und genauigkeit in der reihenfolge, danach lange nichts || D A
+no optic, no laser, everything into speed || -o -x -r S
+kein visier, kein laser, alles ins tempo || -o -x -r S
+a scope would be nice but fast aim is nicer || H
+zoom wär nett, schnell oben sein ist netter || H
+make it lighter, even without the big magazine || M m0
+mach sie leichter, notfalls auch ohne großes magazin || M m0
+i need sixty rounds, i don't need to be athletic || +m M0
+sechzig schuss brauch ich, sportlich muss ich nicht sein || +m M0
+would rather be heard than be weak || D s0
+lieber gehört werden als schwach sein || D s0
+would rather be weak than be heard || +s D0
+lieber schwach als dass mich jeder hört || +s D0
+stealth is nice but a gun that climbs to the sky is useless, fix that first || A
+erstmal das hochwandern beheben, um alles andere kümmern wir uns später || A
+between a bipod and a grenade launcher i pick the launcher || +l
+zwischen zweibein und granatwerfer nehm ich das zweibein || +b
+rather a bipod than a grip, i never leave my window || +b M0
+lieber ein zweibein als schnelle beine, ich lieg eh nur im fenster || +b M0
+fast hands before fast feet || H
+schnelle hände vor schnellen füßen || H
+fast feet before fast hands || M
+schnelle beine sind wichtiger als schnelles zielen || M
+X-58 Nyx with no zoom but a clean dot, and keep it nimble || -x +o S
+X-58 Nyx ohne zoom, dafür rotpunkt, und sie soll wendig bleiben || -x +o S
+don't let the big mag slow my aim down || H
+das große magazin darf mich beim zielen nicht ausbremsen || H
+keep my drum mag, lose the suppressor if you must || +m s0
+trommel behalten, auf den schalldämpfer kann ich zur not verzichten || +m s0
+keep me off their radar, then worry about recoil || +s A
+erst mal nicht auf der karte auftauchen, danach um den rückstoß kümmern || +s A
+less bounce, but i refuse to give up aim speed || A H
+weniger verziehen, aber die zielgeschwindigkeit geb ich nicht her || A H
+i refuse to give up damage, recoil i can handle myself || D A0
+schaden geb ich nicht her, den rückstoß kontrolliere ich selber || D A0
+i can control any recoil so put it all into range || R A0
+rückstoß krieg ich selbst in den griff, also alles in die reichweite || R A0
+my thumbs can handle kick, my legs can't get any faster on their own || M A0
+mit dem rückstoß komm ich klar, nur zu langsam bin ich || S A0
+it should beam people far away, even when moving becomes a chore || R A M0
+soll auf weite distanz wie ein laserstrahl sein, auch wenn das laufen zäh wird || R A M0
+get me to the point first, then let me kill whoever is there || M D
+erst muss ich schnell am punkt sein, dann muss sie auch töten || M D
+no need for reach on this tiny map, just whip it up fast || H M R0
+auf der mini karte brauch ich keine weite, nur schnell hoch damit || H M R0
+large map today, so forget the sprinting and give me glass || R +x M0
+heute große karte, also rennen vergessen und zoom drauf || R +x M0
+don't want a beam giving me away, even if it aims slower || -v H0
+kein strahl der mich verrät, auch wenn ich dann langsamer ziele || -v H0
+laser or no laser i dont care, as long as it stays quiet || r0 +s
+ob laser oder nicht ist mir gleich, solange sie leise ist || r0 +s
+optic doesn't matter, magazine does || o0 +m
+visier ist nebensache, magazin nicht || o0 +m
+suppressor optional, zoom mandatory || s0 +x
+schalldämpfer kann, zoom muss || s0 +x
+zoom kann, schalldämpfer muss || x0 +s
+bipod can stay or go, accuracy can't || b0 A
+zweibein kann dran oder nicht, genau muss sie sein || b0 A
+grenade launcher is whatever to me, i mostly want it to hit hard || l0 D
+granatwerfer ist mir schnuppe, sie soll vor allem reinhauen || l0 D
+sacrifice the scope, sacrifice the mag, but i have to be fast || S
+von mir aus opfer das magazin, aber schnell muss ich sein || S m0
+give me a slow monster that deletes people || D S0
+gib mir ein langsames monster das alle umhaut || D S0
+turn it into a feather, i dont care if it tickles || M D0
+soll leicht wie eine feder sein, auch wenn sie nur kitzelt || M D0
+aim down sight speed is king, strafing and sprinting not so much || H M0
+schnell durchs visier gucken ist alles, rennen weniger || H M0
+keep the range it has and make the recoil softer || R A
+reichweite so lassen wie sie ist, aber den rückstoß weicher machen || R A
+keep the damage where it is and let me run more || D M
+schaden soll bleiben, nur das laufen muss besser werden || D M
+more reach but please not slower to aim || R H
+mehr weite, aber bitte nicht langsamer beim anvisieren || R H
+more range without the gun getting shaky || R A
+mehr reichweite ohne dass sie anfängt zu zittern || R A
+quieter without losing any punch || +s D
+leiser aber ohne dass der wumms verloren geht || +s D
+bigger mag without turning into a turtle || +m M
+mehr schuss im magazin ohne zur schildkröte zu werden || +m M
+add zoom but don't make my aim sluggish || +x H
+mit zoom, aber das anvisieren darf nicht lahm werden || +x H
+i'm trading my suppressor for a bigger mag || -s +m
+ich tausche den schalldämpfer gegen ein größeres magazin || -s +m
+i'd trade the big mag for a suppressor any day || +s
+das große magazin geb ich sofort her für einen schalldämpfer || +s
+trade the bipod for legs || -b M
+zweibein ab, dafür wieder laufen können || -b M
+take off the laser even if hip fire gets worse || -r
+laser runter, auch wenn ich aus der hüfte dann schlechter treffe || -r
+skip the red dot and give me irons, i like it clean || -o -x
+statt rotpunkt lieber die normale visierung || -o -x
+one tap at the cost of a slow follow up is fine with me || D
+ein schuss ein kill, dafür darf der nächste ruhig dauern || D
+M4 as an allrounder but if in doubt lean to accuracy || A
+M4 für alles, aber im zweifel lieber genauer || A
+if in doubt, go faster || S
+im zweifel immer für das tempo || S
+when two parts fight for one slot take the one with more range || R
+wenn sich zwei teile streiten nimm das mit mehr schaden || D
+i would sooner reload every five seconds than carry a heavy gun || M m0
+lieber ständig nachladen als eine schwere waffe schleppen || M m0
+hate reloading, rather be slow || +m S0
+ich hasse nachladen, dann bin ich eben langsam || +m S0
+i'll crawl if i must but my shots need to be dead straight || A M0
+zur not krieche ich, aber die schüsse müssen kerzengerade gehen || A M0
+forget pretty groupings, i shoot people in the face at two meters || H M A0
+streuung ist egal, ich steh den leuten eh auf den füßen || H M A0
+silent sniper, slow is ok, weak is not || +s R D S0
+leiser sniper, langsam darf er sein, schwach nicht || +s R D S0
+first mag size, then speed, then maybe damage if anything is left || +m S
+zuerst magazin, dann tempo, schaden wenn noch was übrig bleibt || +m S
+quick first and steady second, i don't need range on the vel 46 || S A R0
+bei der VEL 46 erst schnell, dann ruhig, weite kannste weglassen || S A R0
+Kastov 762 for far fights, you can take all the mobility || R M0
+Kastov 762 für den fernkampf, die mobilität kannst du komplett nehmen || R M0
+handling comes before raw stats like damage || H D0
+das handling geht vor, der reine schaden ist mir nicht so wichtig || H D0
+rather have my gun ready after a sprint than hit from far || H R0
+nach dem sprint sofort schussbereit sein ist mir lieber als weit zu treffen || H R0
+i give up sprinting, not shooting straight || A M0
+aufs rennen verzichte ich, aufs treffen nicht || A M0
+make every bullet count, no matter how long it takes to aim || D H0
+jede kugel soll richtig weh tun, egal wie lang ich zum zielen brauche || D H0
+suppresor and less recoil, at the cost of damage if needed || +s A D0
+schaldämpfer und wenig rückstoß, zur not auf kosten vom schaden || +s A D0
+recoil frist, then rnage, forget speed || A R S0
+rückstos zuerst, dann reichweite, tempo vergessen || A R S0
+even if it looks silly put a launcher and a big mag on it || +l +m
+auch wenns bescheuert aussieht, granatwerfer und großes magazin dran || +l +m
+don't care what color it is as long as it hits like a truck || D
+farbe ist mir egal, hauptsache sie haut rein wie ein lkw || D
+i just want to have fun, stats come second ||
+hauptsache es macht spaß, die werte sind zweitrangig ||
+level one parts only, i dont have the others yet ||
+lieber teile die ich schon freigeschaltet hab statt neue ||
+cheap to unlock before anything fancy ||
+zuerst die teile die man schnell freischaltet ||
+all corners and stairs here, so quick beats strong || H M D0
+nur ecken und treppen hier, also schnell statt stark || H M D0
+stay hidden first: no beam, no noise, and only then damage || -v +s D
+zuerst versteckt bleiben, also kein sichtbarer laser und kein lärm, dann erst schaden || -v +s D
+i'd pay with stealth for a gun that shoots further || R s0
+für mehr weite zahl ich gern mit lautstärke || R s0
+before you add zoom make sure the thing stops kicking || A
+bevor irgendwas anderes drankommt muss das hochreißen aufhören || A
+two shots to kill or i'm not interested, handling be damned || D H0
+wenn sie nicht mit zwei schuss tötet will ich sie nicht, auch wenn sie flott ist || D
+light on its feet, sure, but i won't accept popgun damage || M D
+leichtfüßig gern, aber eine erbsenpistole will ich nicht || M D
+i can live without a suppressor, i can't live without ammo || s0 +m
+ohne schalldämpfer kann ich leben, ohne genug munition im magazin nicht || s0 +m
+forget the bipod and the launcher, just give me fast hands || -b -l H
+zweibein und granatwerfer bleiben weg, ich will lieber schnell anvisieren || -b -l H

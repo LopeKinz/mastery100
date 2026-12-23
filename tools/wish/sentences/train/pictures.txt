@@ -1,0 +1,350 @@
+i want this thing to hit like a freight train || D
+right now it's a pea shooter, fix that || D
+kicks like an angry mule, please calm it down || A
+make the m4 a laser beam || A
+das ding wackelt wie wackelpudding || A
+die knarre schießt mit wattebällchen, ich will wumms || D
+soll wie auf schienen laufen beim dauerfeuer || A
+ich will rennen wie ein wiesel || M
+like a ninja, nobody should hear me || +s
+build me a ghost gun that whispers || +s
+two bullets and good night || D
+zwei kugeln und feierabend || D
+light like a feather so i can sprint across the map || M
+das teil ist schwer wie blei, ich komm nicht vom fleck || M
+sprays like a garden hose with nobody holding it || A
+streut wie ein gartenschlauch, das nervt || A
+like my brothers sniper but quicker on the draw || H
+wie die kastov, die haut alle um || D
+up to my eye before the other guy blinks || H
+visier soll hochschnellen wie ein springmesser || H
+john wick in a tiny hallway || H M
+wie ein adler, der die maus vom kirchturm aus sieht || R +x
+eagle eye please, i want to count their teeth from across the map || R +x
+a mag so deep it feels like a bottomless bag of chips || +m
+magazin wie ein fass ohne boden || +m
+i run dry quicker than a puddle in july, more bullets per mag || +m
+die trommel kann weg, ich schlepp doch keinen kochtopf mit || -m
+i dont need a bucket of bullets, small mag is fine || -m
+gib mir den kleinen böller unter den lauf, den granatwerfer || +l
+stick a boom tube under the barrel, i like fireworks || +l
+granatwerfer runter, ich bin kein silvesterfeuerwerk || -l
+no grenade launcher, that thing hangs there like a brick || -l
+zweibein dran, soll stehen wie ein küchentisch || +b
+put little legs on it so it sits like a table || +b
+get rid of the bipod, im not a camera tripod || -b
+die beinchen vorne können weg, sieht aus wie ein storch || -b
+no laser, i dont want to glow like a christmas tree || -r
+ohne laser bitte, ich bin doch keine disco || -r
+visible laser please, i wanna look like the bad guy in an 80s movie || +v
+sichtbarer laser wie bei terminator, muss sein || +v
+any laser will do, just give me one, sci fi style || +r
+irgendein laser soll dran wie bei den star wars leuten || +r
+nothing others can see glowing, no visible laser giving me away like a lighthouse || -v
+kein sichtbarer laser, der verrät mich wie ein leuchtturm || -v
+red dot on top, simple as a traffic light || +o
+rotpunkt drauf, mehr brauch ich nicht zum glücklich sein || +o
+iron sights only, old school like my grandpa || -o -x
+kimme und korn wie im alten western || -o -x
+no glass on top, bare as a baby || -o -x
+ohne visier oben drauf, nackt wie gott sie schuf || -o -x
+slap a telescope on the mosin-nagant || +x
+fernrohr drauf wie beim sternegucken || +x
+take the telescope off, i'm not an astronomer || -x
+das fernrohr kann runter, ich bin kein sternwart || -x
+suppressor or not, thats six of one half a dozen of the other || s0
+ob schalldämpfer oder nicht ist mir wurst || s0
+i want it loud as a rock concert, no suppressor || -s
+soll krachen wie ein gewitter, schalldämpfer weg || -s
+scope or no scope, i really dont mind, whatever floats your boat || x0
+zoomvisier ist mir schnuppe, mach wie du denkst || x0
+bipod is optional, like pickles on a burger || b0
+zweibein kann kann aber muss nicht, wie petersilie auf der suppe || b0
+big mag is a nice to have, could take it or leave it || m0
+großes magazin ist mir schnurz || m0
+laser is whatever, on or off doesnt bother me || r0
+laser egal, hauptsache die wumme haut rein wie ein vorschlaghammer || r0 D
+could be a grenade launcher on there, could be not, same to me || l0
+granatwerfer hin oder her, juckt mich nicht || l0
+red dot or not, my eyes work either way || o0
+rotpunkt ist wie sahne auf dem kuchen, geht auch ohne || o0
+visible laser on or off, dont care one bit || v0
+ob man den laser sieht oder nicht ist mir latte || v0
+it can kick like a horse all it wants, just one tap them || A0 D
+darf ruhig bocken wie ein esel, hauptsache es macht bumm || A0 D
+wet noodle damage is fine, but i need to be the flash || D0 M
+schaden wie ne wasserpistole ist ok, will nur flitzen wie speedy gonzales || D0 M
+i never shoot further than i can spit so forget range || R0
+weiter als bis zur haustür schieß ich nie, reichweite egal || R0
+speed is not important, im a tree with a gun || M0
+ich lieg eh rum wie ein sack kartoffeln, laufen ist egal || M0
+aiming can take as long as boiling an egg, doesnt matter || H0
+anlegen darf dauern wie beim zahnarzt, stört mich null || H0
+im a snail anyway so speed doesnt matter, give me damage || S0 D
+tempo wurscht, ich bin die schildkröte im team || S0
+my bullets give up halfway like me at the gym || R
+die kugeln fallen nach zwanzig metern um wie müde fliegen || R
+should reach out and touch someone in the next zip code || R
+soll bis zum mond schießen || R
+bullets that arrive like a love letter from three towns away || R
+post zustellen bis ans andere ende der karte || R
+legolas with a rifle, thats what i want || A R
+wie winnetou mit der silberbüchse, trifft alles auf jede entfernung || A R
+cheetah mode, but the gun should stay still in my hands || M A
+gepard auf koffein || S
+think hummingbird, quick everywhere, quick everything || S
+flott wie ein hase auf der flucht und leise wie die eule || M +s
+owl at night, silent, sees far || +s R +x
+der han 86 fühlt sich an wie ein kuehlschrank aufm rücken || M
+this lmg feels like carrying a fridge, i want to move || M
+the finn lmg swings around like a church door, make it snappy || H
+bis ich gezielt hab ist weihnachten || H
+by the time im aimed in ive already grown a beard || H
+revolverheld im saloon, wer zuerst zieht gewinnt || H
+fastest draw in the west || H
+like a cowboy at noon, draw first and drop him with one shot || H D
+bambi macht mehr schaden als diese flinte || D
+i swear im throwing marshmallows at people || D
+my gun tickles them, it should bite || D
+soll beißen wie ein krokodil || D
+der gegner lacht doch nur wenn ich treffe, mach dass es weh tut || D
+it should delete people, one tap and gone || D
+thors hammer in gewehrform || D
+wrecking ball energy, dont care that it jumps around || D A0
+the hulk but with ballet shoes, strong and fast on his feet || D M
+spiderman in ner engen gasse, schnell und wendig || H M
+ferret in a pipe, thats how close i fight || H M
+nahkampf wie in ner telefonzelle || H M
+phone booth fights only || H M
+schießerei im treppenhaus, da muss es zack zack gehen || H M
+knife fight in an elevator kind of maps || H M
+in der besenkammer aufräumen, leise und fix || H M +s
+clearing broom closets quietly like a cat || H M +s
+ruhig wie ein see am morgen || A
+steady hands like a brain surgeon || A
+chirurg mit skalpell, jede kugel genau da wo ich will || A
+the barrel climbs like a squirrel up a tree || A
+der lauf steigt hoch wie eine rakete || A
+gun jumps around like popcorn || A
+hüpft mir in der hand wie ein frosch || A
+like holding a live fish, i want it glued to the target || A
+wie ein presslufthammer in der hand, das muss ruhiger || A
+i want a sewing machine, neat stitches in one spot || A
+soll alles auf einen bierdeckel gehen || A
+drawing straight lines with it like a ruler || A
+wie mit dem lineal gezogen, auch auf 100 meter || A R
+sneaky like a fox, no light beam, no bang || -r +s
+schleichkatze, kein knall und kein laser || +s -r
+batman, quiet and out of the dark || +s
+wie batman, keiner soll mich kommen hören || +s
+auf samtpfoten bitte || +s
+sounds like a dragster at the moment, i want it to purr || +s
+die knallt wie ein polenböller, das soll nur noch pfft machen || +s
+everybody should hear me coming like an ice cream truck, no suppressor || -s
+schalldämpfer ab, ich will brüllen wie ein löwe || -s
+quiet as a mouse but stings like a hornet || +s D
+leise wie schnee, tödlich wie ne kobra || +s D
+rambo style, belt fed feeling, bullets for days || +m
+wie rambo, ballern ohne ende und nie nachladen || +m
+i reload more than i breathe || +m
+lade mehr nach als ich schieße, das ist wie mit ner steinschleuder || +m
+bullet buffet with a grenade launcher for dessert || +m +l
+munition satt und als nachtisch granaten || +m +l
+turtle with a machine gun, bipod out, mag full to the brim || +b +m
+eingegraben wie ein maulwurf, zweibein aufgeklappt || +b
+wie ein panzer, langsam darf es sein aber es muss krachen || S0 D
+tank build, slow is ok, big mag and big hits || S0 +m D
+vel 46 like an angry wasp, zipping around the room || S
+die vel soll um die ecken sausen wie ein gokart || M
+go kart not truck || S
+ich will nen sportwagen und keinen lkw || S
+swap the tractor for a motorbike || S
+fühlt sich an wie laufen im honig || M
+im wading through peanut butter with this gun || M
+i want roller skates on my boots || M
+rennen als wär der teufel hinter mir her || M
+usain bolt with a krait p68 || M
+no grenade launcher and no bipod, its not a swiss army knife || -l -b
+keine beinchen kein granatenrohr, ist doch kein schweizer messer || -b -l
+keep the bling off, no laser no scope || -r -x
+like a boomerang it should come right back to center after every shot || A
+soll sich hochziehen lassen wie ne tasse kaffee, ganz leicht ins visier || H
+snap to target like a mousetrap || H
+zuschnappen wie eine mausefalle, zack im visier || H
+rattlesnake, strikes before you see it || H
+wie ne katze die nach der fliege schlägt so schnell will ich zielen || H
+sledgehammer, not feather duster || D
+staubwedel raus, abrissbirne rein || D
+the x-58 nyx handles like a shopping cart with a broken wheel, i want it nimble || H
+lenkt sich wie ein öltanker, soll wendig sein || H
+give me thunder in a bottle, one shot and hes toast || D
+ein treffer und der liegt wie ein gefällter baum || D
+they shrug off my bullets like raindrops || D
+der gegner schüttelt sich nur wie ein nasser hund und rennt weiter || D
+feels like im shooting peas through a straw || D
+erbsenpistole, da lacht ja jeder drüber || D
+einmal hinlangen wie bud spencer || D
+punch like tyson, move like ali || D M
+schweben wie ein schmetterling, stechen wie ne biene || M D
+should open people like a can opener || D
+ne kanone wie auf dem piratenschiff, wackeln darf sie || D A0
+elefantenbüchse, bitte mit zielfernrohr || D +x
+elephant gun with a proper scope || D +x
+große karten sind mein wohnzimmer, ich schieß vom balkon || R
+from my couch to the neighbours garden, thats the distance || R
+the rounds run out of gas before they get there || R
+den kugeln geht unterwegs die puste aus || R
+i wanna snipe the hat off someone two hills over || R A
+den apfel vom kopf wie wilhelm tell || A
+william tell accuracy, the apple not the kid || A
+threading needles at half a mile || A R
+faden durchs nadelöhr auf dreihundert meter || A R
+paint shaker recoil, make it stop || A
+rüttelt wie ne waschmaschine im schleudergang || A
+like riding a bull, i want a pony || A
+wie rodeo reiten, ich hätt lieber ein schaukelpferd || A
+rock solid, like its bolted to the floor || A
+soll kleben wie kaugummi am ziel || A
+sticky aim like gum on a shoe, bullets all in one hole || A
+schrotet überall hin wie ein rasensprenger || A
+lawn sprinkler pattern, i need a needle || A
+my spray looks like abstract art || A
+that kick could launch a rocket, dont mind it at all || A0
+rückstoß wie ein känguru, na und || A0
+let it buck like a bronco, i can hold it || A0
+kann ruhig zappeln wie ein aal, ich krieg das hin || A0
+greyhound out of the gate || M
+windhund auf der rennbahn, so will ich laufen || M
+i move like a grandma with groceries || M
+ich schleiche wie oma mit dem rollator || M
+sonic the hedgehog with a rezi 12 || M
+wie der roadrunner, meep meep und weg || M
+ballast raus, ich will fliegen || M
+its an anchor around my neck || M
+bleischuhe aus, turnschuhe an || M
+swap my ski boots for sneakers || M
+greased lightning, legs and hands || S
+geölter blitz in allem || S
+everything about it should be espresso, nothing decaf || S
+alles an der waffe soll flutschen wie seife || S
+race car not a camper van || S
+formel eins statt traktor || S
+fast forward button for the whole gun || S
+wie auf vorspulen, laufen und zielen || S
+hands of a pickpocket, scope up in a wink || H
+finger wie ein taschendieb, visier sofort oben || H
+sight comes up like a drawbridge, way too slow || H
+kommt hoch wie eine zugbrücke, viel zu lahm beim zielen || H
+quicker on the trigger than my own shadow, lucky luke || H
+i want to snap onto heads like a gecko tongue || H
+wie die zunge vom chamäleon aufs ziel || H
+reaction of a cat on red bull || H
+mosin-nagant quickscope, blink and youre dead || H +x
+mit der mosin schnell wie ein peitschenhieb ins zielfernrohr || H +x
+can swing like a barn door, aim speed isnt important || H0
+zielt halt wie ne schlaftablette, ist mir egal || H0
+my feet are glued to the ground anyway, running doesnt matter || M0
+ich campe wie ein gartenzwerg, lauftempo völlig wurscht || M0
+i sit in the bush like a garden gnome with a bipod || +b
+wie ein gartenzwerg mit zweibein im busch || +b
+bullets can fall in the sand after ten feet, range doesnt matter || R0
+reichweite brauch ich so dringend wie ein fisch ein fahrrad || R0
+damage of a pillow fight is ok as long as its steady || D0 A
+kissenschlacht reicht mir vom schaden her, aber ruhig muss sie sein || D0 A
+slow as molasses is fine with me || S0
+darf lahm sein wie ne ente || S0
+schalldämpfer drauf, ich bin der geist im nebel || +s
+sam fisher würde das spielen, leise und ohne licht || +s
+agent 47 loadout, hush hush || +s
+bond, james bond, with a silencer || +s
+wie 007, dämpfer drauf || +s
+librarian approved volume || +s
+in der bibliothek darf keiner aufschauen wenn ich schieße || +s
+ditch the muzzle can, i want to be a marching band || -s
+topf vorne ab, darf laut sein wie beim schützenfest || -s
+im not a ninja, leave the suppressor at home || -s
+bin kein ninja, der schalldämpfer bleibt zuhause || -s
+silenced or loud, all the same to this bear || s0
+schalldämpfer? von mir aus ja, von mir aus nein, bin da wie die schweiz || s0
+binocular vision, strap a zoom scope on || +x
+ich will denen ins nasenloch gucken können, zoom drauf || +x
+im blind as a bat at distance, need zoom || R +x
+blind wie ein maulwurf auf weite entfernung, brauch vergrößerung || R +x
+that scope is like looking through a toilet roll, take it off || -x
+durchs zielfernrohr gucken ist wie durch ne klorolle, weg damit || -x
+zoom scope, meh, flip a coin || x0
+fernrohr ja nein vielleicht, wirf ne münze || x0
+little red dot like a ladybug, no zoom || +o -x
+roter punkt wie ein marienkäfer, zoom brauch ich nicht || +o -x
+clear little window with a dot on it, thats all i want || +o
+kleines fensterchen mit punkt drin reicht mir || +o
+reflex sight, crisp as an apple || +o
+hologramm visier wie aus dem raumschiff || +o
+no red dot, looks like a pimple || -o
+der rote punkt nervt wie ein pickel, weg damit || -o
+flip a coin on the red dot || o0
+rotpunktvisier egal wie das wetter von gestern || o0
+pirate style, squint down the irons, no optics || -o -x
+wie die piraten über den lauf peilen, ohne optik || -o -x
+spider legs up front so i can lie down with it, bipod || +b
+klapp mir da stelzen dran zum auflegen || +b
+camera tripod vibes, want it to rest on a windowsill like a cat || +b
+liegend wie ein seehund am strand mit zweibein und viel reichweite || +b R
+ive no use for a bipod, i never sit still like a toddler || -b
+zweibein ab, ich hab hummeln im hintern || -b M
+bipod is the fifth wheel here, bin it || -b
+das zweibein ist das fünfte rad am wagen || -b
+bipod or no bipod, not losing sleep over it || b0
+zweibein lässt mich kalt, dran oder ab || b0
+feed me ammo like a hungry hippo || +m
+magazin so gross wie ein bierkasten || +m
+want to empty a swimming pool of lead before reloading || +m
+ich will den ganzen kirmesstand leerballern ohne nachladen || +m
+my mag is a thimble, i need a bucket || +m
+das magazin ist ein fingerhut, ich will nen eimer || +m
+take that suitcase of a mag off, short one is plenty || -m
+der koffer von magazin kann ab, das kleine tuts || -m
+drum mag looks like a pizza hanging there, dont want it || -m
+kein trommelmagazin, da häng ich ja nen medizinball dran || -m M
+extra bullets are gravy, not a must || m0
+ob dickes magazin oder dünnes, mir gehupft wie gesprungen || m0
+potato cannon under the barrel, yes please, i mean the grenade launcher || +l
+granatwerfer drunter, ich bin der sprengmeister || +l
+want to lob eggs over the wall with a launcher || +l
+eier übers dach werfen, also granatwerfer bitte || +l
+michael bay build, launcher on and everything explodes || +l
+wie im michael bay film, granaten unterm lauf und fetter schaden || +l D
+drop the launcher, its a bowling ball under my rifle || -l
+granatwerfer ist wie ne bowlingkugel dran, runter damit und flitzen || -l M
+launcher isnt my cup of tea, off it goes || -l
+underbarrel launcher is a coin toss for me || l0
+granatwerfer ist mir so egal wie der sack reis in china || l0
+disco lights on the gun, a laser everyone can see || +v
+grüner strahl den jeder sieht wie aufm konzert || +v
+let them see my beam and panic like in predator || +v
+der laserstrahl soll sichtbar sein, wie ein lichtschwert || +v
+dont want a beam pointing back to my face like an arrow, no visible laser || -v
+kein strahl der wie ein pfeil auf mich zeigt || -v
+if its invisible to others fine, but no glow stick laser || -v
+leuchtstab laser den alle sehen? nein danke || -v
+beam visible or not, all the same soup || v0
+ob der laserstrahl sichtbar ist, da kräht kein hahn nach || v0
+pop a laser on, like the ones cats chase || +r
+so ein laserpointer wie für die katze, bau mir einen dran || +r
+laser helps me like training wheels, put one on || +r
+laser drauf, das sind meine stützräder || +r
+zero lasers, this isnt a nightclub || -r
+laser ab, ich bin kein weihnachtsbaum || -r
+lasers dont move my needle, yes or no is fine || r0
+laser ja oder nein, das ist mir jacke wie hose || r0
+shoots like a laser beam but i dont want an actual laser || A -r
+gerade wie ein laserstrahl, aber ohne echten laser dran || A -r
+kastov 762 is a bull, put a leash on it || A
+paintball gun right now, i want a cannon || D
+gotcha pistole, da muss mehr wumms rein || D
+my gun has t rex arms, it needs to reach further || R
+hat arme wie ein t rex, soll weiter reichen || R
+hamster in a tunnel, tight little maps || H M
+wie ein terrier im fuchsbau, eng und hektisch || H M
+wie indiana jones im tunnel, rotpunkt drauf und durch || H M +o
+sardine tin maps, shoulder to shoulder || H M

@@ -9,20 +9,23 @@ What comes out are goals for the build maker, never an attachment or a number. T
 
 ## How good it is
 
-Measured with 2,098 sentences in English and German that neither step had ever seen. Right means that everything in the sentence was understood and nothing was made up.
+Measured with 2,570 sentences in English and German that neither step had ever seen. Right means that everything in the sentence was understood and nothing was made up.
 
 | Sentences | Single words | With the network |
 |---|---|---|
-| Short, as typed on a phone | 83% | 94% |
+| Short, as typed on a phone | 83% | 93% |
 | A mix of everything | 65% | 92% |
-| Chat, English and German | 48% | 82% |
-| Parts wanted and ruled out in every way | 47% | 79% |
-| Dictated, long | 48% | 78% |
-| Weighing things up | 45% | 63% |
-| Complaints that name no wish | 15% | 57% |
-| **All** | **57%** | **83%** |
+| Fresh ones of all kinds | 50% | 88% |
+| Chat, English and German | 48% | 81% |
+| Dictated, long | 48% | 81% |
+| Parts wanted and ruled out in every way | 47% | 78% |
+| Weighing things up | 45% | 62% |
+| Complaints that name no wish | 15% | 62% |
+| **All** | **55%** | **84%** |
 
-About two in a hundred are turned around: a part is put on that was not wanted, or the other way round.
+The fresh ones were written last, by language models that knew neither the training nor the app, and two of them had to read each sentence the same way.
+
+About two in a hundred are turned around: a part is put on that was not wanted, or the other way round. Of sentences that wish for nothing at all it still reads something into one in six.
 
 ## Apple's model
 
@@ -38,10 +41,10 @@ The sentences are in [`sentences/train`](sentences/train) and [`sentences/test`]
 python tools/wish/train.py data
 ```
 
-A small network cannot learn from 11,000 sentences what "roommate" or "jackhammer" means, so it has teachers ([`teach.py`](teach.py)):
+A small network cannot learn from 13,000 sentences what "roommate" or "jackhammer" means, so it has teachers ([`teach.py`](teach.py)):
 
 1. Three large language models ([XLM-RoBERTa](https://huggingface.co/FacebookAI/xlm-roberta-base), MIT licence) learn from the sentences. They had learnt from 2.5 terabytes of text from the web before and together got 86% of the unknown ones right in a trial, but each of them is 900 times as large as the network in the app.
-2. A fourth one makes 360,000 variations of the sentences by filling in other words, and the three say what they think of each.
+2. A fourth one makes 400,000 variations of the sentences by filling in other words, and the three say what they think of each.
 3. The small network learns from all of that. In the plain ways to say it (`known.txt`) only the codes count.
 
 It needs an NVIDIA graphics card, torch, transformers, numpy and swiftc, and takes about an hour. The words are turned into numbers by the app's own code, so whoever changes `WishWords` has to train as well; the teachers' part is kept for that in `cache/`, and the rest takes a quarter of an hour. `tools/logic/run.sh` then checks the result with the same code as on the iPhone. Never move sentences from `test` to `train`: they are the only honest measure.

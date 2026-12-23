@@ -435,7 +435,6 @@ larger mag || +m
 laser accurate || A
 laser and no suppressor || -s +r
 laser and scope not needed || -x -r
-laser beam || A
 laser but not visible || -v
 laser free || -r
 laser is not necessary, fast || S -r
@@ -787,7 +786,6 @@ wenig rückstoß bitte!!! || A
 wenig verziehen || A
 wenn möglich kein Laser, sonst egal || -r
 why is my m4 not fast || S
-wie ein Laser || A
 with a visible laser || +v
 without a grip ||
 without a laser and fast || S -r
@@ -803,3 +801,30 @@ zoom || +x
 zu langsam || S
 zu laut || +s
 zu wenig Reichweite || R
+balanced ||
+all round ||
+allrounder ||
+ausgewogen ||
+ausgeglichen ||
+vielseitig ||
+something balanced ||
+was ausgewogenes ||
+a balanced M4 ||
+eine ausgewogene Kastov ||
+laser beam || A
+laserbeam || A
+no recoil laser beam || A
+wie ein laser || A
+hallo ||
+thanks ||
+test ||
+wie geht's ||
+how are you ||
+what is this ||
+was ist das ||
+help ||
+hilfe ||
+red dot instead of the scope || +o -x
+scope instead of the red dot || +x
+scope statt rotpunkt || +x
+rotpunkt statt zielfernrohr || +o -x

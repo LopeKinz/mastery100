@@ -1,7 +1,7 @@
 """The teachers of the small network: three large language models (XLM-RoBERTa, MIT licence) that have learnt from sentences/train.
 They know thousands of words that are in none of these sentences, so they read new ones better than the small network could learn
 to by itself. A fourth one, as it comes, makes many variations of the sentences by filling in other words, and the three say
-what they think of them. The result is kept in cache/, because it only changes when the sentences do."""
+what they think of them. The result is kept in cache/, because it only changes when the sentences or their codes do."""
 import hashlib
 import os
 import random
@@ -90,7 +90,7 @@ def variations(sentences, each):
 
 def lesson(texts, wanted, loss, outputs, signals, folder):
     """Variations of the sentences, and what the teachers together think of the sentences and of the variations."""
-    name = hashlib.sha1("\n".join(texts + [__doc__]).encode()).hexdigest()[:12]
+    name = hashlib.sha1("\n".join(texts + [__doc__]).encode() + wanted.numpy().tobytes()).hexdigest()[:12]
     words, thoughts = folder / f"{name}.txt", folder / f"{name}.npy"
     if not thoughts.exists():
         folder.mkdir(exist_ok=True)
