@@ -8,6 +8,7 @@ enum Route: Hashable, Codable {
     /// What counts as a longshot and so on.
     case kind(String)
     case map(String)
+    case mode(String)
     case event(String)
     case cardSets
     case cards(String)
@@ -26,10 +27,12 @@ enum AppSheet: Hashable, Codable, Identifiable {
     case match(PlayedMatch)
     /// Level and finished camos of a weapon.
     case enter(weapon: String)
-    case start
+    /// Where the player is, and a weapon if one was chosen there.
+    case start(weapon: String?)
     case dailies
     case goal
     case settings
 
-    var id: Self { self }
+    /// Choosing a weapon in the start sheet does not open the sheet anew.
+    var id: Self { if case .start = self { return .start(weapon: nil) } else { return self } }
 }

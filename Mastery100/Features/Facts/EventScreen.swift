@@ -20,7 +20,7 @@ struct EventScreen: View {
                 if let mover = event.counts.flatMap({ Self.movers[$0] }) { ValueRow(name: "What counts", value: mover) }
             }
             .padding(.top, 16)
-            if let note = event.end.note { Text(note).font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 12) }
+            ForEach([event.start?.note, event.end.note].compactMap { $0 }, id: \.self) { note in Text(note).font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 12) }
             if !event.rewards.isEmpty { PageSection("Rewards") { PointList(points: event.rewards, symbol: "gift.fill") } }
             if event.every == nil {
                 HStack(spacing: 12) {

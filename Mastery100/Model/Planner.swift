@@ -10,11 +10,19 @@ import Foundation
 struct Planner: Sendable {
     let career: Career
     let now: Date
+    /// What is on right now. Looked up once: that takes longer than everything else here.
+    private let running: [(event: Event, time: EventTime)]
+
+    init(career: Career, now: Date) {
+        self.career = career
+        self.now = now
+        running = career.openEvents(at: now)
+    }
 
     struct Suggestion: Sendable {
         let weapon: Weapon
         let step: Step
-        let reason: Reason
+        var reason: Reason
         /// What moves along in the same match, at most three.
         let also: [Along]
         /// How many there are in all; decides between tasks of about the same length.
@@ -35,10 +43,13 @@ struct Planner: Sendable {
     enum Reason: Sendable, Equatable {
         case event(name: String, hours: Int)
         case closestToGold
+        /// The same after "Other gun" or "Not today".
+        case closestOfOthers
         case goal(String)
-        /// It opens something else: "8 gold assault rifles open Platinum".
-        case opens(String)
+        /// In words, when it is only the way to the goal: "8 gold assault rifles open Platinum".
+        case because(String)
         case dailies
+        case mostAtOnce
         case leastWork
     }
 
@@ -56,8 +67,14 @@ struct Planner: Sendable {
     enum Question: Sendable, Equatable {
         case level
         case weapon
-        /// Every entered weapon is locked, put off or passed over.
-        case otherWeapon
+        /// The goal is about this one, and it has not been entered yet.
+        case goal(weapon: String)
+        /// This one is still locked, and so is every other that was entered.
+        case locked(weapon: String)
+        /// Every weapon that is left was passed over or put off for today.
+        case later
+        /// Nothing is open on the entered weapons, but more of them would open something.
+        case more(String)
         case allDone
     }
 
@@ -68,27 +85,72 @@ struct Planner: Sendable {
         guard !entered.isEmpty else { return .ask(.weapon) }
         // Whether a weapon is locked depends on the level: ask instead of guessing.
         if entered.contains(where: { career.access($0) == .unknown }) { return .ask(.level) }
-        let usable = entered.filter { career.access($0) == .open && !career.profile.passed.contains($0.id) && career.profile.later[$0.id] != today }
-        guard !usable.isEmpty else { return .ask(.otherWeapon) }
-        if let event = urgentEvent(usable) { return .play(event) }
-        return candidates(usable).map(Answer.play) ?? .ask(.allDone)
+        let open = entered.filter { career.access($0) == .open }, usable = open.filter { !isAway($0) }
+        if !usable.isEmpty, let event = urgentEvent(usable) { return .play(event) }
+        if let question = question(open) { return .ask(question) }
+        guard !open.isEmpty else { return .ask(.locked(weapon: entered.min { $0.unlockLevel ?? 99 < $1.unlockLevel ?? 99 }!.id)) }
+        return candidates(usable).map(Answer.play) ?? .ask(usable.count < open.count ? .later : missing(open))
     }
 
     var today: String { Self.day(now) }
 
-    static func day(_ date: Date, calendar: Calendar = .current) -> String {
+    /// "Other gun" and "Not today".
+    private func isAway(_ weapon: Weapon) -> Bool { career.profile.passed[weapon.id] == today || career.profile.later[weapon.id] == today }
+
+    static func day(_ date: Date, zone: TimeZone = .current) -> String {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = zone
         let c = calendar.dateComponents([.year, .month, .day], from: date)
         return String(format: "%04d-%02d-%02d", c.year ?? 0, c.month ?? 0, c.day ?? 0)
+    }
+
+    /// The day of the daily challenges. The one source there is says that they change at midnight in Los Angeles.
+    static func gameDay(_ date: Date) -> String { day(date, zone: Moment.zone) }
+
+    // MARK: - What is missing
+
+    /// The goal needs something that was not entered yet: it is asked for instead of quietly suggesting something else.
+    private func question(_ open: [Weapon]) -> Question? {
+        switch career.profile.goal {
+        case .gold(let id):
+            guard let weapon = career.data.weapon(id), !career.isEntered(weapon) else { return nil }
+            switch career.access(weapon) {
+            case .locked: return nil
+            case .unknown where weapon.unlockLevel != nil: return .level
+            default: return .goal(weapon: id)
+            }
+        case .platinum(let id):
+            guard let group = career.data.weaponClass(id), career.goldCount(in: group) < group.goldNeeded,
+                  !open.contains(where: { career.data.weaponClass(of: $0).id == id && !career.isDone(Career.gold, on: $0) }) else { return nil }
+            return .more(goldMissing(group))
+        default: return nil
+        }
+    }
+
+    private func goldMissing(_ group: WeaponClass) -> String {
+        let left = group.goldNeeded - career.goldCount(in: group)
+        return "Platinum for \(group.inSentence) opens with \(left) more gold \(left == 1 ? "one" : "ones")."
+    }
+
+    /// Nothing is open on these weapons. Says what would open with more of them.
+    private func missing(_ weapons: [Weapon]) -> Question {
+        // The class that needs the fewest gold weapons until Platinum opens.
+        let groups = career.data.classes.filter { group in
+            career.goldCount(in: group) < group.goldNeeded && weapons.contains { career.data.weaponClass(of: $0).id == group.id && career.isDone(Career.gold, on: $0) && !career.isDone(Career.platinum, on: $0) }
+        }
+        if let group = groups.min(by: { $0.goldNeeded - career.goldCount(in: $0) < $1.goldNeeded - career.goldCount(in: $1) }) { return .more(goldMissing(group)) }
+        let platinum = GameData.needed - career.platinumCount, harmonic = GameData.needed - career.harmonicCount
+        if platinum > 0, weapons.contains(where: { career.isDone(Career.platinum, on: $0) }) { return .more("Harmonic Break opens with \(platinum) more Platinum \(platinum == 1 ? "weapon" : "weapons").") }
+        if !career.hasDivergence, weapons.contains(where: { career.isDone(Career.harmonic, on: $0) }) { return .more("Divergence comes with \(harmonic) more \(harmonic == 1 ? "weapon" : "weapons") up to Harmonic Break.") }
+        return .allDone
     }
 
     // MARK: - Events
 
     private func urgentEvent(_ usable: [Weapon]) -> Suggestion? {
-        let urgent = career.data.events.compactMap { event -> (Event, Date, Challenge, Int)? in
-            guard let task = event.task, let amount = task.amount, let end = event.end.exact, end > now, end.timeIntervalSince(now) <= 72 * 3600,
-                  event.start?.latest.map({ $0 <= now }) ?? true, !career.profile.done.contains("event-\(event.id)") else { return nil }
-            let count = career.profile.counts["event-\(event.id)"] ?? 0
-            return count < amount ? (event, end, task, count) : nil
+        let urgent = running.compactMap { event, time -> (Event, Date, Challenge, Int)? in
+            guard let task = event.task, task.amount != nil, case .endsAt(let end) = time, end.timeIntervalSince(now) <= 72 * 3600 else { return nil }
+            return (event, end, task, career.profile.counts["event-\(event.id)"] ?? 0)
         }
         guard let (event, end, task, count) = urgent.min(by: { $0.1 < $1.1 }) else { return nil }
         let step = Step.task(id: "event-\(event.id)", name: event.name, challenge: task, count: count, left: task.amount! - count)
@@ -98,7 +160,7 @@ struct Planner: Sendable {
     // MARK: - The goal
 
     private func candidates(_ usable: [Weapon]) -> Suggestion? {
-        let notGold = usable.filter { !career.isDone(Career.gold, on: $0) }
+        let notGold = usable.filter { !career.isDone(Career.gold, on: $0) }, nearest = career.data.weapons.contains(where: isAway) ? Reason.closestOfOthers : .closestToGold
         /// The next step of the one weapon that is closest to Gold.
         func closest(_ weapons: [Weapon], _ reason: Reason) -> Suggestion? {
             // Weapons later in the list lose a tie, so the order stays the same from match to match.
@@ -108,35 +170,46 @@ struct Planner: Sendable {
         let chosen: Suggestion?
         switch career.profile.goal {
         case .closest:
-            chosen = closest(notGold, .closestToGold)
+            chosen = closest(notGold, nearest)
         case .gold(let id):
-            chosen = pick(notGold.filter { $0.id == id }, until: Career.gold, .goal("Gold"))
+            if let weapon = career.data.weapon(id), case .locked(let level) = career.access(weapon) {
+                chosen = closest(notGold, .because(level > 0 ? "The \(weapon.name) opens at level \(level). Until then the closest to Gold" : "The \(weapon.name) is locked. Until then the closest to Gold"))
+            } else {
+                chosen = pick(notGold.filter { $0.id == id }, until: Career.gold, .goal("Gold"))
+            }
         case .platinum(let id):
             guard let group = career.data.weaponClass(id) else { chosen = nil; break }
             let members = usable.filter { career.data.weaponClass(of: $0).id == id }
             if career.goldCount(in: group) < group.goldNeeded {
-                chosen = closest(members.filter { !career.isDone(Career.gold, on: $0) }, .opens("\(group.goldNeeded) gold \(group.name.prefix(1).lowercased() + group.name.dropFirst()) open Platinum"))
+                chosen = closest(members.filter { !career.isDone(Career.gold, on: $0) }, .because(group.goldNeeded == 1 ? "One gold \(group.one) opens Platinum" : "\(group.goldNeeded) gold \(group.inSentence) open Platinum"))
             } else {
                 chosen = pick(members.filter { !career.isDone(Career.platinum, on: $0) }, until: Career.platinum, .goal("Platinum"))
             }
         case .divergence:
             chosen = pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .goal("Divergence"))
         case .mastery:
-            if let stage = career.mastery, let task = stage.task, let amount = task.amount {
-                let count = min(career.profile.counts[stage.id] ?? 0, amount), step = Step.task(id: stage.id, name: stage.name, challenge: task, count: count, left: amount - count)
-                chosen = best(usable.map { suggestion($0, step, .goal(stage.name)) })
-            } else {
-                chosen = pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .opens("Divergence opens the mastery camos"))
-            }
+            chosen = mastery(usable) ?? pick(usable.filter { !career.isDone(Career.harmonic, on: $0) }, until: Career.harmonic, .because("Divergence opens the mastery camos"))
         case .level:
             // Nobody has published how much XP a kill gives. Dailies are a fixed amount, so they come first.
-            let all = usable.flatMap { weapon in steps(weapon, until: Career.harmonic).map { suggestion(weapon, $0, .leastWork) } }
+            let all = sound(usable.flatMap { weapon in steps(weapon, until: Career.harmonic).map { suggestion(weapon, $0, .mostAtOnce) } })
             let daily = all.filter { $0.also.contains { $0.sort == .daily } }
-            chosen = best(daily).map { Suggestion(weapon: $0.weapon, step: $0.step, reason: .dailies, also: $0.also, alongCount: $0.alongCount) }
-                ?? all.max { ($0.alongCount, -($0.step.killsLeft ?? .max)) < ($1.alongCount, -($1.step.killsLeft ?? .max)) }
+            // First what every kill moves, then what it moves only if it is that kind of kill as well.
+            let sure = daily.filter { one in dailies.contains(.group(career.data.weaponClass(of: one.weapon).id)) || one.step.kind.map { dailies.contains(.kind($0)) } ?? false }
+            if var one = best(sure.isEmpty ? daily : sure) {
+                one.reason = .dailies
+                chosen = one
+            } else {
+                chosen = all.max { ($0.alongCount, -($0.step.killsLeft ?? .max)) < ($1.alongCount, -($1.step.killsLeft ?? .max)) }
+            }
         }
         // The goal is reached, or its weapon is put off for today: go on with whatever is least work.
-        return chosen ?? closest(notGold, .closestToGold) ?? pick(usable, until: Career.harmonic, .leastWork)
+        return chosen ?? closest(notGold, nearest) ?? pick(usable, until: Career.harmonic, .leastWork) ?? mastery(usable)
+    }
+
+    private func mastery(_ usable: [Weapon]) -> Suggestion? {
+        guard let stage = career.mastery, let task = stage.task, let amount = task.amount else { return nil }
+        let count = career.profile.counts[stage.id] ?? 0, step = Step.task(id: stage.id, name: stage.name, challenge: task, count: count, left: amount - count)
+        return best(usable.map { suggestion($0, step, .goal(stage.name)) })
     }
 
     private func pick(_ weapons: [Weapon], until last: String, _ reason: Reason) -> Suggestion? {
@@ -149,10 +222,16 @@ struct Planner: Sendable {
 
     /// Least work first; within 10 kills of it the one with the most that counts along.
     private func best(_ all: [Suggestion]) -> Suggestion? {
-        let sound = all.filter { !$0.step.hasBug }, list = sound.isEmpty ? all : sound
+        let list = sound(all)
         guard let least = list.compactMap(\.step.killsLeft).min() else { return nil }
         let close = list.filter { ($0.step.killsLeft ?? .max) <= least + 10 }
         return close.enumerated().max { ($0.element.alongCount, -($0.element.step.killsLeft ?? 0), -$0.offset) < ($1.element.alongCount, -($1.element.step.killsLeft ?? 0), -$1.offset) }?.element
+    }
+
+    /// Without the tasks that the game counts wrongly, as long as there are others.
+    private func sound(_ all: [Suggestion]) -> [Suggestion] {
+        let sound = all.filter { !$0.step.hasBug }
+        return sound.isEmpty ? all : sound
     }
 
     /// Open, countable and confirmed tasks of a weapon up to a step of its ladder.
@@ -160,7 +239,7 @@ struct Planner: Sendable {
         let ladder = career.ladder(weapon), end = ladder.firstIndex { $0.id == last } ?? ladder.count - 1
         return ladder[...end].compactMap { rung in
             guard case .open(let count) = rung.state, let task = rung.challenge, let amount = task.amount else { return nil }
-            return .task(id: rung.id, name: rung.name, challenge: task, count: min(count, amount), left: max(0, amount - count))
+            return .task(id: rung.id, name: rung.name, challenge: task, count: count, left: amount - count)
         }
     }
 
@@ -181,12 +260,14 @@ struct Planner: Sendable {
         return Suggestion(weapon: weapon, step: step, reason: reason, also: Array(all.prefix(3)), alongCount: all.count)
     }
 
+    private var dailies: [Daily] { career.profile.dailiesDay == Self.gameDay(now) ? career.profile.dailies : [] }
+
     private func along(_ weapon: Weapon, _ step: Step) -> [Along] {
         var list: [Along] = []
         let kind = step.kind, group = career.data.weaponClass(of: weapon)
-        for daily in career.profile.dailiesDay == today ? career.profile.dailies : [] {
+        for daily in dailies {
             switch daily {
-            case .kind(let id) where id == kind: list.append(Along(sort: .daily, text: "Daily: \(career.data.kind(id)?.name ?? id)"))
+            case .kind(let id) where fits(id, with: kind): list.append(Along(sort: .daily, text: "Daily: \(career.data.kind(id)?.name ?? id)"))
             case .group(let id) where id == group.id: list.append(Along(sort: .daily, text: "Daily: \(group.name)"))
             case .kills: list.append(Along(sort: .daily, text: "Daily: kills"))
             case .wins: list.append(Along(sort: .daily, text: "Daily: a win"))
@@ -194,17 +275,17 @@ struct Planner: Sendable {
             }
         }
         if case .task(let id, _, _, _, _) = step {
-            for case .task(let other, let name, let task, _, let left) in steps(weapon, until: Career.gold) where other != id && other != Career.gold && fits(task.kind, with: kind) {
-                list.append(Along(sort: .step, text: "\(name): \(left) left"))
+            // The task and not the name of the camo: only a kill that is both counts for both.
+            for case .task(let other, _, let task, let count, _) in steps(weapon, until: Career.gold) where other != id && other != Career.gold && fits(task.kind, with: kind) {
+                list.append(Along(sort: .step, text: task.rest(after: count)))
             }
         }
         for person in career.data.operators?.operators ?? [] {
-            guard let task = person.task, let amount = task.amount, task.kind != nil, task.kind == kind, !career.profile.done.contains("operator-\(person.id)") else { continue }
-            list.append(Along(sort: .person, text: "Operator \(person.name): \(max(0, amount - (career.profile.counts["operator-\(person.id)"] ?? 0))) left"))
+            // Only those that the player has begun to count: how far the others are, nobody knows.
+            guard let task = person.task, let amount = task.amount, task.kind != nil, task.kind == kind, let count = career.profile.counts["operator-\(person.id)"], !career.isDone("operator-\(person.id)", task) else { continue }
+            list.append(Along(sort: .person, text: "Operator \(person.name): \(amount - count) left"))
         }
-        for event in career.data.events where (event.counts == "xp" || event.counts == "kills") && event.every == nil && event.time(at: now).isRunning {
-            list.append(Along(sort: .event, text: event.name))
-        }
+        for (event, _) in running where (event.counts == "xp" || event.counts == "kills") && event.every == nil { list.append(Along(sort: .event, text: event.name)) }
         if case .task = step, case .levels(let to, let name)? = nextLevel(weapon) { list.append(Along(sort: .level, text: "Weapon level: \(name) at \(to)")) }
         return list
     }
@@ -212,10 +293,13 @@ struct Planner: Sendable {
     /// Two tasks move together if one kill can be both: suppressed and mounted, but not jumping and prone.
     private func fits(_ a: String?, with b: String?) -> Bool {
         guard let a, let b, a != b else { return a != nil && a == b }
+        // Kills of the rifle itself do not count for the grenade launcher under it, and a UAV is no kill.
+        guard Self.alone.isDisjoint(with: [a, b]) else { return false }
         let stances: Set = ["prone", "crouched", "jumping", "sliding", "moving", "stationary", "mounted", "ledge"], ranges: Set = ["longshot", "point-blank"], aims: Set = ["hipfire", "ads", "focused", "quickscope", "akimbo"]
         return ![stances, ranges, aims].contains { $0.contains(a) && $0.contains(b) } && !Self.apart.contains([a, b])
     }
 
+    private static let alone: Set = ["grenade-launcher", "destroy"]
     /// Hardly anybody does these in one go.
-    private static let apart: Set<Set<String>> = [["longshot", "hipfire"], ["longshot", "akimbo"], ["direct-hit", "destroy"], ["heavy-finisher", "longshot"]]
+    private static let apart: Set<Set<String>> = [["longshot", "hipfire"], ["longshot", "akimbo"], ["heavy-finisher", "longshot"]]
 }

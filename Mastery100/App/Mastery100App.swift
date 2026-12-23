@@ -15,6 +15,8 @@ struct Mastery100App: App {
                 .environment(store)
                 .environment(progress)
                 .environment(router)
+                // The app is in English, so its numbers are as well, whatever the region of the iPhone.
+                .environment(\.locale, Locale(identifier: "en_US"))
                 .preferredColorScheme(.dark)
                 .tint(.accent)
                 .task {
@@ -29,7 +31,9 @@ struct Mastery100App: App {
         }
         .onChange(of: phase) {
             switch phase {
-            case .active: if store.data != nil { Task { await store.refreshIfStale() } }
+            case .active:
+                progress.reopen()
+                if store.data != nil { Task { await store.refreshIfStale() } }
             case .background:
                 progress.flush()
                 // Whoever leaves this quickly has seen a screen that works; iOS may end the app before it comes back.
@@ -41,7 +45,8 @@ struct Mastery100App: App {
 
     private static func openProgress() -> ProgressStore {
         #if DEBUG
-        // The preview run in the simulator (tools/preview) starts with a prepared profile.
+        // The preview run in the simulator (tools/preview) starts with a prepared profile and without earlier choices.
+        if ProcessInfo.processInfo.environment["PREVIEW_FRESH"] != nil, let id = Bundle.main.bundleIdentifier { UserDefaults.standard.removePersistentDomain(forName: id) }
         if let path = ProcessInfo.processInfo.environment["PREVIEW_PROGRESS"] { return ProgressStore(fileURL: URL(fileURLWithPath: path)) }
         #endif
         return ProgressStore()

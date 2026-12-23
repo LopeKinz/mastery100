@@ -22,6 +22,22 @@ final class Router {
         sheet = nil
         self.tab = tab
         paths[tab] = [route]
+        // The path may be the same as before, and the tab alone is not watched.
+        save()
+    }
+
+    /// The first page of another tab, wherever that tab was before.
+    func home(_ tab: AppTab) {
+        self.tab = tab
+        paths[tab] = []
+        save()
+    }
+
+    /// Opens a weapon on the part where the thing is that was tapped.
+    func open(weapon: String, part: WeaponScreen.Part, slot: String? = nil) {
+        UserDefaults.standard.set(part.rawValue, forKey: WeaponScreen.partKey)
+        if let slot { UserDefaults.standard.set(slot, forKey: AttachmentsPart.slotKey) }
+        open(.weapon(weapon))
     }
 
     /// Tapping the current tab again goes back to its first page, then to the top of it.

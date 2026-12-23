@@ -92,6 +92,7 @@ final class GameData: Sendable {
     /// What stands behind a part of a build: an attachment by its name, or its type.
     func partName(_ id: String) -> String? { attachmentByID[id]?.name ?? types?.types.first { $0.id == id }?.name }
     func stage(_ id: String) -> Stage? { stages.first { $0.id == id } }
+    func mode(_ id: String) -> Mode? { modes.first { $0.id == id } }
     func weaponClass(_ id: String) -> WeaponClass? { classes.first { $0.id == id } }
     func weaponClass(of weapon: Weapon) -> WeaponClass { classes.first { $0.id == classByWeapon[weapon.id] } ?? classes[0] }
     func weapons(in group: WeaponClass) -> [Weapon] { weapons.filter { classByWeapon[$0.id] == group.id } }
@@ -115,4 +116,6 @@ final class GameData: Sendable {
 
     /// Weapons that count for Harmonic Break and Divergence. A new season adds weapons, not steps.
     static let needed = 33
+    /// After Weapon Prestige the level goes on past the highest one of the weapon, up to here.
+    static let masterLevel = 250
 }

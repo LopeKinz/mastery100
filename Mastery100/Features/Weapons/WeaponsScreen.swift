@@ -12,7 +12,7 @@ struct WeaponsScreen: View {
             PageTitle(title: "Weapons")
             LinkRow(title: "Camos all weapons share", detail: "From Military 1 to Orion Reforged") { router.open(.camos) }.padding(.top, 12)
             ForEach(data.classes) { group in
-                PageSection(group.name, detail: "\(career.goldCount(in: group)) of \(group.goldNeeded) gold") {
+                PageSection(group.name, detail: career.goldText(group)) {
                     VStack(spacing: 0) { ForEach(data.weapons(in: group)) { WeaponRow(weapon: $0, career: career) } }
                 }
             }
@@ -27,7 +27,7 @@ private struct WeaponRow: View {
 
     private var detail: String {
         switch career.access(weapon) {
-        case .locked(let level): return level > 0 ? "Locked until level \(level)" : "Locked"
+        case .locked(let level): return level > 0 && career.state(weapon).access == nil ? "Locked until level \(level)" : "Locked"
         case .open, .unknown: return career.isEntered(weapon) ? "\(career.stepsDone(weapon)) of 14 camos" : "Not entered yet"
         }
     }

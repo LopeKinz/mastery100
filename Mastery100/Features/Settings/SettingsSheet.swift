@@ -5,6 +5,7 @@ struct SettingsSheet: View {
     let data: GameData
     @Environment(\.dismiss) private var dismiss
     @Environment(Router.self) private var router
+    @Environment(ProgressStore.self) private var progress
     @AppStorage("keepAwake") private var keepAwake = false
     /// The name being typed.
     @State private var draft = ""
@@ -18,7 +19,8 @@ struct SettingsSheet: View {
                     SaveProblems()
                     ProfilesSection(data: data, draft: $draft, renaming: $renaming, deleting: $deleting)
                     Section {
-                        Button { router.sheet = .start } label: { Label("Level, prestige and a weapon", systemImage: "person.crop.circle") }
+                        if let step = progress.history.last { Button { progress.undo() } label: { Label("Undo: \(step.message)", systemImage: "arrow.uturn.backward") } }
+                        Button { router.sheet = .start(weapon: nil) } label: { Label("Level, prestige and a weapon", systemImage: "person.crop.circle") }
                         Button { router.sheet = .goal } label: { Label("Your goal", systemImage: "scope") }
                         Toggle("Keep the screen on", isOn: $keepAwake).tint(.good)
                     } footer: {
@@ -71,6 +73,7 @@ private struct SaveProblems: View {
 
     var body: some View {
         if let error = progress.saveError { warning("Your progress is not being saved", text: "\(error) Free some space on the iPhone, then change something to save again.") }
+        if progress.isClosed { warning("Your progress cannot be opened right now", text: "Nothing you enter is saved until it can be. Close the app completely and open it again.") }
         if let file = progress.rescuedFile {
             warning("Your old progress could not be read", text: "The app started with an empty profile. The old file is kept in this app's folder in the Files app as “\(file)”. If there is an automatic backup below, restore it.")
         }

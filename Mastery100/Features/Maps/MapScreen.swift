@@ -30,8 +30,10 @@ struct MapScreen: View {
             if let starts = map.starts, !starts.isEmpty { PageSection("Where you start") { PointList(points: starts, symbol: "arrow.right") } }
             if !map.usable.isEmpty { PageSection("Things to use") { PointList(points: map.usable, symbol: "hand.tap.fill") } }
             if let names = map.names, !names.isEmpty { PageSection("Other names for places") { PointList(points: names, symbol: "equal") } }
-            if !missing.isEmpty {
-                Text("Not confirmed yet: \(missing.formatted(.list(type: .and).locale(Locale(identifier: "en_US")))).").font(.subheadline).foregroundStyle(.inkSecondary)
+            // Of the large maps and those for two against two nothing is known but the name.
+            let isEmpty = map.page == nil && map.hardpoint.isEmpty && map.flags == nil && map.bombs == nil && map.starts?.isEmpty ?? true && map.usable.isEmpty && map.names?.isEmpty ?? true
+            if isEmpty || !missing.isEmpty {
+                Text(isEmpty ? "Nothing about this map has been confirmed yet but its name." : "Not confirmed yet: \(missing.formatted(.list(type: .and).locale(Locale(identifier: "en_US")))).").font(.subheadline).foregroundStyle(.inkSecondary)
                     .padding(.horizontal, Space.margin).padding(.top, Space.section)
             }
             SourceSection(map, patch: data.patch(after: map.checked, affecting: [map.id, "maps"]))

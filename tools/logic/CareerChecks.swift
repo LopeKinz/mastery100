@@ -64,8 +64,18 @@ func testCareer() {
     check(rung("platinum").state == .locked(.gold(have: 1, need: 8)), "Platinum needs 8 gold assault rifles")
     for weapon in data.weapons(in: data.weaponClass("ar")!).prefix(8) { profile.weapons[weapon.id] = state(60, done: ["gold"]) }
     check(rung("platinum").state == .open(count: 0) && rung("harmonic-break").state == .locked(.platinum(have: 0, need: 33)), "with 8 it is open, Harmonic Break needs 33 Platinum")
-    profile.weapons = [:]; profile.counts["gold-ar"] = 8; profile.weapons["han-86"] = state(72, done: ["gold"])
-    check(rung("platinum").state == .open(count: 0), "the number of gold weapons can be corrected by hand")
+    profile.weapons["cronen-osprey"] = state(60, done: ["gold"]); profile.weapons[data.weapons(in: data.weaponClass("ar")!)[7].id] = nil
+    check(rung("platinum").state == .open(count: 0), "seven from the release and the Cronen Osprey are eight")
+    profile.countsSeasons = false; check(rung("platinum").state == .locked(.gold(have: 7, need: 8)), "unless the player says that later weapons do not count")
+    profile.countsSeasons = true
+
+    print("what a finished camo proves")
+    profile = player([:]); profile.weapons["han-86"] = state(12, done: ["smoke", "stormwave", "red"])
+    check(rung("military-8").isDone && rung("gold").state == .open(count: 0), "Red opens at 72, so whoever has it had every Military camo, whatever the level says now")
+    profile = player([:]); profile.weapons["han-86"] = WeaponState(); profile.weapons["han-86"]!.done = ["gold"]
+    check(career().isEntered(han) && career().reached(han) == 72, "one tap on Gold is enough to enter a weapon")
+    profile.weapons["han-86"] = state(60, ["stormwave": 50]); check(rung("stormwave").isDone, "a counter that is full is done, also when an update has lowered the amount")
+    profile = player([:]); profile.counts = ["mercurial-drift": 250, "harmonic-all": 33]; check(career().mastery?.id == "polyatomic-reforged", "the same for the mastery camos")
 
     print("Weapon Prestige")
     profile = player(["han-86": 1]); profile.weapons["han-86"]!.best = 72; profile.weapons["han-86"]!.prestige = 1
@@ -87,7 +97,7 @@ func testCareer() {
     check(career().overall == 0, "a new profile is at 0")
     for weapon in data.weapons.prefix(33) { profile.weapons[weapon.id] = state(weapon.maxLevel, done: ["harmonic-break"]) }
     let camos = { career().parts.first { $0.id == "camos" }! }
-    check(career().hasDivergence && camos().done == 33 * 14 + 1, "33 weapons up to Harmonic Break bring Divergence")
+    check(career().hasDivergence && camos().count == "\(33 * 14 + 1) of \(33 * 14 + 4)", "33 weapons up to Harmonic Break bring Divergence: \(camos().count ?? "-")")
     check(career().mastery?.id == "mercurial-drift", "then Mercurial Drift comes first")
     profile.done = ["mercurial-drift"]; check(career().mastery?.id == "polyatomic-reforged", "and Polyatomic Reforged after it")
     profile.done.formUnion(["polyatomic-reforged", "orion-reforged"]); check(camos().share == 1 && career().mastery == nil, "all three: camos are at 100 percent")
@@ -95,6 +105,24 @@ func testCareer() {
     for weapon in data.weapons.suffix(4) { profile.weapons[weapon.id] = state(1) }
     check(career().overall == before, "weapons beyond the 33 never lower the number")
     check(career().parts.allSatisfy { (0...1).contains($0.share) }, "no part is above 100 percent")
+    // A new weapon, with more levels than any other, while not every one of the 33 is at its end.
+    let more = try! GameData { name in
+        let body = try Data(contentsOf: folder.appendingPathComponent(name))
+        guard name == "weapons/ar.json", var file = try JSONSerialization.jsonObject(with: body) as? [String: Any], var list = file["weapons"] as? [[String: Any]] else { return body }
+        var new = list[0]
+        new["id"] = "new-one"; new["name"] = "New One"; new["maxLevel"] = 99; new["season"] = 2
+        list.append(new)
+        file["weapons"] = list
+        return try JSONSerialization.data(withJSONObject: file)
+    }
+    var falls = 0, dice = Dice(state: 3)
+    for _ in 0..<40 {
+        profile = player([:]); for weapon in data.weapons where Bool.random(using: &dice) { profile.weapons[weapon.id] = state(Int.random(in: 1...weapon.maxLevel, using: &dice)) }
+        let now = career().overall
+        if Career(data: more, profile: profile).overall < now { falls += 1 }
+        for weapon in data.weapons { var one = profile; one.weapons[weapon.id] = state(min(weapon.maxLevel, (profile.weapons[weapon.id]?.level ?? 0) + 1)); if Career(data: data, profile: one).overall < now { falls += 1 } }
+    }
+    check(falls == 0, "neither a new weapon nor a level gained ever lowers the number")
 
     print("files of older and newer builds")
     let odd = try! JSONDecoder().decode(Profile.self, from: Data(#"{"name":"x","level":-4,"prestige":99,"weapons":{"han-86":{"level":99999,"counts":{"red":-7}}},"goal":{"later":{}},"dailies":[{"new":{}}],"done":["a"],"missed":["a","b"]}"#.utf8))

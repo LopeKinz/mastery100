@@ -5,16 +5,18 @@ struct DailiesSheet: View {
     let data: GameData
     @Environment(ProgressStore.self) private var progress
 
-    private var today: String { Planner.day(Date()) }
+    private var today: String { Planner.gameDay(Date()) }
 
     var body: some View {
         let chosen = progress.active.dailiesDay == today ? progress.active.dailies : []
         SheetPage(title: "Daily challenges") {
-            Text("What are your three about? The next match then moves them along if it can.").foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true)
+            Text("What are your three about? The next match then moves them along if it can. Tap one again when it is done.").foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true)
                 .padding(.horizontal, Space.margin).padding(.top, 8)
-            section("In general", [(.kills, "Kills"), (.wins, "A win"), (.objective, "Objective"), (.equipment, "Equipment or killstreaks")], chosen)
+            section("In general", [(.kills, "Kills"), (.wins, "A win")], chosen)
             section("Kinds of kills", data.kinds.filter { $0.id != "any" }.map { (.kind($0.id), $0.name) }, chosen)
             section("Weapon class", data.classes.map { (.group($0.id), $0.name) }, chosen)
+            Text("Challenges about objectives, equipment or killstreaks are not in the list, because no suggestion moves them. What you choose is kept until midnight in Los Angeles: that is when they change, says the only site that names an hour.").font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true)
+                .padding(.horizontal, Space.margin).padding(.top, 20)
         }
     }
 

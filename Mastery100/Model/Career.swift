@@ -52,7 +52,16 @@ struct Career: Sendable {
     static let gold = "gold", platinum = "platinum", harmonic = "harmonic-break", divergence = "divergence"
 
     func state(_ weapon: Weapon) -> WeaponState { profile.weapons[weapon.id] ?? WeaponState() }
-    func isEntered(_ weapon: Weapon) -> Bool { state(weapon).level != nil }
+    /// Its level is known, or it does not matter any more.
+    func isEntered(_ weapon: Weapon) -> Bool { state(weapon).level != nil || isDone(Self.gold, on: weapon) }
+
+    /// Up to where the level of a weapon can go.
+    static func topLevel(_ weapon: Weapon, _ state: WeaponState) -> Int { state.prestige > 0 ? max(weapon.maxLevel, GameData.masterLevel) : max(weapon.maxLevel, 1) }
+
+    /// The highest level a weapon ever had, as far as that is known: a finished camo proves the level that opens its task.
+    func reached(_ weapon: Weapon) -> Int {
+        weapon.special.filter { isDone($0.id, on: weapon) }.compactMap(\.level).reduce(max(state(weapon).best, state(weapon).level ?? 0), max)
+    }
 
     // MARK: - Locked or not
 
@@ -79,9 +88,15 @@ struct Career: Sendable {
         // Gold needs everything below it, so whoever has it has that as well.
         if state.done.contains(id) || !state.done.isDisjoint(with: Self.above(id)) { return true }
         // They come with the weapon level. Where nobody knows which, all of them are there at the highest one.
-        if let n = Self.militaryIndex(id) { return state.best >= (weapon.military.indices.contains(n) ? weapon.military[n] : weapon.maxLevel) }
-        return false
+        if let n = Self.militaryIndex(id) { return reached(weapon) >= (weapon.military.indices.contains(n) ? weapon.military[n] : weapon.maxLevel) }
+        // An update of the data can lower an amount below what is there already.
+        return Self.isFull(challenge(id, on: weapon), state.counts[id])
     }
+
+    /// The same for what is counted once for the whole account: mastery camos, operators, events.
+    func isDone(_ id: String, _ task: Challenge?) -> Bool { profile.done.contains(id) || Self.isFull(task, profile.counts[id]) }
+
+    private static func isFull(_ task: Challenge?, _ count: Int?) -> Bool { task?.amount.map { $0 > 0 && count ?? 0 >= $0 } ?? false }
 
     private static func above(_ id: String) -> Set<String> {
         switch id {
@@ -145,24 +160,24 @@ struct Career: Sendable {
 
     /// How close a weapon is to Gold, 0 to 1: the share of the eleven steps before it.
     func shareToGold(_ weapon: Weapon) -> Double {
-        let level = max(state(weapon).level ?? 0, state(weapon).best), steps = ladder(weapon).prefix(basics(weapon).count)
+        let level = reached(weapon), steps = ladder(weapon).prefix(basics(weapon).count)
         return steps.isEmpty ? 0 : steps.reduce(0) { $0 + $1.share(level: level) } / Double(steps.count)
     }
 
     // MARK: - Counting over weapons
 
-    /// Counted from the ladders. Whether the weapons of later seasons count is open, so the player can correct the number.
-    func goldCount(in group: WeaponClass) -> Int { corrected("gold-\(group.id)", data.weapons(in: group).filter { isDone(Self.gold, on: $0) }.count) }
-    var platinumCount: Int { corrected("platinum-all", data.weapons.filter { isDone(Self.platinum, on: $0) }.count) }
-    var harmonicCount: Int { corrected("harmonic-all", data.weapons.filter { isDone(Self.harmonic, on: $0) }.count) }
+    /// Weapons with this step finished, as they are ticked here. Whether those of later seasons count is open.
+    func count(_ id: String, in weapons: [Weapon]? = nil) -> Int { (weapons ?? data.weapons).filter { (profile.countsSeasons || $0.season == 0) && isDone(id, on: $0) }.count }
+    func goldCount(in group: WeaponClass) -> Int { count(Self.gold, in: data.weapons(in: group)) }
+    /// The player can say that there are more than were entered one by one.
+    var platinumCount: Int { max(count(Self.platinum), profile.counts["platinum-all"] ?? 0) }
+    var harmonicCount: Int { max(count(Self.harmonic), profile.counts["harmonic-all"] ?? 0) }
     var hasDivergence: Bool { profile.done.contains(Self.divergence) || harmonicCount >= GameData.needed }
-
-    private func corrected(_ key: String, _ counted: Int) -> Int { max(counted, profile.counts[key] ?? 0) }
 
     /// The mastery camo that is being worked on: strictly one after the other, once for the whole account.
     var mastery: Stage? {
         guard hasDivergence else { return nil }
-        return data.stages.first { $0.group == "mastery" && !profile.done.contains($0.id) }
+        return data.stages.first { $0.group == "mastery" && !isDone($0.id, $0.task) }
     }
 
     // MARK: - 100 percent
@@ -171,11 +186,21 @@ struct Career: Sendable {
     struct Part: Identifiable, Equatable {
         let id: String
         let name: String
-        let done: Int
-        let total: Int
+        /// How much of it is done, 0 to 1.
+        let share: Double
+        /// "246 of 1,988", or nil where only the share means something.
+        let count: String?
         /// Share of the 100 percent.
         let weight: Int
-        var share: Double { total == 0 ? 0 : min(1, Double(done) / Double(total)) }
+
+        init(id: String, name: String, done: Int, total: Int, weight: Int) {
+            let number = { (value: Int) in value.formatted(.number.locale(Locale(identifier: "en_US"))) }
+            self.init(id: id, name: name, share: total == 0 ? 0 : min(1, Double(done) / Double(total)), count: "\(number(done)) of \(number(total))", weight: weight)
+        }
+
+        init(id: String, name: String, share: Double, count: String? = nil, weight: Int) {
+            (self.id, self.name, self.share, self.count, self.weight) = (id, name, share, count, weight)
+        }
     }
 
     /// The 33 weapons that are furthest along count, so a new season never lowers the number.
@@ -183,12 +208,12 @@ struct Career: Sendable {
 
     var parts: [Part] {
         let ladders = best(stepsDone).reduce(0) { $0 + stepsDone($1) }
-        let finals = (hasDivergence ? 1 : 0) + data.stages.filter { $0.group == "mastery" && profile.done.contains($0.id) }.count
-        let leveled = best { 1_000 * min(state($0).best, $0.maxLevel) / max(1, $0.maxLevel) }
-        let levelsDone = leveled.reduce(0) { $0 + min(state($1).best, $1.maxLevel) }, levelsTotal = leveled.reduce(0) { $0 + $1.maxLevel }
+        let finals = (hasDivergence ? 1 : 0) + data.stages.filter { $0.group == "mastery" && isDone($0.id, $0.task) }.count
+        // Every weapon counts the same, however many levels it has. Adding up levels would let a new weapon lower the number.
+        let leveled = data.weapons.map { min(1, Double(reached($0)) / Double(max(1, $0.maxLevel))) }.sorted(by: >).prefix(GameData.needed).reduce(0, +)
         var list = [
             Part(id: "camos", name: "Camos", done: ladders + finals, total: GameData.needed * 14 + 1 + data.stages.filter { $0.group == "mastery" }.count, weight: 50),
-            Part(id: "weapon-levels", name: "Weapon levels", done: levelsDone, total: levelsTotal, weight: 15)
+            Part(id: "weapon-levels", name: "Weapon levels", share: leveled / Double(GameData.needed), weight: 15)
         ]
         if let levels = data.levels {
             let toMaster = levels.levels * (levels.prestiges + 1), total = toMaster + levels.masterMax - levels.levels, level = profile.level ?? 0
@@ -207,7 +232,7 @@ struct Career: Sendable {
         if let operators = data.operators {
             // Those that everybody has from the start are no progress.
             let earned = operators.operators.filter { $0.way == "multiplayer" || $0.way == "level" }
-            list.append(Part(id: "operators", name: "Operators", done: earned.filter { profile.done.contains("operator-\($0.id)") }.count, total: earned.count, weight: 5))
+            list.append(Part(id: "operators", name: "Operators", done: earned.filter { isDone("operator-\($0.id)", $0.task) }.count, total: earned.count, weight: 5))
         }
         return list
     }

@@ -24,15 +24,14 @@ struct MatchSheet: View {
                 .opacity(hasChanged ? 1 : 0.4)
                 .padding(.horizontal, Space.margin)
                 .padding(.top, Space.section)
-            if !others.isEmpty {
-                Menu {
-                    ForEach(others) { weapon in Button(weapon.name) { router.sheet = .match(PlayedMatch(weapon, career: career)) } }
-                } label: {
-                    Label("I played another weapon", systemImage: "arrow.left.arrow.right").font(.body.weight(.semibold)).foregroundStyle(.ink).frame(maxWidth: .infinity, minHeight: 48)
-                }
-                .padding(.horizontal, Space.margin)
-                .padding(.top, 8)
+            Menu {
+                ForEach(others) { weapon in Button(weapon.name) { router.sheet = .match(PlayedMatch(weapon, career: career)) } }
+                Button { router.sheet = .start(weapon: nil) } label: { Label("One I have not entered yet", systemImage: "plus") }
+            } label: {
+                Label("I played another weapon", systemImage: "arrow.left.arrow.right").font(.body.weight(.semibold)).foregroundStyle(.ink).frame(maxWidth: .infinity, minHeight: 48)
             }
+            .padding(.horizontal, Space.margin)
+            .padding(.top, 8)
         }
         // Another weapon is another match: its rows start anew.
         .id(match.mark)
@@ -86,11 +85,10 @@ private struct NumberRow: View {
                             .accessibilityLabel("\(counter.name) \(value)\(value == counter.before ? ", as before" : "")")
                             .id(value)
                     }
-                    if counter.choices.last != counter.total || counter.current > counter.choices.last ?? 0 {
-                        Chip(text: "Other", isOn: !counter.choices.contains(counter.current)) {
-                            draft = "\(counter.current)"
-                            isTyping = true
-                        }
+                    // Also for a number that was too high after an earlier match.
+                    Chip(text: "Other", isOn: !counter.choices.contains(counter.current)) {
+                        draft = "\(counter.current)"
+                        isTyping = true
                     }
                 }
                 .padding(.horizontal, Space.margin)

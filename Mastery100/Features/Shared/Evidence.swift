@@ -41,7 +41,7 @@ struct NamedEvidence: Identifiable {
     fileprivate static let names = [
         "unlockLevel": "Player level", "maxLevel": "Highest level", "military": "Levels of the Military camos", "stats": "Bars", "damage": "Damage by distance", "slots": "Slots", "platinum": "Platinum", "harmonic": "Harmonic Break",
         "end": "End", "text": "Description", "hardpoint": "Order of the hills", "bombs": "Bomb sites", "flags": "Flags", "starts": "Where you start", "usable": "Things to use", "minutes": "Time limit", "score": "Score limit",
-        "name": "Name", "count": "Number of cards", "dailies": "Daily challenges", "perStep": "Kills per reticle", "counts": "What counts", "not": "What does not", "modes": "Where it is easy"
+        "unlocks": "What a level unlocks", "name": "Name", "count": "Number of cards", "dailies": "Daily challenges", "perStep": "Kills per reticle", "counts": "What counts", "not": "What does not", "modes": "Where it is easy"
     ]
 }
 
@@ -77,7 +77,7 @@ struct SourceSection: View {
                 if let patch {
                     VStack(alignment: .leading, spacing: 4) {
                         Label("Checked before the patch of \(dayName(patch.date))", systemImage: "clock.badge.exclamationmark").font(.subheadline.weight(.semibold)).foregroundStyle(.caution)
-                        if let url = webURL(patch.url) { Link("Open the patch notes", destination: url).font(.subheadline).frame(minHeight: 44) }
+                        if let url = webURL(patch.url) { Link(destination: url) { Text("Open the patch notes").font(.subheadline).frame(minHeight: 44).contentShape(Rectangle()) } }
                     }
                 }
                 EvidenceBlock(title: nil, evidence: evidence)

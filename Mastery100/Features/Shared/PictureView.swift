@@ -31,6 +31,8 @@ struct PictureView: View {
                 guard let picture else { image = nil; return }
                 let pixels = Int(width * scale)
                 if let known = PictureStore.shared.cached(picture, width: pixels) { image = known; return }
+                // The place may have shown another weapon a moment ago.
+                image = nil
                 let loaded = try? await PictureStore.shared.load(picture, width: pixels)
                 if !Task.isCancelled { withAnimation(.easeIn(duration: 0.2)) { image = loaded } }
             }

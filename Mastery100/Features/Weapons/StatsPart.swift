@@ -4,26 +4,31 @@ import SwiftUI
 struct BarsView: View {
     let bars: [Int?]
     var change: [Int]?
+    @Environment(\.dynamicTypeSize) private var typeSize
     @ScaledMetric(relativeTo: .subheadline) private var column: CGFloat = 92
 
     var body: some View {
         VStack(spacing: 10) {
             ForEach(Array(zip(Stats.names, bars).enumerated()), id: \.offset) { index, bar in
                 let (name, value) = bar, delta = change?[index] ?? 0
-                HStack(spacing: 12) {
-                    Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(.ink).frame(width: column, alignment: .leading)
-                    GeometryReader { proxy in
-                        let width = proxy.size.width / 100, base = CGFloat((value ?? 0) - max(0, delta))
-                        ZStack(alignment: .leading) {
-                            Rectangle().fill(.track.opacity(0.5))
-                            Rectangle().fill(.ink).frame(width: max(0, base) * width)
-                            if delta != 0 { Rectangle().fill(delta > 0 ? Color.good : .bad).frame(width: CGFloat(abs(delta)) * width).offset(x: max(0, base) * width) }
+                Group {
+                    if typeSize.isAccessibilitySize {
+                        // Beside large words no room is left for the bar.
+                        VStack(alignment: .leading, spacing: 6) {
+                            HStack(alignment: .firstTextBaseline, spacing: 12) {
+                                label(name)
+                                Spacer(minLength: 0)
+                                numbers(value, delta)
+                            }
+                            track(value, delta)
+                        }
+                    } else {
+                        HStack(spacing: 12) {
+                            label(name).frame(width: column, alignment: .leading)
+                            track(value, delta)
+                            numbers(value, delta)
                         }
                     }
-                    .frame(height: 8)
-                    .clipped()
-                    Text(value.map(String.init) ?? "–").font(.subheadline.weight(.bold)).foregroundStyle(.ink).monospacedDigit().frame(minWidth: 28, alignment: .trailing)
-                    if change != nil { Text(delta == 0 ? "" : signed(delta)).font(.subheadline.weight(.bold)).foregroundStyle(delta > 0 ? Color.good : .bad).monospacedDigit().frame(minWidth: 34, alignment: .trailing) }
                 }
                 .accessibilityElement(children: .ignore)
                 .accessibilityLabel(name)
@@ -31,6 +36,26 @@ struct BarsView: View {
             }
         }
         .padding(.horizontal, Space.margin)
+    }
+
+    private func label(_ name: String) -> some View { Text(name).font(.subheadline.weight(.semibold)).foregroundStyle(.ink) }
+
+    private func track(_ value: Int?, _ delta: Int) -> some View {
+        GeometryReader { proxy in
+            let width = proxy.size.width / 100, base = CGFloat((value ?? 0) - max(0, delta))
+            ZStack(alignment: .leading) {
+                Rectangle().fill(.track.opacity(0.5))
+                Rectangle().fill(.ink).frame(width: max(0, base) * width)
+                if delta != 0 { Rectangle().fill(delta > 0 ? Color.good : .bad).frame(width: CGFloat(abs(delta)) * width).offset(x: max(0, base) * width) }
+            }
+        }
+        .frame(height: 8)
+        .clipped()
+    }
+
+    @ViewBuilder private func numbers(_ value: Int?, _ delta: Int) -> some View {
+        Text(value.map(String.init) ?? "–").font(.subheadline.weight(.bold)).foregroundStyle(.ink).monospacedDigit().fixedSize().frame(minWidth: 28, alignment: .trailing)
+        if change != nil { Text(delta == 0 ? "" : signed(delta)).font(.subheadline.weight(.bold)).foregroundStyle(delta > 0 ? Color.good : .bad).monospacedDigit().fixedSize().frame(minWidth: 34, alignment: .trailing) }
     }
 }
 
@@ -62,7 +87,7 @@ struct StatsPart: View {
                     }
                     // Several days share one page.
                     ForEach(tunings.map(\.patch.url).reduce(into: [String]()) { if !$0.contains($1) { $0.append($1) } }, id: \.self) { address in
-                        if let url = webURL(address) { Link("Activision's patch notes", destination: url).font(.subheadline.weight(.semibold)).frame(minHeight: 44) }
+                        if let url = webURL(address) { Link(destination: url) { Text("Activision's patch notes").font(.subheadline.weight(.semibold)).frame(minHeight: 44).contentShape(Rectangle()) } }
                     }
                 }
                 .padding(.horizontal, Space.margin)

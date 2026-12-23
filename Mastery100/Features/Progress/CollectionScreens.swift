@@ -153,18 +153,23 @@ struct LevelFields: View {
     var body: some View {
         let profile = progress.active, top = data.levels?.masterMax ?? 1_000, normal = data.levels?.levels ?? 55, prestiges = data.levels?.prestiges ?? 10
         VStack(spacing: 0) {
-            CounterRow(name: "Player level", value: profile.level, range: 1...(profile.prestige >= prestiges ? top : normal)) { level in progress.change("Player level \(level)") { $0.level = level } }
-            CounterRow(name: "Prestige", value: profile.prestige, range: 0...prestiges, total: prestiges) { value in
-                progress.change("Prestige \(value)") {
+            CounterRow(name: "Player level", detail: profile.level ?? 0 > normal ? "Prestige Master" : nil, value: profile.level, range: 1...top) { level in
+                progress.change("Player level \(level)", mark: .counter("level")) {
+                    $0.level = level
+                    // Only Prestige Master goes past level 55, and that comes after the last prestige.
+                    if level > normal { $0.prestige = prestiges }
+                }
+            }
+            CounterRow(name: "Prestige", value: profile.prestige, range: (profile.level ?? 0 > normal ? prestiges : 0)...prestiges, total: prestiges) { value in
+                progress.change("Prestige \(value)", mark: .counter("prestige")) {
                     $0.prestige = value
-                    if value < prestiges { $0.level = $0.level.map { min($0, normal) } }
                     if value == 0 { $0.classic = false }
                 }
             }
             if profile.prestige > 0 {
                 VStack(alignment: .leading, spacing: 8) {
                     Text("Your last prestige").font(.body.weight(.semibold)).foregroundStyle(.ink)
-                    HStack(spacing: 8) {
+                    FlowRow(spacing: 8) {
                         Chip(text: "Regular", isOn: !profile.classic) { progress.change("Regular prestige") { $0.classic = false } }
                         Chip(text: "Classic", isOn: profile.classic) { progress.change("Classic prestige") { $0.classic = true } }
                     }

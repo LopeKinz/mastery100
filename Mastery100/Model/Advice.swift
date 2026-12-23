@@ -19,11 +19,21 @@ extension Planner.Suggestion {
         switch reason {
         case .event(let name, let hours): return hours < 1 ? "\(name) ends within the hour" : "\(name) ends in \(hours) h"
         case .closestToGold: return "Your weapon closest to Gold"
+        case .closestOfOthers: return "The closest to Gold of the others"
         case .goal(let goal): return "Your goal: \(goal)"
-        case .opens(let text): return text
+        case .because(let text): return text
         case .dailies: return "It moves your dailies"
+        case .mostAtOnce: return "It moves the most at once"
         case .leastWork: return "The least work of all that is open"
         }
+    }
+}
+
+extension Career {
+    /// "7 of 8 gold": how many open Platinum. More than that are just "9 gold".
+    func goldText(_ group: WeaponClass) -> String {
+        let count = goldCount(in: group)
+        return count < group.goldNeeded ? "\(count) of \(group.goldNeeded) gold" : "\(count) gold"
     }
 }
 
@@ -35,8 +45,10 @@ extension GameData {
     func place(for id: String?, now: Date) -> String? {
         let isFresh = Moment(date: playlists.checked, time: nil, zone: nil, standing: .official, note: nil).moved(by: 8).latest.map { $0 > now } ?? false
         let lists = isFresh ? playlists.playlists : []
-        if let id, let special = lists.first(where: { $0.good.contains(id) }) { return special.name }
-        if let hint = kind(id)?.modes.first { return [modes.first { $0.id == hint.mode }?.name, hint.text].compactMap { $0 }.joined(separator: ": ") }
-        return lists.first { $0.good.contains("any") }?.name
+        // Its name alone tells nothing to somebody who does not know it, and one sentence is enough.
+        func words(_ list: Playlist) -> String { [list.name, list.text?.components(separatedBy: ". ").first].compactMap { $0 }.joined(separator: ": ") }
+        if let id, let special = lists.first(where: { $0.good.contains(id) }) { return words(special) }
+        if let hint = kind(id)?.modes.first { return [mode(hint.mode)?.name, hint.text].compactMap { $0 }.joined(separator: ": ") }
+        return lists.first { $0.good.contains("any") }.map(words)
     }
 }

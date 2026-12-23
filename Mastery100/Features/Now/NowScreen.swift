@@ -18,11 +18,26 @@ struct NowScreen: View {
                 }
                 .padding(.horizontal, Space.margin)
                 .padding(.top, 8)
+                if progress.hasProblem { ProblemLine() }
                 NextMatch(data: data, now: context.date)
                 EndsSoon(data: data, now: context.date)
                 Basis(data: data, now: context.date)
             }
         }
+    }
+}
+
+/// Whatever is entered now could be lost: that belongs on the first screen, not only into the settings.
+private struct ProblemLine: View {
+    @Environment(Router.self) private var router
+
+    var body: some View {
+        Button { router.sheet = .settings } label: {
+            Label("There is a problem with your saved progress. Tap to see it.", systemImage: "exclamationmark.triangle.fill").font(.subheadline.weight(.semibold)).multilineTextAlignment(.leading).frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.row)
+        .foregroundStyle(.caution)
+        .padding(.horizontal, Space.margin)
     }
 }
 
@@ -36,7 +51,7 @@ private struct NextMatch: View {
         let career = Career(data: data, profile: progress.active)
         switch Planner(career: career, now: now).answer {
         case .play(let suggestion): NextMatchCard(data: data, career: career, suggestion: suggestion, now: now)
-        case .ask(let question): QuestionCard(question: question)
+        case .ask(let question): QuestionCard(data: data, career: career, question: question)
         }
     }
 }
@@ -83,8 +98,8 @@ private struct NextMatchCard: View {
             }
             Button("Enter result") { router.sheet = .match(PlayedMatch(weapon, career: career, first: task?.id, now: now)) }.buttonStyle(.primary)
             HStack(spacing: 12) {
-                Button("Other gun") { progress.note { $0.passed.insert(weapon.id) } }.buttonStyle(.secondary)
-                Button("Not today") { progress.note { $0.later[weapon.id] = Planner.day(now) } }.buttonStyle(.secondary)
+                Button("Other gun") { progress.change("\(weapon.name) passed over") { $0.passed[weapon.id] = Planner.day(now) } }.buttonStyle(.secondary)
+                Button("Not today") { progress.change("\(weapon.name) not today") { $0.later[weapon.id] = Planner.day(now) } }.buttonStyle(.secondary)
             }
         }
         .padding(.horizontal, Space.margin)
@@ -114,12 +129,19 @@ private struct NextMatchCard: View {
         } else if case .levels(let to, let name) = suggestion.step {
             let level = career.state(weapon).level ?? 1
             VStack(alignment: .leading, spacing: 8) {
-                Text("\(to - level) more weapon levels").font(.title3.weight(.bold)).foregroundStyle(.ink)
+                Text("\(to - level) more weapon \(to - level == 1 ? "level" : "levels")").font(.title3.weight(.bold)).foregroundStyle(.ink)
                 ProgressLine(share: Double(level) / Double(max(1, to)))
-                Text("Level \(level). \(name) opens at \(to), and no task is open until then.").font(.subheadline).foregroundStyle(.inkSecondary)
+                Text("Level \(level). \(comingUp(name, at: to, from: level))").font(.subheadline).foregroundStyle(.inkSecondary)
             }
             .accessibilityElement(children: .combine)
         }
+    }
+
+    /// "Military 1 comes at 10. The next task, Smoke, opens at 25."
+    private func comingUp(_ name: String, at to: Int, from level: Int) -> String {
+        let task = career.ladder(weapon).filter { $0.isSpecial && !$0.isDone && $0.level ?? 0 > level }.min { $0.level! < $1.level! }
+        if let task, task.level == to { return "Then the next task opens: \(task.name)." }
+        return "\(name) comes at \(to). " + (task.map { "The next task, \($0.name), opens at \($0.level!)." } ?? "No task opens before that.")
     }
 }
 
@@ -144,6 +166,8 @@ struct FactLine: View {
 
 /// Something is missing for an honest suggestion: it asks instead of guessing.
 private struct QuestionCard: View {
+    let data: GameData
+    let career: Career
     let question: Planner.Question
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
@@ -153,11 +177,22 @@ private struct QuestionCard: View {
             Text(title).font(.title3.weight(.bold)).foregroundStyle(.ink)
             Text(text).foregroundStyle(.inkSecondary)
             switch question {
-            case .level, .weapon: Button("Enter where you are") { router.sheet = .start }.buttonStyle(.primary)
-            case .otherWeapon:
-                Button("Start over") { progress.note { $0.passed = []; $0.later = [:] } }.buttonStyle(.primary)
-                Button("Enter another weapon") { router.select(.weapons) }.buttonStyle(.secondary)
-            case .allDone: Button("Enter another weapon") { router.select(.weapons) }.buttonStyle(.primary)
+            case .level, .weapon:
+                // One that was begun but still has no level comes back.
+                Button("Enter where you are") { router.sheet = .start(weapon: data.weapons.first { career.profile.weapons[$0.id] != nil && !career.isEntered($0) }?.id) }.buttonStyle(.primary)
+            case .goal(let id):
+                Button("Enter where it is") { router.sheet = .enter(weapon: id) }.buttonStyle(.primary)
+                Button("Choose another goal") { router.sheet = .goal }.buttonStyle(.secondary)
+            case .locked(let id):
+                if let weapon = data.weapon(id) { Button("I have it already") { progress.edit(weapon, "\(weapon.name) open") { $0.access = .open } }.buttonStyle(.primary) }
+                another(.secondary)
+            case .later:
+                Button("Start over") { progress.change("All weapons back") { $0.passed = [:]; $0.later = [:] } }.buttonStyle(.primary)
+                another(.secondary)
+            case .more:
+                another(.primary)
+                Button("Choose another goal") { router.sheet = .goal }.buttonStyle(.secondary)
+            case .allDone: another(.primary)
             }
         }
         .fixedSize(horizontal: false, vertical: true)
@@ -165,20 +200,30 @@ private struct QuestionCard: View {
         .padding(.top, 20)
     }
 
+    private func another(_ style: some ButtonStyle) -> some View { Button("Enter another weapon") { router.sheet = .start(weapon: nil) }.buttonStyle(style) }
+
     private var title: String {
         switch question {
         case .weapon: return "Which weapon do you play?"
         case .level: return "What level are you?"
-        case .otherWeapon: return "No weapon left for now"
+        case .goal(let id): return "How far is your \(data.weapon(id)?.name ?? "weapon")?"
+        case .locked(let id): return "The \(data.weapon(id)?.name ?? "weapon") is locked"
+        case .later: return "No weapon left for now"
+        case .more: return "Time for the next weapon"
         case .allDone: return "Nothing is open here"
         }
     }
 
     private var text: String {
         switch question {
-        case .weapon: return "Your level and one weapon are enough. Then you see what to play in the next match."
+        case .weapon: return "Your level, one weapon and its level are enough. Then you see what to play in the next match."
         case .level: return "It decides which weapons are still locked, and those are never suggested."
-        case .otherWeapon: return "The ones you entered are locked, passed over or put off for today."
+        case .goal: return "It is your goal, but it has not been entered yet. Its level is enough to begin."
+        case .locked(let id):
+            guard let weapon = data.weapon(id), case .locked(let level) = career.access(weapon), level > 0 else { return "You said so yourself. A token or a blueprint can open it early." }
+            return "It opens at player level \(level). A token, a blueprint or an event can open it early."
+        case .later: return "The ones you entered are passed over or put off for today."
+        case .more(let missing): return "Nothing is left to do on the ones you entered. \(missing)"
         case .allDone: return "Every weapon you entered is finished as far as anybody knows."
         }
     }
@@ -208,7 +253,7 @@ private struct Basis: View {
     @Environment(Router.self) private var router
 
     var body: some View {
-        let profile = progress.active, dailies = profile.dailiesDay == Planner.day(now) ? profile.dailies : []
+        let profile = progress.active, dailies = profile.dailiesDay == Planner.gameDay(now) ? profile.dailies : []
         PageSection("What it goes by") {
             VStack(spacing: 0) {
                 LinkRow(title: "Your goal", detail: profile.goal.name(in: data)) { router.sheet = .goal }
@@ -223,7 +268,7 @@ extension Goal {
         switch self {
         case .closest: return "Whatever is closest to Gold"
         case .gold(let id): return "Gold on the \(data.weapon(id)?.name ?? "weapon")"
-        case .platinum(let id): return "Platinum for \(data.weaponClass(id)?.name.lowercased() ?? "a class")"
+        case .platinum(let id): return "Platinum for \(data.weaponClass(id)?.inSentence ?? "a class")"
         case .divergence: return "Divergence"
         case .mastery: return "Mastery camos"
         case .level: return "Level and prestige"
@@ -238,8 +283,6 @@ extension Daily {
         case .group(let id): return data.weaponClass(id)?.name ?? id
         case .kills: return "Kills"
         case .wins: return "A win"
-        case .objective: return "Objective"
-        case .equipment: return "Equipment or killstreaks"
         }
     }
 }

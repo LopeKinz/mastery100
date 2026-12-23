@@ -5,7 +5,8 @@ struct AttachmentsPart: View {
     let data: GameData
     let weapon: Weapon
     let career: Career
-    @AppStorage("attachmentSlot") private var chosen = ""
+    static let slotKey = "attachmentSlot"
+    @AppStorage(slotKey) private var chosen = ""
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
     @State private var note: String?
@@ -33,7 +34,12 @@ struct AttachmentsPart: View {
     private func chosenParts(_ mine: [String]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             FlowRow(spacing: 8) { ForEach(mine, id: \.self) { id in Chip(text: name(id), isOn: true) { tap(id) }.accessibilityHint("Takes it off") } }
-            Button("Take all off") { progress.setBuild([], of: weapon, "all attachments off") }.font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary).frame(minHeight: 44)
+            Button {
+                note = nil
+                progress.setBuild([], of: weapon, "all attachments off")
+            } label: {
+                Text("Take all off").font(.subheadline.weight(.semibold)).foregroundStyle(.inkSecondary).frame(minHeight: 44).contentShape(Rectangle())
+            }
         }
         .padding(.horizontal, Space.margin)
     }
@@ -50,6 +56,11 @@ struct AttachmentsPart: View {
         VStack(spacing: 0) {
             if slot == "apex" {
                 ForEach(weapon.apex) { apex in PartRow(name: apex.name, kind: apex.text, change: changeText(apex.change), level: apex.how ?? "Level \(weapon.maxLevel)", isOn: mine.contains(apex.id), isUnlocked: career.has(apex, on: weapon), open: nil) { tap(apex.id) } }
+                // No level opens these, so only the player knows.
+                ForEach(weapon.apex.filter { $0.how != nil }) { apex in
+                    let id = "attachment-\(weapon.id).\(apex.id)", isMine = progress.active.done.contains(id)
+                    DoneRow(name: "I have the \(apex.name)", isDone: isMine) { progress.setDone(!isMine, id, name: apex.name) }
+                }
             } else {
                 let fits = (data.fits(weapon)?.attachments ?? []).filter { data.attachment($0.id)?.slot == slot }.enumerated().sorted { ($0.element.level ?? 999, $0.offset) < ($1.element.level ?? 999, $1.offset) }.map(\.element)
                 ForEach(fits) { fit in
@@ -68,7 +79,7 @@ struct AttachmentsPart: View {
         guard let maker = BuildMaker(weapon: weapon, career: career) else { return }
         let mine = career.state(weapon).build ?? [], tap = maker.tap(id, in: mine)
         withAnimation(.snappy(duration: 0.25)) {
-            note = tap.isFull ? "Five attachments are the most. Take one off first." : tap.gone.isEmpty && tap.came.isEmpty ? nil : [tap.gone.isEmpty ? nil : "\(tap.gone.map(name).joined(separator: ", ")) came off.", tap.came.isEmpty ? nil : "\(tap.came.map(name).joined(separator: ", ")) came along."].compactMap { $0 }.joined(separator: " ")
+            note = tap.isFull ? tap.needs.map { "The \(name(id)) only fits together with the \(name($0)), and there is no place for both. Take one off first." } ?? "Five attachments are the most. Take one off first." : tap.gone.isEmpty && tap.came.isEmpty ? nil : [tap.gone.isEmpty ? nil : "\(tap.gone.map(name).joined(separator: ", ")) came off.", tap.came.isEmpty ? nil : "\(tap.came.map(name).joined(separator: ", ")) came along."].compactMap { $0 }.joined(separator: " ")
             if !tap.isFull { progress.setBuild(tap.ids, of: weapon, "\(name(id)) \(tap.ids.contains(id) ? "on" : "off")") }
         }
     }

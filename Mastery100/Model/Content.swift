@@ -135,6 +135,11 @@ struct WeaponClass: Decodable, Identifiable, Fact, Sendable {
     let values: [String: ValueNote]?
 }
 
+extension WeaponClass {
+    /// The name inside a sentence: "assault rifles", but "SMGs".
+    var inSentence: String { name.dropFirst().first?.isLowercase == true ? name.prefix(1).lowercased() + name.dropFirst() : name }
+}
+
 struct WeaponsFile: Decodable, Sendable {
     let `class`: String
     let weapons: [Weapon]
@@ -357,9 +362,11 @@ struct Moment: Decodable, Hashable, Sendable {
 
     /// The exact moment, for a countdown: only with day, time and zone, and only if official or seen in the game.
     var exact: Date? {
-        guard standing == .official || standing == .inGame, let date, let time, let zone, let zone = TimeZone(identifier: zone) else { return nil }
+        guard isSure, let date, let time, let zone, let zone = TimeZone(identifier: zone) else { return nil }
         return Moment.parse("\(date) \(time)", "yyyy-MM-dd HH:mm", zone)
     }
+
+    var isSure: Bool { standing == .official || standing == .inGame }
 
     /// Where a day ends last.
     static let zone = TimeZone(identifier: "America/Los_Angeles")!
@@ -374,7 +381,7 @@ struct Moment: Decodable, Hashable, Sendable {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = Self.zone
         guard days != 0, let day = date.flatMap({ Moment.parse("\($0) 12:00", "yyyy-MM-dd HH:mm", Self.zone) }), let other = calendar.date(byAdding: .day, value: days, to: day) else { return self }
-        return Moment(date: Planner.day(other, calendar: calendar), time: time, zone: zone, standing: standing, note: note)
+        return Moment(date: Planner.day(other, zone: Self.zone), time: time, zone: zone, standing: standing, note: note)
     }
 
     private static func parse(_ text: String, _ format: String, _ zone: TimeZone) -> Date? {

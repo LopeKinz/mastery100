@@ -50,7 +50,7 @@ struct SearchScreen: View {
         .navigationTitle("Search")
         .navigationBarTitleDisplayMode(.inline)
         .toolbarBackground(Color.page, for: .navigationBar)
-        .searchable(text: $query, placement: placement, prompt: "Weapons, camos, attachments, maps")
+        .searchable(text: $query, placement: placement, prompt: "Weapons, camos, maps")
         .autocorrectionDisabled()
         .onSubmit(of: .search) { remember() }
         .onChange(of: router.paths[.search]?.isEmpty) { _, isEmpty in if isEmpty == false { remember() } }
@@ -79,11 +79,20 @@ struct SearchScreen: View {
         recentText = ([words] + recent.filter { $0.caseInsensitiveCompare(words) != .orderedSame }).prefix(6).joined(separator: "\n")
     }
 
+    /// A camo and an Apex are on the page of their weapon, each on a part of its own.
+    private func open(_ hit: SearchHit) {
+        switch (hit.route, hit.kind) {
+        case (.weapon(let id), .camos): router.open(weapon: id, part: .camos)
+        case (.weapon(let id), .attachments): router.open(weapon: id, part: .attachments, slot: "apex")
+        default: router.open(hit.route)
+        }
+    }
+
     private func list(_ groups: [SearchIndex.Group]) -> some View {
         ForEach(groups) { group in
             let isOpen = expanded.contains(group.kind)
             SectionHeader(group.kind.name, detail: "\(group.hits.count)").padding(.top, 26).padding(.bottom, 4)
-            ForEach(isOpen ? group.hits : Array(group.hits.prefix(Self.cap))) { hit in LinkRow(title: hit.title, detail: hit.detail) { router.open(hit.route) } }
+            ForEach(isOpen ? group.hits : Array(group.hits.prefix(Self.cap))) { hit in LinkRow(title: hit.title, detail: hit.detail) { open(hit) } }
             if !isOpen, group.hits.count > Self.cap {
                 Button { expanded.insert(group.kind) } label: {
                     Text("Show all \(group.hits.count)").font(.body.weight(.semibold)).foregroundStyle(.accent).frame(maxWidth: .infinity, minHeight: 48, alignment: .leading)

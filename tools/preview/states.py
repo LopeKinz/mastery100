@@ -35,6 +35,8 @@ state("early", 9, 0, {"han-86": weapon(7), "axion": weapon(1)})
 state("no-level", None, 0, {"han-86": weapon(58)})
 # One tap is missing for Gold.
 state("gold", 55, 0, {"han-86": weapon(72, [s["id"] for s in by_id["han-86"]["special"]])})
+# A gold weapon and nothing else: the next one has to be entered.
+state("one-gold", 55, 2, {"han-86": weapon(72, ["gold"])})
 # 33 weapons up to Harmonic Break: only the mastery camos are left.
 state("mastery", 55, 10, {w["id"]: weapon(w["maxLevel"], ["harmonic-break"]) for w in weapons[:33]}, {"mercurial-drift": 41}, goal="mastery")
 print("states:", *sorted(p.name for p in out.glob("*.json")))

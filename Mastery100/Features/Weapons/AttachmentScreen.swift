@@ -52,9 +52,10 @@ struct AttachmentScreen: View {
         }
     }
 
-    /// The numbers come from the weapon's own file.
+    /// The numbers come from the weapons' own files. If any of them were calculated, that is what has to be said.
     private func values(_ weapons: [Weapon]) -> [NamedEvidence] {
-        guard let file = weapons.lazy.compactMap({ data.fits($0) }).first else { return [] }
+        let files = weapons.compactMap { data.fits($0) }
+        guard let file = files.first(where: { $0.standing == .estimated }) ?? files.first else { return [] }
         return [NamedEvidence(name: "Changes of the bars", evidence: Evidence(standing: file.standing, note: file.note, sources: file.sources, checked: file.asOf))]
     }
 

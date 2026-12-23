@@ -15,13 +15,15 @@ struct ProgressScreen: View {
             PageSection("The last camos") {
                 VStack(spacing: 0) {
                     ValueRow(name: "Gold weapons", value: "\(data.weapons.filter { career.isDone(Career.gold, on: $0) }.count)")
-                    CounterRow(name: "Platinum", detail: "\(GameData.needed) open Harmonic Break", value: career.platinumCount, range: 0...data.weapons.count) { count in progress.change("Platinum weapons \(count)") { $0.counts["platinum-all"] = count } }
-                    CounterRow(name: "Harmonic Break", detail: "\(GameData.needed) bring Divergence", value: career.harmonicCount, range: 0...data.weapons.count) { count in progress.change("Harmonic Break \(count)") { $0.counts["harmonic-all"] = count } }
+                    // Not below what is ticked: whoever has fewer has ticked too many.
+                    CounterRow(name: "Platinum", detail: "\(GameData.needed) open Harmonic Break", value: career.platinumCount, range: career.count(Career.platinum)...data.weapons.count) { count in progress.change("Platinum weapons \(count)", mark: .counter("platinum-all")) { $0.counts["platinum-all"] = count } }
+                    CounterRow(name: "Harmonic Break", detail: "\(GameData.needed) bring Divergence", value: career.harmonicCount, range: career.count(Career.harmonic)...data.weapons.count) { count in progress.change("Harmonic Break \(count)", mark: .counter("harmonic-all")) { $0.counts["harmonic-all"] = count } }
                     ForEach(data.stages.filter { $0.group == "mastery" }) { stage in
-                        if let amount = stage.task?.amount { CounterRow(name: stage.name, detail: stage.task?.text, value: progress.active.done.contains(stage.id) ? amount : progress.active.counts[stage.id] ?? 0, range: 0...amount, total: amount) { progress.setCount($0, of: stage.id, total: amount, name: stage.name) } }
+                        if let amount = stage.task?.amount { CounterRow(name: stage.name, detail: stage.task?.text, value: career.isDone(stage.id, stage.task) ? amount : progress.active.counts[stage.id] ?? 0, range: 0...amount, total: amount) { progress.setCount($0, of: stage.id, total: amount, name: stage.name) } }
                     }
                 }
-                Text("Whether the four weapons of Season 1 count here is not confirmed. If the game shows another number, set it.").font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin)
+                Toggle("Weapons added since the release count", isOn: Binding(get: { progress.active.countsSeasons }, set: { isOn in progress.change(isOn ? "Later weapons count" : "Later weapons do not count") { $0.countsSeasons = isOn } })).tint(.good).frame(minHeight: 48).padding(.horizontal, Space.margin)
+                note("What you tick on the weapons is counted by itself; if you have more than you entered, set the number. Nobody has confirmed whether weapons that came after the release count. If the game shows fewer, switch them off.")
             }
             PageSection("Weapon Prestige") {
                 VStack(spacing: 0) {
@@ -41,7 +43,7 @@ struct ProgressScreen: View {
             PageSection("Limited or paid") {
                 VStack(spacing: 0) {
                     let season = data.weapons.filter { $0.season > 0 }
-                    LinkRow(title: "Weapons of Season 1", detail: season.map(\.name).joined(separator: ", "), value: "\(season.filter { career.access($0) == .open }.count) of \(season.count)") { router.select(.weapons) }
+                    LinkRow(title: "Weapons added since the release", detail: season.map(\.name).joined(separator: ", "), value: "\(season.filter { career.access($0) == .open }.count) of \(season.count)") { router.home(.weapons) }
                     ForEach(data.events) { event in
                         let id = "event-\(event.id)", profile = progress.active
                         LinkRow(title: event.name, value: profile.done.contains(id) ? nil : profile.missed.contains(id) ? "Missed" : event.time(at: Date()).text(now: Date()), isDone: profile.done.contains(id)) { router.open(.event(event.id)) }
@@ -90,7 +92,7 @@ private struct PartLine: View {
             HStack(alignment: .firstTextBaseline) {
                 Text(part.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
                 Spacer(minLength: 12)
-                Text("\(part.done) of \(part.total)").font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit()
+                Text(part.count ?? part.share.formatted(.percent.precision(.fractionLength(0)).locale(Locale(identifier: "en_US")))).font(.subheadline).foregroundStyle(.inkSecondary).monospacedDigit()
                 if route != nil { Image(systemName: "chevron.right").font(.footnote.weight(.semibold)).foregroundStyle(.track) }
             }
             ProgressLine(share: part.share)
@@ -147,7 +149,13 @@ struct CamosScreen: View {
                     }
                 }
             }
-            if let first = data.stages.first { SourceSection(first) }
+            if let first = data.stages.first { SourceSection(first, exceptions: exceptions(first)) }
         }
+    }
+
+    /// The numbers of Platinum and Harmonic Break come from other sites, and the hidden camos as well.
+    private func exceptions(_ first: Stage) -> [NamedEvidence] {
+        data.classes.flatMap { group in group.exceptions.map { NamedEvidence(name: "\(group.name): \($0.name)", evidence: $0.evidence) } }
+            + data.stages.filter { $0.standing != first.standing }.map { NamedEvidence(name: $0.name, evidence: $0.evidence()) }
     }
 }

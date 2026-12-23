@@ -8,19 +8,34 @@ final class ProgressStore {
     private(set) var profiles: [Profile]
     private(set) var activeID: UUID
     private(set) var saveError: String?
-    /// Name of the copy when the progress file could not be read at launch.
+    /// Name of the copy when the progress file was damaged at launch.
     private(set) var rescuedFile: String?
+    /// The progress file is there but cannot be opened, as before the first unlock after a restart of the iPhone.
+    /// Until it can be, nothing is written: that would replace it with an empty profile.
+    private(set) var isClosed = false
+    /// What is entered now may be lost, or something was lost before.
+    var hasProblem: Bool { saveError != nil || rescuedFile != nil || isClosed }
     /// What can be taken back, newest last.
     private(set) var history: [Step] = []
 
     struct Step: Identifiable {
         let id = UUID()
-        let message: String
-        /// Changes with the same mark are one step: everything that was entered after one match.
-        fileprivate let mark: String?
+        fileprivate(set) var message: String
+        fileprivate let mark: Mark?
         fileprivate let before: Profile
+        fileprivate var changed = Date()
 
-        func isPart(of mark: String) -> Bool { self.mark == mark }
+        func isPart(of mark: Mark) -> Bool { self.mark == mark }
+        /// A held button is one step, but not the same counter a minute later.
+        fileprivate var isRunning: Bool { if case .counter = mark { return Date().timeIntervalSince(changed) < 3 } else { return mark != nil } }
+    }
+
+    /// Changes with the same mark are one step to take back.
+    enum Mark: Equatable {
+        /// Everything that is entered after one match.
+        case match(String)
+        /// The plus and minus of one counter, tapped quickly or held down.
+        case counter(String)
     }
 
     static let historyLimit = 40
@@ -38,21 +53,30 @@ final class ProgressStore {
 
     init(fileURL: URL = ProgressStore.defaultURL) {
         self.fileURL = fileURL
-        if let body = try? Data(contentsOf: fileURL), let file = try? ProgressFile.read(body) {
+        let first = Profile(name: "Player 1")
+        profiles = [first]
+        activeID = first.id
+        open()
+    }
+
+    /// Reads the file. A damaged one is put aside instead of being overwritten, one that cannot be opened is left alone.
+    private func open() {
+        isClosed = false
+        guard FileManager.default.fileExists(atPath: fileURL.path) else { return save() }
+        guard let body = try? Data(contentsOf: fileURL) else { isClosed = true; return }
+        if let file = try? ProgressFile.read(body) {
             profiles = file.profiles
             activeID = file.profiles.contains { $0.id == file.activeID } ? file.activeID : file.profiles[0].id
-        } else {
-            let first = Profile(name: "Player 1")
-            profiles = [first]
-            activeID = first.id
-            // A file that exists but cannot be read is kept aside instead of being overwritten.
-            if FileManager.default.fileExists(atPath: fileURL.path) {
-                let name = fileURL.deletingPathExtension().lastPathComponent + ".unreadable-\(Int(Date().timeIntervalSince1970)).json"
-                if (try? FileManager.default.moveItem(at: fileURL, to: fileURL.deletingLastPathComponent().appendingPathComponent(name))) != nil { rescuedFile = name }
-            }
-            save()
+            return
         }
+        let name = fileURL.deletingPathExtension().lastPathComponent + ".unreadable-\(Int(Date().timeIntervalSince1970)).json"
+        guard (try? FileManager.default.moveItem(at: fileURL, to: fileURL.deletingLastPathComponent().appendingPathComponent(name))) != nil else { isClosed = true; return }
+        rescuedFile = name
+        save()
     }
+
+    /// The app is in front, so the iPhone is unlocked: once more, if the file could not be opened before.
+    func reopen() { if isClosed { history = []; open() } }
 
     // MARK: - Changes
 
@@ -60,13 +84,16 @@ final class ProgressStore {
     var active: Profile { profiles[index] }
 
     /// Changes the active profile and remembers how it was. Nothing is remembered if nothing changed.
-    func change(_ message: String, mark: String? = nil, _ edit: (inout Profile) -> Void) {
+    func change(_ message: String, mark: Mark? = nil, _ edit: (inout Profile) -> Void) {
         let i = index, before = profiles[i]
         var after = before
         edit(&after)
         after.missed.subtract(after.done)
         guard after != before else { return }
-        if mark == nil || history.last?.mark != mark {
+        if let last = history.last, last.mark == mark, last.isRunning {
+            history[history.count - 1].message = message
+            history[history.count - 1].changed = Date()
+        } else {
             history.append(Step(message: message, mark: mark, before: before))
             if history.count > Self.historyLimit { history.removeFirst(history.count - Self.historyLimit) }
         }
@@ -74,7 +101,7 @@ final class ProgressStore {
         save()
     }
 
-    /// For what is not worth an "Undo": a gun passed over, or one put off for today.
+    /// For what is not worth an "Undo".
     func note(_ edit: (inout Profile) -> Void) {
         edit(&profiles[index])
         save()
@@ -88,7 +115,7 @@ final class ProgressStore {
 
     // MARK: - Weapons
 
-    func edit(_ weapon: Weapon, _ message: String, mark: String? = nil, _ edit: (inout WeaponState) -> Void) {
+    func edit(_ weapon: Weapon, _ message: String, mark: Mark? = nil, _ edit: (inout WeaponState) -> Void) {
         change(message, mark: mark) { profile in
             var state = profile.weapons[weapon.id] ?? WeaponState()
             edit(&state)
@@ -96,37 +123,49 @@ final class ProgressStore {
         }
     }
 
-    func setLevel(_ level: Int, of weapon: Weapon, mark: String? = nil) {
-        let level = min(max(level, 1), max(weapon.maxLevel, 1))
-        edit(weapon, "\(weapon.name) level \(level)", mark: mark) {
+    func setLevel(_ level: Int, of weapon: Weapon, mark: Mark? = nil) {
+        let level = min(max(level, 1), Career.topLevel(weapon, active.weapons[weapon.id] ?? WeaponState()))
+        edit(weapon, "\(weapon.name) level \(level)", mark: mark ?? .counter("level-\(weapon.id)")) {
             // A number typed too high and corrected is no level that was ever reached. Only Weapon Prestige sets it back.
             if $0.prestige == 0 || level > $0.best { $0.best = level }
             $0.level = level
         }
     }
 
+    /// As if the weapon had never been entered.
+    func forget(_ weapon: Weapon) { change("\(weapon.name) taken out") { $0.weapons[weapon.id] = nil } }
+
     /// The counter of a task. Once it is full the camo is done; a lower number takes that back.
-    func setCount(_ value: Int, of id: String, task: Challenge, on weapon: Weapon, name: String, mark: String? = nil) {
+    func setCount(_ value: Int, of id: String, task: Challenge, on weapon: Weapon, name: String, mark: Mark? = nil) {
         let value = max(0, min(value, task.amount ?? .max))
-        edit(weapon, "\(name) \(value)\(task.amount.map { " of \($0)" } ?? "")", mark: mark) {
+        edit(weapon, "\(name) \(value)\(task.amount.map { " of \($0)" } ?? "")", mark: mark ?? .counter("\(weapon.id)-\(id)")) {
             $0.counts[id] = value
             if let amount = task.amount, value >= amount { $0.done.insert(id) } else { $0.done.remove(id) }
         }
     }
 
-    func setDone(_ isDone: Bool, _ id: String, task: Challenge?, on weapon: Weapon, name: String, mark: String? = nil) {
-        edit(weapon, isDone ? "\(name) done" : "\(name) open again", mark: mark) {
+    /// A tick leaves the counter alone, so a wrong one can be taken back without losing the number.
+    func setDone(_ isDone: Bool, _ id: String, task: Challenge?, on weapon: Weapon, name: String) {
+        edit(weapon, isDone ? "\(name) done" : "\(name) open again") {
             if isDone { $0.done.insert(id) } else { $0.done.remove(id) }
-            if let amount = task?.amount { $0.counts[id] = isDone ? amount : 0 }
+            // A full counter would finish it again at once.
+            if !isDone, let amount = task?.amount, $0.counts[id] ?? 0 >= amount { $0.counts[id] = 0 }
         }
     }
 
     /// Weapon Prestige: the level starts over, finished camos stay.
     func prestige(_ weapon: Weapon) {
-        edit(weapon, "\(weapon.name) prestiged") {
-            $0.best = max($0.best, $0.level ?? 0)
-            $0.level = 1
-            $0.prestige = min($0.prestige + 1, 2)
+        setPrestiged(true, weapon, "\(weapon.name) prestiged") { $0.level = 1 }
+    }
+
+    /// The same, for a weapon that has done it before it was entered here.
+    func setPrestiged(_ isPrestiged: Bool, _ weapon: Weapon, _ message: String, _ more: (inout WeaponState) -> Void = { _ in }) {
+        edit(weapon, message) {
+            $0.prestige = isPrestiged ? 1 : 0
+            $0.level = $0.level.map { isPrestiged ? $0 : min($0, weapon.maxLevel) }
+            // Nobody gets there below the highest level.
+            $0.best = isPrestiged ? max($0.best, weapon.maxLevel) : $0.level ?? 0
+            more(&$0)
         }
     }
 
@@ -138,9 +177,9 @@ final class ProgressStore {
     // MARK: - Counters of the account
 
     /// Mastery camos, operators, events, sets of cards, reticles.
-    func setCount(_ value: Int, of id: String, total: Int?, name: String, mark: String? = nil) {
+    func setCount(_ value: Int, of id: String, total: Int?, name: String, mark: Mark? = nil) {
         let value = max(0, min(value, total ?? .max))
-        change("\(name) \(value)\(total.map { " of \($0)" } ?? "")", mark: mark) {
+        change("\(name) \(value)\(total.map { " of \($0)" } ?? "")", mark: mark ?? .counter(id)) {
             $0.counts[id] = value
             if let total, value >= total { $0.done.insert(id) } else { $0.done.remove(id) }
         }
@@ -205,6 +244,7 @@ final class ProgressStore {
     private var file: ProgressFile { ProgressFile(activeID: activeID, profiles: profiles) }
 
     private func save() {
+        guard !isClosed else { return }
         guard !isWriting else { isDirty = true; return }
         isWriting = true
         let file = file, url = fileURL
@@ -223,6 +263,7 @@ final class ProgressStore {
 
     /// Everything is on disk when this returns (the app is about to be suspended).
     func flush() {
+        guard !isClosed else { return }
         let file = file, url = fileURL
         disk.sync { try? file.encoded(readable: false).write(to: url, options: .atomic) }
         isDirty = false
@@ -287,6 +328,8 @@ final class ProgressStore {
             if let i = profiles.firstIndex(where: { $0.id == profile.id }) { profiles[i] = profile } else { profiles.append(profile) }
         }
         if profiles.contains(where: { $0.id == incoming.activeID }) { activeID = incoming.activeID }
+        // The empty profile that every fresh installation starts with is in nobody's way any more.
+        profiles.removeAll { profile in profile.isUntouched && !incoming.profiles.contains { $0.id == profile.id } }
         save()
         return incoming.profiles.count
     }

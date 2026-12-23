@@ -1,7 +1,7 @@
 import Foundation
 
 enum SearchKind: Int, CaseIterable, Sendable {
-    case weapons, camos, attachments, tasks, maps, events, cards, operators
+    case weapons, camos, attachments, tasks, maps, modes, events, cards, operators
 
     var name: String {
         switch self {
@@ -10,6 +10,7 @@ enum SearchKind: Int, CaseIterable, Sendable {
         case .attachments: return "Attachments"
         case .tasks: return "Kinds of tasks"
         case .maps: return "Maps"
+        case .modes: return "Modes"
         case .events: return "Events"
         case .cards: return "Calling cards"
         case .operators: return "Operators"
@@ -98,7 +99,7 @@ struct SearchIndex: Sendable {
         var entries: [Entry] = []
         for weapon in data.weapons {
             let group = data.weaponClass(of: weapon)
-            entries.append(Entry(SearchHit(.weapons, id: weapon.id, title: weapon.name, detail: group.one, route: .weapon(weapon.id)), place: [group.name, group.short, group.one], text: weapon.apex.map(\.name)))
+            entries.append(Entry(SearchHit(.weapons, id: weapon.id, title: weapon.name, detail: group.one, route: .weapon(weapon.id)), place: [group.name, group.short, group.one, "camos attachments stats"] + data.stages.filter { $0.group == "completionist" }.map(\.name), text: weapon.apex.map(\.name)))
             for camo in weapon.special {
                 entries.append(Entry(SearchHit(.camos, id: "\(weapon.id).\(camo.id)", title: camo.name, detail: "\(weapon.name): \(camo.task.text)", route: .weapon(weapon.id)), place: [weapon.name, group.one], text: [camo.task.text]))
             }
@@ -116,9 +117,12 @@ struct SearchIndex: Sendable {
         }
         for kind in data.kinds { entries.append(Entry(SearchHit(.tasks, id: kind.id, title: kind.name, detail: kind.counts.first, route: .kind(kind.id)), text: kind.counts + kind.not + kind.tips)) }
         for map in data.maps {
-            let places = map.hardpoint + [map.bombs, map.flags].compactMap { $0 }.flatMap { [$0.a, $0.b, $0.c].compactMap { $0 } } + (map.names ?? [])
+            // What is known about it can be searched by the mode that needs it.
+            let modes = [map.hardpoint.isEmpty ? nil : "Hardpoint hills", map.flags == nil ? nil : "Domination flags", map.bombs == nil ? nil : "Search and Destroy bomb sites"]
+            let places = modes.compactMap { $0 } + map.hardpoint + [map.bombs, map.flags].compactMap { $0 }.flatMap { [$0.a, $0.b, $0.c].compactMap { $0 } } + (map.names ?? [])
             entries.append(Entry(SearchHit(.maps, id: map.id, title: map.name, detail: map.hardpoint.isEmpty ? nil : "Hardpoint: \(map.hardpoint.joined(separator: ", "))", route: .map(map.id)), place: places, text: map.usable))
         }
+        for mode in data.modes { entries.append(Entry(SearchHit(.modes, id: mode.id, title: mode.name, detail: mode.text, route: .mode(mode.id)), text: [mode.text])) }
         for event in data.events { entries.append(Entry(SearchHit(.events, id: event.id, title: event.name, detail: event.text, route: .event(event.id)), text: event.rewards)) }
         for set in data.cardSets {
             entries.append(Entry(SearchHit(.cards, id: set.id, title: set.name, detail: "\(set.count) cards", route: .cards(set.id)), place: [set.group, "Calling cards"]))

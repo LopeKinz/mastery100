@@ -12,15 +12,12 @@ struct WeaponState: Codable, Equatable, Sendable {
     var done: Set<String> = []
     /// Said by hand: a token, a blueprint or an event opens a weapon early.
     var access: Access?
-    /// 0, 1, or 2 for Weapon Prestige Master.
+    /// 1 after Weapon Prestige; a weapon can do that once.
     var prestige = 0
     /// Attachments that are on the weapon right now.
     var build: [String]?
 
     enum Access: String, Codable, Sendable { case open, locked }
-
-    /// The highest level ever, also from before a Weapon Prestige; nil if none was entered.
-    var reached: Int? { level.map { max($0, best) } }
 
     init() {}
 
@@ -33,7 +30,7 @@ struct WeaponState: Codable, Equatable, Sendable {
         counts = (try c.decodeIfPresent([String: Int].self, forKey: .counts) ?? [:]).mapValues { min(max($0, 0), 1_000_000) }
         done = try c.decodeIfPresent(Set<String>.self, forKey: .done) ?? []
         access = (try c.decodeIfPresent(String.self, forKey: .access)).flatMap(Access.init)
-        prestige = min(max(try c.decodeIfPresent(Int.self, forKey: .prestige) ?? 0, 0), 2)
+        prestige = min(max(try c.decodeIfPresent(Int.self, forKey: .prestige) ?? 0, 0), 1)
         build = try c.decodeIfPresent([String].self, forKey: .build)
     }
 }
@@ -55,7 +52,7 @@ enum Daily: Codable, Hashable, Sendable {
     case kind(String)
     /// Kills with a class of weapons.
     case group(String)
-    case kills, wins, objective, equipment
+    case kills, wins
 }
 
 struct Profile: Codable, Identifiable, Equatable, Sendable {
@@ -80,8 +77,13 @@ struct Profile: Codable, Identifiable, Equatable, Sendable {
     var dailiesDay = ""
     /// "Not today": weapon and the day it was said on.
     var later: [String: String] = [:]
-    /// "Other gun": passed over until the next match. Kept, so the same card is there after a restart.
-    var passed: Set<String> = []
+    /// "Other gun": passed over until the next match, at most for that day. Kept, so the same card is there after a restart.
+    var passed: [String: String] = [:]
+    /// Weapons that came after the release count for Platinum and Harmonic Break. Nobody has confirmed it, so the player can say no.
+    var countsSeasons = true
+
+    /// Nothing was ever entered here.
+    var isUntouched: Bool { level == nil && prestige == 0 && weapons.isEmpty && counts.isEmpty && done.isEmpty && missed.isEmpty }
 
     init(name: String) { self.name = name }
 
@@ -102,7 +104,8 @@ struct Profile: Codable, Identifiable, Equatable, Sendable {
         dailies = Array(((try? c.decodeIfPresent([Daily].self, forKey: .dailies)) ?? []).prefix(3))
         dailiesDay = try c.decodeIfPresent(String.self, forKey: .dailiesDay) ?? ""
         later = try c.decodeIfPresent([String: String].self, forKey: .later) ?? [:]
-        passed = try c.decodeIfPresent(Set<String>.self, forKey: .passed) ?? []
+        passed = (try? c.decodeIfPresent([String: String].self, forKey: .passed)) ?? [:]
+        countsSeasons = try c.decodeIfPresent(Bool.self, forKey: .countsSeasons) ?? true
     }
 }
 

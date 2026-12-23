@@ -11,13 +11,19 @@ import Foundation
 
     store.setLevel(30, of: han)
     check(again().active.weapons["han-86"]?.level == 30, "a level is there again after a restart")
+    store.setDone(true, "red", task: nil, on: han, name: "Red")
     store.setLevel(300, of: han); check(store.active.weapons["han-86"]?.level == 72, "no level above the highest one")
     store.undo(); check(store.active.weapons["han-86"]?.level == 30 && store.active.weapons["han-86"]?.best == 30, "undo takes one step back")
+    for level in 31...72 { store.setLevel(level, of: han) }
+    check(store.history.last?.message == "Han 86 level 72", "a held button is one step, and it says where it ended")
+    store.undo(); check(store.active.weapons["han-86"]?.level == 30 && store.active.weapons["han-86"]!.done == ["red"], "so one undo is enough")
+    store.undo()
 
     // After a match three numbers are entered: together they are one step.
-    store.setLevel(31, of: han, mark: "match-1")
-    store.setCount(12, of: smoke.id, task: smoke.task, on: han, name: smoke.name, mark: "match-1")
-    store.change("Daily", mark: "match-1") { $0.counts["daily"] = 1 }
+    store.setLevel(31, of: han, mark: .match("1"))
+    store.setCount(12, of: smoke.id, task: smoke.task, on: han, name: smoke.name, mark: .match("1"))
+    store.change("Daily", mark: .match("1")) { $0.counts["daily"] = 1 }
+    check(store.history.last?.message == "Daily", "the notice names what was entered last")
     let steps = store.history.count
     store.undo()
     check(store.active.weapons["han-86"]?.level == 30 && store.active.weapons["han-86"]?.counts[smoke.id] == nil && store.active.counts["daily"] == nil && store.history.count == steps - 1, "one undo takes back the whole match")
@@ -30,7 +36,10 @@ import Foundation
     check(store.active.weapons["han-86"]!.done.contains("smoke") && store.active.weapons["han-86"]!.counts["smoke"] == 20, "a full counter finishes the camo")
     store.setCount(500, of: smoke.id, task: smoke.task, on: han, name: smoke.name); check(store.active.weapons["han-86"]!.counts["smoke"] == 20, "it does not run over")
     store.setCount(19, of: smoke.id, task: smoke.task, on: han, name: smoke.name); check(!store.active.weapons["han-86"]!.done.contains("smoke"), "one less opens it again")
-    store.setDone(true, smoke.id, task: smoke.task, on: han, name: smoke.name); check(store.active.weapons["han-86"]!.counts["smoke"] == 20, "ticking it off fills the counter")
+    store.setDone(true, smoke.id, task: smoke.task, on: han, name: smoke.name); store.setDone(false, smoke.id, task: smoke.task, on: han, name: smoke.name)
+    check(store.active.weapons["han-86"]!.counts["smoke"] == 19 && !store.active.weapons["han-86"]!.done.contains("smoke"), "a wrong tick and back: the number is still there")
+    store.setCount(20, of: smoke.id, task: smoke.task, on: han, name: smoke.name); store.setDone(false, smoke.id, task: smoke.task, on: han, name: smoke.name)
+    check(!Career(data: data, profile: store.active).isDone("smoke", on: han), "a full counter can be opened again")
 
     print("levels that were reached")
     store.setLevel(60, of: m4); store.setLevel(16, of: m4)
@@ -38,12 +47,16 @@ import Foundation
     store.setLevel(72, of: m4); store.prestige(m4)
     check(store.active.weapons["m4"]!.level == 1 && store.active.weapons["m4"]!.best == 72 && store.active.weapons["m4"]!.prestige == 1, "Weapon Prestige starts the level over and forgets nothing")
     store.setLevel(5, of: m4); check(store.active.weapons["m4"]!.best == 72, "after that a low level is just the way back up")
+    store.setLevel(300, of: m4); check(store.active.weapons["m4"]!.level == 250, "and it goes on past the highest one")
+    store.setPrestiged(false, m4, ""); check(store.active.weapons["m4"]!.level == 72 && store.active.weapons["m4"]!.best == 72, "a prestige that was a mistake can be taken back")
+    store.setLevel(20, of: m4); store.setPrestiged(true, m4, ""); check(store.active.weapons["m4"]!.level == 20 && store.active.weapons["m4"]!.best == 72, "one from before the app: level 20 now, everything up to 72 is there")
+    store.forget(m4); check(store.active.weapons["m4"] == nil, "a weapon that was entered by mistake is gone again"); store.undo()
 
     print("counters of the account")
     store.setCount(249, of: "mercurial-drift", total: 250, name: "Mercurial Drift"); check(!store.active.done.contains("mercurial-drift"), "249 of 250 is open")
     store.setCount(250, of: "mercurial-drift", total: 250, name: "Mercurial Drift"); check(store.active.done.contains("mercurial-drift"), "250 of 250 is done")
     store.setMissed(true, "event-x", name: "X"); store.setDone(true, "event-x", name: "X"); check(!store.active.missed.contains("event-x"), "what is done was not missed")
-    for n in 0..<60 { store.setCount(n, of: "many", total: nil, name: "Many") }
+    for n in 0..<60 { store.setCount(1, of: "many-\(n)", total: nil, name: "Many") }
     check(store.history.count == ProgressStore.historyLimit, "the last \(ProgressStore.historyLimit) steps are kept")
 
     print("profiles, backups and other files")
@@ -62,5 +75,14 @@ import Foundation
     let rescued = ProgressStore(fileURL: file)
     check(rescued.rescuedFile != nil && FileManager.default.fileExists(atPath: folder.appendingPathComponent(rescued.rescuedFile!).path), "a file that cannot be read is put aside, not overwritten")
     rescued.flush()
+    // Before the first unlock after a restart the file is there, but nobody can read it. A folder in its place cannot be read either.
+    let closed = folder.appendingPathComponent("closed.json"); try! FileManager.default.createDirectory(at: closed, withIntermediateDirectories: true)
+    let locked = ProgressStore(fileURL: closed); locked.setLevel(9, of: han); locked.flush()
+    var isFolder: ObjCBool = false
+    check(locked.isClosed && locked.rescuedFile == nil && FileManager.default.fileExists(atPath: closed.path, isDirectory: &isFolder) && isFolder.boolValue, "a file that cannot be opened is neither moved nor overwritten")
+    try! FileManager.default.removeItem(at: closed); try! FileManager.default.copyItem(at: export, to: closed); locked.reopen()
+    check(!locked.isClosed && locked.active.weapons == weapons, "and once it can be opened, everything is there")
+    let fresh = ProgressStore(fileURL: folder.appendingPathComponent("fresh.json")); _ = try! fresh.importFile(export)
+    check(fresh.profiles.count == 1 && fresh.active.weapons == weapons, "a backup on a new installation leaves no empty profile behind")
     check((try? store.importFile(folder.appendingPathComponent(rescued.rescuedFile!))) == nil && store.active.weapons == weapons, "and importing it changes nothing")
 }

@@ -18,16 +18,24 @@ struct BuilderScreen: View {
 
     let data: GameData
     let weapon: Weapon
+    // Everything that was chosen is kept: the player reads the finished list next to the game, and iOS may end the app meanwhile.
+    // It holds for the next weapon as well.
     @AppStorage("builderWay") private var way = Way.words
+    @AppStorage("builderSentence") private var sentence = ""
+    @AppStorage("builderWish") private var wishText = ""
+    /// The camo whose task the build is for.
+    @AppStorage("builderCamo") private var camo = ""
+    @AppStorage("builderUnlocked") private var onlyUnlocked = true
+    @AppStorage("builderApex") private var withApex = true
     @Environment(ProgressStore.self) private var progress
     @Environment(Router.self) private var router
     @State private var reading: WishReader.Reading?
-    @State private var wish = BuildWish()
-    /// The camo whose task the build is for.
-    @State private var camo: String?
-    @State private var onlyUnlocked = true
-    @State private var withApex = true
     @State private var answer: Answer?
+
+    private var wish: Binding<BuildWish> {
+        Binding(get: { (try? JSONDecoder().decode(BuildWish.self, from: Data(wishText.utf8))) ?? BuildWish() },
+                set: { wishText = (try? JSONEncoder().encode($0)).map { String(decoding: $0, as: UTF8.self) } ?? "" })
+    }
 
     /// Everything the answer depends on.
     private struct Request: Equatable {
@@ -55,10 +63,10 @@ struct BuilderScreen: View {
             .padding(.top, 20)
             Group {
                 switch way {
-                case .words: WordsField(data: data, weapon: weapon, reading: $reading)
-                case .goals, .improve: GoalFields(wish: $wish)
+                case .words: WordsField(data: data, weapon: weapon, sentence: $sentence, reading: $reading)
+                case .goals, .improve: GoalFields(wish: wish)
                 case .camo: CamoChoice(career: career, weapon: weapon, chosen: $camo)
-                case .compare: TraitFields(wish: $wish)
+                case .compare: TraitFields(wish: wish)
                 }
             }
             .padding(.top, 20)
@@ -76,12 +84,13 @@ struct BuilderScreen: View {
 
     private func request(_ career: Career) -> Request {
         var asked: BuildWish?
+        let wish = wish.wrappedValue
         switch way {
         case .words: asked = reading?.understood.isEmpty == false ? reading?.wish : nil
         case .goals: asked = wish == BuildWish() ? nil : wish
         case .compare: asked = wish
         case .improve: asked = career.state(weapon).build == nil ? nil : wish
-        case .camo: asked = camo.map { WishReader.wish(for: career.challenge($0, on: weapon)?.kind) }
+        case .camo: asked = career.challenge(camo, on: weapon).map { WishReader.wish(for: $0.kind) }
         }
         asked?.onlyUnlocked = onlyUnlocked
         asked?.apex = withApex
@@ -112,16 +121,22 @@ struct BuilderScreen: View {
             ForEach(builds, id: \.name) { name, build in
                 PageSection(name.isEmpty ? "Your \(weapon.name)" : name) { BuildCard(data: data, weapon: weapon, maker: maker, career: career, build: build) }
             }
+            if way == .compare, builds.count < BuildMaker.Style.allCases.count {
+                Text("With what is allowed here, the other aims end in the same weapon or in nothing.").font(.subheadline).foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 20)
+            }
             BasisSection(data: data, weapon: weapon, maker: maker)
         case .swaps(let now, let swaps)?:
+            let asked = request.wish ?? BuildWish(), missing = maker.lacks(now, asked).filter { trait in !swaps.contains { !maker.lacks($0.result, asked).contains(trait) } }
             PageSection(swaps.isEmpty ? "Nothing better found" : "The best single changes") {
                 VStack(alignment: .leading, spacing: 20) {
-                    if swaps.isEmpty { Text("No single change makes this build better for what you chose.").foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin) }
+                    if !missing.isEmpty { VStack(alignment: .leading, spacing: 8) { ForEach(missing.sorted(), id: \.self) { MissingPart(trait: $0, data: data, weapon: weapon, maker: maker, career: career, wish: asked) } }.padding(.horizontal, Space.margin) }
+                    if swaps.isEmpty { Text("Nothing else \(onlyUnlocked ? "you have unlocked" : "that fits") makes this build better by a single change.").foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin) }
                     ForEach(swaps, id: \.result.id) { SwapCard(data: data, weapon: weapon, now: now, swap: $0) }
+                    if !now.unknown.isEmpty { UnknownNote(data: data, parts: now.unknown).padding(.horizontal, Space.margin) }
                 }
             }
             BasisSection(data: data, weapon: weapon, maker: maker)
-        case Answer.none?: NoAnswer(data: data, weapon: weapon, career: career, wish: request.wish ?? BuildWish()) { onlyUnlocked = false }
+        case Answer.none?: NoAnswer(data: data, weapon: weapon, maker: maker, career: career, wish: request.wish ?? BuildWish()) { onlyUnlocked = false }
         case nil:
             if way == .improve, career.state(weapon).build == nil {
                 Text("First say what is on it: tap your attachments on the page of the weapon.").foregroundStyle(.inkSecondary).padding(.horizontal, Space.margin).padding(.top, 24)
@@ -134,8 +149,8 @@ struct BuilderScreen: View {
 private struct WordsField: View {
     let data: GameData
     let weapon: Weapon
+    @Binding var sentence: String
     @Binding var reading: WishReader.Reading?
-    @State private var sentence = ""
     @State private var isThinking = false
     @State private var usedModel = false
     @FocusState private var isTyping: Bool
@@ -150,13 +165,15 @@ private struct WordsField: View {
                 .focused($isTyping)
                 .submitLabel(.go)
                 .onSubmit(read)
-                .onChange(of: sentence) { if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() } }
+                .onChange(of: sentence) {
+                    if sentence.isEmpty { reading = nil } else if sentence.contains("\n") { sentence = sentence.replacingOccurrences(of: "\n", with: " "); read() }
+                }
                 .padding(14)
                 .background(Color.surface, in: RoundedRectangle(cornerRadius: 14, style: .continuous))
             if reading == nil {
                 FlowRow(spacing: 8) { ForEach(Self.examples, id: \.self) { text in Chip(text: text, isOn: false) { sentence = text; read() } } }
             } else if let reading {
-                Text(reading.understood.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no visible laser." : "Understood: \(reading.understood.joined(separator: ", ")).").font(.subheadline).foregroundStyle(.inkSecondary)
+                Text(reading.understood.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no laser." : "Understood: \(reading.understood.joined(separator: ", ")).").font(.subheadline).foregroundStyle(.inkSecondary)
                 if isThinking { Label("Apple's model on this iPhone is reading it", systemImage: "ellipsis").font(.footnote).foregroundStyle(.inkTertiary) }
                 if usedModel { Text("Apple's model on this iPhone has read it as well. It only sets the goals; the parts and numbers come from the data.").font(.footnote).foregroundStyle(.inkTertiary) }
                 if let other = reading.weapon.flatMap(data.weapon), other.id != weapon.id, !other.slots.isEmpty {
@@ -167,6 +184,7 @@ private struct WordsField: View {
         }
         .fixedSize(horizontal: false, vertical: true)
         .padding(.horizontal, Space.margin)
+        .onAppear { if reading == nil { read() } }
     }
 
     private func read() {
@@ -184,7 +202,8 @@ private struct WordsField: View {
                 guard let wish, reading == known, wish != known.wish else { return }
                 usedModel = true
                 reading?.wish = wish
-                if known.understood.isEmpty { reading?.understood = wish.inWords }
+                // What it has added is said as well, or nobody would know where a part comes from.
+                reading?.understood += wish.inWords.filter { !known.wish.inWords.contains($0) }
             }
         }
     }
@@ -193,7 +212,7 @@ private struct WordsField: View {
 extension BuildWish {
     /// "more accuracy, suppressor, no scope"
     var inWords: [String] {
-        Bar.allCases.filter { weight($0) >= Weight.important.rawValue }.map { "more \($0.name.lowercased())" } + must.sorted().map { SearchIndex.slotName($0).lowercased() } + never.sorted().map { "no \(SearchIndex.slotName($0).lowercased())" }
+        Bar.allCases.filter { weight($0) >= Weight.important.rawValue }.map { "more \($0.name.lowercased())" } + must.sorted().map { SearchIndex.slotName($0).lowercased() } + (never.sorted() + without.sorted()).map { "no \(SearchIndex.slotName($0).lowercased())" }
     }
 }
 
@@ -206,7 +225,7 @@ private struct GoalFields: View {
             ForEach(Bar.allCases, id: \.self) { bar in
                 VStack(alignment: .leading, spacing: 6) {
                     Text(bar.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
-                    HStack(spacing: 8) {
+                    FlowRow(spacing: 8) {
                         ForEach([(BuildWish.Weight.some, "Any"), (.important, "More"), (.most, "Most of all")], id: \.0) { weight, name in
                             Chip(text: name, isOn: (wish.weights[bar] ?? .some) == weight) { wish.weights[bar] = weight == .some ? nil : weight }.accessibilityLabel("\(bar.name): \(name)")
                         }
@@ -245,7 +264,7 @@ private struct TraitFields: View {
 private struct CamoChoice: View {
     let career: Career
     let weapon: Weapon
-    @Binding var chosen: String?
+    @Binding var chosen: String
 
     var body: some View {
         let open = career.ladder(weapon).filter { !$0.isDone && $0.challenge != nil }
@@ -269,7 +288,8 @@ private struct CamoChoice: View {
             }
         }
         .padding(.horizontal, Space.margin)
-        .onAppear { if chosen == nil { chosen = open.first { if case .open = $0.state { return true } else { return false } }?.id ?? open.first?.id } }
+        // Another weapon has other camos.
+        .onAppear { if !open.contains(where: { $0.id == chosen }) { chosen = open.first { if case .open = $0.state { return true } else { return false } }?.id ?? open.first?.id ?? "" } }
     }
 }
 
@@ -290,21 +310,33 @@ struct BuildCard: View {
             VStack(spacing: 0) {
                 ForEach(ids, id: \.self) { id in
                     if let apex = weapon.apex.first(where: { $0.id == id }) {
-                        ValueRow(name: "Apex", value: apex.name)
+                        ValueRow(name: "Apex", value: words(apex.name, isOpen: career.has(apex, on: weapon), how: apex.how, level: weapon.maxLevel))
                     } else {
                         let part = data.attachment(id), level = data.fits(weapon)?.attachments.first { $0.id == id }?.level
-                        ValueRow(name: part.map { SearchIndex.slotName($0.slot) } ?? "Part", value: [data.partName(id) ?? id, career.isUnlocked(id, on: weapon) || part == nil ? nil : level.map { "opens at level \($0)" } ?? "still locked"].compactMap { $0 }.joined(separator: ", "))
+                        ValueRow(name: part.map { SearchIndex.slotName($0.slot) } ?? "Part", value: words(data.partName(id) ?? id, isOpen: part == nil || career.isUnlocked(id, on: weapon), how: part?.how, level: level))
                     }
                 }
             }
-            if !build.unknown.isEmpty { note("Nobody knows the values of \(build.unknown.map { data.partName($0) ?? $0 }.joined(separator: ", ")) yet. They count as no change here.") }
+            if !build.unknown.isEmpty { UnknownNote(data: data, parts: build.unknown).padding(.horizontal, Space.margin) }
             if build.apex != nil { note("An Apex can shut out single attachments that nobody has listed. The Gunsmith tells you.") }
             let isMine = Set(ids) == Set(career.state(weapon).build ?? [])
             Button(isMine ? "This is on your \(weapon.name)" : "I put this on") { progress.setBuild(ids, of: weapon, "new build") }.buttonStyle(.secondary).disabled(isMine).padding(.horizontal, Space.margin)
         }
     }
 
+    /// A part that is still locked says what opens it.
+    private func words(_ name: String, isOpen: Bool, how: String?, level: Int?) -> String { isOpen ? name : "\(name)\n\(how ?? level.map { "Opens at level \($0)" } ?? "Still locked")" }
+
     private func note(_ text: String) -> some View { Text(text).font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin) }
+}
+
+private struct UnknownNote: View {
+    let data: GameData
+    let parts: [String]
+
+    var body: some View {
+        Text("Nobody knows the values of \(parts.map { data.partName($0) ?? $0 }.joined(separator: ", ")) yet. They count as no change here.").font(.footnote).foregroundStyle(.inkTertiary).fixedSize(horizontal: false, vertical: true)
+    }
 }
 
 private struct SwapCard: View {
@@ -314,7 +346,7 @@ private struct SwapCard: View {
     let swap: BuildMaker.Swap
     @Environment(ProgressStore.self) private var progress
 
-    private func names(_ ids: [String]) -> String { ids.map { data.partName($0) ?? $0 }.joined(separator: " and ") }
+    private func names(_ ids: [String]) -> String { ids.map { id in data.partName(id) ?? weapon.apex.first { $0.id == id }?.name ?? id }.joined(separator: " and ") }
 
     var body: some View {
         let change = zip(swap.result.bars, now.bars).map { $0 - $1 }, words = zip(Stats.names, change).filter { $0.1 != 0 }.map { "\($0.0) \(signed($0.1))" }.joined(separator: ", ")
@@ -322,27 +354,55 @@ private struct SwapCard: View {
             if !swap.out.isEmpty { Text("Take off \(names(swap.out))").foregroundStyle(.inkSecondary) }
             if let into = swap.into { Text("Put on \(names([into]))").font(.body.weight(.bold)).foregroundStyle(.ink) }
             Text(words.isEmpty ? "The bars stay the same" : words).font(.subheadline.weight(.semibold)).foregroundStyle(.ink)
-            Button("Done, it is on") { progress.setBuild(swap.result.attachments + (swap.result.apex.map { [$0] } ?? []), of: weapon, "one part changed") }.buttonStyle(.secondary).padding(.top, 4)
+            Button(swap.into == nil ? "Done, it is off" : "Done, it is on") { progress.setBuild(swap.result.attachments + (swap.result.apex.map { [$0] } ?? []), of: weapon, "one part changed") }.buttonStyle(.secondary).padding(.top, 4)
         }
         .padding(.horizontal, Space.margin)
     }
+}
+
+/// Why a part that was asked for is not there, and what would help.
+private struct MissingPart: View {
+    let trait: String
+    let data: GameData
+    let weapon: Weapon
+    let maker: BuildMaker
+    let career: Career
+    let wish: BuildWish
+
+    private var text: String {
+        let name = SearchIndex.slotName(trait).lowercased(), parts = maker.options.filter { $0.traits.contains(trait) }
+        if parts.isEmpty { return "There is no \(name) for the \(weapon.name)." }
+        if !wish.onlyUnlocked || parts.contains(where: \.isUnlocked) { return "The \(weapon.name) can take a \(name), but not together with the rest." }
+        if let way = career.quickest(trait, for: weapon) { return "No \(name) is unlocked for it. The first one: \(way.part.name), with the \(way.on.name) at level \(way.level)." }
+        return "No \(name) is unlocked for it, and none of the weapons that are open for you brings one."
+    }
+
+    var body: some View { Text(text).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true) }
 }
 
 /// The wish cannot be met: it says why, and what would help.
 private struct NoAnswer: View {
     let data: GameData
     let weapon: Weapon
+    let maker: BuildMaker
     let career: Career
     let wish: BuildWish
     let unlock: () -> Void
+    @Environment(Router.self) private var router
 
     var body: some View {
+        let isEntered = career.isEntered(weapon)
+        // A part that is there already is not what is missing, unless nothing else is.
+        let locked = wish.must.filter { trait in !maker.options.contains { $0.traits.contains(trait) && ($0.isUnlocked || !wish.onlyUnlocked) } }
         VStack(alignment: .leading, spacing: 12) {
-            Text("That does not work yet").font(.title3.weight(.bold)).foregroundStyle(.ink)
-            if wish.must.isEmpty { Text(wish.onlyUnlocked ? "Nothing you have unlocked for the \(weapon.name) would help with that." : "Nothing that fits on the \(weapon.name) would help with that.").foregroundStyle(.inkSecondary) }
-            ForEach(wish.must.sorted(), id: \.self) { trait in
-                let name = SearchIndex.slotName(trait).lowercased()
-                if let way = career.quickest(trait, for: weapon) { Text("No \(name) is unlocked for it. The first one: \(way.part.name), with the \(way.on.name) at level \(way.level).").foregroundStyle(.inkSecondary) } else { Text("There is no \(name) for the \(weapon.name).").foregroundStyle(.inkSecondary) }
+            Text(isEntered || !wish.onlyUnlocked ? "That does not work yet" : "How far is your \(weapon.name)?").font(.title3.weight(.bold)).foregroundStyle(.ink)
+            if wish.onlyUnlocked, !isEntered {
+                Text("Its level has not been entered, so none of its attachments counts as unlocked.").foregroundStyle(.inkSecondary)
+                Button("Enter its level") { router.sheet = .enter(weapon: weapon.id) }.buttonStyle(.primary)
+            } else if wish.must.isEmpty {
+                Text(wish.onlyUnlocked ? "Nothing you have unlocked for the \(weapon.name) would help with that." : "Nothing that fits on the \(weapon.name) would help with that.").foregroundStyle(.inkSecondary)
+            } else {
+                ForEach((locked.isEmpty ? wish.must : locked).sorted(), id: \.self) { MissingPart(trait: $0, data: data, weapon: weapon, maker: maker, career: career, wish: wish) }
             }
             if wish.onlyUnlocked { Button("Also use locked ones", action: unlock).buttonStyle(.secondary) }
         }

@@ -11,7 +11,7 @@ import Foundation
     func match(_ first: String? = nil) -> PlayedMatch { PlayedMatch(han, career: Career(data: data, profile: store.active), first: first, now: now) }
     func rows(_ match: PlayedMatch) -> [MatchCounter] { store.counters(of: match, in: data) }
 
-    var profile = player([:]); profile.weapons["han-86"] = state(58, ["stormwave": 31]); profile.passed = ["m4"]
+    var profile = player([:]); profile.weapons["han-86"] = state(58, ["stormwave": 31]); profile.passed = ["m4": "2026-12-22"]
     set(profile)
     let played = match("stormwave")
     check(played.entries.map(\.id) == ["stormwave", "smoke", "level"], "level 58: what was suggested, the other open task, the level: \(played.entries.map(\.id))")
@@ -36,7 +36,7 @@ import Foundation
     later.takeBack(again, in: data)
     check(later.active.weapons["han-86"]!.level == 58 && later.active.weapons["han-86"]!.counts["stormwave"] == 31 && !later.active.weapons["han-86"]!.done.contains("stormwave"), "and the match can still be taken back")
     store.takeBack(played, in: data)
-    check(store.active.weapons == profile.weapons && store.active.passed == ["m4"] && store.history.isEmpty, "without a restart it is the undo of the whole match")
+    check(store.active.weapons == profile.weapons && store.active.passed == ["m4": "2026-12-22"] && store.history.isEmpty, "without a restart it is the undo of the whole match")
 
     profile.weapons["han-86"] = state(72, ["red": 8], done: ["smoke", "stormwave"]); set(profile)
     check(match().entries.map(\.id) == ["red"] && rows(match())[0].choices == Array(8...15), "highest level: only what is open, no level any more")
@@ -44,6 +44,9 @@ import Foundation
     let shared = match()
     check(shared.entries.map(\.id) == ["mercurial-drift"] && rows(shared)[0].isShared && rows(shared)[0].choices == [0, 1], "everything done and Divergence there: the mastery camo of the account, once a match")
     store.enter(1, for: rows(shared)[0], of: shared, in: data); check(store.active.counts["mercurial-drift"] == 1, "it is counted for the account")
+    let jae = data.operators!.operators.first { ($0.task?.amount ?? 0) > 5 }!; profile.counts["operator-\(jae.id)"] = 3; set(profile)
+    check(match().entries.map(\.id) == ["operator-\(jae.id)", "mercurial-drift"] && rows(match()).first?.name == "Operator \(jae.name)", "an operator that is being counted is asked for as well")
+    profile.counts["operator-\(jae.id)"] = nil
     profile.done = ["mercurial-drift", "polyatomic-reforged", "orion-reforged"]; set(profile)
     check(match().entries.isEmpty, "nothing left: nothing is asked")
     for weapon in data.weapons { set(player([weapon.id: weapon.maxLevel])); let one = PlayedMatch(weapon, career: Career(data: data, profile: store.active), now: now); if one.entries.count > 3 || store.counters(of: one, in: data).count != one.entries.count { failures += 1; print("  FAIL", weapon.name) } }
@@ -61,11 +64,16 @@ func testEvents() {
     check(text(moment(nil, nil, .unknown)) == "No end announced", "no end: no countdown")
     check(text(from: moment("2026-12-24"), moment("2026-12-25")) == "Starts 24 December" && text(from: moment("2026-12-22"), moment("2026-12-23")) == "Today", "not yet there, and today without an hour")
     check(text(from: moment("2026-12-01"), moment("2026-12-21")) == "Over", "over")
+    check(text(from: moment("2027-01-07", nil, .oneSource), moment(nil, nil, .unknown)) == "Starts around 7 January", "a start that only one site names says so")
+    // Friday evening to Saturday evening, and nobody has published the hour.
+    let berlin = TimeZone(identifier: "Europe/Berlin")!
+    func friday(_ now: String) -> String { let now = day(now); return EventTime(start: moment("2026-12-25"), end: moment("2026-12-26", nil, .estimated), now: now, zone: berlin).text(now: now) }
+    check(friday("2026-12-24 22:00") == "Starts 25 December" && friday("2026-12-25 22:50") == "Today" && friday("2026-12-25 23:10") == "Ends around 26 December", "after midnight in Europe it has begun")
 
-    let friday = data.events.first { $0.id == "joint-fire" }!
-    check(friday.every == 7 && friday.time(at: now).text(now: now) == "Starts 25 December", "Joint Fire: the coming Friday")
-    let next = day("2026-12-29 12:00"); check(friday.time(at: next).text(now: next) == "Starts 1 January", "then the one after it")
-    let far = day("2027-01-20 12:00"); check(friday.time(at: far) == .over, "but not for ever")
+    let fire = data.events.first { $0.id == "joint-fire" }!
+    check(fire.every == 7 && fire.time(at: now).text(now: now) == "Starts 25 December", "Joint Fire: the coming Friday")
+    let next = day("2026-12-29 12:00"); check(fire.time(at: next).text(now: next) == "Starts 1 January", "then the one after it")
+    let far = day("2027-01-20 12:00"); check(fire.time(at: far) == .over, "but not for ever")
     let list = data.current(at: now)
     check(list.map(\.time.order) == list.map(\.time.order).sorted() && !list.contains { $0.time == .over }, "the nearest comes first")
     for (event, time) in list where event.end.standing != .official && event.end.standing != .inGame { if case .endsAt = time { failures += 1; print("  FAIL", event.id, "counts down without proof") } }
@@ -79,6 +87,7 @@ func testSearch() {
     check(top("stormwafe")?.title == "Stormwave" && top("hyoen")?.route == .weapon("hyeon-burst"), "one wrong letter, two swapped")
     check(top("longshot")?.kind == .tasks, "Longshot is a kind of task")
     check(top("suppressor")?.kind == .attachments, "suppressors")
+    check(top("domination")?.kind == .modes && index.search("hardpoint").contains { $0.kind == .maps && $0.hits.count > 10 } && index.search("m4 camos").contains { $0.hits.contains { $0.route == .weapon("m4") } } && index.search("hardpoint cachette").contains { $0.hits.contains { $0.route == .map("cachette") } }, "modes, the maps for them, and the camos of a weapon")
     check(index.search("").isEmpty && index.search("  ").isEmpty && index.search("qqqqqq").isEmpty, "nothing for nothing")
     check(index.search("a").allSatisfy { $0.hits.allSatisfy { SearchIndex.plain($0.title).contains(" a") } }, "one letter only finds beginnings")
     var lost: [String] = []
@@ -107,5 +116,6 @@ func testWords() {
     check(odd.isEmpty, "every task of the game can be said that way \(odd)")
     let now = day("2026-12-24 12:00"), late = day("2027-02-01 12:00")
     check(data.place(for: "suppressed", now: late).map { name in !data.playlists.playlists.contains { $0.name == name } } ?? true, "an old list of playlists is not named any more")
+    check(data.place(for: "point-blank", now: day("2026-12-24 12:00")) == "Face Off: Small maps without killstreaks and field upgrades.", "a playlist says what it is: \(data.place(for: "point-blank", now: day("2026-12-24 12:00")) ?? "-")")
     print("      suppressed: \(data.place(for: "suppressed", now: now) ?? "-"), longshot: \(data.place(for: "longshot", now: now) ?? "-")")
 }

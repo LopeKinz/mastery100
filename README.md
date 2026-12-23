@@ -18,10 +18,10 @@ Not in the App Store: [how to install it](#install).<br>iOS 17 or later, in Engl
 
 Other apps let you tick off camos. This one tells you what to play next, and why.
 
-- **Your next match.** One weapon, one task, how much is left, what you need on the weapon, where it goes well and what else counts in the same match. Nothing locked is ever suggested.
+- **Your next match.** One weapon, one task, how much is left, what you need on the weapon, where it goes well and what else counts in the same match. Nothing locked is ever suggested, and if something is missing for an honest answer, the app asks.
 - **After the match.** At most three rows of numbers, one tap each. Close the app, play for hours: it opens where you left it, and one tap takes a whole match back.
-- **Every weapon.** All 37 with the ladder from Military 1 to Harmonic Break, damage by distance as Infinity Ward prints it, and what each tuning since the release has changed.
-- **Every attachment.** All 717 with the weapons they fit on, the level that opens them and what they do to the five bars. Most of these numbers are calculated, and the app says so: all 129 example builds that were published for twelve weapons come out exactly.
+- **Every weapon.** All 37 with the ladder from Military 1 to Harmonic Break and what each tuning since the release has changed, 27 of them also with their damage by distance as Infinity Ward prints it.
+- **Every attachment.** All 717 with the weapons they fit on, the level that opens them and, for all but a few dozen, what they do to the five bars. Most of these numbers are calculated, and the app says so: all 129 example builds that were published for twelve weapons come out exactly.
 - **Put a weapon together, five ways.** Say it in your own words, choose what matters, let it serve a camo task, improve the build you have, or compare three. On iPhones with Apple Intelligence and iOS 26 or later, Apple's model on the device helps to read your sentence. It never makes up a part or a number.
 - **What ends soon.** A countdown only appears if day and time are official or were read in the game.
 - **What counts.** Thirty kinds of tasks, from longshots to kills while hanging on a ledge: what counts, what does not, where it is easy, and what nobody has confirmed yet.

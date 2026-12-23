@@ -20,32 +20,39 @@ struct MapsScreen: View {
                     }
                 }
             }
-            PageSection("Modes", detail: "\(data.modes.count)") { VStack(spacing: 0) { ForEach(data.modes) { ModeRow(mode: $0) } } }
+            PageSection("Modes", detail: "\(data.modes.count)") { VStack(spacing: 0) { ForEach(data.modes) { mode in LinkRow(title: mode.name, detail: mode.limits) { router.open(.mode(mode.id)) } } } }
         }
     }
 }
 
-private struct ModeRow: View {
-    let mode: Mode
-
-    private var limits: String? {
+extension Mode {
+    /// "To 100, 10 minutes"
+    var limits: String? {
+        let mode = self
         let score = mode.score.map { mode.rounds == true ? "first to \($0) rounds" : "to \($0)" }
         let time = mode.minutes.map { minutes in minutes < 1 ? "\(Int((minutes * 60).rounded())) seconds" : "\(minutes.formatted(.number.locale(Locale(identifier: "en_US")))) minutes" }
         let list = [score, time.map { mode.rounds == true ? "\($0) a round" : $0 }].compactMap { $0 }
-        return list.isEmpty ? nil : list.joined(separator: ", ")
+        let text = list.joined(separator: ", ")
+        return text.isEmpty ? nil : text.prefix(1).uppercased() + text.dropFirst()
     }
+}
+
+/// One mode: how it ends, and which tasks go well in it.
+struct ModeScreen: View {
+    let data: GameData
+    let mode: Mode
+    @Environment(Router.self) private var router
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(mode.name).font(.body.weight(.semibold)).foregroundStyle(.ink)
-            if let limits { Text(limits.prefix(1).uppercased() + limits.dropFirst()).font(.subheadline).foregroundStyle(.ink) }
-            Text(mode.text).font(.subheadline).foregroundStyle(.inkSecondary)
+        DetailPage(title: mode.name, report: "mode-\(mode.id)") {
+            PageTitle(title: mode.name, text: mode.text)
+        } content: {
+            if let limits = mode.limits { Text(limits).font(.body.weight(.semibold)).foregroundStyle(.ink).padding(.horizontal, Space.margin).padding(.top, 16) }
+            let kinds = data.kinds.compactMap { kind in kind.modes.first { $0.mode == mode.id }.map { (kind: kind, text: $0.text) } }
+            if !kinds.isEmpty {
+                PageSection("Good for") { VStack(spacing: 0) { ForEach(kinds, id: \.kind.id) { kind, text in LinkRow(title: kind.name, detail: text) { router.open(.kind(kind.id)) } } } }
+            }
+            SourceSection(mode)
         }
-        .fixedSize(horizontal: false, vertical: true)
-        .padding(.vertical, 10)
-        .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, Space.margin)
-        .overlay(alignment: .bottom) { Hairline().padding(.leading, Space.margin) }
-        .accessibilityElement(children: .combine)
     }
 }

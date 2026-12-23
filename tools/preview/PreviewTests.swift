@@ -22,7 +22,7 @@ final class PreviewTests: XCTestCase {
         if let sheet { place["sheet"] = sheet }
         let hex = try JSONSerialization.data(withJSONObject: place).map { String(format: "%02x", $0) }.joined()
         app = XCUIApplication()
-        app.launchEnvironment["PREVIEW_PROGRESS"] = progress.path
+        app.launchEnvironment = ["PREVIEW_PROGRESS": progress.path, "PREVIEW_FRESH": "1"]
         app.launchArguments = ["-lastPlace", "<\(hex)>", "-lastPlaceTrying", "NO"]
         if let textSize { app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize] }
         app.launch()
@@ -82,6 +82,15 @@ final class PreviewTests: XCTestCase {
         sleep(2)
     }
 
+    /// iOS has ended the app. Without the arguments of the first start it finds only what it has saved itself.
+    private func restart() {
+        app.terminate()
+        app.launchArguments = []
+        app.launchEnvironment["PREVIEW_FRESH"] = nil
+        app.launch()
+        sleep(5)
+    }
+
     private func has(_ text: String) -> Bool { app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", text)).firstMatch.waitForExistence(timeout: 5) }
 
     // MARK: - What has to be true
@@ -94,16 +103,34 @@ final class PreviewTests: XCTestCase {
         reach("Stormwave 38", inRowOf: "Stormwave 31, as before")
         XCTAssert(has("38 of 50"), "a tap counts at once")
         try picture("restart-before")
-        app.terminate()
-        // Without the arguments of the first start it finds only what it has saved itself.
-        app.launchArguments = []
-        app.launch()
-        sleep(5)
+        restart()
         try picture("restart-after")
         XCTAssert(has("After the match") && has("38 of 50"), "after the restart the same sheet with the same number")
         XCTAssert(app.buttons["Stormwave 31, as before"].firstMatch.exists, "the row still starts where it started")
         tap("Undo this match")
         XCTAssert(has("31 of 50"), "and the match can be taken back")
+    }
+
+    /// The finished list of parts is read next to the game, so it has to be there again as well.
+    func testBuilderComesBack() throws {
+        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]], ["builder": ["weapon": "han-86"]]])
+        app.buttons["Fast for small maps, no laser"].firstMatch.tap()
+        XCTAssert(has("Understood: fast, close range, no laser"), "the sentence is understood")
+        XCTAssert(has("I put this on"), "and there is a weapon")
+        restart()
+        XCTAssert(has("Understood: fast, close range, no laser") && has("I put this on"), "after the restart the sentence and the weapon are there again")
+        try picture("builder-restart")
+    }
+
+    /// The first start: choosing a weapon keeps the sheet open, and it says what is still missing.
+    func testFirstWeapon() throws {
+        try open(nil, tab: "now", sheet: ["start": [String: Any]()])
+        app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Choose a weapon")).firstMatch.tap(); sleep(1)
+        app.buttons["Assault rifles"].firstMatch.tap(); sleep(1); app.buttons["Han 86"].firstMatch.tap(); sleep(2)
+        XCTAssert(has("Where are you?") && has("Its level is still missing"), "the sheet stays and asks for the level")
+        try picture("start-weapon")
+        restart()
+        XCTAssert(has("Its level is still missing"), "the weapon is still chosen after a restart")
     }
 
     /// In airplane mode everything but the pictures works. The data is in the app, so nothing here waits for the network.
@@ -121,6 +148,7 @@ final class PreviewTests: XCTestCase {
         try open(nil, tab: "now"); try pictures("now-first-start")
         try open("middle", tab: "now"); try pictures("now", pages: 3); audit("now")
         try open("gold", tab: "now"); try picture("now-gold")
+        try open("one-gold", tab: "now"); try picture("now-next-weapon"); XCTAssert(has("7 more gold ones"), "one gold weapon is not the end")
         try open("mastery", tab: "now"); try picture("now-mastery")
         try open("early", tab: "now"); try picture("now-levels")
         try open("no-level", tab: "now"); try picture("now-question")
@@ -150,11 +178,15 @@ final class PreviewTests: XCTestCase {
             try pictures("builder-\(way.lowercased().replacingOccurrences(of: " ", with: "-"))", pages: 3)
         }
         audit("builder")
+        try open("middle", tab: "weapons", [["builder": ["weapon": "m4"]]], textSize: Self.large)
+        app.buttons["Fast for small maps, no laser"].firstMatch.tap(); sleep(4)
+        try pictures("builder-large-text", pages: 3)
     }
 
     func testMaps() throws {
         try open("middle", tab: "maps"); try pictures("maps", pages: 3); audit("maps")
         try open("middle", tab: "maps", [["map": ["_0": "cachette"]]]); try pictures("map", pages: 2)
+        try open("middle", tab: "maps", [["mode": ["_0": "hardpoint"]]]); try pictures("mode", pages: 2)
     }
 
     func testProgress() throws {

@@ -8,21 +8,22 @@ enum EventTime: Equatable, Sendable {
     case ends(Date, sure: Bool)
     /// It is on, and nobody has named an end.
     case open
-    case starts(Date)
+    case starts(Date, sure: Bool)
     /// It starts today, nobody has published the hour.
     case today(Date)
     case over
 
-    init(start: Moment?, end: Moment, now: Date, calendar: Calendar = .current) {
+    init(start: Moment?, end: Moment, now: Date, zone: TimeZone = .current) {
         if let latest = end.latest, latest <= now { self = .over; return }
-        if let start, let begins = start.latest, begins > now {
-            let isToday = start.exact == nil && start.date == Planner.day(now, calendar: calendar)
-            self = isToday ? .today(begins) : .starts(begins)
-            return
+        if let start, let day = start.date, let begins = start.latest, begins > now {
+            let today = Planner.day(now, zone: zone)
+            if start.exact == nil, day == today { self = .today(begins); return }
+            // Without an hour it has begun once that day is over here. In America, where the day is from, it may still last.
+            if start.exact != nil || day > today { self = .starts(begins, sure: start.isSure); return }
         }
         if let exact = end.exact { self = .endsAt(exact); return }
         guard let latest = end.latest, end.standing != .unknown else { self = .open; return }
-        self = .ends(latest, sure: end.standing == .official || end.standing == .inGame)
+        self = .ends(latest, sure: end.isSure)
     }
 
     var isRunning: Bool {
@@ -41,7 +42,7 @@ enum EventTime: Equatable, Sendable {
             return minutes < 48 * 60 ? "Ends in \(minutes / 60) h" : "Ends in \(minutes / 60 / 24) days"
         case .ends(let date, let sure): return "Ends \(sure ? "" : "around ")\(Self.name(date))"
         case .open: return "No end announced"
-        case .starts(let date): return "Starts \(Self.name(date))"
+        case .starts(let date, let sure): return "Starts \(sure ? "" : "around ")\(Self.name(date))"
         case .today: return "Today"
         case .over: return "Over"
         }
@@ -50,7 +51,7 @@ enum EventTime: Equatable, Sendable {
     /// What comes first in a list; what nobody knows comes last.
     var order: Date {
         switch self {
-        case .endsAt(let date), .ends(let date, _), .starts(let date), .today(let date): return date
+        case .endsAt(let date), .ends(let date, _), .starts(let date, _), .today(let date): return date
         case .open: return .distantFuture
         case .over: return .distantPast
         }
@@ -73,6 +74,13 @@ extension Event {
         var days = 0
         if let every, every > 0 { while days < 14, let last = end.moved(by: days).latest, last <= now { days += every } }
         return EventTime(start: start?.moved(by: days), end: end.moved(by: days), now: now)
+    }
+}
+
+extension Career {
+    /// What is on right now and neither done nor missed.
+    func openEvents(at now: Date) -> [(event: Event, time: EventTime)] {
+        data.current(at: now).filter { $0.time.isRunning && !isDone("event-\($0.event.id)", $0.event.task) && !profile.missed.contains("event-\($0.event.id)") }
     }
 }
 

@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One line, or two at accessibility sizes, where no shrinking would make the words fit.
+/// Up to two lines; words that do not fit then shrink a little.
 private struct ButtonText: ViewModifier {
     @Environment(\.dynamicTypeSize) private var typeSize
 
@@ -8,7 +8,7 @@ private struct ButtonText: ViewModifier {
         content
             .font(.headline)
             .multilineTextAlignment(.center)
-            .lineLimit(typeSize.isAccessibilitySize ? 2 : 1)
+            .lineLimit(2)
             .minimumScaleFactor(typeSize.isAccessibilitySize ? 0.6 : 0.8)
     }
 }

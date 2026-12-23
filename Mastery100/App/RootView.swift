@@ -38,7 +38,7 @@ private struct MainTabs: View {
                 switch sheet {
                 case .match(let match): MatchSheet(data: data, match: match)
                 case .enter(let id): if let weapon = data.weapon(id) { EnterSheet(data: data, weapon: weapon) }
-                case .start: StartSheet(data: data)
+                case .start(let id): StartSheet(data: data, weapon: id.flatMap(data.weapon))
                 case .dailies: DailiesSheet(data: data)
                 case .goal: GoalSheet(data: data)
                 case .settings: SettingsSheet(data: data)
@@ -114,6 +114,7 @@ private struct RouteScreen: View {
         case .weapon(let id): if let weapon = data.weapon(id) { WeaponScreen(data: data, weapon: weapon) } else { gone }
         case .kind(let id): if let kind = data.kind(id) { KindScreen(data: data, kind: kind) } else { gone }
         case .map(let id): if let map = data.maps.first(where: { $0.id == id }) { MapScreen(data: data, map: map) } else { gone }
+        case .mode(let id): if let mode = data.mode(id) { ModeScreen(data: data, mode: mode) } else { gone }
         case .event(let id): if let event = data.events.first(where: { $0.id == id }) { EventScreen(data: data, event: event) } else { gone }
         case .cardSets: CardSetsScreen(data: data)
         case .cards(let id): if let set = data.cardSets.first(where: { $0.id == id }) { CardsScreen(data: data, set: set) } else { gone }
@@ -165,13 +166,8 @@ private struct UndoNotice: View {
                 HStack(spacing: 4) {
                     Text(step.message).font(.subheadline.weight(.medium)).foregroundStyle(.ink)
                         .fixedSize(horizontal: false, vertical: true).padding(.vertical, 10)
-                    Button("Undo") { progress.undo() }
-                        .font(.subheadline.weight(.bold))
-                        .foregroundStyle(.accent)
+                    Button { progress.undo() } label: { Text("Undo").font(.subheadline.weight(.bold)).foregroundStyle(.accent).padding(.horizontal, 12).frame(minHeight: 44).contentShape(Rectangle()) }
                         .buttonStyle(.plain)
-                        .padding(.horizontal, 12)
-                        .frame(minHeight: 44)
-                        .contentShape(Rectangle())
                 }
                 .padding(.leading, 18)
                 .padding(.trailing, 6)
@@ -179,7 +175,7 @@ private struct UndoNotice: View {
                 .padding(.horizontal, Space.margin)
                 .transition(reduceMotion ? .opacity : .move(edge: .bottom).combined(with: .opacity))
                 // The time runs while the notice can be seen, not behind a sheet.
-                .task(id: "\(step.id) \(router.sheet == nil)") {
+                .task(id: "\(step.id) \(step.message) \(router.sheet == nil)") {
                     guard router.sheet == nil else { return }
                     AccessibilityNotification.Announcement(step.message).post()
                     try? await Task.sleep(for: .seconds(isSpeaking || isSwitching ? 30 : 8))

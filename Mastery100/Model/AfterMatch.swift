@@ -4,7 +4,7 @@ import Foundation
 /// rows still start where they started, and the whole match can be taken back.
 struct PlayedMatch: Hashable, Codable, Sendable {
     struct Entry: Hashable, Codable, Sendable {
-        /// A step of the ladder, a mastery camo, "event-…" or "level".
+        /// A step of the ladder, a mastery camo, "event-…", "operator-…" or "level".
         let id: String
         let before: Int
     }
@@ -28,13 +28,15 @@ struct PlayedMatch: Hashable, Codable, Sendable {
             if count < amount { open.append((id, count, amount - count)) }
         }
         if let stage = career.mastery { account(stage.id, stage.task) }
-        for (event, time) in career.data.current(at: now) where time.isRunning { account("event-\(event.id)", event.task) }
+        for (event, _) in career.openEvents(at: now) { account("event-\(event.id)", event.task) }
+        // Operators only once the player has begun to count.
+        for person in career.data.operators?.operators ?? [] where career.profile.counts["operator-\(person.id)"] != nil && !career.profile.done.contains("operator-\(person.id)") { account("operator-\(person.id)", person.task) }
         let sorted = open.enumerated().sorted { a, b in
             if (a.element.id == first) != (b.element.id == first) { return a.element.id == first }
             return (a.element.left, a.offset) < (b.element.left, b.offset)
         }.map(\.element)
         // The level goes up in nearly every match, so it keeps its place until it is at its end.
-        let level = career.state(weapon).level ?? 1, levels = level < weapon.maxLevel ? [Entry(id: Self.level, before: level)] : []
+        let levels = career.state(weapon).level.map { $0 < weapon.maxLevel ? [Entry(id: Self.level, before: $0)] : [] } ?? []
         self.weapon = weapon.id
         entries = sorted.prefix(Self.limit - levels.count).map { Entry(id: $0.id, before: $0.before) } + levels
     }
@@ -61,11 +63,13 @@ struct MatchCounter: Identifiable, Sendable {
             (name, task, isShared, total, reach) = ("Weapon level", nil, false, weapon.maxLevel, 20)
             current = career.state(weapon).level ?? 1
         } else {
-            let shared = id.hasPrefix("event-") ? career.data.events.first { "event-\($0.id)" == entry.id }.map { ($0.name, $0.task) } : career.data.stages.first { $0.id == entry.id && $0.group == "mastery" }.map { ($0.name, $0.task) }
+            let shared = career.data.stages.first { $0.id == entry.id && $0.group == "mastery" }.map { ($0.name, $0.task) }
+                ?? career.data.events.first { "event-\($0.id)" == entry.id }.map { ($0.name, $0.task) }
+                ?? career.data.operators?.operators.first { "operator-\($0.id)" == entry.id }.map { ("Operator \($0.name)", $0.task) }
             guard let found = shared ?? career.ladder(weapon).first(where: { $0.id == entry.id }).map({ ($0.name, $0.challenge) }), let task = found.1, let amount = task.amount else { return nil }
             // Nobody gets "3 kills without dying" forty times in one match, and "15 in one match" only once.
             (name, self.task, isShared, total, reach) = (found.0, task, shared != nil, amount, task.kind == "in-one-match" ? 1 : (task.each ?? 1) > 1 ? 15 : 40)
-            let isDone = shared != nil ? career.profile.done.contains(entry.id) : career.isDone(entry.id, on: weapon)
+            let isDone = shared != nil ? career.isDone(entry.id, task) : career.isDone(entry.id, on: weapon)
             current = isDone ? amount : (shared != nil ? career.profile.counts[entry.id] : career.state(weapon).counts[entry.id]) ?? 0
         }
         choices = Array(before...max(before, min(total, before + reach)))
@@ -83,17 +87,17 @@ extension ProgressStore {
     func enter(_ value: Int, for counter: MatchCounter, of match: PlayedMatch, in data: GameData) {
         guard let weapon = data.weapon(match.weapon) else { return }
         if counter.id == PlayedMatch.level {
-            setLevel(value, of: weapon, mark: match.mark)
+            setLevel(value, of: weapon, mark: .match(match.mark))
         } else if let task = counter.task {
-            if counter.isShared { setCount(value, of: counter.id, total: task.amount, name: counter.name, mark: match.mark) } else { setCount(value, of: counter.id, task: task, on: weapon, name: counter.name, mark: match.mark) }
+            if counter.isShared { setCount(value, of: counter.id, total: task.amount, name: counter.name, mark: .match(match.mark)) } else { setCount(value, of: counter.id, task: task, on: weapon, name: counter.name, mark: .match(match.mark)) }
         }
         // A match was played, so "Other gun" starts over.
-        if !active.passed.isEmpty { note { $0.passed = [] } }
+        if !active.passed.isEmpty { note { $0.passed = [:] } }
     }
 
     /// Every number of the match as it was before, also after a restart, when there are no steps to take back any more.
     func takeBack(_ match: PlayedMatch, in data: GameData) {
-        if history.last?.isPart(of: match.mark) == true { return undo() }
+        if history.last?.isPart(of: .match(match.mark)) == true { return undo() }
         for counter in counters(of: match, in: data) where counter.current != counter.before { enter(counter.before, for: counter, of: match, in: data) }
     }
 }

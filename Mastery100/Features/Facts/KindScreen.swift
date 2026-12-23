@@ -32,7 +32,13 @@ struct KindScreen: View {
                     if let open { Text(open).font(.subheadline).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin) }
                 }
             }
-            if !kind.not.isEmpty { PageSection("What does not") { PointList(points: kind.not, symbol: "xmark", tint: .bad) } }
+            let unsure = kind.values?["not"]?.note
+            if !kind.not.isEmpty || unsure != nil {
+                PageSection("What does not") {
+                    PointList(points: kind.not, symbol: "xmark", tint: .bad)
+                    if let unsure { Text(unsure).font(.subheadline).foregroundStyle(.inkSecondary).fixedSize(horizontal: false, vertical: true).padding(.horizontal, Space.margin) }
+                }
+            }
             if !kind.modes.isEmpty {
                 PageSection("Where it is easy") {
                     PointList(points: kind.modes.map { hint in [data.modes.first { $0.id == hint.mode }?.name, hint.text].compactMap { $0 }.joined(separator: ": ") }, symbol: "flag.fill")
@@ -51,7 +57,7 @@ struct KindScreen: View {
             let uses = uses
             if !uses.isEmpty {
                 PageSection("Camos that ask for it", detail: "\(uses.count)") {
-                    ForEach(uses) { use in LinkRow(title: "\(use.weapon.name): \(use.rung.name)", detail: use.rung.challenge?.text, isDone: use.rung.isDone) { router.open(.weapon(use.weapon.id)) } }
+                    ForEach(uses) { use in LinkRow(title: "\(use.weapon.name): \(use.rung.name)", detail: use.rung.challenge?.text, isDone: use.rung.isDone) { router.open(weapon: use.weapon.id, part: .camos) } }
                 }
             }
             // The open questions stand above, right where they matter.

@@ -58,6 +58,12 @@ func testBuilds() {
     var calm = BuildWish(); calm.weights = [.accuracy: .most]
     check(picky.improvements(of: ["can"], for: calm).contains { $0.out == ["can"] && $0.into == "quiet" }, "a silenced barrel is offered in exchange for the muzzle it shuts out")
     check(maker.build(["tape", "brake"])! == maker.build(["brake", "tape"])!, "the same parts are the same build, whatever the order")
+    let apexed = maker.improvements(of: ["brake", "long"], for: calm)
+    check(apexed.first?.into == "apex" && apexed.first?.out == ["long"], "an Apex is offered as well, with what it shuts out: \(apexed.map { "\($0.out) > \($0.into ?? "-")" })")
+    var slow = calm; slow.apex = false; check(!maker.improvements(of: ["brake", "long"], for: slow).contains { $0.into == "apex" }, "unless the player wants none")
+    var nimble = BuildWish(); nimble.weights = [.handling: .most, .mobility: .most]
+    check(maker.improvements(of: ["brake"], apex: "apex", for: nimble).contains { $0.out == ["apex"] && $0.into == nil && $0.result.apex == nil }, "and one that is in the way is taken off")
+    check(maker.lacks(maker.build(["brake"])!, silent) == ["suppressor"] && maker.lacks(maker.build(["can"])!, silent).isEmpty, "what was asked for and is missing can be said")
 
     print("tapping parts")
     var mineNow = maker.tap("long", in: []).ids; mineNow = maker.tap("short", in: mineNow).ids
@@ -69,6 +75,10 @@ func testBuilds() {
     check(picky.tap("pistol-stock", in: ["grip", "pistol-stock"]).ids.isEmpty, "and goes when that goes")
     let five = ["brake", "short", "light", "dot", "drum"]
     check(maker.tap("holo", in: five).isFull && maker.tap("holo", in: five).ids == five && !maker.tap("can", in: five).isFull, "a sixth part does not fit, another muzzle does")
+    let roomy = BuildMaker(base: picky.base, slots: picky.slots + ["optic"], options: picky.options + [option("holo", "optic", [0, 0, 2, 0, -1]), option("short", "barrel", [0, -9, -3, 5, 8])], tops: [])
+    let swapped = roomy.tap("grip", in: ["can", "canted", "holo", "pad"]), full = roomy.tap("grip", in: ["can", "short", "legs", "holo"])
+    check(swapped.ids == ["can", "canted", "holo", "grip", "pistol-stock"] && swapped.gone == ["pad"], "what a part needs takes the place of what is in its slot")
+    check(full.isFull && full.needs == "pistol-stock" && full.ids == ["can", "short", "legs", "holo"], "four are on, and the new one needs another: nothing happens, and it says why")
     check(maker.own(["brake", "apex"])?.apex == "apex" && maker.own([])?.change == [0, 0, 0, 0, 0], "attachments and Apex in one list")
 
     print("parts without known values")
@@ -109,6 +119,8 @@ func testBuilds() {
     check(data.weapons.allSatisfy { $0.slots.isEmpty || $0.stats?.list.contains(nil) == false }, "every firearm has its five bars")
     let gs = BuildMaker(weapon: data.weapon("50-gs")!, career: career)!
     check(gs.build(["vlk-trimmer"]) == nil && gs.build(["vlk-trimmer", "tt-iron-guard-kit"]) != nil && real.build(["vlk-trimmer"]) != nil, "a sight on the .50 GS needs the kit with the rail, on the Han 86 it does not")
+    var glass = BuildWish(); glass.must = ["scope"]
+    check(gs.best(glass)?.unknown.isEmpty == false, "a .50 GS with a scope: possible, but its values are not known: \(gs.best(glass)?.attachments.compactMap(data.partName) ?? [])")
     let kastov = BuildMaker(weapon: data.weapon("kastov-762")!, career: career)!
     check(kastov.build(["stovl-206mm-agro"]) == nil && kastov.build(["stovl-206mm-agro"], apex: "kastov-545") != nil, "a barrel of the Kastov 545 needs that Apex")
     check(data.weapons.filter { !$0.slots.isEmpty }.allSatisfy { weapon in Set((data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id)?.slot }) == Set(weapon.slots) }, "every slot of every weapon has its attachments by name")
@@ -118,6 +130,17 @@ func testBuilds() {
 
     print("against trying everything")
     var dice = Dice(state: 7), differences = 0, tried = 0
+    var ignored: Set<String> = []
+    for weapon in data.weapons where !weapon.slots.isEmpty {
+        let maker = BuildMaker(weapon: weapon, career: career)!, all = maker.options.map(\.id) + maker.tops.map(\.id)
+        var on: [String] = []
+        for _ in 0..<800 {
+            let id = all.randomElement(using: &dice)!, tap = maker.tap(id, in: on)
+            if tap.isFull ? tap.ids != on : tap.ids.contains(id) == on.contains(id) || maker.own(tap.ids) == nil { ignored.insert("\(weapon.id) \(id)") }
+            on = tap.ids
+        }
+    }
+    check(ignored.isEmpty, "no tap is ignored without a word, and what is on always goes together \(ignored.sorted().prefix(5))")
     let traits = ["suppressor", "scope", "visible-laser"]
     for _ in 0..<400 {
         let slots = (0..<Int.random(in: 1...7, using: &dice)).map { "s\($0)" }
@@ -171,6 +194,12 @@ func testBuilds() {
     check(!now().isUnlocked("chainsaw-grip", on: finn) && !data.weapon("m4")!.apex.filter { $0.how != nil }.contains { now().has($0, on: m4) }, "rewards of events are not there by themselves")
     mine = player(["han-86": 46]); let way = now().quickest("suppressor", for: han)
     check(way?.part.id == "fss-is300" && way?.on.id == "m4" && way?.level == 4, "no suppressor yet on the Han 86: the M4 opens one at level 4")
+    mine = player([:]); for weapon in data.weapons { mine.weapons[weapon.id] = state(1); mine.weapons[weapon.id]!.best = weapon.maxLevel; mine.weapons[weapon.id]!.prestige = 1 }
+    let late = data.weapons.filter { weapon in
+        let first = (data.fits(weapon)?.attachments ?? []).filter { $0.elsewhere != true && data.attachment($0.id)?.traits?.contains("suppressor") == true && data.attachment($0.id)?.how == nil }.compactMap(\.level).min()
+        return first != now().quickest("suppressor", for: weapon)?.level
+    }
+    check(late.isEmpty, "after Weapon Prestige the first suppressor is the one with the lowest level \(late.map(\.name))")
     mine.done = ["attachment-chainsaw-grip"]; check(now().isUnlocked("chainsaw-grip", on: finn), "but the player can say so")
 
     // As large as a real weapon: 23 optics, 8 muzzles, 6 barrels and so on.
