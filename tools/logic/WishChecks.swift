@@ -1,8 +1,9 @@
 import Foundation
 
 func testWishes() {
-    print("understanding a wish without a model")
-    func read(_ text: String) -> WishReader.Reading { WishReader.read(text, data: data) }
+    print("understanding single words")
+    // Without the network, which is measured in SentenceChecks.swift: it learns from what these rules say.
+    func read(_ text: String) -> WishReader.Reading { WishReader.readWords(text, data: data).reading }
     func most(_ r: WishReader.Reading) -> Set<Bar> { Set(r.wish.weights.filter { $0.value == .most }.keys) }
 
     let a = read("fast SMG for small maps, no laser")

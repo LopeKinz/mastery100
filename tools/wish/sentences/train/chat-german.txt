@@ -1,0 +1,1224 @@
+brauch was für die m4 womit ich leise bleib und trotzdem gut treffe || +s A
+hat jemand ne klasse für die han 86 mit richtig viel damage || D
+die kastov 762 verzieht mir viel zu krass, was kann ich da machen || A
+ich will auf shipment einfach nur rushen und schnell im visier sein || H M
+gib mir bitte ein setup ohne schalldämpfer, die reichweite leidet sonst || -s R
+zoomvisier brauch ich nicht, ein red dot reicht mir völlig || -x +o
+ich spiel eh nur mit kimme und korn, also bitte keine optik || -o -x
+zweibein wär geil weil ich mich immer irgendwo hinlege || +b
+bitte großes magazin, ich muss ständig nachladen mitten im gunfight || +m
+granatwerfer unter den lauf und dann ab auf hardpoint || +l
+sichtbarer laser ist mir zu auffällig, der verrät doch jede ecke || -v
+mach mir ne sniper klasse für die mosin-nagant mit dickem scope || +x
+laser ist mir komplett wurscht, hauptsache die ads ist schnell || r0 H
+ob mit oder ohne schalli ist mir egal, aber wenig recoil bitte || s0 A
+ich lauf mit der vel 46 immer durch die gegend und will noch schneller sein || M
+auf große entfernung kommt bei mir nix mehr an schaden an || D R
+wie krieg ich die krait p68 so gebaut dass sie im nahkampf rasiert || H M
+kein bock auf langsames anlegen, das ding soll sofort oben sein || H
+hätte gern nen aufbau ganz ohne laser und mit suppressor || -r +s
+magazingröße spielt für mich keine rolle, ich treff eh mit den ersten kugeln || m0
+der rückstoß ist mir latte, ich will einfach oneshotten || A0 D
+signal 50 mit bipod und hohem zoom für die ganz langen lines || +b +x R
+ich brauch keinen granatwerfer, der macht die waffe nur schwer || -l
+laserbeam build für die m4 gesucht, null recoil am besten || A
+will mit der finn lmg nicht rumkriechen wie ne schnecke || M
+auf nuketown reicht mir ein holo, zoom stört da nur || H M +o -x
+schalldämpfer drauf damit ich nicht dauernd auf der minimap auftauch || +s
+bitte ne klasse die auf ground war weit genug schießt || R
+mobility ist egal ich camp sowieso die ganze runde || M0
+kann mir einer die rezi 12 auf maximalen schaden bauen || D
+mein aim ist mies deshalb brauch ich ne waffe die ruhig bleibt || A
+ich hasse zweibeine, bau mir die lmg bitte ohne || -b
+grünen laser find ich nice, den darf ruhig jeder sehen || +v
+irgendein laser sollte dran sein, welcher ist mir egal || +r
+40 schuss minimum bitte, 30 sind einfach zu wenig || +m
+kleine mags sind mir lieber als diese riesigen trommeln || -m
+bitte mach die waffe flott, beim laufen und beim zielen || S
+x-58 nyx mit schalli und schnellem ads wäre ein traum || +s H
+die reichweite kannst du ignorieren ich geh eh immer nah ran || R0 H M
+ne optik ist kein muss, ich komm auch so klar || o0 x0
+egal ob zoom oder nicht, die knarre muss gerade schießen || x0 A
+meine schüsse streuen auf mittlere distanz überall hin nur nicht auf den gegner || A
+ich will die gegner quer über die map wegholen || R
+such ein leises setup für search and destroy, soll auch gut stehen || +s A
+so ein richtiges brett bitte, das nach zwei treffern fertig macht || D
+sprinten kann ich mit der kastov kaum, das nervt total || M
+bis ich mal im ads bin bin ich schon dreimal tot || H
+werfer dran und ordentlich munition, mehr will ich garnicht || +l +m
+ohne laser und ohne optik, einfach clean und klassisch || -r -o -x
+zweibein kann dran sein muss aber nicht, hauptsache range || b0 R
+ich snipe gern vom dach aus, also scope und reichweite || +x R
+bitte keinen schalldämpfer ich mag den sound von der waffe || -s
+m4 mit red dot und wenig rückstoß für den einstieg || +o A
+welche teile machen die vel 46 beim rumrennen noch flotter || M
+hab lieber mehr schaden als tempo, speed juckt mich nicht || D S0
+für enge maps sowas wie shoot house brauch ich ne neue klasse || H M
+sichtbarer laser an oder aus ist mir ehrlich gesagt gleich || v0
+kannst du mir was ohne zoom bauen, ich verlier sonst die übersicht || -x
+die han 86 soll weniger hochziehen beim dauerfeuer || A
+mag soll fett sein und die waffe trotzdem wendig || +m H
+ich will unsichtbar aufm radar sein und schnell flanken || +s M
+gegner auf 80 meter weghauen ist mein ding, bau mir das || R
+granatwerfer egal, ich benutz den sowieso nie || l0
+laser gerne aber bitte keiner den man sieht || +r -v
+ich brauch ne waffe die in 200ms oben ist || H
+mir reicht iron sights, aber der recoil muss runter || -o -x A
+schaden schaden schaden, der rest ist mir schnuppe || D
+finn lmg mit zweibein und riesigem gurt zum lane halten || +b +m
+einmal ne mosin zum quickscopen, die muss richtig fix sein || H +x
+bitte nichts mit laser, ich will nicht gesehen werden || -r
+die waffe soll sich leicht anfühlen und nicht wie ein betonklotz || S
+ich will ohne schalli spielen dafür mit mehr damage || -s D
+reichweite und präzision, das wärs für den großen modus || R A
+noob hier, brauche ein gewehr das kaum wackelt || A
+für warzone große map lange distanzen, scope wäre schon wichtig || R +x
+beim strafen bin ich zu langsam mit der krait || M
+ich will keinen red dot und auch kein scope || -o -x
+nen bipod würd ich nehmen, laufen ist mir dafür egal || +b M0
+kann die rezi 12 auch weiter weg noch was reißen? || R
+hipfire klasse mit sichtbarem laser für die vel 46 bitte || +v
+schallgedämpft und mit großem magazin, sonst nix besonderes || +s +m
+ich steh auf zoom, 4x oder mehr wär perfekt || +x
+granaten verschießen macht spass also bitte den launcher drunter || +l
+kleine map viel chaos, ich brauch viel munition im mag || H M +m
+schnelles anvisieren und kein laser bitte, mehr nicht || H -r
+präzise ist mir wichtiger als schnell, tempo ist egal || A S0
+der ttk ist zu hoch, meine kugeln fühlen sich an wie wattebällchen || D
+welche aufsätze für die signal 50 damit die schneller hochkommt || H
+rot punkt visier wär schön und bitte keinen dämpfer || +o -s
+ich will auf 100m noch genauso viel schaden machen || D R
+magazin kann ruhig klein bleiben, dafür will ich schneller laufen || m0 M
+bau mir was leises für nachtmissionen auf der großen karte || +s R
+zweibein brauch kein mensch, lass das einfach weg || -b
+ne optik wäre schön aber zoom ist wirklich nicht nötig || +o x0
+hauptsache viel schuss drin, der rückstoß ist egal || +m A0
+ich zieh immer den kürzeren wenn einer um die ecke kommt, muss schneller zielen || H
+bitte ein build zum durchrennen, ich steh nie still || M
+der dämpfer darf dran sein aber ist kein muss || s0
+laser ja oder nein ist egal, ich will nur wenig recoil || r0 A
+kastov 762 aber bitte so dass sie nicht springt wie ein känguru || A
+suche ein setup mit granatwerfer und ohne schalldämpfer || +l -s
+ich lieg meistens im gras und warte, also scope und dämpfer || +x +s
+schaden ist mir egal solange ich als erster treffe || D0 H
+fürs lange rohr auf highrise brauch ich reichweite und nen ruhigen lauf || R A
+die m4 ist gut aber auf distanz einfach zu schwach || D R
+rushen mit der x-58 nyx, geht das leise? || +s M
+bitte ne schlanke waffe ohne dieses klobige trommelmagazin || -m
+mir ist das handling egal, die soll einfach bumms haben || H0 D
+ich will den roten strahl sehen beim zielen, also laser sichtbar || +v
+kein sichtbarer laser aber optik ohne zoom bitte || -v +o
+mach die han schneller, ich fühl mich wie im schlamm || S
+gegner hören mich immer sofort, das soll aufhören || +s
+wie bau ich die signal 50 für die richtig weiten shots || R
+nahkampfmonster bitte, alles andere interessiert mich nicht || H M
+auf mittlere range will ich ein laser sein, also null verzug || A
+ich nehm auch gern ein zweibein wenn es den recoil senkt || +b A
+muss man für die mosin ein scope nehmen? ich will keins || -x
+gib mir 60 schuss und nen schnellen ads bitte || +m H
+kein launcher und kein zweibein, das wiegt nur || -l -b
+mehr wumms für die vel 46, die kitzelt die leute nur || D
+ich kämpf meistens weit weg, nahkampf vermeide ich || R
+bin eher der stille typ, dämpfer ist pflicht || +s
+bitte irgendwas schnelles für domination, ich hol immer die b flagge || S
+visier ist mir egal solang das ding präzise ist || o0 x0 A
+die kastov muss leiser werden und weniger treten || +s A
+der laser muss weg, jeder sieht mich damit durch den rauch || -r
+kann ich an die m4 nen granatwerfer hängen? hätt ich gern || +l
+für kleine karten ne schrotflinte mit maximalem schaden || H M D
+bei meiner lmg ist mir schnelles laufen nicht wichtig, aber genau soll sie sein || M0 A
+hab gern nen 6x drauf und schieß dann von ganz hinten || +x R
+bitte flinke waffe mit red dot, spiel nur tdm || S +o
+ob großes oder kleines magazin ist mir gleich, damage zählt || m0 D
+ich will ohne aufleuchten aufm radar meine kills holen || +s
+gibts ne variante wo die krait nicht so ausschlägt || A
+schneller aus dem sprint schießen wär mir das wichtigste || H
+zum campen brauch ich zweibein scope und schalli || +b +x +s
+kein zoom kein laser, nur ein einfaches reflexvisier || -x -r +o
+lauftempo hoch, magazin groß, los gehts || M +m
+ich treff einfach nix wenn der typ weiter weg steht || A R
+schalldämpfer nervt mich weil er schaden kostet, lass ihn weg || -s D
+bau die signal 50 so dass ein treffer reicht || D
+der bipod ist mir egal, hauptsache fettes magazin || b0 +m
+reichweite brauch ich auf der map gar nicht, dafür speed || R0 S
+sehr stabil und sehr leise, so stell ich mir die m4 vor || A +s
+ne waffe für leute die nicht zielen können, also bitte easy recoil || A
+unterlauf granatwerfer wär lustig auf den kleinen maps || +l H M
+ich will mit laser spielen, sieht man den eigentlich? egal, dran damit || +r v0
+bitte schneller ads, mein kumpel gewinnt jedes duell || H
+max range für die rezi 12, geht da was? || R
+normales magazin reicht mir locker, brauch kein extended || -m
+nur mit kimme spielen und dabei schnell unterwegs sein || -o -x M
+die finn lmg soll lange halten ohne reload und nicht wackeln || +m A
+ich spiel aggressiv, also flott laufen und flott zielen || S
+scope ist für mich unwichtig, ich will nur lautlos sein || x0 +s
+hätte gerne mehr durchschlag und mehr reichweite an der han || D R
+beim rutschen und springen soll die waffe mich nicht bremsen || M
+kein grünes licht an der waffe bitte, das sieht ja jeder || -v
+ich brauch keine optik, dafür bitte weniger verzug || -o -x A
+granatwerfer nein danke, lieber mehr kugeln im magazin || -l +m
+für die mosin nagant hätte ich gern nen schalldämpfer || +s
+ich verlier jeden longrange fight mit der vel || R
+damage egal, will einfach nur schnell wie sonic sein || D0 M
+waffe zu träge, dauert ewig bis ich ziele || H
+sniper setup mit viel zoom aber ohne diesen laser || +x -r
+mit zweibein auf die lange gerade halten, das ist mein plan || +b R
+red dot oder nicht ist egal, laser aber auf keinen fall || o0 -r
+bitte so viel schaden wie geht und wenig rückstoß || D A
+die x-58 soll leise sein und ein rotpunktvisier haben || +s +o
+irgendwas zum runnen und gunnen auf rust || H M
+kein dämpfer, kein zweibein, kein schnickschnack || -s -b
+hab endlich die mosin, jetzt noch was mit starkem zoom drauf || +x
+kein geballer das man drei straßen weiter hört, bitte || +s
+beim granatwerfer bin ich dabei, beim laser nicht || +l -r
+ich rutsch in den raum und muss sofort feuern können || H
+die lmg braucht füße, also zweibein dran bitte || +b
+moin leute, welche aufsätze nehmt ihr für die m4 wenns leise sein soll || +s
+bin neu hier und such was mit wenig rückstoss für die kastov || A
+jungs ich brauch nen build der auf 60m plus noch reinhaut || D R
+alter die finn lmg ist so lahm beim laufen, bitte fixen || M
+digga ich will einfach nur schnell aimen können mit der han || H
+sagt mal gibts für die signal 50 auch ne version ohne scope || -x
+kurze frage, wie bekomm ich die meisten kugeln in die krait || +m
+ich such seit tagen ne gute noobtube klasse, wer hat was || +l
+servus, zweibein und viel munition für die lmg bitte || +b +m
+hey, laser stört mich immer im bild, bau bitte ohne || -r
+alles was kein zoom hat ist gut, am liebsten nen punkt || -x +o
+spiele nur hardcore, da ist schaden egal aber leise muss es sein || D0 +s
+mein bruder sagt schalldämpfer ist müll, also bitte ohne || -s
+eisen visier only, alles andere fühlt sich falsch an || -o -x
+in meinem alter brauch ich zoom sonst seh ich keinen gegner || +x
+die waffe hüpft beim schießen wie blöd, das muss weg || A
+hab ein gutes auge, visier ist mir also egal, laufen will ich können || o0 x0 M
+auf crash und so kleinen dingern brauch ich ne wendige smg || H M
+wenn der laser sichtbar ist find ich das sogar cool, also ran damit || +v
+ich möchte bitte jeden gegner mit möglichst wenig kugeln umlegen || D
+geht auch ein aufbau wo der granatwerfer nicht dabei ist? || -l
+große maps sind mein zuhause, dafür brauch ich die passende m4 || R
+im verstärkten modus halt ich nur lines, also range und bipod || R +b
+nachladen nervt, gib mir das größte mag das es gibt || +m
+handling ist mir sowas von egal, ich will reichweite || H0 R
+der muss sitzen auch wenn ich voll draufhalte || A
+fahr grad voll auf stealth ab, dämpfer und kein sichtbarer laser || +s -v
+will beim peeken immer der erste sein der schießt || H
+ich brauch tempo in allen belangen, vel 46 bitte || S
+für die han 86 bitte nix mit dämpfer aber gern nen holo || -s +o
+kugelstreuung ist bei mir das größte problem || A
+hätte gern dass die waffe beim tragen weniger bremst || M
+ob ich nen bipod hab oder nicht macht mir nix aus || b0
+bin sniper aus leidenschaft, viel zoom und viel reichweite || +x R
+bitte denk an den laser, ohne geh ich nicht raus || +r
+kleines magazin ist ok wenn die waffe dafür schneller hochkommt || m0 H
+die leute überleben immer mit 5 hp, brauch mehr dmg || D
+alles auf stabil, mir egal wie langsam ich dann bin || A S0
+auf engem raum will ich dominieren, reichweite ist wurst || H M R0
+ich spiel mit der rezi 12 und will nen roten laser der leuchtet || +v
+dämpfer ist nice to have aber echt kein muss || s0
+ohne optik seh ich nix, bitte ein einfaches visier ohne vergrößerung || +o -x
+granatwerfer gehört an jedes gewehr, meine meinung || +l
+mir reichen 20 kugeln, bloß kein fettes mag || -m
+krait mit weniger recoil und besserer mobility bitte || A M
+wie stark ist die mosin wenn man alles auf schaden setzt || D
+was nehmt ihr gegen den heftigen kick bei der kastov || A
+will nicht dass die gegner meine schüsse hören, sonst egal || +s
+ich häng oft auf den langen gassen rum und werd weggesnipert, brauch reichweite || R
+sprint to fire muss runter, das ist mir viel zu lang || H
+bitte ein setup fuer schnelles spielen mit grossem magazin || S +m
+hab jetzt lang genug mit laser gespielt, der kommt jetzt ab || -r
+ist mir egal ob da ein werfer dran ist, die soll nur präzise sein || l0 A
+auf wasteland leg ich mich hin, zweibein raus und los || +b R
+ich komm mit scopes nicht klar, bitte was anderes || -x
+signal 50 fürs quickscopen, also hauptsache schnell oben || H
+bei großen magazinen wird die waffe so lahm, daher lieber klein || -m S
+schön leise, schön schnell, mehr brauch ich nicht || +s S
+irgendwer ne idee wie die m4 auf distanz wie ein laser schießt || A R
+mein spielstil ist rein, ballern, raus, also bitte leicht und schnell || S
+was bringt mehr schaden auf weite distanz bei der han? || D R
+sag mir ne klasse ohne schalli mit granatwerfer für domination || -s +l
+der sichtbare strahl ist blöd, ein unsichtbarer laser wär aber gut || -v +r
+ich hätt gern zoom, aber der rest ist mir relativ egal || +x
+ehrlich gesagt ist mir der rückstoß egal, ich hab gutes aim || A0
+geschwindigkeit beim laufen egal aber zielen muss zackig gehen || M0 H
+für rust brauch ich viel schaden aus nächster nähe || H M D
+die nyx fühlt sich an wie ne erbsenpistole, was tun || D
+bitte bau mir ne lmg mit der man trotzdem rennen kann || M
+wenn ich camp dann richtig, mit zweibein und 8x || +b +x
+soll ich schalldämpfer nehmen? mir ist beides recht || s0
+ein visier mit punkt drin reicht, großartig zoomen will ich nicht || +o -x
+viele kugeln, wenig wackeln, das wär die perfekte lmg || +m A
+hab die schnauze voll von diesem langsamen zielen || H
+keiner soll wissen wo ich sitze, und weit schießen muss sie || +s R
+laser kann dran kann ab, ist mir echt schnuppe || r0
+ich brauch was gegen drei leute auf einmal, also volles magazin || +m
+bipod bitte weglassen, ich leg mich nie hin || -b
+bei tdm bin ich immer auf achse, schnelle beine sind wichtig || M
+recoil weg, dann bin ich schon glücklich mit der kastov 762 || A
+mit der mosin will ich quer durchs tal treffen || R
+optik ist überbewertet, ich spiel seit cod4 ohne || -o -x
+mach mal ne richtig fette damage klasse für die krait p68 || D
+ohne launcher ist die m4 langweilig, also bitte mit || +l
+hey bau mir die vel so dass sie auf kleinen maps alles wegputzt || H M
+die magazine sind mir egal hauptsache leise || m0 +s
+bitte nur unsichtbares zeug, also dämpfer und keinen laser || +s -r
+will halt nicht immer erst drei sekunden zielen müssen || H
+für mich zählt nur dass die kugeln da landen wo ich hinziele || A
+such was für weite sicht, scope mit ordentlich vergrösserung || +x
+wie wärs mit nem build der läuft wie ein messer || M
+schaden brauch ich nicht so, dafür nullkommanull recoil || D0 A
+gib der han mehr reichweite, auch gern ohne dämpfer || R s0
+egal welche optik, von mir aus auch gar keine || o0 x0
+ich seh den laser vom gegner immer, deswegen will ich selber keinen || -r
+brauch unbedingt nen red dot, mit kimme treff ich nix || +o
+finn lmg als stationäres geschütz, also zweibein und kaum rückstoß || +b A
+leute was macht die signal 50 schneller, die ist so träge || S
+nur schaden und reichweite, wie ich lauf ist egal || D R M0
+kann man die rezi leiser machen? und dazu größeres mag? || +s +m
+für hardcore reicht mir ein kleines magazin, dafür will ich fix im visier sein || -m H
+beim dauerfeuer landet alles im himmel statt im gegner || A
+shotgun für enge gänge, laser gern sichtbar || H M +v
+granatwerfer bringt mir nix, bitte ohne den || -l
+auf der größten map im spiel will ich mithalten können || R
+hab bock auf ne klasse mit mega viel munition und werfer || +m +l
+wäre cool wenn die m4 kein geräusch macht und weit kommt || +s R
+nein kein scope bitte, ich will schnell zielen || -x H
+kastov hat genug bumms, aber die geschwindigkeit fehlt mir || S
+wo gegner in 5 metern abstand spawnen brauch ich ne passende waffe || H M
+bitte ne klasse wo ich nicht ständig nachlade und schnell laufe || +m M
+sichtbar oder nicht, laser muss einfach sein || +r v0
+ich will den schalli nicht, der macht alles langsamer || -s S
+hoher zoom, null wackeln, so mag ich mein marksman gewehr || +x A
+der zoom ist mir egal, ich will headshots mit viel dmg || x0 D
+was macht ihr damit die krait beim aimen nicht so lahmt || H
+ich mag es laut, also weg mit dem dämpfer || -s
+für die lange bahn auf der bahnhof map brauch ich ein scope || R +x
+grade in ranked zählt für mich nur der recoil || A
+bitte beweglicher machen, ich kleb am boden mit der lmg || M
+präzise schießen ohne laser, geht das mit der nyx || A -r
+hau mir da nen granatwerfer und nen red dot dran || +l +o
+mehr schaden pro kugel wäre schön, magazin darf klein sein || D m0
+zweibein find ich super für die finn, sonst alles auf damage || +b D
+schnell ziehen, schnell zielen, schnell töten, los || H D
+ich will die leute nicht nur kitzeln wenn sie weit weg sind || D R
+meine freunde lachen weil ich immer so laut bin, brauch nen dämpfer || +s
+standard magazin ist vollkommen ok für mich || -m
+sag mal was gegen den seitlichen verzug bei der m4 || A
+bin meistens auf den kleinen maps, zoom kannste vergessen || H M -x
+tempo ist nicht wichtig, die soll halt weit reichen || S0 R
+grüner strahl vorne dran sieht nice aus, will ich haben || +v
+wie krieg ich mehr laufgeschwindigkeit und nen schalli in eine klasse || M +s
+kein visier, kein laser, nur ich und die mosin || -o -x -r
+ich halt gern winkel, zweibein wär da hilfreich || +b
+mein ziel ist immer ein oneshot, egal wie || D
+beim zielen zittert die knarre so, kann man das abstellen || A
+für nahkampf brauch ich nen build und viel schuss im magazin || H M +m
+schalldämpfer? nö danke. laser? auch nö. || -s -r
+suche allrounder mit guter präzision und schnellem ads || A H
+will meine gegner gerne schon am horizont umnieten || R
+bei großen magazinen fühl ich mich sicherer, also bitte eins dran || +m
+ich hätt gern ne schnelle klasse und bitte ohne granatwerfer || S -l
+dmg ist nebensache, ich will mich gut bewegen können || D0 M
+gib mir viel zoom und ein zweibein, dann läuft das || +x +b
+der red dot ist mir egal solange kein scope drauf is || o0 -x
+hab gemerkt dass ich viel zu spät schieße, brauch schnelleres anlegen || H
+will nicht auffallen aufm uav, was muss an die han 86 || +s
+die streut wie ne gießkanne, bitte genauer machen || A
+auf 10 meter wegpusten, mehr muss die rezi nicht können || H M
+kannst du die sniper auch leise machen und ohne zweibein || +s -b
+lauf bitte so lang wie möglich, ich will weit schießen || R
+ich lad lieber öfter nach als so ne riesentrommel mitzuschleppen || -m
+der gegner soll umfallen sobald ich ihn anschau, also schaden hoch || D
+ob werfer oder nicht ist mir echt egal, aber laser will ich || l0 +r
+dieses rumeiern mit der lmg geht mir aufn keks, mach sie schneller || S
+für shipment das volle programm, großes mag und werfer || H M +m +l
+zielen dauert, laufen dauert, alles dauert, mach was || S
+hauptsache ein visier ohne zoom und wenig rückstoß || +o -x A
+im gebüsch liegen, leise sein, weit schießen, so spiel ich || +s R
+bitte keine laser die andere sehen können || -v
+hab die m4 gold, jetzt will ich sie mit mehr reichweite spielen || R
+reflexvisier drauf und beine in die hand nehmen || +o M
+rückstoß egal, reichweite egal, nur schaden zählt || A0 R0 D
+für mich ist ein laser pflicht, sonst nix besonderes || +r
+nach 15 metern macht die vel keinen schaden mehr, bitte beheben || D R
+visier kannste dir sparen, ich ziel über kimme || -o -x
+mit sichtbarem laser fühl ich mich wie james bond, her damit || +v
+der dämpfer kommt ab, basta, der macht die waffe schwach || -s D
+wer am strand liegt braucht zweibein und nen langen atem auf distanz || +b R
+kannste mir was basteln das beim sprayen auf einem fleck bleibt || A
+gern ein magazin wo nicht so viel reinpasst, dafür handlich || -m H
+hauptsache kein bipod, den klapp ich eh nie aus || -b
+meine m4 soll mich nicht ausbremsen wenn ich zur flagge sprinte || M
+bitte nix wo der gegner nen strahl sieht || -v
+welche waffe ist gerade meta, hab länger nicht gespielt ||
+hat jemand lust heute abend ne runde zu zocken ||
+wie schalte ich eigentlich die krait p68 frei ||
+bau mir einfach irgendwas gutes für die m4 ||
+ich brauch ne neue klasse, hab aber keinen plan was ||
+mit der kastov 762 hol ich keine distanzkills, da fehlt einfach range || R
+ich wünsch mir ne m4 die keinen mucks macht || +s
+spiel meistens objective und brauch dafür ordentlich munition || +m
+wenn ich ads geh soll das instant sein || H
+die mosin bitte klassisch, also ohne zielfernrohr || -x
+nimm mir bloß den laser von der waffe runter || -r
+stabilität first, dann reichweite, der rest egal || A R
+wer braucht schon schaden, ich will slide cancel und gas || D0 M
+trommelmag an die krait und dann einfach draufhalten || +m
+sobald ich schieße weiß die ganze lobby wo ich bin, hilfe || +s
+kann bitte einer den recoil von der han 86 bändigen || A
+ich will im türrahmen stehen und schneller sein als die anderen || H
+das zweibein lass ich gern weg wenn sie dafür mobiler wird || -b M
+bei der vel 46 fehlt mir auf entfernung der schaden || D R
+ein launcher wäre super um die camper rauszuholen || +l
+nix sichtbares bitte, aber ein laser wäre schon gut || -v +r
+optik brauch ich eine, aber 1x reicht dicke || +o -x
+mein setup muss auf den winzigen maps funktionieren || H M
+ohne dämpfer ist sie doch viel stärker oder? dann bitte so || -s D
+zoom bitte mindestens 3x sonst erkenn ich da hinten nix || +x
+bin eher gemütlich unterwegs, laufspeed ist nicht so meins || M0
+die signal 50 soll einfach alles umhauen was sich bewegt || D
+hab null kontrolle über die nyx, die macht was sie will || A
+flitzen will ich, und zwar mit der rezi 12 || M
+gibt es was leises das trotzdem viel damage macht? || +s D
+wegen mir kann da auch ein schalli dran, muss nicht || s0
+ich snipe nur und lieg dabei, zweibein ist ein muss || +b
+bitte nicht so ein ewig langes magazin, sieht doof aus || -m
+unterlauf bitte frei lassen von granatwerfern || -l
+schön wenig recoil und dazu nen sichtbaren laser || A +v
+gegner auf der anderen seite vom fluss will ich auch kriegen || R
+auf hijacked bin ich immer letzter, brauch was für nahkämpfe || H M
+sag der waffe sie soll schneller hochkommen beim zielen || H
+kimme und korn plus dämpfer, so spiel ich am liebsten || -o -x +s
+optik hin oder her, viel schaden will ich || o0 x0 D
+flott soll sie sein, die lmg, soweit das halt geht || S
+muss mit einem mag ein ganzes squad schaffen || +m
+hatte vorher nen 4x, will jetzt lieber nen red dot || +o -x
+laser ist mir wichtig, egal ob den wer sieht || +r v0
+wenig verziehen, viel reichweite, kein laser, das ist der plan || A R -r
+wie mach ich die finn lmg etwas handlicher || H
+der granatwerfer muss dran weil ich die challenge brauch || +l
+für die tarnung brauch ich kills mit schalldämpfer || +s
+für die challenge brauch ich kills ohne optik, bau mir was || -o -x
+für die challenge muss ein zweibein dran sein, gern mit wenig recoil || +b A
+für die camo brauch ich longshots mit der kastov || R
+brauch noch 50 kills mit scope für die aufgabe || +x
+rennen, sliden, springen, dafür brauch ich was leichtes || M
+die gegner schlucken bei mir immer 10 kugeln, das geht so nicht || D
+kein plan warum aber ich verreiß jeden schuss || A
+ich möchte ohne laser und ohne launcher spielen || -r -l
+range juckt nicht, wir spielen nur 2v2 auf mini maps || R0 H M
+wenn schon m4 dann mit dämpfer und punktvisier || +s +o
+die mosin schneller laden und schneller zielen wär mega || H
+hab das gefühl die krait zieht nach rechts oben, bitte ausgleichen || A
+ob mag groß oder klein ist nebensache, schnell muss es gehen || m0 S
+bitte so bauen dass ich von spawn zu spawn schießen kann || R
+bin kein fan vom schalldämpfer aber auch kein gegner, mir gleich || s0
+der bipod nervt nur, mach den ab und dafür mehr tempo || -b S
+ich seh auf große distanz nix ohne vernünftiges scope || +x R
+mit nem laser im dunkeln rumfuchteln find ich lustig, sichtbar bitte || +v
+aim assist hin oder her, die waffe muss ruhig liegen || A
+im nahkampf werd ich immer weggeschossen bevor ich ziele || H M
+mehr als 50 schuss und ein zweibein für die lmg || +m +b
+schaden oben, ads oben, fertig ist die laube || D H
+ich hätte gern lautlos und lasergenau || +s A
+nicht zu viel zoom, eigentlich gar keiner || -x
+gibts da was womit die han auf weite nicht so nachlässt || D R
+mein controller driftet, bitte so wenig rückstoß wie möglich || A
+nen scope für die signal ist mir egal, ich seh gut || x0
+schneller strafe speed wär top für die vel || M
+großkarten und ich sind ein dreamteam, also was für weit weg || R
+will ne aggressive smg ohne den ganzen laserkram || S -r
+der kick ist mir egal wenn dafür der schaden stimmt || A0 D
+bitte kein ding mit unterlaufgranaten, das ist cheesy || -l
+nichts am lauf bitte, vor allem keinen dämpfer || -s
+ein kleines mag tuts auch, ich bin sparsam || -m
+hinten sitzen und mit ordentlich zoom die lanes dichtmachen || +x R
+ich brauch die balance aus laufen und wenig recoil || M A
+ist zwar lame aber ich will campen mit bipod und dämpfer || +b +s
+sofort im anschlag, sofort tot, so stell ich mir das vor || H D
+ein bisschen mehr schuss im magazin und gut ist || +m
+hab keine lust mehr dass alle mich auf der karte sehen || +s
+rezi 12 bitte mit rotem punkt und viel tempo || +o S
+range wäre schön aber wirklich nicht nötig, wendig muss sie sein || R0 H
+kannst du mir die m4 komplett auf ruhe trimmen, also kein springen beim ballern || A
+ob sichtbarer laser oder nicht, ich merk das eh nie || v0
+mit granatwerfer und schalli so ne art spezialeinheit klasse || +l +s
+lang zielen ist ok für mich, die soll weit treffen || H0 R
+schnellere rotation in hardpoint, also bitte mehr movement || M
+meine teamkollegen meinen ich soll nen red dot nehmen, also gut || +o
+haut die nyx auf nah gut rein wenn man sie auf damage baut? will das so || D H M
+zweibein ist mir egal, aber bitte ein richtiges zielfernrohr || b0 +x
+such ne klasse ohne optik für ganz enge maps || -o -x H M
+mir gehts nur um geringe streuung bei der mosin || A
+will in der luft drehen und direkt aimen können || H
+ne lmg die nicht nachladen muss bis zum ende der runde || +m
+kein bock auf leuchtende strahlen an meiner knarre || -v
+leichte waffe, kleines magazin, schneller schuss || S -m
+der gegner soll erst merken dass ich da bin wenn er tot ist, also leise und stark || +s D
+egal ob sie laut ist, reichweite muss her || s0 R
+kastov mit weniger gezappel und nem punktvisier bitte || A +o
+von haus zu haus schnell rennen und nicht gehört werden || M +s
+ich will nen laser für besseres hipfire || +r
+für die lange distanz lieber kein dämpfer oder? also ohne || R -s
+bau mir die signal 50 zum rumlaufen statt zum rumliegen || M
+hab 3 kills in 10 spielen, brauch was mit extrem wenig recoil || A
+die krait ist ja schon schnell, aber der schaden ist ein witz || D
+ohne scope aber mit zweibein, ja ich weiß komisch || -x +b
+gebt mir nen build für die han wo ich nicht nach 5 schuss leer bin || +m
+ich spiel immer am fenster mit blick über die ganze map || R
+für schnelle runden auf mini karten, leise wäre auch gut || H M +s
+granatwerfer dran oder ab ist egal, laser aber bitte ab || l0 -r
+nach dem sprint dauert es mir zu lang bis ich schießen kann || H
+hätt gern zoom und nen dämpfer an meiner m4 || +x +s
+der rückstoß ist mir egal ich brauch einfach mobility || A0 M
+bitte möglichst viel power auf die ferne || D R
+punktvisier reicht, magazin reicht auch so wie es ist || +o -m
+so stabil dass meine oma damit treffen würde || A
+die waffe wiegt gefühlt ne tonne, mach die mal leichter || S
+nur den granatwerfer und sonst alles auf tempo || +l S
+ich will nicht zielen müssen als hätte ich blei in den armen || H
+hab gern ne optik, aber bloß nix vergrößerndes || +o -x
+wer im freien feld kämpft braucht reichweite und ruhe im lauf || R A
+für mich bitte laut und tödlich, also ohne dämpfer || -s D
+ich nutz weder laser noch zweibein || -r -b
+gross map, langes gewehr, viel munition, so wirds gemacht || R +m
+speed ist gar nicht so mein thema, eher treffsicherheit || S0 A
+leuchtlaser an die shotgun und dann ab in den nahkampf || +v H M
+mit fettem zoom und fettem schaden in die letzte reihe || +x D
+ein suppressor würde der vel 46 gut stehen denk ich || +s
+schneller laufen als die anderen und mehr schuss haben || M +m
+wie kann ich bei der finn das hochziehen verhindern || A
+hab kein interesse an zoom oder laser || -x -r
+wenn man mit zweibein weniger verzieht dann her damit || +b A
+wir spielen nur face off, also kleine maps, was passt da || H M
+ist mir egal ob ich langsam ziele, schaden muss passen || H0 D
+für search brauch ich leise schritte nicht, aber leise schüsse || +s
+kann die m4 auch als halbe sniper herhalten, mit scope und so || +x R
+bitte kein erweitertes magazin, das macht das zielen so lahm || -m H
+der erste schuss muss sitzen, auf jede entfernung || A R
+hätte gern dass die gegner schneller umkippen || D
+an sich alles egal nur nen laser will ich nicht || -r
+wenn ich um ecken renn brauch ich schnelles handling || H
+flanken ist mein leben, also laufspeed bitte ans limit || M
+nen holo drauf, nen dämpfer dran, fertig || +o +s
+was hilft wenn die kastov beim zweiten schuss schon weg ist vom ziel || A
+der launcher ist mein bester freund, dazu ein großes mag || +l +m
+granatwerfer ist für mich kein thema, mach wie du willst || l0
+wie viel schaden kann man aus der signal 50 rausquetschen || D
+ich will den nächsten der um die ecke schaut sofort anvisiert haben || H
+reflex oder holo, such du aus, aber eins von beiden || +o
+kein launcher, keine riesentrommel, einfach ne schlanke han || -l -m
+ich hock im turm und die gegner sind winzig, zoom bitte || +x R
+bei mir im clan spielen alle leise, also dämpfer rauf || +s
+sieht man meinen laser oder nicht, das juckt mich null || v0
+die rezi 12 mit so viel schuss wie möglich reinpacken || +m
+stört mich nicht wenn sie kickt, solange ich flott unterwegs bin || A0 M
+ich hab nur ein ziel, die krait soll nicht mehr verziehen || A
+mach das fernrohr runter und nen punkt drauf || -x +o
+ob die waffe ein zweibein hat interessiert mich nicht || b0
+in den u bahn gängen kommt mir jeder direkt vor die flinte || H M
+ich nehm die nyx nur wenn sie schön leicht wird || S
+schalli, zweibein, kein laser, so sieht mein camper traum aus || +s +b -r
+für den ersten schuss auf lange sicht brauch ich absolute präzision || A R
+tut mir leid aber ohne noobtube hab ich keinen spaß || +l
+laser gern, aber nur wenn er unsichtbar ist || +r -v
+gib gummi bei der finn, die soll mal in die gänge kommen || S
+zoom wär mir gleich aber beim schaden bitte alles geben || x0 D
+magazin egal, optik egal, die waffe soll mich nur schnell laufen lassen || m0 o0 x0 M
+bro ich brauch was das richtig ballert, recoil juckt nicht || D A0
+das ding soll nicht so wackeln wenn ich schieße || A
+ttk muss runter, strafe speed lass ich dafür liegen || D M0
+digga mach die m4 mega leise und schnell am auge || +s H
+ich möchte weit entfernte gegner besser treffen können || R A
+sprint to fire so niedrig wie möglich, laser darf man nicht sehen || H -v
+yo gib mir movement build für die kleinen maps || H M
+man soll mich beim schießen nicht hören || +s
+headglitches auf 60 meter holden, null recoil bitte || R A
+alla die knarre kickt wie sau, fix das mal || A
+meine figur läuft mit dem gewehr viel zu langsam || M
+one tap potential maximal, alles andere ist mir latte || D
+kein bock auf laser, die sehen mich safe sofort || -v
+ich hätte gern so ein fernrohr oben drauf || +x
+ads unter 200 ms und ordentlich strafe dazu || H M
+will rushen und dabei 60 schuss im mag haben || H M +m
+ich muss ständig nachladen, das nervt mich sehr || +m
+flinch und visual recoil weg, range ist zweitrangig || A R0
+mach mal son red dot drauf, iron sights sind trash || +o
+bitte ohne zielgerät, ich schaue lieber über kimme und korn || -o -x
+beam build für die kastov 762 auf distanz || A R
+bruder das teil muss einfach nur schnell sein ok || S
+die gegner fallen bei mir erst nach zehn treffern um || D
+suppressor runter, bullet velocity und damage range hoch || -s R
+gönn mir nen nade launcher unter den lauf || +l
+ich liege gern am boden und stütze die waffe ab || +b
+strafe speed über alles, recoil kontrolliere ich selbst || M A0
+sniper setup mit fettem scope und bipod pls || R +x +b
+es soll leise sein und nicht so stark ruckeln || +s A
+für shoot house brauch ich schnelle ads und starken nahkampf ttk || H M D
+kann weg der schalli, hauptsache dmg || -s D
+wenn ich um die ecke komme bin ich immer zu langsam beim zielen || H
+kein optic, der irons sight picture reicht mir völlig || -o -x
+lowkey will ich nur chillen und von hinten snipen || R
+ich brauche mehr patronen im magazin und weniger rückschlag || +m A
+aggressive smg, sprintout priorität, schalldämpfer optional || H M s0
+aim down sight ist bei der waffe so lost, mach schneller || H
+der rote strahl verrät mich dauernd, bitte weg damit || -v
+long range beamer mit 3x optik für warzone artige lanes || R A +x
+der move speed ist cringe, ich bin ja ne schnecke || M
+ich treffe nichts weil alles nach oben zieht || A
+gib mir max damage range und consistent shots to kill || D R
+yo mach die vel 46 unsichtbar aufm radar || +s
+die waffe darf ruhig schwer sein, hauptsache sie trifft genau || M0 A
+hipfire mit laser, visible oder nicht ist mir gleich || +r v0
+ne granate vorne dran wäre schon nice || +l
+bitte etwas mit viel wumms für kurze entfernungen || D H M
+extended mag nein danke, kostet mir zu viel ads || -m H
+bro ich will clips machen mit quickscope auf der mosin || H +x
+ich hätte gern ein ruhiges gewehr für große karten || A R
+low profile build ohne muzzle flash sound, also gedämpft || +s
+gegner droppen nich, gib mehr damage alter || D
+ich weiß nicht was gut ist, stell einfach was zusammen ||
+strafen und jiggle peeken, magazin größe wumpe || M m0
+no scope auf der waffe pls, nur red dot || -x +o
+der schalldämpfer ist mir egal, sie soll weit schießen || s0 R
+holding power positions, stabilität vor mobility || A M0
+bin so der sneaky typ, leise und flott halt || +s S
+ich möchte einfach flott um die häuser rennen || M
+target flinch reduzieren und mag auf 50 erweitern || A +m
+gar kein laser an meiner waffe, safe ist safe || -r
+ich finde den großen vergrößerungsaufsatz total unpraktisch || -x
+sub 250 ms ttk auf nahdistanz, der rest ist nebensache || D H M
+fetter drum mag auf die lmg und ab gehts || +m
+die kugeln sollen da landen wo ich hinziele || A
+zweibein drauf, power position, lane locken || +b R
+grünen sichtbaren laser find ich mega hot, pack drauf || +v
+nicht so laut bitte und mit einem kleinen leuchtpunkt || +s +o
+laserpointer für sprint to fire ja, aber darf nicht sichtbar sein || H +r -v
+ich spiel wie auf speed, alles muss instant hochgehen || H
+langsam laufen macht mir nichts, aber bitte viel kraft || M0 D
+bullet velocity up, recoil kick down, danke || R A
+granatwerfer brauch ich echt nicht bruh || -l
+bitte das stativ ding abmachen das stört nur || -b
+snappy handling fürs peeken, schadensreichweite egal || H R0
+diese han 86 soll bitte aus nem kilometer klatschen || R D
+mir ist wichtig dass ich schnell die waffe hochkriege || H
+tac stance und hipfire, brauche einen sichtbaren laser || +v
+die leute oneshotten mich und ich brauch 8 hits, need damage || D
+ich komme mit dem hüpfen der waffe nicht klar || A
+headshot multiplier voll ausnutzen, optik mit 4x dazu || D +x
+dämpfer drauf aber nicht dass ich lahm werd || +s S
+der zoom macht mich ganz wuschig, lieber ohne || -x
+mobility ist irrelevant, ich anker nur spawns auf distanz || M0 R
+kann man da ne rolle magazin dran machen wo ewig reicht || +m
+schneller zielen, schneller laufen, mehr will ich gar nicht || H M
+unsuppressed, volle velocity, keine kompromisse beim damage || -s R D
+wallah die spray streut überall hin, fix || A
+ich sitze meistens auf dem dach und gucke in die ferne || R
+kein bipod, ich bin permanent in bewegung || -b M
+rot punkt visier und ab in den nahkampf || +o H M
+bitte leise und weit, mehr brauche ich nicht || +s R
+recoil pattern muss vertikal und easy zu halten sein || A
+hab das kleine mag satt, mehr kugeln pls || +m
+meine tochter sagt ich bin zu langsam beim anlegen || H
+stealth flank route, sprint speed und suppressor || +s M
+zoom scope oder nicht ist mir echt schnuppe || x0
+es wäre schön wenn einer mal nach zwei schuss umfällt || D
+hybrid aus smg handling und ar reichweite || H R
+pack mir nix mit laser dran sonst raste ich aus || -r
+ich möchte nicht dauernd leer dastehen mitten im gefecht || +m
+gunfights auf kurze distanz gewinnen, ads und strafe hoch || H M
+bro die signal 50 muss oneshot sein sonst wertlos || D
+das visier zum reinzoomen ist wichtig, tempo überhaupt nicht || +x S0
+kein suppressor, der frisst mir die velocity || -s R
+aim soll sticky und smooth sein, kein gewackel || A
+ob laut oder leise spielt für mich keine rolle || s0
+crossmap picks, damage falloff möglichst spät || R D
+fette explosionen, also granatwerfer muss || +l
+ich will die waffe auf den boden stellen können || +b
+idle sway eliminieren, scope mit hohem zoom || A +x
+mach krait p68 so schnell wies geht digga || S
+der gegner darf nicht merken von wo ich schieße || +s
+reload verhindern, extended mag, aber ads bleibt wichtig || +m H
+rückstoß null, speed null interesse, ich camp eh || A M0
+für kleine enge karten hätte ich gern was flinkes || H M
+laser sichtbar ist troll in high rank, runter damit || -v
+bissl mehr bumms und ein dickes magazin wär sick || D +m
+ich sehe hinten nichts, ich brauche vergrößerung || +x
+slide cancel gameplay, sprint to fire zuerst, damage danach || H M D
+suppressor find ich so mid, lass weg || -s
+bitte einfach ruhig in der hand liegen || A
+strafe in ads verbessern, magazin darf klein bleiben || M m0
+gibts was mit dem man über die ganze map klatschen kann || R
+das leuchtende ding an der seite brauche ich nicht || -v
+granaten werfer weg, der kostet mir handling || -l H
+bin noob, brauch was mit wenig rückstoß und viel munition || A +m
+schießt sie weit ist alles gut, der lärm stört nicht || R s0
+beste ttk build für x-58 nyx auf range || D R
+diggi mach mir iron sights, kein bock auf aufsätze oben || -o -x
+ich möchte beim laufen nicht einschlafen || M
+first shot accuracy und niedriger gun kick || A
+yo der schuss muss rein und gegner tot, fertig || D
+nicht zu schwer und nicht zu laut || S +s
+centering ist gut, brauch nur schnelle ads und red dot || H +o
+hauptsache schalli, rest kannst du dir aussuchen || +s
+zielfernrohr stärker machen damit ich die kleinen punkte erkenne || +x
+bipod montieren, prone lmg auf langer lane || +b R
+wen interessiert recoil, ich spiel eh nur auf 5 meter || A0 H M
+bitte kein großes magazin, das sieht so klobig aus || -m
+quick handling, clean sights ohne optic || H -o -x
+voll auto beam ohne dass das teil springt || A
+hinten auf der wiese erwischen mich immer alle, ich will zurückschießen || R
+aggro entry fragger setup, mobility maxen || M
+bro meine rezi 12 ist zu laut, shush sie mal || +s
+ob da ein laser dran ist oder nicht ist mir egal || r0
+minimaler ads time verlust, dafür bitte suppressed || +s H
+kein sniperscope alter, das ist ne smg || -x
+ich brauche etwas zum abstützen und eine lupe obendrauf || +b +x
+tracking auf mittlere distanz verbessern, recoil smoothness || A
+gib laser aber einen den keiner sieht || +r -v
+zu wenig wumms, zu viel gewackel || D A
+wallbang lmg mit riesen magazin, mobility opfer ich || +m M0
+sprinten sprinten sprinten, mehr mach ich nicht im game || M
+reichweite brauche ich nicht, ich gehe immer nah ran || R0 H M
+ads strafe und flinch resist, das gewinnt gunfights || M A
+granatwerfer ist optional aber red dot muss drauf || l0 +o
+am liebsten was wo man nur einmal drücken muss || D
+silenced ar für s&d, präzise auf lange lines || +s A R
+fuer nuketown bitte was heftiges mit dmg || H M D
+ich habe zittrige hände, bitte alles schön stabil || A
+damage profile egal, ich will nur max mobility || D0 M
+ne trommel drauf damit ich die ganze lobby wegsprühen kann || +m
+zielen dauert ewig und dann bin ich schon tot || H
+trade ads gegen range, ich halte nur long || H0 R
+ohne schalldämpfer bitte und ohne zweibein || -s -b
+yo ich will richtig weit snipen ohne das es wackelt || R A
+das ding knallt so laut, geht das auch dezenter || +s
+sprint to fire egal, first bullet accuracy ist key || H0 A
+mein aim ist trash, mach waffe ohne recoil pls || A
+mir reicht ein einfacher punkt zum zielen || +o
+ey vallah ich brauch weniger gezappel beim sprühen || A
+gibt es eine waffe die weit trifft und nicht so knallt || R +s
+hipfire irrelevant, ads und bullet velocity zählen || H R
+leute ich will nen brett das jeden sofort umhaut || D
+safe brauch ich nen schalli für die flanke || +s
+beim dauerfeuer wandert mir der lauf immer in den himmel || A
+shots to kill reduzieren, handling kann leiden || D H0
+ey mach die m4 zum laserbeam auf long || A R
+ich will weniger nachladen und schneller rennen || +m M
+snap on speed ist alles, optik bitte ohne zoom || H +o -x
+bro kein mensch braucht nen bipod im tdm || -b
+was starkes bitte, ob es laut ist kümmert mich nicht || D s0
+lane control mit 6x und hoher velocity || +x R
+ich zock nur shipment also du weißt bescheid || H M
+gibt es ein gewehr das kaum zurückschlägt || A
+peekers advantage nutzen, also ads und strafe pushen || H M
+digga der laser is voll peinlich, mach aus || -v
+ich hätte gern mehr durchschlagskraft und ein lupenvisier || D +x
+sustained fire auf range, 100er belt und wenig kick || R +m A
+sheesh son underbarrel launcher wär jetzt lit || +l
+die waffe ist wie ein klotz am bein || M
+suppressor ja, falls er die ads nicht killt || +s H
+gib mir irgendwas womit ich leute instant lösche || D
+ich will die feinde am anderen ende sehen und treffen || +x R
+no visible laser, sprintout trotzdem unter 180 || -v H
+magazin is mir banane, aber leise muss || m0 +s
+kann man das ruckeln beim schießen irgendwie abstellen || A
+long flanks, sprint speed hoch, kleine optik ohne zoom || M +o
+will so fast sein dass die denken ich hacke || S
+ich brauche nichts leises, ich brauche was kräftiges || -s D
+kill range pushen, mobility darf ruhig baden gehen || R M0
+yo wieso braucht die waffe ewig bis die oben ist || H
+ohne dieses aufgesetzte guckrohr bitte, normal zielen reicht || -x
+flinch killt mich in jedem duell, stabilisieren bitte || A
+bigger mag bigger dmg mehr will ich nich || +m D
+ich möchte sie auf dem fensterbrett auflegen || +b
+hardscope lanes auf highrise artigen maps, high zoom || R +x
+leise treter leise waffe, bin der ninja || +s
+am wichtigsten ist mir das schnelle anlegen und leise schießen || H +s
+kein laser, egal welcher art, ich spiele hardcore || -r
+brudi ich spraye nur, mach das es gerade bleibt || A
+es müssen mehr als dreißig schuss rein || +m
+ads priorität eins, velocity zwei, recoil geschenkt || H R A0
+die meta ist mir egal ich will nur range || R
+ist mir recht wenn man das licht vom laser sieht || v0
+one shot kill zone vergrößern bei der mosin-nagant || D R
+bitte pack kein red dot drauf der nervt mein bild || -o
+kurze wege, enge flure, da spiele ich am liebsten || H M
+suppressed smg mit starkem hipfire laser, unsichtbar || +s +r -v
+alter was ein kick, das ding bricht mir die schulter || A
+so ein gewehr mit granaten dran hatte ich früher gern || +l
+mein playstyle ist anchor, also precision und distance || A R
+speed ist king, damage ist mir sowas von egal || S D0
+bei mir läuft jeder angeschossene einfach weiter, das nervt || D
+tac sprint, slide, snap, alles muss flüssig gehen || H M
+nimm ma schalldämpfer weg der macht alles schlechter || -s
+ich möchte ganz hinten stehen und in ruhe zielen || R
+clean irons, high mobility, small mag reicht || -o -x M -m
+hab gehört zweibein ist op, will ich auch || +b
+gerne ein großes magazin, das gewicht macht mir nichts || +m M0
+damage range auf der ar strecken, ads egal || R H0
+kein plan von attachments, mach dass ich mehr treffe || A
+nicht laut, nicht grell, einfach unauffällig || +s -v
+scope glint ist mir egal, brauche hohen zoom || +x
+will im 1v1 schneller zielen als mein bruder || H
+der knall ist mir viel zu heftig in den ohren || +s
+ttk king build für die kastov, recoil manage ich || D A0
+ich brauch nur nen dot zum zielen und ab || +o
+meine waffe soll leicht sein, ich laufe viel || M
+gunkick horizontal minimieren, extended mag drauf || A +m
+glaub ohne schalli hits die waffe härter, also weg || -s D
+der zoom ist gut, bitte dranlassen || +x
+centering plus schnelle ads, laser bitte gar keinen || H -r
+sniper aber mit speed, nicht so ne opa waffe || S
+ich möchte nicht gehört werden und viel munition haben || +s +m
+strafe peek mit der vel, bloom und range irrelevant || M R0
+yo mach mal boom unten dran mit launcher || +l
+bloß kein zweibein und kein granatending || -b -l
+lang ziehen auf 80 meter ohne dass es bounced || R A
+mein crosshair springt rum wie ein flummi || A
+ich will dass es beim treffer richtig scheppert || D
+stationary lmg nest, bipod, 150 schuss || +b +m
+dachte ich sprinte, aber fühlt sich an wie laufen im sand || M
+schalldämpfer habe ich keine meinung zu, zoom aber bitte || s0 +x
+mid range duelle, recoil control und velocity balancen || A R
+bruh dieses rot leuchtende laser teil lockt alle an || -v
+hinten im gebüsch sitzen und einzeln abknallen, das mag ich || R
+maximaler burst damage up close, ads snappy || D H M
+gimme kein scope, will oldschool ironsight || -o -x
+bitte ein gewehr das ruhig bleibt und mir viel schuss lässt || A +m
+ads walk speed priorisieren, damage passt schon so || M
+is mir wayne ob da granatwerfer dran ist || l0
+das reinzoomen dauert immer so lange, geht das schneller || H
+radar off bleiben, recoil weg, rest egal || +s A
+was für dicke maps wo man ewig weit guckt || R
+ich habe keine lust auf ein schweres langsames ding || S
+sichtbarer laser okay, wenn der sprint to fire stimmt || v0 H
+mein mate sagt finn lmg braucht bipod, mach || +b
+der knüppel muss mehr schaden machen, tempo brauche ich keins || D S0
+s&d first pick, one shot, suppressed || D +s
+magazin soll dick sein wie mein ego || +m
+nehmt mir bitte dieses leuchtpünktchen visier runter || -o
+flick shots mit der sniper, handling vor stabilität || H A0
+diese knarre is so mid auf range, buff das || R
+ich verliere jeden kampf aus der nähe || H M
+kein extended mag, kein suppressor, pure mobility || -m -s M
+will dass die gegner nach nem hit weinen || D
+kleiner rückschlag, kleiner lärm, mehr wünsche ich mir nicht || A +s
+hitscan feeling, also bullet velocity ganz nach oben || R
+digga ich will flitzen wie sonic || M
+muss man da so nah ran, ich möchte weiter weg bleiben || R
+optic ist geschmackssache, mir gleich, recoil nicht || o0 A
+pack den visible laser rein, sieht krank aus || +v
+schnell hoch, schnell weg, das ist mein stil || H M
+kill trade verhindern, also ttk so niedrig wie geht || D
+bro ich miss jeden shot weil das ding so shaked || A
+schön viele kugeln und eine vergrößerung zum zielen || +m +x
+fast ads sniper, zoom moderat, kein bipod || H +x -b
+ohne dämpfer klingts geiler, lass ab || -s
+ich spiele langsam, ich brauche keine schnelle waffe || S0
+anti flinch für headglitch duelle auf lange lanes || A R
+yo loadout für rust, muss aggressiv sein || H M
+nade launcher raus, laser raus, clean build || -l -r
+ey ich sterb immer beim nachladen, großes mag her || +m
+die ruhige kugel schieben von weit weg || R
+beim strafen darf das fadenkreuz nicht wegdriften || A M
+ich stealthe hinten rum also muss lautlos sein bro || +s
+da soll bitte nichts blinken oder leuchten || -v
+extrem hoher rpm ttk nah dran, egal wie es kickt || D H M A0
+hol mir den gegner aus dem fenster ganz drüben || R
+ein leises gewehr für ältere herren mit ruhiger hand || +s
+ads zu träge, bitte handling, optic nur mit 1x || H +o -x
+sowas wie laser guns, null rückstoß und mega weit || A R
+ich möchte nach hinten ausweichen können ohne zu kriechen || M
+mount lanes, bipod oder nicht spielt keine rolle, velocity schon || b0 R
+kleine maps kleine waffe große schmerzen || H M D
+ich hätte gern was zum hinlegen und dauerhaft draufhalten || +b +m
+snaking und strafen, laser aus || M -v
+brudi egal welches visier hauptsache schaden || o0 x0 D
+beim schießen verziehe ich immer nach rechts || A
+one tap krait build, ads beschleunigen || D H
+kein bock campen, ich push jeden || H M
+das große magazin macht es so träge, bitte kleineres || -m S
+suppressed marksman mit 4x auf langer distanz || +s +x R
+ich seh auf range nix, gib mal zoom || +x R
+der laser kann dran oder ab, wie du magst || r0
+raw damage vor recoil control, immer || D A0
+schalli drauf, launcher drauf, let him cook || +s +l
+gibt es etwas mit dem ich auch mal gewinne ||
+handling soll butterweich, sprint to fire minimal || H
+der enemy lacht mich aus wenn ich den hitte, mehr dmg || D
+etwas für die ferne aber bitte ohne lupe || R -x
+flanker klasse, suppressor, mag 45 plus || +s +m
+geschwindigkeit nice to have aber recoil muss gone sein || A
+ich will keine lange zielzeit und keinen lauten knall || H +s
+movement tech, wenig gewicht, irons || M -o -x
+yo diese waffe wobbelt beim zielen wie pudding || A
+sie dürfen ruhig hören wo ich bin || s0
+range meta ar, recoil reset schnell, großes mag || R A +m
+gib ihm das dickste scope was du hast || +x
+wenn es knallt soll auch was passieren || D
+pre aim passt, brauche nur strafe und sprintgeschwindigkeit || M
+kp was ich will, überrasch mich ||
+mit dem punktvisier komme ich gut klar, das bitte || +o
+velocity für leading shots, suppressor raus || R -s
+bruder ohne laser, mit speed, let's go || -r S
+auf große entfernung macht sie kaum aua || R D
+stabile plattform, mounting mit zweibein, high capacity || A +b +m
+ich hass es wenn die knarre so hoch hüpft beim ballern || A
+mir genügt es wenn ich zügig vorankomme || M
+kein zoom, corners clearen, ttk nah || -x H M D
+ohne witz die waffe braucht jahre zum hochnehmen || H
+ich brauche keinen granatwerfer, lieber ein größeres magazin || -l +m
+spawn trap auf distanz, bipod plus magnified optic || R +b +x
+alta kann der schuss auch mal treffen wenn der typ weit steht || R A
+wenn ich zu laut bin kommen immer drei auf einmal || +s
+sprintout und ttk, damit challenge ich jede ar || H D
+gib zoom, gib schalli, gib gas || +x +s S
+alter meine smg fühlt sich an wie n bus, mach leichter || S
+wo ich hinhalte soll es auch einschlagen || A
+breakpoints erreichen für 3 shot kill, sonst nix || D
+will ne knarre die auf range noch richtig wehtut || R D
+kann man das geräusch vom schuss kleiner machen || +s
+aggressive slayer class, ads und movement maxed || H M
+yo pack ma acog oder so drauf || +x
+ich bin nicht mehr der schnellste, die waffe sollte es sein || S
+minimap ping vermeiden, bullet speed trotzdem brauchbar || +s R
+bro 30 schuss sind nix, ich brauch mindestens 60 || +m
+der rückstoß stört mich gar nicht, eher die lahme zielerei || A0 H
+strafe duelle mit red dot, kein zoom || M +o -x
+sag mal gibts da auch granaten zum abfeuern unten || +l
+ich liege gerne auf der lauer, weit weg vom trubel || R
+sprint to fire penalty vom suppressor stört, also ohne || -s H
+muss clean sein, kein laser, kein scope, kein schalli || -r -x -s
+die waffe zittert mir zu sehr wenn ich durchs visier gucke || A
+open lane, 50 plus meter, gun kick minimal || R A
+gib mir die unfairste oneshot waffe ever || D
+ich muss nicht rennen, ich muss treffen || M0 A
+low ads high strafe suppressed, ganz klassisch || H M +s
+ich hab nen kleinen monitor also brauch zoom || +x
+zu wenig munition ist mein größtes problem || +m
+laser für hipfire spread, sichtbarkeit egal || +r v0
+bin voll der camper sry, mach was für weit || R
+schnell zielen brauche ich, alles andere kommt von allein || H
+recoil ist trainingssache, gib damage und velocity || A0 D R
+yo der dämpfer killt meinen vibe, abmachen || -s
+ich möchte lautlos und aus großer entfernung schießen || +s R
+dropshot und jumpshot gameplay, handling hoch || H
+bitte bitte kein bipod mehr das sieht dumm aus || -b
+das schießeisen darf ruhig bummsen, aber gerade || D A
+tight corridors, prefire, mag muss reichen für drei || H M +m
+random frage aber geht red dot ohne speed verlust || +o S
+bei weiten schüssen kommt vorne kaum was an || R
+flinch resistance rauf, ads speed kann ich verschmerzen || A H0
+wild rumspringen und jeden wegbursten || M D
+ein bisschen zoomen würde mir helfen, meine augen sind schlecht || +x
+off meta mosin, quickscopes, irons statt scope || H -o -x
+kein stress wegen der munition, aber der speed muss her || m0 S
+man soll nicht sehen wohin ich ziele || -v
+stützpunkt halten, zweibein und dauerfeuer ohne reload || +b +m
+bruder leise wie ne katze schnell wie n gepard || +s M
+die feinde sollen auch mal schneller umfallen als ich || D
+crisp ads transition, sichtlinie frei, keine optik || H -o -x
+meine kugeln fliegen überall nur nicht zum gegner lol || A
+ich spiele nur auf den ganz großen karten || R
+granny build: null recoil, geschwindigkeit egal || A S0
+gib mir so nen laser dass jeder schiss kriegt || +v
+lieber stark als schnell, so bin ich halt || D S0
+mid lane ar, damage range bis 45 meter || R D
+wenn ich slide muss die waffe direkt ready sein || H
+bitte weg mit dem riesigen kasten unter der waffe || -m
+suppressor irrelevant, granatwerfer pflicht auf hardpoint || s0 +l
+will chilling im tower mit dickem zielfernrohr || R +x
+das teil muss sich leicht anfühlen und schnell hochkommen || S
+recoil recovery zwischen den bursts bitte optimieren || A
+red dot oder iron sight, mir relativ wumpe || o0 -x
+ich höre mich selbst kaum denken, so laut ist die || +s
+zwei headshots kill bis 40 meter, recoil sauber || D R A
+bin auf ner mini map und krieg nur auf die fresse || H M
+nur kein laser, mehr verlange ich nicht || -r
+ads strafe meta auf der m4, extended mag optional || M m0
+ey das laden dauert, pack nen größeres mag rein || +m
+schießt daneben obwohl ich genau drauf halte || A
+velocity und zoom für die signal 50, handling geschenkt || R +x H0
+haltet mich für verrückt aber ich mag kimme und korn || -o -x
+ich mag es wenn eine kugel genügt || D
+agile support lmg, mobility rauf, bipod runter || M -b
+digga geh weg mit schalldämpfer, die sollen mich hören || -s
+beim rennen fühle ich mich wie mit blei an den füßen || M
+hardpoint hill break, nah ttk und schnelles ads || D H M
+wenn ich leute von weitem hitte krieg ich nur marker || R D
+nicht so ein komischer punkt im visier bitte || -o
+sway null, steady aim, distanz ist mein game || A R
+bro son 90er mag und ich spray durch den smoke || +m
+kann das ding ein wenig leiser und ein wenig zielsicherer || +s A
+fast hands, sprint to fire, launcher brauch ich nicht || H -l
+mach was op ist auf nahkampf || H M
+der schaden reicht mir schon, aber es verreißt immer || A
+sniper lane, bipod ok aber nicht nötig, zoom muss || R b0 +x
+gimme speed gimme red dot thx || S +o
+die sollen gar nicht erst mitkriegen dass ich da bin || +s
+ttk verlust durch missed shots, also bitte kontrollierbarer || A
+mein pc freund sagt laser ist noob, ohne bitte || -r
+damit ich den da hinten auf dem kran erwische || R
+aggressive sniping, ads time runter, one shot upper chest || H D
+mein dude muss schneller laufen fr || M
+habe lieber viele schüsse als viel wucht || +m D0
+ghost artige klasse, suppressed, unsichtbarer laser || +s +r -v
+is egal ob laut oder langsam, muss nur killen || s0 S0 D
+ich will im liegen schießen mit einer stütze vorne || +b
+off angle holden, first shot perfekt, recoil egal ab schuss zwei || A
+der acog zoom ist whack, tu weg || -x
+bitte schnell und stark, das wäre mein traum || S D
+max bullet velocity plus magnified optic für rooftops || R +x
+die waffe schlägt aus wie n pferd bro || A
+ich brauche keine große reichweite, eher was flottes || R0 S
+kein muzzle suppressor, stattdessen recoil kontrolle vorne || -s A
+wie krieg ich die kastov kontrolliert ohne speed zu verlieren || A S
+mein zeigefinger ist langsam, die waffe soll das ausgleichen beim anvisieren || H
+retake setup auf kurze distanz mit großem magazin || H M +m
+yo mein laser glüht wie weihnachten, mach den unsichtbar || -v
+etwas kräftiges für weite felder || D R
+steady hipfire mit sichtbarem laser, ads unwichtig || +v H0
+chill bro ich brauch nur nen launcher für die lols || +l
+ich verstehe nicht warum die gegner so viel aushalten || D
+recoil und flinch runter, dazu ne 1x optik || A +o
+lass schalli drauf aber zoom muss weg || +s -x
+rennen ist unwichtig, ich stehe meistens sowieso || M0
+sub meta strafe, damage in ersten 10 metern || M D H
+mag size is mir latte solang der dmg stimmt || m0 D
+haben sie auch was ohne das ganze gerumpel beim schießen || A
+passive ar spieler, reichweite plus stabilität plus suppressor || R A +s
+ich spray und pray, gib viel ammo || +m
+das ziel hinten ist so klein, ich brauche ein fernglas an der waffe || +x
+prefire und snapping, laser unsichtbar halten || H -v
+ich quickscope alles weg, scope muss fix gehen || H +x
+brauche keinen schalldämpfer und auch keine granaten || -s -l
+wallbang lanes, bipod mount, velocity || +b R
+diese recoil ist straight kriminell || A
+die waffe soll mit mir mitkommen und nicht umgekehrt || S
+one burst kill auf mid range, optik ohne vergrößerung || D +o -x
+gib mir leise und tödlich, mehr nicht || +s D
+gern etwas behäbig, aber dafür präzise bis zum horizont || S0 A R
+high mobility rusher, damage ausreichend, suppressor hilfreich || M +s
+bro das handling is wie im schlamm || H
+bei mir ist nach drei sekunden das magazin leer || +m
+clear lines, irons, kein laser, ads maximal || -o -x -r H
+hab bock auf richtig heftige damage zahlen || D
+ich will nicht so nah an die leute heran müssen || R
+wackelfreies ads, breath hold unnötig machen || A
+wenn mich einer von der seite holt muss ich fix draufziehen || H
+das mit dem laserstrahl gefällt mir, den will ich sehen || +v
+sprint speed first, der rest ist zweitrangig || M
+yo ich will mit der rezi rumrennen und alles wegklatschen || H M D
+laut darf sie sein, weit muss sie gehen || s0 R
+kompakter nahkampf build, extended mag weglassen || H M -m
+safe kein rückstoß mehr dann hit ich endlich was || A
+bitte irgendwas zum zielen oben drauf aber ohne vergrößerung || +o -x
+damage dropoff hinauszögern, mag aufstocken || R D +m
+was juckt mich reichweite, ich spiel im keller || R0 H M
+eine stütze am lauf wäre mir ganz lieb || +b
+tournament class: niedriges ads, keine sichtbaren laser || H -v
+snipe leise von ganz weit weg, so bin ich || +s R
+hallo ich hätte gerne tipps für anfänger ||
+penalty auf ads okay wenn die ttk top ist || H0 D
+kein bock mehr auf movement nerds, ich will camp waffe || R M0
+sie muss leicht zu beherrschen sein, nicht nach oben ausreißen || A
+strafe plus tracking, stabile sights beim laufen || M A
+granate unter der waffe geht klar oder nicht, mir egal || l0
+gewicht runter bitte, ich komme nicht vom fleck || M
+entry class suppressed oder nicht, sprintout zählt || s0 H
+red dot clean, recoil clean, alles clean || +o A
+der schuss soll wie ein hammer sein || D
+long range tuning ohne ads komplett zu ruinieren || R H
+dieser grenade launcher ist nur ballast, runter || -l
+hab die brille verlegt, bitte starke vergrößerung || +x
+max ammo pool pro mag, ads sekundär || +m H0
+fühl mich wie opa beim laufen, buff speed || M
+ein ganz leiser schuss und trotzdem ordentlich wirkung || +s D
+crossfire halten auf distanz, laser unnötig || R -r
+mein aim down sights ist slow motion wtf || H
+diese scope frisst meinen halben bildschirm, nimm raus || -x
+beim spazieren durch die karte bin ich immer der letzte || M
+spray transfer auf drei gegner, also ammo und kontrolle || +m A
+bruh nach 20 metern macht die nur noch kitzel damage || R D
+ich würde gern unbemerkt bleiben und trotzdem schnell sein || +s S
+irons blockieren mir das target, also reflex optik || +o
+mach bitte dass mein gewehr nich so tanzt || A
+eine leichte waffe ohne zweibein und ohne fernrohr || S -b -x
+high rof shredder, big mag, close range || +m H M
+ich peeke und die waffe is noch halb unten bruder || H
+für mich zählt nur kraft, wackeln darf sie || D A0
+post plant setup, lange linie, suppressor drauf || R +s
+ayo mach mir n loadout zum durchrennen und wegputzen || M D
+ruhiger schuss, ruhiger lauf, ruhiger abend || A
+hs only lobby, brauche schnurgerade first shots || A
+diese waffe killt keinen, was ist das für ne wasserpistole || D
+bitte so dass die nachbarn im spiel nichts hören || +s
+gun fight timing gewinnen über ads und sprintout || H
+bin obsessed mit snipern, gib range und zoom || R +x
+ich möchte lange schießen können ohne pause || +m
+no attachments die ads kosten, magazin bleibt standard || H -m
+bro kick is brutal aber range soll bleiben || A R
+schnell sein muss ich nicht, ich warte lieber || S0
+zero visual shake, velocity über 900, danke || A R
+wo ist der red dot, ich brauch den zum leben || +o
+wenn einer plötzlich vor mir steht bin ich zu spät dran || H
+kill potential pro mag erhöhen, also mehr kugeln || +m
+mach die leise bro, die snitchen sonst alle || +s
+die stütze vorne bitte entfernen, ich lege mich nie hin || -b
+strafe speed 1a, recoil b ware ist ok || M A0
+ich lauf durch die map wie forrest gump || M
+von mir aus laut, von mir aus langsam, aber zielgenau || s0 S0 A
+damage per mag und reichweite, optic mit zoom || D R +x
+der sichtbare laser is safe nen death sentence || -v
+ich hätte gern so eine art raketending unterm lauf || +l
+snd lurk, footsteps leise, waffe suppressed, ttk stark || +s D
+kann die knarre mal nicht so rumhampeln digga || A
+eine waffe für die langen straßen bitte || R
+close quarters demon build, laser ja aber invisible || H M +r -v
+gib alles in dmg und scheiß auf den rest || D
+nichts mit zoom, da wird mir schwindlig || -x
+stationär in der power position, bipod plus recoil || +b A
+ich komm immer mit leerem mag ins gefecht lol || +m
+schnell ziehen und zielen wie im wilden westen || H
+suppressor kostet range, brauch ich nicht || -s R
+sniper mit ohne scope, bin psycho || -x
+sie soll nicht viel wiegen und nicht viel krach machen || S +s
+kontrollierbare full auto auf 40 meter plus || A R
+yo die waffe soll reinhauen wie mike tyson || D
+meine schritte sind zu langsam für diese jungen leute || M
+micro optic, kein zoom, ads schnell halten || +o -x H
+schalldämpfer juckt mich null, zoom juckt mich null || s0 x0
+schade, dass meine schüsse so in alle richtungen gehen || A
+bullet drop minimieren, one shot potential erhalten || R D
+gib mir ne waffe für kleine räume bro || H M
+bitte ohne laser und mit viel munition || -r +m
+jiggle peek awp style, strafe und ads || M H
+ich snipe aus der base in die andere base || R
+mehr wucht, weniger lärm || D +s
+flanke, tac sprint, instant shoot, das ist mein loop || M H
+der launcher ist mega nutzlos, pack weg || -l
+mir egal wie sie aussieht, sie soll nicht verziehen || A
+extended barrel vibes, damage bis ans kartenende || R D
+ich dreh mich um und bin tot, brauch schnelleres handling || H
+ich mag es gemütlich mit fernrohr und stütze || +x +b
+50 round mag sweet spot, laser optional || +m r0
+ey pls pls weniger rückstoß ich bin controller spieler || A
+bei treffern sollte der andere sofort weg sein || D
+kein suppressed gameplay, ich pushe laut und schnell || -s S
+long scope, kein red dot kram || +x -o
+ob mit punkt oder ohne im visier, das ist mir einerlei || o0
+head level holden ohne weapon sway || A
+ich will nen build zum trollen mit granatwerfer und laser sichtbar || +l +v
+eher etwas flinkes für die engen gassen || H M
+fast ttk und mobility, range opfere ich || D M R0
+gib schalldämpfer oder lass, ich will nur dmg haben || s0 D
+die waffe kommt nicht hinterher wenn ich schnell drehe || H
+recoil ist non issue, ich will strafe und mag || A0 M +m
+kann nich aimen, gib mir was easy || A
+für aus dem fenster schießen über den ganzen platz || R
+optic slot leer lassen, rest in ads speed || -o -x H
+mach n big mag drauf dann bin ich happy || +m
+kein klotz bitte, etwas leichtes für unterwegs || M
+suppressed one tap sniper mit hohem zoom || +s D +x
+mein squad braucht nen anchor, ich halt long || R
+es schüttelt mich so durch dass ich nichts mehr sehe || A
+flinch egal, velocity egal, ttk zählt || A0 R0 D
+stell das teil auf zweibein und ich mow alle weg || +b
+habe gelesen ein dämpfer macht unsichtbar auf der karte, den will ich || +s
+ads snap und clean recoil, damit gewinne ich ranked || H A
+zoom is okay für mich, aber das tempo muss bleiben || S
+die sollen schon beim ersten treffer am boden liegen || D
+laser off, mag off, reine mobility klasse || -r -m M
+sind 200 meter drin oder is das cap || R
+gerne ohne schnickschnack oben, ich ziele klassisch || -o -x
+low recoil ist pflicht, suppressor nehme ich mit || A +s
+brauch was zum bunnyhoppen und sofort schießen || M H
+hauptsache viel drin im magazin, das gewicht ist mir gleich || +m M0
+range breakpoints auf 55 meter ziehen || R
+yo die knarre ist zu slow für meinen brain || S
+bei mir darf es ruhig krachen, leise muss nicht || s0
+ads mobility first, kein sichtbarer laser, irons || M H -v -o -x
+der gegner hat 1hp und überlebt immer, gib mehr dmg || D
+ich brauche ein ruhiges bild wenn ich hinten einen anvisiere || A R
+burst delay egal, hauptsache kill in einem burst || D
+geb mir keine lmg stütze ich will rennen || -b M
+kann ich damit auch weiter als bis zur nächsten hauswand treffen || R
+suppressor tradeoff akzeptiert, stealth ist win condition || +s
+meine waffe hüpft mehr als ich digga || A
+es fehlt mir an tempo und an kugeln || S +m
+quickscope timing, ads unter 400, zoom gering || H
+sag ma geht granatwerfer an der m4 || +l
+ohne vergrößerung bitte, die gegner stehen ja direkt vor mir || -x H M
+sustained beam mit 75 schuss und neutralem recoil || A +m
+trag mich nach vorne ich will der erste am punkt sein || M
+nicht schnell, nicht leise, einfach nur kräftig || S0 s0 D
+slow sniper mit perfekter präzision auf max distance || S0 A R
+mit visible laser flexen ist mein ding || +v
+da soll ein kleiner roter punkt sein auf den ich zielen kann || +o
+crossmap velocity, magnified, suppressor nein || R +x -s
+bruder ich will nur gewinnen ||
+schleichen und zuschlagen ohne lautes peng || +s
+pre fire corners, ads und ttk am limit || H D
+yo laser jeglicher art könnt ihr behalten || -r
+sobald ich dauerfeuer gebe ist das ziel weg || A
+ar für mittlere bis lange lanes, optik mit zoom || R +x
+null bock auf nachladen, 100 schuss rein da || +m
+ich gehe meistens auf leute zu die weit weg stehen und verliere || R
+handling king, recoil peasant || H A0
+lass uns den gegner mit einem hit begraben || D
+zwischen den häusern muss es fix gehen, leise ist kein muss || H M s0
+mounted lmg, distanz, damage hoch || +b R D
+bin so schlecht im sprayen, hilf mir mit recoil || A
+mir ist das hochheben der waffe zu träge || H
+strafe while ads, suppressor, sechzig im mag || M +s +m
+iron sights sind für boomer, gib dot || +o
+fernrohr bitte und einen leisen schuss || +x +s
+low ttk mit snappy ads, visible laser verboten || D H -v
+moin ich möchte endlich mal weit weg was reißen || R
+die waffe soll mich nicht ausbremsen || M
+damage tradeoff ok, ich brauche recoil und handling || D0 A H
+granatwerfer jaa, bipod nee || +l -b
+beim zielen bewegt sich alles hin und her || A
+vollgas durch die mitte, sprint speed, red dot || M +o
+die nyx soll klatschen auf jede entfernung || D R
+ich will keine zwölf treffer mehr brauchen || D
+s2f plus ads, optik hat keine priorität || H o0
+kein scope kein dot nur vibes und eisen || -x -o
+ich brauche nur ein bisschen mehr tempo beim laufen || M
+recoil plot straight up, magazin nicht vergrößern || A -m
+suppressed sniper im gras, bin baum || +s R
+wer viel schießt braucht viele patronen, also bitte || +m
+hold angles, flinch weg, ein treffer reicht || A D
+das laser licht ist mir egal aber der schalli nicht || v0 +s
+kann auch langsam sein, ich sitze eh hinter der mauer || S0
+mobility class für shipment, ammo hoch || H M +m
+fühlt sich so clunky an, machs smoother beim anlegen || H
+starke vergrößerung brauche ich nicht, lieber einen einfachen punkt || -x +o
+trade winning ttk, suppressor geschenkt || D s0
+ne sniper die sich spielt wie ne pistole || S
+schießen wie auf schienen, das wäre toll || A
+hoher zoom, null sway, bipod dazu || +x A +b
+ich rush so hart, meine waffe muss mitkommen || H M
+auf weite entfernung möchte ich nicht nur kitzeln || R D
+kein launcher, kein laser, mobility gewinnt || -l -r M
+gib mir kontrolle bro ich fliege überall hin mit dem spray || A
+warum hören mich immer alle, mach das weg || +s
+ads speed gegen magazin tauschen, 60 schuss sind wichtiger || H0 +m
+range ist trash auf der smg, kannste das fixen || R
+ich würde gern beides, schnell zielen und genau treffen || H A
+anti peek hold mit one shot kill || D
+mach schalli weg, zoom weg, bipod weg, alles weg || -s -x -b
+ein einziger guter schuss von ganz hinten, das wäre schön || D R
+bloom egal, sprint to fire und strafe king || A0 H M
+yo son langes mag sieht auch einfach geil aus || +m
+hauptsache nicht so ein springbock von waffe || A
+lange sightlines, schneller projectile speed, kein suppressor || R -s
+ich will leute wegsnipen bevor die mich sehen || R
+bitte keinen zoom und kein lautes geknalle || -x +s
+fight reset, repeek, mobility muss stimmen || M
+ich fress jeden im nahkampf wenn die waffe schnell genug hochkommt || H M
+das ding soll weder blinken noch lärm machen || -v +s
+micro bounce raus, ansonsten passt die klasse || A
+gönn der sniper mal ne schöne dicke linse || +x
+ich habe es nicht eilig, treffen ist mir wichtiger || S0 A
+velocity buff und kill in zwei hits, mag egal || R D m0
+yo keine 20 schuss mags mehr, das ist folter || +m

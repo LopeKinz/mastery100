@@ -1,0 +1,323 @@
+damage and range || D R
+quiet and fast || +s S
+m4 low recoil || A
+schaden reichweite || D R
+leise, schnell, kein laser || +s S -r
+han 86 wenig rückstoß || A
+no recoil please || A
+big mag low recoil || +m A
+großes magazin und viel schaden || +m D
+fast ads || H
+suppressor, red dot || +s +o
+schalldämpfer rotpunkt || +s +o
+nahkampf vel 46 || H M
+long range damage || R D
+weite distanz wenig rückstoß || R A
+sniper with bipod || +b
+zweibein und zoom || +b +x
+granatwerfer drauf || +l
+no laser, suppressed || -r +s
+reichweite über alles || R
+accurate and quiet || A +s
+präzise und leise || A +s
+mobility, handling || M H
+beweglichkeit, handling || M H
+kleine maps kastov 762 || H M
+big map kastov || R
+große karte, zoom || R +x
+stable and long range || A R
+stabil und weit || A R
+scope and bipod || +x +b
+keine optik, schnell || -o -x S
+no optic, fast handling || -o -x H
+red dot low recoil || +o A
+rotpunkt schneller ads || +o H
+hard hitting mosin-nagant || D
+mosin mehr schaden || D
+mosin-nagant fast aim || H
+mosin schnell anvisieren || H
+drum mag finn || +m
+finn lmg trommelmagazin || +m
+finn lmg zweibein stabil || +b A
+finn lmg bipod no recoil || +b A
+krait p68 silent || +s
+krait lautlos || +s
+rezi 12 more range || R
+rezi 12 mehr reichweite || R
+signal 50 quick scope in || H
+signal 50 schneller im visier || H
+x-58 nyx speed || S
+x-58 nyx tempo || S
+extended mag, suppressor || +m +s
+mehr kugeln, schalldämpfer || +m +s
+more bullets less recoil || +m A
+recoil doesn't matter, damage || A0 D
+rückstoß egal, schaden || A0 D
+range egal, speed wichtig || R0 S
+range not important, fast ads || R0 H
+no suppressor, more range || -s R
+no scope just red dot || -x +o
+kein zoom, rotpunkt || -x +o
+small mag is fine, fast || m0 S
+magazin egal, schnelles handling || m0 H
+laser ist mir egal || r0
+quick handling, big mag || H +m
+handling und großes magazin || H +m
+schneller || S
+moar damage || D
+more range pls || R
+mehr reichweite bitte || R
+less kick || A
+weniger ruckeln || A
+beam no recoil || A
+kaum rückstoß, viel range || A R
+damage speed || D S
+schaden tempo || D S
+dmg range mobility || D R M
+schaden range beweglichkeit || D R M
+fast sprint, suppressor || M +s
+schnell rennen, leise || M +s
+laser on, fast aim || +r H
+laser dran, schnell zielen || +r H
+visible laser m4 || +v
+sichtbarer laser m4 || +v
+green laser close range || +v H M
+m4 with 4x scope || +x
+m4 mit 4fach zoom || +x
+ohne zielfernrohr || -x
+no grenade launcher || -l
+best m4 build ||
+bestes setup kastov ||
+m4 loadout ||
+gute klasse für han 86 ||
+quiet long range || +s R
+leise auf distanz || +s R
+quiet smg close quarters || +s H M
+leise mp für nahkampf || +s H M
+suppresor low recoil || +s A
+schaldämpfer wenig recoil || +s A
+damage damage damage || D
+far away enemies m4 || R
+gegner weit weg || R
+accuracy first || A
+genauigkeit zuerst || A
+accuracy, range, scope || A R +x
+genauigkeit, reichweite, zoom || A R +x
+kastov 762 recoil control || A
+kastov rückstoß kontrollieren || A
+kastov more dmg no laser || D -r
+kastov mehr schaden ohne laser || D -r
+leicht zu kontrollieren || A
+leicht und schnell || M H
+snappy m4 || H
+quick ads red dot suppressor || H +o +s
+schnelle ads rotpunkt schalli || H +o +s
+schalli drauf || +s
+schalli ab || -s
+silencer off || -s
+silencer on, laser off || +s -r
+schalli an laser aus || +s -r
+zoom || +x
+bipod || +b
+suppressor || +s
+schalldämpfer || +s
+laser || +r
+granatwerfer || +l
+range || R
+recoil weg || A
+damage and accuracy || D A
+schaden und präzision || D A
+damage, not speed || D S0
+range, speed egal || R S0
+accurate sniper, high zoom || A +x
+fast sniper || S
+schnelle sniper || S
+rushen || H M
+rush class, suppressor || H M +s
+rush klasse mit schalli || H M +s
+low recoil, 60 rounds || A +m
+wenig rückstoß, 60 schuss || A +m
+move quick, no laser || M -r
+schnell bewegen, kein laser || M -r
+nuketown m4 fast || S
+hits hard, stays quiet || D +s
+haut rein, bleibt leise || D +s
+hauptsache leise || +s
+just quiet || +s
+long range bipod scope || R +b +x
+weit, zweibein, zoom || R +b +x
+damage range suppressor || D R +s
+schaden, reichweite, schalldämpfer || D R +s
+finn more mobility || M
+finn lmg beweglicher || M
+finn lmg faster aiming || H
+vel 46 more accuracy || A
+vel 46 genauer || A
+vel 46 groses magazin leise || +m +s
+han 86 dmg + range || D R
+han 86 fast and stable || S A
+han 86 schnell und stabil || S A
+han 86 silenced || +s
+han 86 red dot no laser || +o -r
+han 86 ohne laser rotpunkt || +o -r
+leise aber tödlich || +s D
+need more range || R
+brauche mehr schaden || D
+want less recoil || A
+give me speed || S
+gib mir tempo || S
+aim faster || H
+schneller zielen bitte || H
+sprint speed || M
+lauftempo || M
+strafe speed, ads speed || M H
+lauftempo und zieltempo || M H
+movement klasse || M
+movement, damage || M D
+movement und schaden || M D
+low recoil, movement || A M
+wenig recoil, viel movement || A M
+handling damage || H D
+handling reichweite || H R
+handling over everything || H
+zielgeschwindigkeit || H
+ads speed vel 46 || H
+ads zeit runter || H
+long distance quiet scope || R +s +x
+fernkampf leise zoom || R +s +x
+short range beast || H M
+close combat suppressor || H M +s
+nahkampf schalldämpfer || H M +s
+nahkampf großes magazin || H M +m
+close range big mag || H M +m
+nahkampf ohne laser || H M -r
+cqb laser || H M +r
+cqb red dot || H M +o
+für kleine karten, leise || H M +s
+small maps no scope || H M -x
+large maps scope || R +x
+große maps wenig rückstoß || R A
+große maps schalldämpfer || R +s
+big maps high damage || R D
+huge map sniper bipod || R +b
+long shots || R
+lange distanzen, viel schaden || R D
+snipe from far away || R
+von weit weg snipern || R
+mosin iron sights || -o -x
+mosin ohne visier || -o -x
+mosin iron sights fast || -o -x S
+mosin kimme und korn schnell || -o -x S
+irons, suppressor || -o -x +s
+kimme korn schalldämpfer || -o -x +s
+mosin big scope || +x
+mosin mit zielfernrohr || +x
+mosin suppressor scope || +x +s
+mosin zielfernrohr leise || +x +s
+mosin range damage || R D
+signal 50 max range || R
+signal 50 zweibein || +b
+signal 50 bipod suppressor || +b +s
+signal 50 schalli zweibein || +b +s
+signal 50 mobility || M
+signal 50 mehr mobilität || M
+signal 50 kein zweibein, schnell || -b S
+signal 50 no bipod faster || -b S
+signal 50 stable || A
+signal 50 thermal zoom || +x
+krait p68 low recoil || A
+krait p68 weniger recoil || A
+krait fast handling suppressor || H +s
+krait p68 schnell mit schalli || S +s
+krait bigger mag || +m
+krait p68 mehr munition || +m
+krait red dot || +o
+krait p68 damage || D
+krait mehr schaden reichweite || D R
+rezi 12 fast || S
+rezi 12 schnell || S
+rezi 12 run fast || M
+rezi 12 schaden mit laser || D +r
+rezi 12 more shells || +m
+rezi 12 größeres magazin || +m
+rezi 12 quiet || +s
+rezi 12 leise und schnell || +s S
+rezi iron sights || -o -x
+x-58 nyx quiet || +s
+x-58 nyx leise || +s
+x-58 nyx low recoil range || A R
+x-58 nyx rückstoß reichweite || A R
+nyx damage || D
+nyx mehr magazin || +m
+nyx no laser fast ads || -r H
+nyx kein laser schnelle ads || -r H
+finn lmg dmg || D
+finn mehr schaden || D
+finn lmg quiet || +s
+finn lmg leise bipod || +s +b
+finn lmg scope range || +x R
+finn lmg zoom reichweite || +x R
+finn lmg recoil weniger || A
+finn huge mag stable || +m A
+finn großes magazin stabil || +m A
+m4 grenade launcher red dot || +l +o
+m4 granatwerfer rotpunkt || +l +o
+m4 noob tube || +l
+m4 launcher suppressor || +l +s
+m4 granatwerfer schalldämpfer || +l +s
+m4 no launcher no laser || -l -r
+m4 ohne werfer ohne laser || -l -r
+m4 quiet accurate || +s A
+m4 leise genau || +s A
+m4 schnell kein zoom || S -x
+m4 fast no zoom || S -x
+m4 quick aim big mag || H +m
+m4 schnell zielen großes magazin || H +m
+m4 sprint || M
+m4 speed damage || S D
+m4 tempo schaden || S D
+m4 mid zoom low recoil || +x A
+m4 zoom wenig rückstoß || +x A
+kastov 762 silencer || +s
+kastov 762 schalldämpfer || +s
+kastov faster || S
+kastov 762 schneller || S
+kastov 762 long range || R
+kastov weite schüsse || R
+kastov red dot stable || +o A
+kastov rotpunkt stabil || +o A
+kastov drum || +m
+kastov 762 trommel || +m
+kastov bipod || +b
+kastov 762 kein rückstoß || A
+kastov ads speed || H
+kastov aim schneller || H
+vel 46 fast fast || S
+vel 46 rennen und zielen || M H
+vel 46 quiet no laser || +s -r
+vel 46 leise kein laser || +s -r
+vel 46 dmg || D
+vel 46 mehr reichweite || R
+vel 46 extended mag || +m
+vel 46 kein visier || -o -x
+vel 46 laser movement || +r M
+vel 46 laser bewegung || +r M
+recoil so much, fix || A
+too slow || S
+too loud || +s
+zu laut || +s
+not enough damage || D
+zu wenig schaden || D
+aims too slow || H
+runs out of ammo quickly || +m
+magazin immer leer || +m
+too much recoil han 86 || A
+han 86 wackelt zu viel || A
+bullets drop too early || R
+nicht auf der minimap || +s
+stay off minimap || +s
+off radar, fast || +s S
+nicht aufm radar, schnell || +s S
+no optic no laser || -o -x -r
+clean irons, no laser, quiet || -o -x -r +s
+ohne optik leise || -o -x +s

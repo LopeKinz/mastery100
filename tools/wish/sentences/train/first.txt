@@ -1,8 +1,8 @@
-yo can u make me a fast m4 pls || S w=m4
+yo can u make me a fast m4 pls || S
 need something that shreds up close || D
 i want zero recoil || A
 laser beam no recoil at all || A
-give me the no recoil m4 build || A w=m4
+give me the no recoil m4 build || A
 quick scoping sniper build || H
 i keep losing gunfights at long range || R
 aim down sight speed is everything to me || H
@@ -11,7 +11,7 @@ sprint to fire speed plz || H
 i run around like crazy so make it light || M
 hip fire build for shipment || H
 hipfire monster with big mag || H +m
-silenced smg for flanking || +s g=smg
+silenced smg for flanking || +s
 suppressed, fast, no scope || +s S -x
 i want a suppressor but i dont want a scope || +s -x
 no scope but a silencer please || -x +s
@@ -66,7 +66,7 @@ kicks like a mule, fix it || A
 the recoil is insane help || A
 this gun is way too slow || S
 my gun feels heavy || S
-why is my m4 so slow || S w=m4
+why is my m4 so slow || S
 the ads is so slow on this thing || H
 takes forever to aim || H
 i can't hit anything past 30 meters || R
@@ -76,18 +76,18 @@ i can't see my target with irons, give me a scope || +x
 enemies see my laser all the time || -v
 my laser gives me away || -v
 i dont want people to see my laser || -v
-no laser || -v
-no lasers please || -v
+no laser || -r
+no lasers please || -r
 no visible laser but fast || -v S
 laser is fine as long as nobody sees it || -v
 hide my laser || -v
-kill the laser || -v
-no laser no scope || -v -x
+kill the laser || -r
+no laser no scope || -r -x
 no scope no silencer no bipod || -x -s -b
 no scope, silencer or bipod || -x -s -b
 no scope or bipod || -x -b
 neither scope nor suppressor || -x -s
-neither a bipod nor a laser || -b -v
+neither a bipod nor a laser || -b -r
 suppressor and scope please || +s +x
 with suppressor and extended mag || +s +m
 suppressor + big mag + fast ads || +s +m H
@@ -96,7 +96,6 @@ i run out of ammo constantly || +m
 i always have to reload mid fight || +m
 bigger clip || +m
 bigger mag pls || +m
-drum mag || +m
 extended mags and low recoil || +m A
 i dont need a big mag || -m
 no drum mags || -m
@@ -109,11 +108,8 @@ i dont wanna show up on the minimap || +s
 don't show up on the radar when i shoot || +s
 i dont want to be seen on the radar || +s
 i want to stay hidden || +s
-stealth build || +s
 sneaky class || +s
 ninja build no footsteps || +s
-quiet || +s
-as quiet as possible || +s
 silent but deadly || +s D
 not silent || -s
 doesnt have to be quiet || s0
@@ -125,7 +121,6 @@ i dont need a suppressor || -s
 don't really need a scope || -x
 dont need no scope || -x
 scope would be nice || +x
-suppressor would be nice but not necessary || s
 maybe a suppressor || +s
 a suppressor if possible || +s
 if possible with a bipod || +b
@@ -152,7 +147,7 @@ the only thing that matters is range || R
 all i want is damage || D
 all i care about is ads || H
 i only care about recoil || A
-one shot kill sniper || D g=sniper
+one shot kill sniper || D
 two tap build || D
 fastest ttk possible || D
 high ttk close range || D
@@ -175,7 +170,7 @@ rushing || S
 rusher class || S
 i rush a lot || S
 run and gun || S
-running and gunning with an smg || S g=smg
+running and gunning with an smg || S
 aggressive playstyle, always in their face || S
 i camp in windows || A
 camper build with bipod || +b
@@ -202,13 +197,13 @@ no flinch || A
 no bounce no kick || A
 accurate af || A
 laser accurate || A
-laser accurate no attachments that show a laser || A -v
+laser accurate no attachments that show a laser || A -r
 stable at range || A R
 easy to control || A
 easy to use for a beginner || A
 im new and cant aim || A
-best build for m4 || w=m4
-best loadout for kastov || w=kastov-762
+best build for m4 ||
+best loadout for kastov ||
 balanced ||
 all round ||
 idk just make it good ||
@@ -277,7 +272,7 @@ could you please not put a scope on it || -x
 please do not use a scope || -x
 please dont use scopes ever || -x
 do not add a suppressor || -s
-dont put a laser on || -v
+dont put a laser on || -r
 dont give me a scope || -x
 dont want scope || -x
 don't want a scope or suppressor just raw damage || -x -s D
@@ -288,10 +283,9 @@ no silencer, damage first || -s D
 no attachments that slow me down || S
 no scope i play close quarters || -x
 no scope only irons || -x
-iron sights only || -x
-red dot no scope || -x
-just a red dot || -x
-i like red dots ||
+red dot no scope || -x +o
+just a red dot || -x +o
+i like red dots || +o
 no thermal scope || -x
 no sniper glint || -x
 i dont like glint || -x
@@ -303,15 +297,14 @@ some zoom would be cool || +x
 no zoom || -x
 low zoom || x0
 i dont want zoom || -x
-no grip || ^underbarrel
-no foregrip || ^underbarrel
-no stock || ^stock
-no optic || ^optic
-no optics please || ^optic
-without a muzzle || ^muzzle
-no muzzle || ^muzzle
-no underbarrel || ^underbarrel
-fast no stock || S ^stock
+no grip ||
+no foregrip ||
+no stock ||
+no optics please || -o
+without a muzzle ||
+no muzzle ||
+no underbarrel ||
+fast no stock || S
 no underbarrel launcher || -l
 no grenade launcher please || -l
 no noob tube || -l
@@ -322,7 +315,7 @@ i hate grenade launchers || -l
 suppresor and extendet mag || +s +m
 supressor no scpoe || +s -x
 silcencer || +s
-surpressed m4 fast || +s S w=m4
+surpressed m4 fast || +s S
 no supressor || -s
 no silencers || -s
 accuarcy || A
@@ -336,18 +329,17 @@ mobilty and handling, no surpressor || M H -s
 i want to be able to move quick and shoot quick || S
 i want my shots to land || A
 want it to be snappy || H
-snappy || H
 snappy ads, no visible laser, big mag || H -v +m
-mobile suppressed vel 46 || M +s w=vel-46
-kastov with low recoil and scope, no suppressor || A +x -s w=kastov-762
-ppsh drum mag hip fire || +m H w=ppsh-41
-sniper that aims fast || H g=sniper
-sniper no scope || -x g=sniper
-shotgun with range || R g=shotgun
-pistol with suppressor || +s g=pistol
-oden damage build, dont care about anything else || D w=oden
-axion laser beam || A w=axion
-make the mosin quick || S w=mosin-nagant
+mobile suppressed vel 46 || M +s
+kastov with low recoil and scope, no suppressor || A +x -s
+ppsh drum mag hip fire || +m H
+sniper that aims fast || H
+sniper no scope || -x
+shotgun with range || R
+pistol with suppressor || +s
+oden damage build, dont care about anything else || D
+axion laser beam || A
+make the mosin quick || S
 hey so i mainly play search and destroy and i want to be quiet and accurate, dont need much mobility || +s A M0
 i play hardpoint so mobility and a big mag matter most || M +m
 i play domination and mostly hold b flag so i want range and little recoil but no bipod || R A -b
@@ -383,9 +375,8 @@ who needs recoil control anyway || A0
 why would i need a suppressor || -s
 schnell und leise || S +s
 ich will schnell sein || S
-mach mir die m4 schnell || S w=m4
+mach mir die m4 schnell || S
 schnelles visier bitte || H
-schnelles anvisieren || H
 schnell zielen und kein rückstoß || H A
 kein rückstoß || A
 keinen rückstoß mehr || A
@@ -397,22 +388,17 @@ rückstoß ist mir egal || A0
 rückstoß egal hauptsache schaden || D A0
 egal wie viel rückstoß || A0
 reichweite ist mir wurscht || R0
-reichweite brauch ich nicht || R0
 reichweite interessiert mich nicht || R0
 reichweite spielt keine rolle || R0
 schaden spielt keine rolle || D0
 schaden schaden schaden || D
 hauptsache schaden || D
-maximaler schaden || D
 mehr dmg || D
 soll reinhauen || D
 haut richtig rein || D
 soll schnell töten || D
 ttk so niedrig wie möglich || D
 mit schalldämpfer || +s
-ohne schalldämpfer || -s
-schalldämpfer drauf || +s
-schalldämpfer weg || -s
 schalldämpfer runter || -s
 schalli drauf und großes magazin || +s +m
 schalli muss sein || +s
@@ -423,7 +409,6 @@ schalldämpfer brauch ich nicht || -s
 schalldämpfer brauche ich unbedingt || +s
 schalldämpfer ist pflicht || +s
 schalldämpfer wäre gut || +s
-schalldämpfer wäre cool aber kein muss || s
 einen schalldämpfer will ich auf keinen fall || -s
 auf keinen fall ein schalldämpfer || -s
 auf jeden fall schalldämpfer || +s
@@ -436,12 +421,11 @@ mit zielfernrohr aber ohne zweibein || +x -b
 weder zielfernrohr noch schalldämpfer || -x -s
 ohne zweibein und ohne zielfernrohr || -b -x
 kein zweibein kein scope || -b -x
-kein scope, keine laser, kein zweibein || -x -v -b
+kein scope, keine laser, kein zweibein || -x -r -b
 scope drauf || +x
 scope will ich keins || -x
 ich mag keine scopes || -x
 ich mag scopes nicht || -x
-ich mag keine zielfernrohre || -x
 ich hasse zielfernrohre || -x
 ich hasse schalldämpfer || -s
 ich liebe schalldämpfer || +s
@@ -477,7 +461,6 @@ muss nicht leise sein || s0
 soll nicht laut sein || +s
 nicht so laut || +s
 möglichst leise || +s
-leise || +s
 so leise wie möglich und unsichtbar || +s
 nicht auf dem radar || +s
 ich will nicht auf der minimap auftauchen || +s
@@ -487,22 +470,17 @@ gegner sollen mich nicht hören || +s
 schleichen || +s
 stealth || +s
 keiner soll meinen laser sehen || -v
-kein sichtbarer laser || -v
-ohne laser || -v
-laser stört mich || -v
-laser aus || -v
-laser weg || -v
+ohne laser || -r
+laser stört mich || -r
+laser aus || -r
 den laser sieht jeder das nervt || -v
 kein laser den man sieht || -v
 laser ja aber unsichtbar || -v
 bitte ohne sichtbaren laser und ohne scope || -v -x
-großes magazin || +m
 grosses magazin und wenig rückstoß || +m A
 mehr schuss || +m
 mehr schuss im magazin || +m
-viel munition || +m
 mehr munition || +m
-trommelmagazin || +m
 kein trommelmagazin || -m
 kein großes magazin || -m
 kein riesiges magazin das macht langsam || -m
@@ -520,7 +498,6 @@ nicht langsam || S
 nicht so langsam || S
 bloß nicht langsam || S
 soll nicht langsam sein || S
-ich will nicht langsam sein || S
 macht mich zu langsam || S
 die waffe ist zu lahm || S
 die waffe ist mir zu schwer || S
@@ -538,7 +515,7 @@ schnell laufen und schnell zielen || M H
 ich renne viel || S
 ich rushe nur || S
 rusher || S
-rushen mit smg || S g=smg
+rushen mit smg || S
 ich bin camper ||
 ich campe gern ||
 ich sitze hinten und snipe || R
@@ -546,12 +523,8 @@ weit weg || R
 weite distanz || R
 auf distanz || R
 auf große entfernung || R
-fernkampf || R
 für lange wege || R
-nahkampf || S
-nahkampf shotgun || S g=shotgun
-für kleine maps || S
-für große karten || R
+nahkampf shotgun || S
 reichweite || R
 viel reichweite wenig rückstoß || R A
 reichweite statt schaden || R D0
@@ -567,10 +540,8 @@ tempo ist nicht so wichtig || S0
 geschwindigkeit nicht so wichtig || S0
 geschwindigkeit ist das wichtigste || S
 präzise || A
-präzision || A
 genau || A
 genauigkeit und handling || A H
-handling || H
 handhabung || H
 stabil || A
 stabil auf distanz || A R
@@ -578,7 +549,7 @@ ruhig || A
 nicht verziehen || A
 verzieht zu stark || A
 verzieht nicht || A
-die m4 verzieht mir zu viel || A w=m4
+die m4 verzieht mir zu viel || A
 springt zu viel || A
 ich treffe nichts || A
 ich treffe auf weite distanz nichts || R
@@ -592,15 +563,14 @@ ads speed || H
 ads muss schnell sein || H
 hüftfeuer || H
 aus der hüfte || H
-hipfire ohne laser || H -v
+hipfire ohne laser || H -r
 kein hüftfeuer ||
-ohne visier || ^optic
-kein visier || ^optic
-kein griff || ^underbarrel
-ohne griff || ^underbarrel
-ohne schaft || ^stock
-kein schaft || ^stock
-keine mündung || ^muzzle
+ohne visier || -o
+kein griff ||
+ohne griff ||
+ohne schaft ||
+kein schaft ||
+keine mündung ||
 keinen granatwerfer || -l
 granatwerfer drunter || +l
 mit granatwerfer || +l
@@ -608,17 +578,16 @@ ohne unterlauf granatwerfer || -l
 kimme und korn || -x
 ohne zoom || -x
 viel zoom || +x
-4x zoom || +x
 mit zoom || +x
-rotpunkt ||
+rotpunkt || +o
 leuchtpunktvisier ||
 kein vergrößerndes visier || -x
-sniper schnell || S g=sniper
-sniper ohne zielfernrohr || -x g=sniper
-sniper mit schalldämpfer und schnellem visier || +s H g=sniper
-quickscope sniper || H g=sniper
-kastov ohne rückstoß || A w=kastov-762
-kastov mit schalldämfer || +s w=kastov-762
+sniper schnell || S
+sniper ohne zielfernrohr || -x
+sniper mit schalldämpfer und schnellem visier || +s H
+quickscope sniper || H
+kastov ohne rückstoß || A
+kastov mit schalldämfer || +s
 schaldämpfer || +s
 schalldempfer || +s
 schaldämpfer nicht || -s
@@ -655,7 +624,6 @@ kein problem ||
 kein problem mit rückstoß || A0
 rückstoß ist kein problem || A0
 rückstoß macht mir nichts aus || A0
-danke ||
 danke passt ||
 passt so aber weniger rückstoß || A
 gut aber zu langsam || S
@@ -678,9 +646,9 @@ scope oder nicht ist egal || x0
 schalldämpfer falls möglich || +s
 wenn möglich mit zweibein || +b
 wenns geht ohne scope || -x
-zweibein für lmg || +b g=lmg
-lmg ohne zweibein aber beweglich || -b M g=lmg
-lmg die nicht so schwer ist || S g=lmg
+zweibein für lmg || +b
+lmg ohne zweibein aber beweglich || -b M
+lmg die nicht so schwer ist || S
 mit zweibein großem magazin und schalldämpfer || +b +m +s
 nur schalldämpfer sonst nichts || +s
 alles außer zielfernrohr || -x
@@ -711,13 +679,12 @@ bumms || D
 durchschlagskraft || D
 feuerkraft || D
 ich will gewinnen ||
-die beste m4 || w=m4
-beste klasse für die vel || w=vel-46
-schnellste smg || S g=smg
-striga leise und flott || +s S w=wz-55-striga
+die beste m4 ||
+beste klasse für die vel ||
+schnellste smg || S
+striga leise und flott || +s S
 flott || S
 zackig || S
-wendig || M
 wendig aber mit wumms || M D
 ich will flüssig spielen und sliden || M
 schneller bewegen beim zielen || M
@@ -742,8 +709,8 @@ no red dot scope || -x
 no sniper scope || -x
 no holo scope || -x
 no reflex scope || -x
-no laser sight || -v
-no optics or scopes || -x ^optic
+no laser sight || -r
+no optics or scopes || -x -o
 nimm den schalldämpfer nicht weg || +s
 don't get rid of the suppressor || +s
 please dont drop the scope || +x
@@ -753,7 +720,7 @@ take the scope off || -x
 take off the scope and give me a bigger mag || -x +m
 remove the scope and add a suppressor || -x +s
 remove the scope || -x
-replace the scope with a red dot || -x
+replace the scope with a red dot || -x +o
 swap the scope for a suppressor || -x +s
 i want a suppressor instead of the scope || +s -x
 i dont care about recoil i want speed || A0 S
@@ -776,7 +743,6 @@ range is fine but i need more damage || D R0
 reichweite passt aber mehr schaden || D R0
 reichweite ist nicht so wichtig || R0
 rückstoß ist nicht so schlimm || A0
-rückstoß stört mich nicht || A0
 der rückstoß stört mich || A
 rückstoß kann ich kontrollieren || A0
 reichweite ist zweitrangig || R0
@@ -786,8 +752,6 @@ ein schalldämpfer ist nicht zwingend nötig || s0
 schalldämpfer muss nicht unbedingt sein || s0
 not necessarily a suppressor || s0
 suppressor isnt a must || s0
-suppressor not necessary || s
-it doesnt have to have a scope || x
 doesn't need to be fast || S0
 doesnt have to be fast just accurate || A S0
 damage but not too slow || D S
@@ -812,7 +776,7 @@ weniger rückstoß ohne dass sie langsamer wird || A S
 genau aber nicht langsam || A S
 accurate but not slow || A S
 quiet but still quick || +s S
-i love the m4 but it kicks so hard || A w=m4
+i love the m4 but it kicks so hard || A
 gun kicks like hell || A
 way too much kick || A
 zu viel rückstoß || A
@@ -827,7 +791,7 @@ improve handling a bit || H
 bessere reichweite || R
 better range and better mobility || R M
 i always get outgunned at distance || R
-sniper build no scope sway || A g=sniper
+sniper build no scope sway || A
 scope without glint || +x
 scope ohne reflexion || +x
 scope ohne spiegelung || +x
@@ -844,7 +808,6 @@ suppressor but not the heavy one || +s
 suppressor but no heavy one || +s
 scope aber nicht zu viel zoom || +x
 scope but not too much zoom || +x
-not too much zoom || x
 big mag but not a drum || +m
 großes magazin aber keine trommel || +m
 großes magazin aber kein trommelmagazin || +m
@@ -859,13 +822,13 @@ laser is ok ||
 i dont mind a laser ||
 laser ist okay ||
 laser darf sein ||
-mit laser ||
-with a laser for hipfire || H
+mit laser || +r
+with a laser for hipfire || H +r
 laser aber nicht sichtbar || -v
 laser ja, sichtbar nein || -v
 hipfire with laser but not visible || H -v
-no laser pointing at my face || -v
-i don't use lasers || -v
+no laser pointing at my face || -r
+i don't use lasers || -r
 i never use scopes || -x
 i rarely use scopes || -x
 ich benutze nie scopes || -x
@@ -935,7 +898,7 @@ unsuppressed || -s
 unsuppressed and fast || -s S
 nicht gedämpft || -s
 gedämpft || +s
-fast smg no suppressor long barrel || S R -s g=smg
+fast smg no suppressor long barrel || S R -s
 no suppressor long barrel || -s R
 no scope big mag fast || -x +m S
 kein scope großes magazin schnell || -x +m S
@@ -945,14 +908,14 @@ no scope suppressor big mag || -x +s +m
 without scope low recoil fast ads || -x A H
 no bipod low recoil || -b A
 ohne zweibein wenig rückstoß || -b A
-no laser suppressor extended mag || -v +s +m
+no laser suppressor extended mag || -r +s +m
 fast ads no scope suppressor on || H -x +s
 yo i play mostly nuketown so i need smth fast with a big mag and no scope obviously || S +m -x
-need a sniper for quickscoping, no suppressor cuz it slows the ads, no bipod obviously || H -s -b g=sniper
+need a sniper for quickscoping, no suppressor cuz it slows the ads, no bipod obviously || H -s -b
 hey ich brauch was für kleine maps, viel mobilität, schnelles visier und auf keinen fall einen sichtbaren laser || S -v
 hallo ich spiele erst seit kurzem und verziehe immer, bitte wenig rückstoß und ein großes magazin damit ich nicht so oft nachladen muss || A +m
-moin baue mir bitte eine kastov mit wenig rückstoß, schalldämpfer ist mir egal, aber kein zielfernrohr || A s0 -x w=kastov-762
-bro the oden is so slow can you make it faster i dont care about range || S R0 w=oden
+moin baue mir bitte eine kastov mit wenig rückstoß, schalldämpfer ist mir egal, aber kein zielfernrohr || A s0 -x
+bro the oden is so slow can you make it faster i dont care about range || S R0
 i like my guns suppressed because i flank a lot, recoil is whatever, but speed is king || +s S A0
 my aim is bad so i need low recoil and i dont want to reload all the time so a big mag would be great || A +m
 i cant aim so give me a scope || +x
@@ -1042,12 +1005,9 @@ no scope just irons || -x
 no scope just a suppressor || -x +s
 no suppressor just a scope || -s +x
 no suppressor because range matters || -s R
-not so much zoom || x
-nicht so viel zoom || x
 kein so großes magazin || -m
 gib mir keinen schalldämpfer || -s
 gib mir nichts mit scope || -x
-gib mir nicht so viel zoom || x
 mach keinen schalldämpfer drauf || -s
 mach bloß keinen schalldämpfer drauf || -s
 mach mir nie einen schalldämpfer drauf || -s
@@ -1137,9 +1097,307 @@ muss schnell sein || S
 muss leise sein und schnell || +s S
 ich muss nicht schnell sein aber genau || A S0
 optional a suppressor || s0
-red dot ||
-holographic scope ||
-reflex scope ||
+red dot || +o
+holographic scope || +o
+reflex scope || +o
 drum mag no scope || +m -x
 no drum || -m
 scope with less zoom || +x
+m4 with barely any recoil pls || A
+gimme something that hits like a truck || D
+quiet and quick, thats the whole idea || +s S
+my kastov jumps all over the place, how do i calm it down || A
+Can I get a Vel-46 for tight hallways with a big mag and no laser? || H M +m -r
+aiming takes forever on the han 86, speed that up || H
+long range, scope, bipod, done || R +x +b
+mosin build for shooting from one end of the map to the other || R
+recoil is whatever i can control it, just give me dmg || D A0
+range can be trash, im always right in their face anyway || H M R0
+lose the suppressor and throw a grenade launcher on there || -s +l
+i keep running out of bullets mid fight || +m
+everyone sees me on the minimap the second i fire, fix that || +s
+hi i just came back to cod after like ten years and i dont get all these attachments, i just want the gun to stop bouncing around and a scope so i can see people || A +x
+rezi 12 for tiny maps like shipment || H M
+no scope no bipod no laser, just raw damage || D -x -b -r
+krait p68 with a visable laser and a huge magazine || +v +m
+what attachments make me run faster with the m4 || M
+I hate bipods, never put one on my gun || -b
+suppressor or no suppressor, I really dont mind, but it has to reach far || R s0
+kicks like a mule and i miss everything after the third bullet || A
+Accuracy over damage any day || A
+Id rather be fast on my feet than hit hard || M
+looking for a han-86 class thats good at distance but still aims in quick || R H
+ok so basically I lie in the grass all game and pick people off from really far away so a bipod and a scope would be great || R +b +x
+noob tube on the kastov please dont judge me || +l
+the launcher on the krait has to go || -l
+keep the laser off, it gives my position away || -v
+fast ads, low recoil, supressed || H A +s
+movement is king || M
+less recoil more bullets || A +m
+iron sights are fine on the vel, i dont want a scope || -x
+Make the Mosin-Nagant snappy to aim with || H
+does anyone have a krait build where the recoil isn't horrible? || A
+i only play the big maps so give me range and a proper zoom scope || R +x
+ground war loadout, needs to hit hard at long distance || D R
+on small maps im always second because the gun comes up too slow || H M
+silencer yes, laser no || +s -r
+damage. thats it. || D
+couldnt care less how fast i run, the gun just has to be dead steady || A M0
+turn my m4 into a one shot kill machine || D
+loud is totally fine by me, i just want it to hurt || D s0
+whatever you do, dont stick a giant drum mag on it || -m
+extended mag or normal mag makes no difference to me, priority is aiming fast || H m0
+I want to run circles around people || M
+silent vel 46 that still lets me move fast || +s M
+kastov. bipod. big mag. no zoom. || +b +m -x
+is there a way to tame the recoil on the han86 without making me run slower || A M
+i can deal with a slow gun but not with a weak one || D S0
+Give me the M4 with a grenade launcher and a suppressor, I dont care about the scope || +l +s x0
+my bullets do nothing past 30 meters || R
+takes me half a mag to kill one dude || D
+fast fast fast || S
+should work up close and also at a distance || H M R
+i wanna snap onto targets quicker || H
+aim speed is irrelevant, so is running speed, i sit in one spot all match, but the thing has to shoot really far || R H0 M0
+yes to the supressor, no to the launcher and the laser || +s -l -r
+give the rezi twelve a longer reach || R
+close range monster || H M
+mosin without a scope, old school || -x
+you know how some guns just melt people? i want that with the kastov || D
+bipod or not, laser or not, doesnt matter, main thing is a big mag || +m b0 v0
+Two requests: longer range and a bigger magazine. || R +m
+the scope blocks half my screen, get rid of it || -x
+scope stays, bipod goes || +x -b
+playing hardcore so damage doesnt matter, just let me aim fast || H D0
+i want the enemy to hear nothing and see no laser || +s -v
+any build where i dont have to reload every five seconds || +m
+60 round mag and good accuracy for the m4 || +m A
+leave the silencer on but make it aim faster || +s H
+why is everybody running faster than me || M
+whenever i peek the other guy shoots first because i aim so slow || H
+zero recoil please, i want the m4 to be an absolute laser beam || A
+range isnt important, neither is damage, i just want to fly across the map || M R0 D0
+as long as i can run fast i dont care how much it kicks || M A0
+patch killed the range on my krait, can we get that back || R
+since the update the han climbs like crazy || A
+which parts give the kastov more range and also make it quiet || R +s
+my mate says bipod, i say no way || -b
+Id like to be invisible on the radar and still hit hard || +s D
+Scope: yes. Laser: no. Magazine: as big as possible. || +x -r +m
+everything about it should be quieter and faster || +s S
+the krait is fun but it just tickles people, more power please || D
+so my problem is this, i see the guy first, i shoot first and i still lose because my shots go everywhere || A
+i never go prone so a bipod makes no sense || -b
+need that laser everybody can see, its part of the fun || +v
+dont want to see a laser anywhere near my mosin || -v
+Grenade launcher doesnt matter, suppressor doesnt matter, range matters || R l0 s0
+the big mag makes aiming slower so leave it out || -m H
+in this order: accuracy, range, damage || A R D
+big mag or small mag who cares, scope or no scope who cares, but i need to hit what i aim at || A m0 x0
+between range and damage i always take range || R
+I want it accurate but not at the cost of movement speed || A M
+fast but accurate || S A
+accurate and quiet and fast and a big mag too lol || A +s S +m
+han eighty six, suppressed, quick to aim || +s H
+kastov seven six two with a bipod || +b
+M four with a scope and no launcher || +x -l
+please nothing that kicks || A
+anything is fine as long as its quiet || +s
+surprise me, just make sure it works at 80 meters and has no bipod || R -b
+is the han any good with a grenade launcher? thats what i want || +l
+kastov with the launcher or without, up to you, but i want to aim quickly || H l0
+im more of a stand still and aim guy, so walking speed, who cares, but the recoil needs to go || A M0
+aiming can be slow for all i care, it just needs to reach far || R H0
+Dont worry about damage, worry about recoil || A D0
+forget range, i fight inside buildings || H M R0
+ignore recoil, ignore range, go all in on damage || D A0 R0
+it can be slow and it can be loud but people need to go down in two shots || D S0 s0
+with the m4 i want exactly three things: suppressor, big mag, visible laser || +s +m +v
+without launcher, laser or bipod but with a scope || -l -r -b +x
+i love blowing stuff up so give me the granade thing under the barrel || +l
+My squad always plays the huge maps and im the one who stays at the back, so i need something that reaches far, running speed really doesnt matter to me, and id like to stay quiet || R M0 +s
+better to have range than speed || R
+what good is damage if i cant hit anything, accuracy first || A
+the krait should shoot as straight as my old m4 did || A
+kastov instead of the m4 this time, and it should hit harder || D
+the rezi is too slow compared to the vel, can you make it faster || S
+something with zoom || +x
+10/10 damage, 0/10 recoil || D A
+if theres a laser on it ill scream || -r
+Rezi + visible laser + max sprint speed || +v M
+just unlocked the vel and people up close destroy me, what do i do || H M
+cqc krait || H M
+in hallways i want to win, in open fields i dont care || H M R0
+vel forty six, normal magazine, no big one || -m
+i care about two things: aiming fast and not being heard || H +s
+no silencer! i want them to hear me coming || -s
+take the suppressor off, it costs me too much range || -s R
+bipod? nah. scope? nah. speed? yep. || S -b -x
+ranked build, needs to aim in fast and shoot straight, no gimmicks like launchers or lasers || H A -l -r
+its for camo grinding so i dont care about damage, i just want to move quickly between kills || M D0
+this map has super long sightlines || R
+thx for the last build, same again but with a bipod and no laser || +b -r
+Everyone says the han is bad but i think it just needs more range and a bit less recoil || R A
+whoever designed the recoil on the rezi hates me || A
+tried the kastov with a suppressor and hated the suppressor || -s
+add a suppressor to the mosin, remove the bipod, make aiming faster || +s -b H
+must have: range. nice to have: scope. no go: laser. || R +x -r
+too weak || D
+sick of these tiny mags || +m
+bipod i can take or leave but damage has to be maxed || D b0
+with or without laser, same to me, just keep the recoil down || A v0
+more damge and less recoill for teh kastov || D A
+supressor, no lazer, fast aming || +s -r H
+quik movment and a scpoe || M +x
+mosin nagat w/ scope n bipod || +x +b
+so um i'd like the m4 and it should be like really accurate and uh not so loud || A +s
+i play mostly on small maps and i would like a suppressor and also a large magazine that would be great thank you || H M +s +m
+brauch ne m4 die nicht verzieht || A
+Hauptsache Wumms || D
+nicht so lahm und nicht so laut || S +s
+die kastov reißt mir beim dauerfeuer komplett nach oben weg || A
+Für enge Flure such ich was mit der Vel 46, Laser kann weg || H M -r
+bis ich mit der rezi im visier bin ist der andere schon wieder weg || H
+zf drauf zweibein drunter und dann auf ganz weite distanz || R +x +b
+hinten auf dem hügel hocken und mit der mosin leute treffen die ewig weit weg sind || R
+mit rückstoß komm ich klar, ich will schaden sehen || D A0
+auf distanz muss sie nix können, ich bin immer nah dran || H M R0
+anstelle vom schalldämpfer hätte ich gern den granatwerfer || -s +l
+nach zwei gegnern ist mein magazin leer || +m
+kein bock mehr dass mich alle hören wenn ich schieße || +s
+zu fuß bin ich mit dem teil langsamer als meine oma || M
+welche aufsätze für die rezi 12 wenn ich nur winzige karten spiele? || H M
+weder laser noch zielfernrohr, aber ordentlich feuerkraft || D -r -x
+krait p68 und der laser darf ruhig leuchten, den will ich haben || +v
+wenn einer um die ecke kommt hab ich die m4 immer zu spät oben || H
+Zweibein? Niemals. || -b
+schalldämpfer ist kein muss, weit schießen schon || R s0
+mit dem ding treff ich nicht mal ein scheunentor || A
+Lieber genau als stark || A
+mir wäre reichweite lieber als tempo || R
+Hallo zusammen, ich suche für die HAN-86 eine Variante mit wenig Rückstoß und Zielfernrohr, ein Granatwerfer soll nicht dran. Danke! || A +x -l
+also äh ich bin jetzt nicht so der gute spieler und deswegen hätte ich gern dass die waffe nicht so nach oben zieht und dass ich nicht dauernd nachladen muss || A +m
+kastow mit granatwerfer untendran wär geil || +l
+mein bruder schwört auf granatwerfer, ich nicht || -l
+an meine rezi zwölf kommt kein laser || -r
+wenig rückstoß + schalldämpfer + kurze zielzeit || A +s H
+ich will auch granaten verschießen können || +l
+recoil runter range rauf || A R
+auf der vel reicht mir kimme und korn || -x
+die mosin nagant ist mir beim zielen zu träge || H
+gibts ne krait bei der die kugeln auch da landen wo man hinhält? || A
+auf den riesigen karten seh ich ohne zielfernrohr keinen, also eins drauf und reichweite dazu || R +x
+Auf Entfernung muss es richtig wehtun || R D
+häuserkampf mit viel munition || H M +m
+mit schalli ohne laser || +s -r
+SCHADEN!!! || D
+ob ich damit langsam laufe juckt mich nicht, ruhig in der hand muss sie liegen || A M0
+der gegner braucht nur zwei kugeln für mich, ich brauch fünf für ihn || D
+kann ruhig krach machen, solange die gegner umfallen || D s0
+bloß kein riesenmagazin || -m
+magazingröße egal, schnelles zielen nicht egal || H m0
+ich will denen einfach davonrennen || M
+alter ist die han laut, da muss was drauf || +s
+Kastov 762, Zweibein dran, großes Magazin rein, Zielfernrohr runter || +b +m -x
+die han86 verzieht zu stark und rennen kann man damit auch kaum || A M
+großes magazin oder normales, überlass ich dir, aber bitte leise || +s m0
+Krait mit Schalldämpfer, beim Zielfernrohr bin ich flexibel || +s x0
+ab der halben map kommt von meinen schüssen nix mehr an || R
+rezi fühlt sich an als würde ich mit wattebällchen werfen || D
+zack zack, alles muss schnell gehen || S
+flotte mosin gesucht || S
+ich hab das gefühl jeder rennt an mir vorbei als würd ich stehen, und zielen dauert auch ewig, kann man das irgendwie schneller machen || H M
+zielen darf dauern, laufen darf dauern, aber weit schießen muss sie || R H0 M0
+granatwerfer nee, laser nee, schalldämpfer gerne || -l -r +s
+wie viel schaden sie macht interessiert mich null, ich will schnell anlegen || H D0
+was für den nahkampf || H M
+andere brauchen vielleicht ein zielfernrohr, ich nicht || -x
+Zum Flankieren: leise, zügig, kein Laser. || +s S -r
+als alter camper will ich mich hinlegen, zweibein ausklappen und durchs zielfernrohr gucken || +b +x
+von mir aus kann sie springen wie sie will und auf distanz nix taugen, solange ordentlich schaden rauskommt || D A0 R0
+nichts ist mir so wichtig wie wenig rückstoß || A
+tempo schlägt schaden || S
+Wäre super, wenn die Krait beim Rennen nicht so bremst. || M
+kastov sieben sechs zwei aber in leise || +s
+bau drauf was du willst nur keinen laser || -r
+auf weite distanz fliegt mir der zweite schuss schon in den himmel || R A
+mein sohn spielt jetzt auch, für ihn bitte wenig rückstoß und viele schuss im magazin || A +m
+zwei treffer und tot, dafür darf sie auch lahm sein || D S0
+Reichweite hoch, Schaden hoch, Zielfernrohr weg || R D -x
+zielfernrohr kann, zweibein kann, großes magazin muss || x0 b0 +m
+aus nächster nähe will ich mit der m4 jedes duell gewinnen || H M
+so n sichtbarer laser an der vel wär schon nice || +v
+laser an oder aus ist mir latte, rückstoß muss runter || A v0
+die kastov soll weniger zucken und schneller oben sein || A H
+hab gestern mit der vel gespielt und wurde aus der ferne zerlegt, kann man da was an der reichweite machen || R
+was packt ihr auf die mosin wenn ihr schnell zielen wollt? ein zweibein brauch ich jedenfalls nicht || H -b
+an erster stelle schnelles zielen, an zweiter stelle schaden || H D
+ich halte immer voll drauf, deswegen brauch ich viel munition || +m
+mit granatwerfern kann ich nichts anfangen || -l
+Tempo brauch ich keins, ich halte eine Ecke mit Zielfernrohr || S0 +x
+vel sechsundvierzig leise und mit viel munition || +s +m
+ja moin ich hätt gern die m vier, die soll halt echt genau schießen und ähm großes magazin wär auch gut || A +m
+kann das ding auch leise? || +s
+wie viel schaden geht maximal bei der han? || D
+nicht die m4 sondern die vel, leise bitte || +s
+lahm darf sie sein, laut darf sie sein, ungenau darf sie nicht sein || A S0 s0
+schaldämpfer wäre schön, ein zielfernrohr eher nicht || +s -x
+kitzel aus der krait so viel reichweite raus wie geht || R
+Ich hab zittrige Hände, deshalb muss die Waffe stabil sein, dazu viele Kugeln und bitte ja keinen Granatwerfer || A +m -l
+schalldämpfer pflicht, zweibein tabu || +s -b
+an der waffe passt alles bis auf den rückstoß || A
+ich will mit der mosin über große maps schießen ohne dass mich einer hört || R +s
+krait p achtundsechzig mit zweibein || +b
+ich schieß meistens von weit weg aber das ding wackelt wie ein kuhschwanz || R A
+werde dauernd von leuten mit der m4 umgenietet die null rückstoß haben, sowas will ich auch || A
+zum räume säubern || H M
+Servus, ich zock meistens nach der Arbeit auf den großen Maps und da fehlt mir mit der M4 einfach die Reichweite, außerdem hätte ich gern ein Zielfernrohr, nur bitte keinen Laser || R +x -r
+bisschen rückstoß stört mich nicht, hauptsache ich bin schnell im visier || H A0
+ich spiele nur auf die flagge, also schnell laufen, schaden ist dabei völlig nebensächlich || M D0
+kein großes magazin, kein zweibein, nix was mich beim laufen bremst || M -m -b
+diese mini magazine gehen mir auf den keks || +m
+hab keine lust mehr den granatwerfer mitzuschleppen, will schneller laufen || M -l
+geht gute reichweite und gutes handling zusammen? || R H
+die han soll sich so schnell anfühlen wie eine mp || S
+kastov brauch mer schaden un nich so viel rückstos || D A
+schnel zielen und schaldämfer fertig || H +s
+fuer die m4 bitte weniger rueckstoss und ein grosses magazin || A +m
+will schneler laufen und ein zielfernror || M +x
+mehr reichweitte und schadne || R D
+kein zwiebein aber ein zielfehrnrohr || -b +x
+mosin nagan aber bitte leiser || +s
+treffen ist alles, beim zielen hab ich zeit || A H0
+schalldämpfer sind für feiglinge || -s
+mein kumpel hat schon den granatwerfer dabei, ich brauch also keinen, ich übernehme die weiten distanzen || R -l
+m4 passt soweit, nur noch ein sichtbarer laser dran || +v
+was ich hasse: laser. was ich brauche: großes magazin. || -r +m
+auf 100 meter noch sauber treffen || R A
+muss auf kurze und auf lange distanz klappen, nur ohne zweibein || H M R -b
+vergrößerndes visier für die krait und komm mir nicht mit nem zweibein || +x -b
+ob da jetzt ein granatwerfer dran ist oder nicht interessiert mich nicht, ich will weniger rückstoß || A l0
+auf den schalldämpfer verzichte ich || -s
+schalldämpfer klaut mir schaden, also weg damit || D -s
+das normale magazin reicht, kein grosses || -m
+digga die krait macht ja gar keinen schaden || D
+fast ads und movement für die vel || H M
+dmg und ads speed bei der mosin hochschrauben || D H
+Kann mir jemand sagen wie ich die Kastov leiser bekomme? || +s
+ich spiel hardcore da stirbt eh jeder sofort, schaden ist also egal, aber leise muss sie sein || +s D0
+ich lieg eh nur hinten rum, lauftempo kannst du vergessen, gib mir lieber reichweite || R M0
+anlegen kann von mir aus ne woche dauern, hauptsache der rückstoß ist weg || A H0
+ich steh auf laser || +v
+schnell, leise, tödlich || S +s D
+in engen räumen komm ich mit der kastov einfach nicht klar || H M
+Kannst du die Rezi so umbauen dass ich damit schneller rennen kann und trotzdem noch gut treffe? || M A
+erst dachte ich m4 aber jetzt will ich doch die han und die soll weit schießen || R
+zweibein von mir aus, von mir aus auch nicht, aber leise muss sie sein || +s b0
+krach stört mich nicht, lahm stört mich || S s0
+für ranked: rückstoß minimal, zielen maximal schnell, laser verboten || A H -r
+beim letzten mal war das magazin zu klein und der laser hat genervt || +m -r
+den laser lassen wir diesmal weg und dafür kommt ein zweibein dran || -r +b
+kastov ohne zweibein ohne laser ohne werfer || -b -r -l
+laser hin oder her, weit muss sie schießen || R v0
+mit zoom oder ohne ist mir gleich, nur schnell muss ich damit sein || S x0
+unterlauf granatwerfer für die han || +l
+einmal rezi mit laser und viel schaden zum mitnehmen || +v D
+nahkampf ja, weite distanzen egal || H M R0

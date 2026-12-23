@@ -1,0 +1,700 @@
+more damage please || D
+low recoil || A
+i want to run faster || M
+m4 with less recoil || A
+aim down sights quicker || H
+long range build || R
+suppressor and big mag || +s +m
+no scope || -x
+red dot please || +o
+han 86 for small maps || H M
+good damage and good range || D R
+kastov 762 without that crazy kick || A
+make it silent || +s
+i need something for close quarters || H M
+large magazine || +m
+fast and quiet || S +s
+grenade launcher on it || +l
+bipod and scope for the finn || +b +x
+nothing visible, so no laser that enemies can see || -v
+laser is fine but not the visible kind || -v
+iron sights only || -o -x
+just make it hit like a truck || D
+the barrel climbs to the sky every time i hold the trigger || A
+i lose every gunfight because my gun comes up too slow || H
+feels like im running through mud with this thing || M
+i reload way too often, give me more bullets || +m
+people always see me on the radar when i shoot || +s
+dont care about recoil, i want damage || D A0
+range isnt important for me || R0
+speed matters most, damage can suffer || S D0
+silencer optional || s0
+sniping across the whole map || R
+mosin-nagant with a proper zoom scope || +x
+vel 46 for running and gunning || S
+quick ads and stable shots || H A
+stable gun with a lot of range || A R
+i dont want a suppressor || -s
+no bipod no launcher || -b -l
+which one is the best gun in the game ||
+hello ||
+just give me something fun ||
+make my rezi 12 look cool ||
+quiet krait p68 with a red dot for shipment style maps || +s +o H M
+i play big maps and sit at the back || R
+i wanna be a ninja, no noise at all || +s
+laser beam, zero kick || A
+give me the most ammo you can || +m
+need to win fights at 50 meters and more || R
+two shot kill if possible || D
+kill them in as few bullets as posible || D
+no attachments that slow my movement || M
+i like snapping onto targets fast || H
+signal 50 but faster to aim || H
+signal 50 max damage and range, dont care how heavy it is || D R M0
+x-58 nyx with suppressor, no optic || +s -o -x
+i hate scopes, a simple red dot does it || -x +o
+i want a laser || +r
+no laser at all || -r
+green beam that everyone can see, i want it || +v
+mounted lmg with bipod and huge belt || +b +m
+finn lmg that i can still sprint with || M
+i'm bad at controlling recoil, help || A
+range and accuracy, everything else is secondary || R A
+accuracy over everything || A
+can you make the m4 a bit more mobile || M
+mobile and easy to control || M A
+i flank a lot so i need speed and a silencer || S +s
+my dad plays with me and he can't handle the kick || A
+strong up close, i never fight far away || H M R0
+its for rust, thats a tiny map || H M
+long lanes and head glitches, i hold them all day || R
+bullets do nothing past 30 meters || R
+enemies survive with a sliver of health every single time || D
+sprint to objective, grab flag, run home || M
+i play hardpoint and jump from hill to hill || M
+get the gun up in a blink || H
+scope with zoom but no suppressor || +x -s
+with suppressor, without laser, big mag || +s -r +m
+i dont need extra ammo || -m
+standard mag is enough, no extended ones || -m
+extended mag would be nice but not a must || m0
+dont mind if theres a suppressor or not || s0
+bipod, i lie down most of the time || +b
+under barrel nade launcher and a red dot sight || +l +o
+aggressive smg, always moving || M
+mehr schaden || D
+weniger rückstoß bitte || A
+schneller laufen || M
+schneller zielen || H
+für kleine maps || H M
+für große karten || R
+schalldämpfer drauf || +s
+ohne schalldämpfer || -s
+großes magazin || +m
+leise und schnell || +s S
+m4 mit wenig rückstoß und rotpunktvisier || A +o
+kastov 762 mit mehr reichweite || R
+zielfernrohr mit zoom || +x
+kein laser || -r
+kein sichtbarer laser || -v
+zweibein und großes magazin fürs finn lmg || +b +m
+granatwerfer drunter bitte || +l
+ohne visier, nur kimme und korn || -o -x
+schaden und reichweite || D R
+die waffe verzieht mir total || A
+ich komm nicht vom fleck mit dem teil || M
+bis ich im visier bin bin ich schon tot || H
+die gegner fallen einfach nicht um || D
+auf distanz treffe ich nur mit wattebällchen || R
+ich muss dauernd nachladen || +m
+will nicht auf der minimap auftauchen beim schiessen || +s
+rückstoß ist egal, hauptsache es knallt richtig rein || D A0
+reichweite brauch ich nicht || R0
+tempo ist mir nicht wichtig || S0
+schalldämpfer kann, muss aber nicht || s0
+mir wurscht ob mit oder ohne zweibein || b0
+ich snipe gern über die ganze map || R
+mosin nagant mit dickem zielfernrohr || +x
+vel 46 zum rumrennen || M
+schnell im anschlag und trotzdem stabil || H A
+nahkampf || H M
+fernkampf || R
+hallo wie gehts ||
+welche waffe ist gerade die beste ||
+mach mir einfach irgendwas cooles ||
+ich hab heute geburtstag ||
+han 86 leise und ohne laser || +s -r
+krait p68 für enge räume || H M
+schrotflinte rezi 12 mit mehr wumms || D
+signal 50 mit maximaler reichweite || R
+x-58 nyx schnell und mit großem magazin || S +m
+ich will lautlos sein wie ein ninja || +s
+wie auf schienen soll sie schießen || A
+jeder schuss soll wehtun || D
+so viele kugeln wie geht || +m
+ich lauf immer außenrum und fall denen in den rücken, am besten leise || M +s
+ich lieg meistens hinten und halte lange linien || R
+bitte kein zoom, rotpunkt reicht || -x +o
+laser ja aber nicht sichtbar || +r -v
+der strahl vom laser verrät mich ständig || -v
+hauptsache präzise || A
+präzise und weit || A R
+beweglich bleiben und trotzdem gut treffen || M A
+mein sohn ist 10 und kommt mit dem rückstoß nicht klar || A
+schaden is mir egal ich will nur flitzen || M D0
+ich spiele nur shipment || H M
+eigentlich spiel ich nur riesige maps || R
+kimme und korn sind mir am liebsten || -o -x
+nix dran was mich langsamer macht || M
+waffe hoch und sofort schießen || H
+kein granatwerfer || -l
+kein extra magazin nötig, das normale reicht || -m
+zoom brauch ich nicht || -x
+mit rotpunkt und schalldämpfer || +o +s
+ein leises scharfschützengewehr mit viel zoom || +s +x
+mit granatwerfer und ordentlich schaden || +l D
+genauigkeit vor schaden || A
+schnelligkeit vor allem anderen || S
+wenig rückschlag und viel munition || A +m
+m4 fuer weite schuesse || R
+mehr reichwiete und schaden || R D
+möglichst wenig wackeln beim schießen || A
+leichte waffe zum rennen || M
+ich will schnell zielen können aber laufen ist egal || H M0
+laufen und zielen beides schnell || S
+für häuserkampf mit schalldämpfer || H M +s
+ich hasse es wenn die waffe nach oben zieht || A
+gegner auf 80 meter wegholen || R
+im sprint um die ecke und sofort draufhalten || S
+sichtbarer laser ist ok für mich || v0
+gib mir nen laser || +r
+mg das ich aufstellen kann, also mit zweibein || +b
+der lauf soll ruhig bleiben bei dauerfeuer || A
+dauerfeuer ohne nachladen || +m
+ich brauch was starkes || D
+high damage build || D
+fast m4 || S
+suppressed vel 46 || +s
+no recoil han 86 || A
+kastov 762 long range low recoil || R A
+small maps || H M
+big maps || R
+better accuracy || A
+more range || R
+faster movement speed || M
+faster ads || H
+with bipod || +b
+extended mag and red dot || +m +o
+no visible laser || -v
+no laser no suppressor || -r -s
+scope || +x
+no optic || -o -x
+damage || D
+quiet || +s
+best handling possible || H
+balanced between damage and mobility || D M
+i want to outgun people at distance || R
+i want the hardest hitting setup for the kastov 762 || D
+everything about speed || S
+finn lmg that doesnt shake when i spray || A
+mosin-nagant quick scope build || H +x
+rezi 12 for corners and doorways || H M
+silent sniper with scope || +s +x
+they hear me coming from a mile away when i fire || +s
+the recoil throws my aim off after three shots || A
+whenever i peek the other guy already has his sights up || H
+my gun tickles people || D
+thirty rounds are never enough || +m
+i feel like a snail || M
+past the middle of the map my shots are useless || R
+its all about staying on target || A
+put me down for something that kills quick || D
+lots of ammo, tiny kick || +m A
+no zoom, close fights only || -x H M
+loud is fine, no suppressor || -s
+being loud or quiet, dont care || s0
+scope or no scope, your call || x0
+i dont care if my laser is visible || v0
+laser doesnt matter either way || r0
+mobility is not important || M0
+i dont care how slow i am as long as it hurts || D S0
+range doesnt matter, give me quick aim || H R0
+accuracy doesnt matter, i spray in peoples faces || A0 H M
+forget damage, i want control || A D0
+i camp on rooftops and pick people off far away || R
+rushing b every round || S
+i play search and destroy and dont want to be heard || +s
+slide, jump, shoot, repeat || M
+fast hands, i want the sight up instantly || H
+prone in the grass with a bipod and a zoom scope || +b +x
+can you show me my stats ||
+how do i unlock gold camo ||
+i need help ||
+what does the krait p68 cost ||
+a grenade launcher is a must || +l
+please no grenade launcher, i hate noob tubes || -l
+steady as a rock || A
+one bullet one kill || D
+hit people in the next postcode || R
+quick as lightning || S
+like a whisper || +s
+silencer yes, laser no, optic yes || +s -r +o
+i want optic but nothing with zoom || +o -x
+signal 50 without the scope || -x
+m4 suppressor bipod large mag || +s +b +m
+could you build me a krait p68 with good range thats still quick to aim || R H
+x-58 nyx that melts people || D
+i got shaky thumbs so keep it calm || A
+im new and miss a lot, something easy to shoot || A
+more speed less weight || S
+i just came back from work and want to run around like crazy || M
+han 86 for medium to long fights || R
+domination on a huge map, i guard the c flag from far off || R
+damge and accuracy || D A
+less recoli please || A
+supressor on the m4 || +s
+fast movment and quick aim || S
+i want to move quick while aiming fast is not important || M H0
+range first then damage || R D
+drum mag || +m
+holding down the trigger forever without reloading || +m
+visible laser on, i want to scare them || +v
+not a fan of bipods || -b
+the gun should stay flat || A
+viel schaden || D
+mehr reichweite || R
+wenig rückstoß || A
+schnelle m4 || S
+vel 46 mit schalldämpfer || +s
+schnelles anvisieren || H
+hohes lauftempo || M
+rotpunktvisier und großes magazin || +o +m
+kein visier || -o -x
+mit zweibein || +b
+kein schalldämpfer kein laser || -s -r
+kleine karte schneller spielstil || H M
+große map viel abstand || R
+präzision || A
+leise || +s
+han 86 mit wenig rückstoß und viel reichweite || A R
+kastov 762 aber ruhiger beim feuern || A
+finn lmg mit dem ich noch laufen kann || M
+mosin-nagant schnell im visier || H
+rezi 12 für treppenhäuser und flure || H M
+sniper mit schalldämpfer und zielfernrohr || +s +x
+jeder hört mich wenn ich schieße, das nervt || +s
+nach drei schuss zeigt der lauf in den himmel || A
+der andere hat immer zuerst angelegt || H
+ich kitzel die gegner nur || D
+30 schuss sind mir zu wenig || +m
+fühl mich wie ne schnecke || M
+ab der mitte der map kommt nix mehr an || R
+soll einfach schnell töten || D
+viel munition und kaum rückstoß || +m A
+darf ruhig laut sein, bloß kein dämpfer || -s
+laut oder leise is mir egal || s0
+ob zoom oder nicht ist mir egal || x0
+laser egal || r0
+beweglichkeit brauch ich nicht || M0
+egal wie langsam ich bin, es muss wehtun || D S0
+schaden ist nebensache ich will kontrolle || A D0
+reichweite völlig egal hauptsache schnell im anschlag || H R0
+ich hock auf dem dach und hol leute von weit weg runter || R
+immer vorne rein und druck machen, schnell muss es gehen || S
+ich will nicht gehört werden || +s
+rutschen springen rennen || M
+liegend mit zweibein und zoom || +b +x
+wie spät ist es ||
+wann kommt das nächste update ||
+wie bekomme ich die goldene tarnung ||
+kannst du mir helfen ||
+meine freundin spielt auch mit ||
+granatwerfer muss sein || +l
+bitte keinen granatwerfer das ist peinlich || -l
+ruhig wie ein stein || A
+ein schuss ein kill || D
+schnell wie der blitz || S
+schalldämpfer ja laser nein || +s -r
+visier ja aber ohne vergrößerung || +o -x
+signal 50 ohne zielfernrohr || -x
+m4 schalldämpfer zweibein großes magazin || +s +b +m
+bau mir ne krait p68 mit guter reichweite die trotzdem schnell zielt || R H
+x-58 nyx die richtig reinhaut || D
+hab zittrige daumen, brauch was leichtes zum kontrollieren || A
+bin anfänger und treffe nix || A
+schneller auf den beinen || M
+schnell bewegen, zielen darf dauern || M H0
+erst reichweite dann schaden || R D
+trommelmagazin || +m
+sichtbarer laser an || +v
+zweibein will ich nicht || -b
+schadne und reichweite || D R
+rückstos soll weg || A
+schaldämpfer für die han 86 || +s
+wenn ich einen treffe soll er auch liegen bleiben || D
+meine schüsse landen überall nur nicht im gegner || A
+ne leise maschinenpistole für flinke leute || +s S
+halt lange sichtlinien am fenster || R
+von flagge zu flagge sprinten || M
+für mich zählt nur wie schnell ich das visier oben hab || H
+rote punkt optik keine lupe || +o -x
+magazin normal lassen || -m
+mit großem magazin oder ohne, beides ok || m0
+ich mag keine zielfernrohre || -x
+gutes handling || H
+gute kontrolle und gute mobilität || A M
+schaden reichweite und genauigkeit || D R A
+unauffällig, also dämpfer drauf und kein sichtbarer laser || +s -v
+hinten bleiben und absichern auf langer distanz || R
+irgendwas für zwischendurch ||
+i want more damage on my m4 || D
+make the han 86 easier to control || A
+vel 46 as fast as it gets || S
+krait p68 with more range || R
+suppressor, please || +s
+give it a scope || +x
+give it a red dot || +o
+bigger magazine || +m
+bipod please || +b
+laser off || -r
+without suppressor || -s
+without scope || -x
+without bipod || -b
+damage and speed || D S
+range and quiet || R +s
+accurate and fast to aim || A H
+close combat || H M
+long distance || R
+good for tight maps with lots of corners || H M
+for open fields || R
+stealthy with little recoil || +s A
+heavy hitter with a big magazine || D +m
+everyone out-ranges me || R
+everyone outruns me || M
+everyone out-aims me because my gun is so slow to raise || H
+i need 6 hits to drop someone, thats ridiculous || D
+cant keep it on the target || A
+always empty in the middle of a fight || +m
+when i shoot half the enemy team knows where i am || +s
+the zoom gives me a headache, take it off || -x
+that laser keeps giving my position away, enemies see it || -v
+i want to use the default sights on the gun, no optic || -o -x
+damage isnt a priority || D0
+recoil doesnt bother me || A0
+dont care about range or damage, just speed || S R0 D0
+launcher optional || l0
+bipod if it fits, if not thats fine too || b0
+red dot or irons, both ok || o0
+magazine size doesnt matter || m0
+good morning ||
+who are you ||
+tell me a joke ||
+my controller is broken ||
+is the mosin-nagant any good ||
+make it better ||
+put a tube under it so i can lob grenades || +l
+grenades from the barrel attachment would be sick, plus extra damage || +l D
+i play like a coward and stay as far back as possible || R
+always first into the building || H M
+i circle strafe a lot so walking speed is key || M
+snappy || H
+beamy || A
+i wanna fly across the map || M
+quiet but still strong || +s D
+quiet and i dont care about damage || +s D0
+suppressor but keep my range || +s R
+suppressor but dont slow my aim down || +s H
+signal 50 bipod scope suppressor || +b +x +s
+kastov 762 red dot no laser || +o -r
+finn lmg with maximum ammo and a grenade launcher || +m +l
+rezi 12 with laser || +r
+x-58 nyx for camping on a hill far from everyone || R
+mosin-nagant irons only no silencer || -o -x -s
+m4 for people who never stop running || M
+han 86 all about damage, nothing else || D
+im playing on a train so its hard to aim steady, make it kick less || A
+my buddy laughs at me because i miss everything || A
+i always die in the first second of a duel cause my sights are too slow || H
+they run away before my bullets kill them || D
+in warehouse fights at 5 meters i want to win || H M
+tap firing at tiny dots on the horizon || R
+no kick at all and a zoom scope || A +x
+low recoil without a bipod || A -b
+lots of bullets but no suppressor || +m -s
+kills quick aims quick moves quick || D S
+fast aim, good range, no visible laser || H R -v
+a bit of everything: damage, range, control || D R A
+quiter gun pls || +s
+more dammage at long rnage || D R
+accurracy is what i need || A
+big mag, red dot, done || +m +o
+i want to stay off the radar and stay mobile || +s M
+i dont want to be slow || S
+dont make me slower when i walk || M
+hits hard, hits far || D R
+lean and mean, light on my feet || M
+gun should pop up instantly when i press aim || H
+no gadgets that glow, enemies see the laser || -v
+m4 mit mehr schaden || D
+han 86 leichter zu kontrollieren || A
+vel 46 so schnell wie möglich || S
+krait p68 mit mehr reichweite || R
+schalldämpfer bitte || +s
+mach ein zielfernrohr drauf || +x
+mach nen rotpunkt drauf || +o
+größeres magazin || +m
+bitte ein zweibein || +b
+laser weg || -r
+schalldämpfer weg || -s
+zielfernrohr weg || -x
+ohne zweibein || -b
+schaden und tempo || D S
+leise mit reichweite || +s R
+genau und schnell im visier || A H
+kurze distanz || H M
+lange distanz || R
+gut für enge maps mit vielen ecken || H M
+für offenes gelände || R
+unauffällig mit dämpfer und wenig rückstoß || +s A
+starker schaden, volles magazin, am besten das größte || D +m
+alle treffen mich von weiter weg als ich sie || R
+alle sind schneller zu fuß als ich || M
+brauch sechs treffer für einen gegner, das ist doch lächerlich || D
+ich krieg das fadenkreuz nicht auf dem gegner gehalten || A
+mitten im kampf leer, jedes mal || +m
+kaum schieß ich weiß das ganze gegnerteam wo ich bin || +s
+vom zoom wird mir schlecht, weg damit || -x
+schaden hat keine priorität || D0
+rückstoß stört mich nicht || A0
+reichweite und schaden egal, nur tempo zählt || S R0 D0
+granatwerfer kann muss nicht || l0
+zweibein wenns passt, sonst halt nicht || b0
+rotpunkt oder kimme und korn, beides recht || o0
+magazingröße ist egal || m0
+guten morgen ||
+wer bist du ||
+erzähl mir einen witz ||
+mein controller ist kaputt ||
+taugt die mosin-nagant was ||
+ich will granaten aus der waffe verschießen || +l
+ich bleib so weit hinten wie es geht || R
+bin immer als erster im gebäude || H M
+beim schießen seitlich laufen, deshalb brauch ich lauftempo || M
+schön handlich || H
+leise aber trotzdem stark || +s D
+leise, schaden ist wurst || +s D0
+dämpfer drauf aber reichweite behalten || +s R
+dämpfer ja, aber das zielen darf nicht langsamer werden || +s H
+signal 50 zweibein zoom dämpfer || +b +x +s
+kastov 762 rotpunkt ohne laser || +o -r
+finn lmg mit maximal munition und granatwerfer || +m +l
+rezi 12 mit laser || +r
+mosin-nagant nur kimme und korn kein dämpfer || -o -x -s
+m4 für leute die nie stehen bleiben || M
+han 86 alles auf schaden || D
+mein kumpel lacht mich aus weil ich alles verfehle || A
+ich sterb jedes duell in der ersten sekunde weil das anlegen ewig dauert || H
+die hauen ab bevor sie tot sind, mehr bums bitte || D
+auf 5 meter im lagerhaus will ich gewinnen || H M
+auf kleine punkte am horizont schießen || R
+null rückstoß und zoom || A +x
+wenig rückstoß ohne zweibein || A -b
+viele kugeln aber kein schalldämpfer || +m -s
+schnell zielen, gute reichweite, kein sichtbarer laser || H R -v
+von allem etwas also schaden reichweite und kontrolle || D R A
+leisre waffe bitte || +s
+genauikeit ist alles || A
+großes magazin roter punkt fertig || +m +o
+ich will nicht langsam sein || S
+rückstoß ist mir schnuppe lass mich rennen || M A0
+haut rein und kommt weit || D R
+leichtfüßig unterwegs || M
+visier muss sofort da sein wenn ich drücke || H
+nix was leuchtet, den laser sehen die gegner || -v
+fuer grosse maps mit schalldaempfer || R +s
+brauche mehr durchschlag, also mehr schaden pro treffer || D
+kein nachladen alle zwei sekunden || +m
+flink und tödlich || S D
+für den nahbereich und bitte ohne zoom || H M -x
+ich spiel gemütlich von hinten mit zielfernrohr || R +x
+möchte bitte einen rotpunkt, einen schalldämpfer und keinen laser || +o +s -r
+oma könnte die waffe halten, so wenig rückstoß will ich || A
+auf nuketown komm ich mit der waffe nicht schnell genug ins visier || H
+schnelle füße, langsame hände sind ok || M H0
+sofort schussbereit || H
+max damage || D
+max range || R
+max mobility || M
+minimum recoil || A
+quick aiming || H
+as quiet as possible || +s
+m4 all rounder with good range and low recoil || R A
+i need a silencer on my han 86 || +s
+kastov 762 for close range || H M
+krait p68 fast ads || H
+vel 46 big mag suppressor || +m +s
+finn lmg less recoil bipod || A +b
+signal 50 extreme distance || R
+rezi 12 more damage more speed || D S
+x-58 nyx low recoil red dot || A +o
+mosin-nagant damage and scope || D +x
+no suppressor but a laser || -s +r
+no scope no laser no bipod || -x -r -b
+speed || S
+control || A
+im a sniper || R
+im a rusher || S
+set me up for sneaking around with a suppressed gun || +s
+i want people to disappear when i hit them || D
+make every bullet count, dead on || A
+i want to reach out and touch someone from across the river || R
+faster feet || M
+faster hands || H
+my aim wobbles like jelly when im firing || A
+i get deleted before im even aiming || H
+the mag runs dry after one guy || +m
+i want 2 or 3 kills without a reload || +m
+i was told a suppressor is good but i dont like it, leave it off || -s
+do whatever you want with the suppressor || s0
+optic is up to you || o0
+grenade launcher or not, i dont mind || l0
+handling isnt important || H0
+i dont need to be fast || S0
+i never shoot far so skip range || R0
+low damage is ok if the gun is stable || A D0
+i stand still most of the time, walking speed is irrelevant || M0
+damage is nice, but control is what counts || A
+thank you ||
+how does this app work ||
+which map is the best ||
+i lost again today ||
+surprise me ||
+hold angles from far away with zoom || R +x
+hide and wait with silencer and no visible laser || +s -v
+clear rooms fast || H M
+bunny hopping all day || M
+flick shots, so the sights have to be up fast || H
+mow down the whole lobby without reloading || +m
+bullets straight as a ruler || A
+bring the pain || D
+quiet as a mouse, quick as a cat || +s S
+gun for a tiny map, no silencer needed || H M s0
+big map, big scope || R +x
+big map, but no scope || R -x
+small map, big mag || H M +m
+tiny kick, tiny weight so i can run || A M
+i want range without losing aim speed || R H
+mobility without losing accuracy || M A
+damage without the kick || D A
+no optics, no lasers, no nonsense || -o -x -r
+raw iron sights and raw power || -o -x D
+suppressed m4 with a grenade launcher, special forces style || +s +l
+lay down cover fire for my team, tons of rounds and a bipod || +m +b
+i play free for all in narrow hallways || H M
+my trigger finger is fine but the muzzle jumps || A
+its too heavy, i can hardly run || M
+long shots only, close up i use my pistol || R
+i only want one thing: no sound || +s
+fast ads and extended mag for the krait || H +m
+slow is ok, far is needed || R S0
+could you make it shoot straighter? || A
+can i get more ammo in the clip || +m
+rnage and low recoil || R A
+i want to be fsat || S
+silencer and lots of damge || +s D
+red dot sigth no zoom || +o -x
+a laser they cant see would be great || +r -v
+keep the visible laser off, rest is up to you || -v
+two people at once, thats what my ammo has to last for || +m
+give me the edge in long gunfights at range || R
+jumpy players are hard to follow, i need steady aim || A
+i dont want any zoom, but some optic || -x +o
+nothing beats a hard punch || D
+maximaler schaden || D
+maximale reichweite || R
+maximale mobilität || M
+minimaler rückstoß || A
+flott ins visier || H
+so leise wie möglich || +s
+m4 allrounder mit guter reichweite und wenig rückstoß || R A
+ich brauche einen schalldämpfer an der han 86 || +s
+kastov 762 für kurze distanzen || H M
+krait p68 schnell zielen || H
+vel 46 großes magazin schalldämpfer || +m +s
+finn lmg weniger rückstoß und zweibein || A +b
+signal 50 extreme entfernung || R
+rezi 12 mehr schaden mehr tempo || D S
+x-58 nyx wenig rückstoß rotpunkt || A +o
+mosin-nagant schaden und zielfernrohr || D +x
+kein schalldämpfer aber einen laser || -s +r
+kein zoom kein laser kein zweibein || -x -r -b
+tempo || S
+kontrolle || A
+ich bin sniper auf großen maps || R
+ich bin rusher || S
+zum schleichen mit schalldämpfer || +s
+gegner sollen sofort umkippen || D
+schnellere beine || M
+beim feuern wackelt alles wie pudding || A
+ich bin tot bevor ich überhaupt ziele || H
+nach einem gegner ist das magazin leer || +m
+zwei drei kills ohne nachladen wären toll || +m
+alle sagen nimm schalldämpfer aber ich mag den nicht || -s
+mach mit dem schalldämpfer was du willst || s0
+visier überlass ich dir || o0
+handling ist unwichtig || H0
+ich muss nicht schnell sein || S0
+ich schieß nie weit also reichweite egal || R0
+wenig schaden ist ok wenn die waffe stabil bleibt || A D0
+steh eh meistens rum, lauftempo ist egal || M0
+schaden ist nett aber kontrolle zählt || A
+danke ||
+wie funktioniert die app ||
+welche map ist am besten ||
+heute schon wieder verloren ||
+überrasch mich ||
+winkel halten aus der ferne mit zoom || R +x
+räume schnell säubern || H M
+den ganzen tag rumhüpfen und rennen || M
+kugeln schnurgerade ins ziel || A
+es soll richtig scheppern beim gegner || D
+leise wie ne maus flink wie ne katze || +s S
+kleine map, schalldämpfer nicht nötig || H M s0
+große map großes zielfernrohr || R +x
+kleine map großes magazin || H M +m
+reichweite ohne dass das zielen langsamer wird || R H
+beweglich ohne genauigkeit zu verlieren || M A
+schaden ohne den ganzen rückstoß || D A
+keine optik kein laser || -o -x -r
+m4 mit schalldämpfer und granatwerfer wie bei der spezialeinheit || +s +l
+feuerschutz fürs team mit massig munition und zweibein || +m +b
+die mündung springt mir zu sehr || A
+viel zu schwer, ich kann kaum rennen || M
+nur weite schüsse, für nah hab ich die pistole || R
+ich will nur eins und zwar keinen lärm || +s
+darf langsam sein muss aber weit kommen || R S0
+kannst du machen dass sie gerader schießt || A
+geht da mehr munition rein || +m
+reichwete und wenig rückstoß || R A
+ich will schnel sein || S
+schalldaempfer und viel schaden || +s D
+ein laser den die gegner nicht sehen || +r -v
+sichtbaren laser weglassen, rest ist mir gleich || -v
+keinen zoom aber irgendein visier || -x +o
+für den kampf in der gasse von haustür zu haustür || H M
+wenn ich losrenne will ich auch ankommen, also mehr lauftempo || M
+hab keine lust auf rückstoß lernen || A
+die kugeln verlieren auf entfernung zu viel kraft || R
+bloß kein laser und bloß kein zweibein || -r -b
+ich treff ja, aber keiner stirbt || D
+gegner überraschen ohne dass man meine schüsse hört || +s
+der schnellste anschlag den du bauen kannst || H
+zoom ja, schalldämpfer nein || +x -s
+stabil, leise, viel munition || A +s +m
+wendig und mit rotpunkt || M +o
+mehr feuerkraft pro kugel || D
+ich will auf 100 meter noch jeden kopf treffen || R A
+für mich bitte kein großes magazin || -m
+hauptsache weit || R
+laufgeschwindigkeit und schaden, sonst nix || M D

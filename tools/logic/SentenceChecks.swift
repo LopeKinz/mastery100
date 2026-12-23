@@ -1,39 +1,63 @@
 import Foundation
 
-/// How well the wish reader does on what players write, in tools/logic/sentences.txt: "sentence || what is meant".
-/// D damage, R range, A accuracy, M mobility, H handling, S speed (M and H): it matters. With a 0 behind it: it does not.
-/// +s wants a suppressor, -s wants none, s0 either will do. The same with x scope, b bipod, m large magazine, l launcher, v visible laser.
-/// ^slot stays empty, w=weapon and g=class are named.
+/// How well the app reads what players write. tools/wish/train.py explains the codes behind the sentences.
 func testSentences() {
     print("what players write")
-    let traits: [Character: String] = ["s": "suppressor", "x": "scope", "b": "bipod", "m": "large-magazine", "l": "launcher", "v": "visible-laser"], slots: [Character: String] = ["x": "optic", "v": "laser"]
-    let bars: [Character: [Bar]] = ["D": [.damage], "R": [.range], "A": [.accuracy], "M": [.mobility], "H": [.handling], "S": [.mobility, .handling]]
-    var right = 0, all = 0, turned: [String] = []
-    let text = try! String(contentsOfFile: "tools/logic/sentences.txt", encoding: .utf8)
-    for line in text.split(whereSeparator: \.isNewline) {
-        let parts = line.components(separatedBy: "||"), sentence = parts[0].trimmingCharacters(in: .whitespaces)
-        let reading = WishReader.read(sentence, data: data), wish = reading.wish, must = wish.must.union(wish.ifPossible)
-        /// Another trait, slot or bar than the ones that are meant.
-        var isRight = true, isTurned = false, meant = (traits: Set<String>(), slots: Set<String>(), bars: Set<Bar>())
-        for code in parts[1].split(separator: " ").map(String.init) {
-            let first = code.first!, last = code.last!
-            if first == "w" || first == "g" { if (first == "w" ? reading.weapon : reading.group) != String(code.dropFirst(2)) { isRight = false }; continue }
-            if first == "^" { meant.slots.insert(String(code.dropFirst())); if !wish.without.contains(String(code.dropFirst())) { isRight = false }; continue }
-            if let trait = traits[last == "0" ? first : last], first != last {
-                let isOut = wish.never.contains(trait) || slots[last].map(wish.without.contains) == true
-                meant.traits.insert(trait)
-                if let slot = slots[last] { meant.slots.insert(slot) }
-                if last == "0" { if must.contains(trait) || isOut { isRight = false } } else if first == "+" { if !must.contains(trait) { isRight = false }; if isOut { isTurned = true } } else { if !isOut { isRight = false }; if must.contains(trait) { isTurned = true } }
-                continue
-            }
-            guard let named = bars[first] else { continue }
-            meant.bars.formUnion(named)
-            if last == "0" { if named.contains(where: { wish.weight($0) > 1 }) { isTurned = true } } else if !named.contains(where: { wish.weight($0) > 1 }) { isRight = false }
-        }
-        if !must.isSubset(of: meant.traits) || !wish.never.isSubset(of: meant.traits) || !wish.without.isSubset(of: meant.slots) || Bar.allCases.contains(where: { wish.weight($0) > 4 && !meant.bars.contains($0) }) { isRight = false }
-        all += 1
-        if isTurned { turned.append(sentence) } else if isRight { right += 1 }
+    let folder = "tools/wish/sentences/", files = ((try? FileManager.default.contentsOfDirectory(atPath: folder + "test")) ?? []).filter { $0.hasSuffix(".txt") }.sorted()
+    check(!files.isEmpty && WishNet.shared != nil, "the sentences and the network are there")
+    // From these nothing was ever learnt. Better numbers belong in here, so that nobody loses them again without noticing.
+    var all = 0, right = 0, turned = 0
+    let start = Date()
+    for file in files {
+        let result = score(folder + "test/" + file)
+        print("      \(file.dropLast(4)): \(result.right) of \(result.all)")
+        all += result.all; right += result.right; turned += result.turned
     }
-    // Whoever teaches it new words sees at once if others get lost. Better numbers belong in here.
-    check(right >= 1_070 && turned.count <= 7, "\(right) of \(all) sentences are read as they are meant, \(turned.count) turned around \(turned.count > 7 ? turned.description : "")")
+    let share = Double(right) / Double(max(1, all)), took = Date().timeIntervalSince(start) / Double(max(1, all)) * 1_000
+    check(share >= 0.77 && Double(turned) <= Double(all) * 0.04, "\(right) of \(all) unknown sentences are read as they are meant (\(Int((share * 100).rounded())) percent), \(turned) turned around")
+    print(String(format: "      %.1f ms for a sentence", took))
+    let plain = score(folder + "train/known.txt")
+    check(plain.right * 100 >= plain.all * 95 && plain.turned <= 4, "of the plain ones \(plain.right) of \(plain.all), \(plain.turned) turned around \(plain.examples)")
+}
+
+private func score(_ path: String) -> (all: Int, right: Int, turned: Int, examples: [String]) {
+    let letters: [Character: String] = ["s": "suppressor", "x": "scope", "b": "bipod", "m": "large-magazine", "l": "launcher", "v": "visible-laser", "r": "laser", "o": "optic"]
+    let fast: Set<Bar> = [.mobility, .handling]
+    var all = 0, right = 0, turned = 0, examples: [String] = []
+    for line in (try? String(contentsOfFile: path, encoding: .utf8))?.split(whereSeparator: \.isNewline) ?? [] {
+        let parts = line.components(separatedBy: "||")
+        // Once and not again below: Foundation on Windows crashes when the same text is trimmed twice.
+        let sentence = parts[0].trimmingCharacters(in: .whitespaces), wish = WishReader.read(sentence, data: data).wish
+        var bars = Set<Bar>(), yes = Set<String>(), no = Set<String>(), isFast = false
+        for code in parts[1].split(separator: " ").map(String.init) {
+            switch code {
+            case "D": bars.insert(.damage)
+            case "R": bars.insert(.range)
+            case "A": bars.insert(.accuracy)
+            case "M": bars.insert(.mobility)
+            case "H": bars.insert(.handling)
+            case "S": bars.formUnion(fast); isFast = true
+            default:
+                guard let sign = code.first, let part = letters[code.last!] else { continue }
+                if sign == "+" { yes.insert(part) } else if sign == "-" { no.insert(part) }
+            }
+        }
+        let found = Set(Bar.allCases.filter { wish.weight($0) > BuildWish.Weight.important.rawValue }), out = wish.never.union(wish.without)
+        // "Fast" leaves open whether it is about running or about aiming.
+        var isRight = found.isSubset(of: bars) && bars.subtracting(found).allSatisfy { isFast && fast.contains($0) && !found.isDisjoint(with: fast) }
+        for part in WishReader.parts where wish.must.contains(part) != yes.contains(part) || out.contains(part) != no.contains(part) {
+            switch part {
+            // A scope is an optic, and without any laser there is no visible one.
+            case "optic": if yes.contains("scope") && !no.contains(part) || no.contains(part) && out.contains("scope") || no.contains("scope") && !yes.contains(part) && !wish.must.contains(part) { continue }
+            case "scope": if no.contains(part) && out.contains("optic") { continue }
+            case "visible-laser": if no.contains(part) && out.contains("laser") { continue }
+            default: break
+            }
+            isRight = false
+        }
+        all += 1
+        if isRight { right += 1 }
+        if !yes.isDisjoint(with: out) || !no.isDisjoint(with: wish.must) { turned += 1; examples.append(sentence) }
+    }
+    return (all, right, turned, Array(examples.prefix(8)))
 }

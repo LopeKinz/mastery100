@@ -57,6 +57,7 @@ struct BuildMaker: Sendable {
         let slot: String
         let change: [Int]
         let level: Int?
+        /// Its slot is one as well, so that "with a laser" can be asked for.
         let traits: Set<String>
         let isUnlocked: Bool
         /// Slots it leaves empty, or traits it does not go with.
@@ -105,12 +106,12 @@ struct BuildMaker: Sendable {
         let fits = career.data.fits(weapon), types = career.data.types
         let named = (fits?.attachments ?? []).compactMap { fit -> Option? in
             guard let part = career.data.attachment(fit.id) else { return nil }
-            return Option(id: fit.id, slot: part.slot, change: list(fit.change), level: fit.level, traits: Set(part.traits ?? []), isUnlocked: career.isUnlocked(fit.id, on: weapon), blocks: Set(part.blocks ?? []), needs: [part.needs, fit.needs].compactMap { $0 }.map(Set.init), isKnown: fit.change != nil)
+            return Option(id: fit.id, slot: part.slot, change: list(fit.change), level: fit.level, traits: Set(part.traits ?? []).union([part.slot]), isUnlocked: career.isUnlocked(fit.id, on: weapon), blocks: Set(part.blocks ?? []), needs: [part.needs, fit.needs].compactMap { $0 }.map(Set.init), isKnown: fit.change != nil)
         }
         // Slots whose attachments nobody has listed for this weapon yet offer the kinds instead.
         let open = Set(weapon.slots).subtracting((fits?.attachments ?? []).compactMap { career.data.attachment($0.id)?.slot })
         let kinds = (types?.types ?? []).filter { open.contains($0.slot) }.compactMap { kind in
-            kind.change.map { Option(id: kind.id, slot: kind.slot, change: list($0), level: nil, traits: Set(kind.traits ?? []), isUnlocked: true) }
+            kind.change.map { Option(id: kind.id, slot: kind.slot, change: list($0), level: nil, traits: Set(kind.traits ?? []).union([kind.slot]), isUnlocked: true) }
         }
         guard (named + kinds).contains(where: \.isKnown) else { return nil }
         // Without its own bars a weapon starts in the middle, so that nothing runs into their ends.
@@ -384,7 +385,7 @@ extension Career {
 
     /// The way to a first suppressor and so on: the part, the weapon that opens it and at what level, with the fewest levels to go.
     func quickest(_ trait: String, for weapon: Weapon) -> (part: Attachment, on: Weapon, level: Int)? {
-        let parts = (data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id) }.filter { $0.traits?.contains(trait) == true && $0.how == nil }, isPrestiged = state(weapon).isPrestiged(weapon)
+        let parts = (data.fits(weapon)?.attachments ?? []).compactMap { data.attachment($0.id) }.filter { ($0.traits?.contains(trait) == true || $0.slot == trait) && $0.how == nil }, isPrestiged = state(weapon).isPrestiged(weapon)
         let ways = parts.flatMap { part in
             data.weapons.compactMap { other -> (part: Attachment, on: Weapon, level: Int, left: Int)? in
                 guard let level = data.fits(other)?.attachments.first(where: { $0.id == part.id })?.level, other.id == weapon.id || !isPrestiged && (isEntered(other) || access(other) == .open) else { return nil }

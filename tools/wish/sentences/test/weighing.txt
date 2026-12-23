@@ -1,0 +1,175 @@
+my aim is good so recoil doesn't matter, i just want to win close fights || H M A0
+my aim is bad so stability matters way more than damage || A
+i'm slow anyway, so speed is wasted on me || S0
+i stay hidden in the back so mobility is wasted, range please || R M0
+i flank a lot, so quiet matters more than power || +s
+i rush a lot so who needs range || H M R0
+i spray a lot so ammo matters more than ads || +m
+teammates call me out anyway so noise isnt a concern || s0
+hardcore mode so damage is irrelevant || D0
+in hardcore damage doesnt count, i want to aim faster than them || H D0
+im playing objective, i need ammo not range || +m R0
+search and destroy, silence counts, sprint speed doesnt || +s M0
+big open map so range is worth more than handling || R
+tight corridors so handling is worth more than accuracy || H M
+is it possible to get lots of damage? recoil can be whatever || D A0
+can you make it faster, i dont care if it gets weaker || S D0
+can you make it steadier, its ok if it gets slower || A S0
+can you leave the scope off? otherwise i have no wishes || -x
+could be loud could be quiet, could have a laser or not, i want range || R s0 r0
+would like a red dot but can live without it || o0
+would like less recoil but not at the cost of speed || A S
+would like more range but not at the cost of accuracy || R A
+want damage without losing mobility || D M
+want range without giving up quick aiming || R H
+want low recoil, giving up the suppressor is ok || A s0
+want a silencer and i accept every downside || +s
+give me the most mobile han 86, i accept every downside || M
+build me a finn lmg where only recoil counts || A
+build a rezi 12 where range is no concern at all || R0
+build me something where damage is the only number that matters || D
+build it for reach, ads is not a concern || R H0
+set the kastov 762 up for speed, i'll handle the kick || S A0
+set up a signal 50, scope essential, bipod nonessential || +x b0
+krait p68, large mag essential, optic nonessential || +m o0
+tune the m4 for range at the expense of mobility || R M0
+tune it for handling at the expense of range || H R0
+tune it for damage at the expense of accuracy || D A0
+mosin-nagant with iron sights, i dont care about anything else || -o -x
+x-58 nyx no visible laser, invisible or none is fine || -v
+invisible laser is fine, visible isnt || -v
+lasers are fine even if visible || v0
+thermal or red dot or nothing, no difference to me || o0
+with launcher or without launcher, same to me || l0
+with bipod, without bipod, same difference || b0
+extended mag or default mag, same to me, just dont make it slow || S m0
+extended mag please, i can take the speed hit || +m S0
+suppressor please, i can take the range hit || +s R0
+scope please, i can take the ads hit || +x H0
+bipod please, i can take the mobility hit || +b M0
+i hate recoil more than i love damage || A
+i love speed more than i fear recoil || S
+i hate walking slow more than i hate recoil || M
+i hate visible lasers but bipods are ok if needed || -v b0
+i dont hate suppressors, i dont need them either || s0
+less important: range. more important: damage || D
+less important is how fast it aims, more important is how far it shoots || R
+most important thing is no kick, least important thing is noise || A s0
+most important thing is the zoom || +x
+the least important thing is ammo || m0
+the least important thing is how hard it hits || D0
+second to none: accuracy || A
+nothing matters except being fast || S
+nothing matters except not showing up on the radar || +s
+nothing else matters if i have a grenade launcher || +l
+doesn't matter if it bucks, doesnt matter if it blasts, i need it nimble || S A0 s0
+does not matter to me how far it shoots || R0
+does not matter to me how long it takes to aim down sights || H0
+makes no odds to me if its silenced || s0
+range? nah. damage? nah. speed? yes || S R0 D0
+recoil? dont care. range? yes please || R A0
+suppressor? sure or not. laser? never || s0 -r
+speed? unimportant. damage? very || D S0
+optic? your choice. grenade launcher? no way || o0 -l
+im not picky about the attachments as long as i can snipe with it || R
+im not picky, only wants a large magazine || +m
+im picky about recoil and nothing else || A
+im picky about aim speed, not picky about run speed || H M0
+accuracy can take a back seat || A0
+damage can take a back seat, stealth is driving || +s D0
+mobility goes out the window, i want full range || R M0
+i wouldn't sacrifice accuracy for anything || A
+i wouldnt mind a scope wouldnt miss it either || x0
+i would sacrifice ammo and range to be faster || S m0 R0
+i would sacrifice sprint speed to snap onto targets quicker || H M0
+instead of a scope i want a red dot || +o -x
+instead of a red dot i want a scope || +x -o
+instead of more damage i want more control || A
+instead of more control i want more damage || D
+no silencer please, i'd rather have the damage || -s D
+no big mag please i would rather be quick || -m S
+a slower gun that shoots straight is better than a fast one that doesnt || A S0
+a weak gun that aims instantly is better than a strong sluggish one || H D0
+one that reaches far is better than one that sprints fast || R
+recoil schmecoil i want dmg || D A0
+screw range || R0
+screw mobility, im posted up on a rooftop far away || R M0
+halb so wild wenn sie verzieht, schaden ist das ziel || D A0
+halb so wild wenn ich langsam bin || S0
+nicht schlimm wenn die reichweite sinkt, aber bitte schnell || S R0
+nicht schlimm wenn man mich hört || s0
+nicht schlimm wenn der laser sichtbar ist, hauptsache schnell im anschlag || H v0
+kein problem wenn sie schwer ist, solang das magazin riesig ist || +m M0
+kein problem mit rückstoß, aber mit lahmen waffen || S A0
+kein ding wenn kein visier drauf ist || o0
+kein ding wenn sie weniger schaden macht || D0
+passt schon wenn sie laut ist, ich will reichweite || R s0
+passt schon ohne zoom || x0
+passt schon mit kleinem magazin, dafür bitte mehr schaden || D m0
+geht auch ohne schalldämpfer || s0
+geht auch ohne zweibein, geht nicht ohne zielfernrohr || b0 +x
+geht auch ohne laser, geht nicht mit rückstoß || A r0
+geht mir nur um tempo beim laufen || M
+geht mir nur ums schnelle anvisieren || H
+geht mir nur um den schaden, ob nah oder fern || D
+geht mir weniger um schaden als um kontrolle || A
+geht mir weniger um tempo als um reichweite || R
+kommt nicht auf reichweite an sondern auf tempo || S
+kommt nicht auf tempo an sondern auf präzision || A
+kommt mir nicht drauf an ob ne optik drauf ist || o0
+kommt mir nur drauf an leise zu sein || +s
+nicht reichweite, nicht schaden, sondern beweglichkeit || M
+nicht so stark ist ok, nicht so genau ist nicht ok || A D0
+bei der m4 ist mir handling lieber als schaden || H
+bei der han 86 ist mir schaden lieber als handling || D
+bei der kastov 762 nehm ich den rückstoß hin, reichweite nicht opfern || R A0
+bei der vel 46 is reichweite für die tonne, mach sie leise und flink || +s S R0
+bei der mosin-nagant ist mir das tempo beim rennen egal, beim zielen nicht || H M0
+bei der rezi 12 zählt schaden mehr als magazin || D
+bei der finn lmg ist mir rückstoß wichtiger als laufen, die soll stillhalten || A
+bei der signal 50 ist alles außer reichweite nebensache || R
+bei der krait p68 is mir egal ob optik oder nicht, nur schnell || S o0
+bei der x-58 nyx lieber großes magazin statt schalldämpfer || +m -s
+wichtiger als schaden ist mir dass ich keinen auf mich aufmerksam mache || +s
+wichtiger als tempo ist mir ein ruhiger lauf || A
+wichtiger als alles: schnell um die ecke kommen und zielen || H M
+wichtiger ist wie weit, nicht wie schnell || R
+gibts was mit mehr reichweite? tempo kann dafür runter || R S0
+gibts was wo der rückstoß kleiner ist, schaden is mir egal || A D0
+kannst du sie schneller machen, verziehen darf sie || S A0
+kannst den schalldämpfer drauf lassen oder runter nehmen || s0
+kannst den granatwerfer weglassen, muss nicht sein || l0
+kannst beim schaden sparen || D0
+kannst bei der reichweite sparen und alles ins handling stecken || H R0
+spar an tempo, nicht an schaden || D S0
+spar nicht an der präzision || A
+opfer ruhig die beweglichkeit für schaden || D M0
+opfer ruhig schaden für beweglichkeit || M D0
+opfer ruhig die reichweite für nen schalldämpfer || +s R0
+opfer nix vom tempo || S
+null interesse an reichweite || R0
+null interesse an zoom, volles interesse an tempo || S x0
+hab nix gegen schalldämpfer, brauch aber auch keinen || s0
+hab nix gegen laser solang man ihn nicht sieht || -v
+hab nix gegen rückstoß || A0
+hab nix gegen langsame waffen wenn sie auf entfernung treffen || R S0
+schnelligkeit zuerst, dann schaden, reichweite brauchts nicht || S D R0
+zuerst leise, dann genau, tempo zum schluss || +s A
+an erster stelle steht kontrolle || A
+an letzter stelle steht reichweite || R0
+an letzter stelle steht für mich wie schnell ich laufe || M0
+obwohl sie dann lauter ist will ich keinen schalldämpfer || -s
+obwohl sie dann langsamer wird will ich das größte magazin || +m
+obwohl sie zieht wie sau will ich keinen rückstoß weg sondern mehr schaden || D A0
+trotz mehr rückstoß lieber mehr reichweite || R A0
+trotz weniger tempo lieber ein zweibein || +b S0
+statt zielfernrohr lieber rotpunkt || +o -x
+statt rotpunkt lieber offenes visier || -o -x
+statt reichweite lieber schneller am abzug und schneller im ziel || H
+statt schaden lieber beweglich || M
+lahm aber tödlich, so mag ichs || D S0
+ungenau aber flott, damit komm ich klar || S A0
+schwach aber lautlos reicht mir || +s D0
+laut aber weit, das nehm ich || R s0
+reichweitte egal, wendigkeit wichtig || S R0
+wie laut sie ist kümmert mich nicht, wie viel munition drin ist schon || +m s0

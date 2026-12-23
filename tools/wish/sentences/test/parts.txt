@@ -1,0 +1,175 @@
+silencer? id leave that at home || -s
+bipod stays in the locker || -b
+scope belongs on a sniper not on my vel 46 || -x
+im running and gunning so whatever you do no bipod || H M -b
+whatever you pick, not a visible laser || -v
+pick anything you like for the barrel but no silencer || -s
+i dont wanna see a grenade launcher on there || -l
+dont want to see any scope on my han 86 || -x
+could we not do a laser this time || -r
+can we lose the bipod and get the recoil down some other way || -b A
+is there a way to get range without using a silencer || R -s
+how do i make the m4 quiet without a laser on it || +s -r
+whats the best kastov 762 if i dont want a big magazine || -m
+best signal 50 setup with no bipod || -b
+fastest x-58 nyx, suppressor not wanted || S -s
+bipod not wanted || -b
+laser unwanted, stealth wanted || -r +s
+scope not required || x0
+silencer not required, range required || s0 R
+grenade launcher not included please || -l
+hold the laser, extra bullets || -r +m
+easy on the recoil, no silencer || A -s
+i like a red dot, i dont like zoom || +o -x
+i like suppressors but not lasers || +s -r
+love the launcher, hate the bipod || +l -b
+hate red dots, love scopes || -o +x
+hate visible lasers || -v
+cant stand scopes || -x
+cant stand the sound of my own gun, make it silent || +s
+i avoid silencers || -s
+avoid zoom, avoid bipods || -x -b
+avoid anything that slows down aiming || H
+never put a laser on it || -r
+never ever a launcher || -l
+under no circumstances a bipod || -b
+by no means a scope, a dot will do || -x +o
+suppressor is a dealbreaker || -s
+visible laser is a dealbreaker, zoom is a must || -v +x
+bipod is a must, laser is a mustnt || +b -r
+scope yes but keep the silencer off || +x -s
+silencer on but keep the bipod off || +s -b
+bipod off, laser off, damage up || -b -r D
+everything off the rail, irons || -o -x
+bare irons, no silencer either || -o -x -s
+strip the scope and launcher, i need to move || -x -l M
+strip it down for speed, no bipod || S -b
+cut the laser || -r
+cut the recoil not the damage || A D
+cut the suppressor, keep the big mag || -s +m
+keep the red dot, throw out the laser || +o -r
+throw the bipod in the trash || -b
+kill the silencer || -s
+kick the scope || -x
+no thanks to the big mag, i want to aim quick || -m H
+big mag? thanks but no || -m
+nope on the bipod, yep on the silencer || -b +s
+suppressor nope || -s
+laser yep but invisible to others || +r -v
+not feeling the scope, more of a dot guy || -x +o
+not really into bipods || -b
+im not one for silencers || -s
+i am no sniper so no scope || -x
+im no camper, bipod off and speed up || -b S
+im not worried about recoil || A0
+not worried about noise || s0
+im not asking for damage, im asking for a stable gun || D0 A
+dont need more range than i have, need less kick || R0 A
+range is wasted on me || R0
+extra damage is wasted if i cant hit anything || A
+no range no problem, just be quick || R0 S
+kick doesnt bother me, being slow does || A0 S
+mag size doesnt bother me || m0
+quiet or loud both fine, but no launcher || s0 -l
+dot or no dot both fine, no scope tho || o0 -x
+long range without the bipod and without the visible laser || R -b -v
+bipod would only be in the way || -b
+a launcher would just be dead weight || -l
+a silencer wont help me here, more damage will || -s D
+the suppressor doesnt do it for me || -s
+scope doesnt fit my style, i play close || -x H M
+close quarters, so obviously no zoom || H M -x
+sniping from far, obviously not with a red dot but a scope || R -o +x
+small map build without silencer and without big mag || H M -s -m
+big map build, no launcher, no laser, with scope || R -l -r +x
+fast hands but not at the expense of recoil control || H A
+fast feet but not at the expense of damage || M D
+range, though not at the price of speed || R S
+damage, provided it doesnt get slower to aim || D H
+im willing to lose speed but not range || S0 R
+im willing to lose range but not speed || R0 S
+take whatever you want from damage but leave my mobility alone || D0 M
+dont touch the range || R
+dont mess with my ads speed, and no big mag || H -m
+schalldämpfer lass mal || -s
+zweibein bleibt zuhause || -b
+laser kannst du dir sparen || -r
+spar dir den granatwerfer || -l
+zielfernrohr gehört auf ne sniper, nicht auf meine vel 46 || -x
+egal was du nimmst, nur kein sichtbarer laser || -v
+nimm was du willst aber keinen schalldämpfer || -s
+ich will da keinen granatwerfer dran sehen || -l
+können wir den laser diesmal weglassen || -r
+können wir das zweibein weglassen und den rückstoß anders runterkriegen || -b A
+gehts auch mit reichweite ohne schalldämpfer || R -s
+wie krieg ich die m4 leise ohne laser || +s -r
+beste kastov 762 wenn ich kein großes magazin will || -m
+schnellste han 86, schalldämpfer unerwünscht || S -s
+zweibein unerwünscht || -b
+laser unerwünscht, rotpunkt erwünscht || -r +o
+schalldämpfer nicht nötig, reichweite schon || s0 R
+laser ist nicht notwendig || r0
+ich mag rotpunkt aber zoom mag ich gar nicht || +o -x
+schalldämpfer find ich gut, laser find ich doof || +s -r
+granatwerfer find ich blöd || -l
+granatwerfer find ich super, zweibein eher nicht || +l -b
+rotpunkte find ich mies, gib mir vergrößerung || -o +x
+ich kann zielfernrohre nicht ausstehen || -x
+sichtbare laser kann ich nicht leiden || -v
+ich vermeide schalldämpfer || -s
+vermeide zoom und zweibein || -x -b
+vermeid alles was mich beim zielen bremst || H
+niemals laser || -r
+niemals granatwerfer, immer schalldämpfer || -l +s
+unter keinen umständen ein zweibein || -b
+keinesfalls schalldämpfer, der schaden ist wichtiger || -s D
+zielfernrohr geht gar nicht, rotpunkt geht klar || -x +o
+laser geht gar nicht || -r
+zweibein pflicht, laser verboten || +b -r
+zielfernrohr drauf aber schalldämpfer ab || +x -s
+schalldämpfer drauf aber zweibein ab || +s -b
+zweibein ab, laser aus, schaden hoch || -b -r D
+schiene leer lassen, ich ziele über kimme und korn || -o -x
+kimme und korn und auch keinen schalldämpfer || -o -x -s
+zielfernrohr und granatwerfer ab, ich muss mich bewegen || -x -l M
+rückstoß kürzen, schaden nicht || A D
+rotpunkt behalten, laser wegwerfen || +o -r
+zweibein in die tonne || -b
+schalldämpfer in die tonne, magazin so groß wie möglich || -s +m
+nee zweibein nicht, schalldämpfer ja || -b +s
+schalldämpfer nö || -s
+laser nö, zoom nö, tempo jo || -r -x S
+bin kein camper, zweibein weg und tempo her || -b S
+bin kein sniper also kein zielfernrohr || -x
+bin nicht so der schalldämpfer typ || -s
+mit zweibein komm ich nicht klar || -b
+mit zoom komm ich nicht klar, mit rotpunkt schon || -x +o
+ums zielen mach ich mir keine sorgen, aber ich lauf zu langsam || H0 M
+um den rückstoß mach ich mir keine sorgen || A0
+lautstärke ist mir egal || s0
+mir gehts nicht um schaden, mir gehts um ne ruhige waffe || D0 A
+reichweite bringt mir nix || R0
+rückstoß nervt mich nicht, langsam sein nervt || A0 S
+magazingröße ist mir egal, zweibein aber nicht erwünscht || m0 -b
+leise oder laut beides ok || s0
+zweibein wäre nur im weg || -b
+granatwerfer ist nur totes gewicht || -l
+schalldämpfer bringt mir hier nix, mehr schaden schon || -s D
+ich spiel nah dran, da stört ein zielfernrohr nur || H M -x
+nahkampf, logisch kein zoom || H M -x
+weite schüsse, aber ohne rotpunkt, lieber zielfernrohr || R -o +x
+für kleine karten, ohne schalldämpfer, ohne großes magazin || H M -s -m
+für grosse karten mit zielfernrohr, granatwerfer weg || R +x -l
+flotte hände, aber nicht zulasten vom rückstoß || H A
+schnelle beine, aber nicht zulasten vom schaden || M D
+reichweite ja, aber nicht zum preis von tempo || R S
+schaden gern, sofern das zielen nicht langsamer wird || D H
+tempo kann ruhig runter, reichweite nicht || S0 R
+reichweite kann ruhig runter, tempo nicht || R0 S
+finger weg von der reichweite || R
+am laufen will ich nichts verlieren, zweibein also raus || M -b
+bipod nein, schalldaempfer ja || -b +s
+schalldaempfer weg und grosses magazin auch weg || -s -m
+ohne sichtbarn laser bitte || -v
+kein zweibein, kein granatwerfer, dafür zoom || -b -l +x
+bitte ohne rotpunkt und ohne zielfernrohr, will nur kimme und korn || -o -x

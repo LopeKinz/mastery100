@@ -1,0 +1,805 @@
+fast SMG for small maps, no laser || S -r
+Schnelle MP für Shipment ohne Laser || S -r
+Han 86 mit wenig Rückstoß und Schalldämpfer für große Karten || R A +s
+no recoil m4 || A
+cronen squall long range || R
+kastov762 schnell || S
+50 gs ||
+fast .50 GS, no laser || S -r
+WZ.55 Striga ||
+striga rush || S
+Mosin mit Zoom || +x
+x58 nyx ||
+cronen fast || S
+Type 73 for hipfire || H
+m4 level 46 ||
+what type of smg is best ||
+burst fire smg ||
+level 46 smg ||
+aim fast || H
+bullet speed || R
+fast reload ||
+mehr Munition || +m
+schnell und mehr Munition || S +m
+asdf ||
+quiet but no scope || +s -x
+no laser, suppressor || +s -r
+no scope, quiet || +s -x
+no laser or scope || -x -r
+ohne Laser und Zielfernrohr || -x -r
+no suppressor or laser || -s -r
+I don't want a scope || -x
+kein Laser mit Schalldämpfer || +s -r
+no laser and suppressed || +s -r
+kein Laser und leise || +s -r
+ohne Laser und leise || +s -r
+no laser and a big mag || +m -r
+fast, no stock || S
+schnell ohne Schaft || S
+steady, no apex || A
+long range ohne Optik || R -o -x
+Range doesn't matter, fast || S
+Reichweite ist egal ||
+schnell muss sie nicht sein ||
+recoil doesn't matter ||
+egal wie schnell ||
+recoil is not important ||
+Rückstoß ist nicht wichtig ||
+I don't care about recoil, fast || S
+doesn't matter how fast it is, steady || A
+nicht schnell oder ruhig ||
+no laser or fast || S -r
+low recoil, no laser, long range || R A -r
+no laser, fast || S -r
+no laser and fast || S -r
+close range smg || H
+short range || H
+auf kurze Reichweite || H
+M4 for close quarters || H
+mid range ||
+long range || R
+fast smg for farming camos || S
+best M4 for controller ||
+genauso schnell wie die M4 || S
+small magazine ||
+kleines Magazin ||
+big magazine || +m
+leicht zu kontrollieren || A
+Astaroth for mounted kills || A
+with a bipod || +b
+fast, no laser, suppressor, no scope || S +s -x -r
+Han 86 long range || R
+Schalldämpfer brauche ich nicht || -s
+suppressor isn't needed || -s
+not with a suppressor || -s
+nicht mit Schalldämpfer || -s
+I don't want to play with a suppressor || -s
+suppressor? no, thanks || -s
+scope: no, suppressor: yes || +s -x
+Schalldämpfer ja, Zielfernrohr nein || +s -x
+cannot use a scope || -x
+niemals ein Zielfernrohr || -x
+Zielfernrohr brauche ich keins || -x
+remove the scope and make it faster || S -x
+take off the suppressor || -s
+take the suppressor off || -s
+anything but a scope || -x
+i hate scopes || -x
+non-suppressed fast build || S -s
+alles außer Zielfernrohr || -x
+weg mit dem Laser || -r
+enemies should not see my laser || -v
+Gegner sollen meinen Laser nicht sehen || -v
+laser that is not visible || -v
+unsichtbarer Laser || -v
+Verzicht auf Zielfernrohr || -x
+drop the suppressor || -s
+unsuppressed m4 || -s
+scopeless || -x
+suppressor-free || -s
+Schalldämpfer statt Laser || +s -r
+scope rather than laser || +x -r
+weder Laser noch Zielfernrohr || -x -r
+neither a scope nor a suppressor || -s -x
+no laser, scope or suppressor || -s -x -r
+I don't want a scope, laser, or bipod || -x -b -r
+ohne Laser, Zielfernrohr und Schalldämpfer || -s -x -r
+without laser, scope and suppressor || -s -x -r
+kein Laser, Zielfernrohr oder Zweibein || -x -b -r
+no scope or silencer || -s -x
+without scope and silencer || -s -x
+laser and suppressor not needed || -s -r
+no laser, I want a suppressor or a bipod || +s +b -r
+neither fast nor silent || -s
+avoid scopes and lasers || -x -r
+I don't want a scope, a laser, and a bipod || -x -b -r
+no laser/scope || -x -r
+ohne Zielfernrohr und dafür Schalldämpfer || +s -x
+no scope, suppressor or big magazine would be nice || +s -x +m
+kein Laser, Schalldämpfer oder großes Magazin wäre super || +s +m -r
+no doubt a suppressor || +s
+nicht nur leise sondern auch schnell || S +s
+not just a suppressor, also a big mag || +s +m
+why not a suppressor || +s
+ohne Schalldämpfer geht nichts || +s
+Schalldämpfer damit ich nicht auf dem Radar bin || +s
+no problem with a laser ||
+suppressor isn't a must ||
+ob Schalldämpfer oder nicht ist egal ||
+no muzzle flash ||
+not loud || +s
+suppressor no optic || +s -o -x
+suppressor without a grip || +s
+Schalldämpfer ohne Visier || +s -o -x
+big mag no optic || +m -o -x
+big mag without slowing me down || S +m
+großes Magazin damit ich nicht nachladen muss || +m
+scope with no glint || +x
+suppressor so I don't show up on radar || +s
+Schalldämpfer nicht vergessen || +s
+don't forget the suppressor || +s
+suppressor that doesn't slow me down || S +s
+Schalldämpfer rest ist egal || +s
+suppressor no flash || +s
+nicht ohne Schalldämpfer || +s
+never without a suppressor || +s
+no grenade launcher || -l
+without a grenade launcher, fast || S -l
+no scope zoom || -x
+no silent suppressor || -s
+kein Zielfernrohr mit Zoom || -x
+grenade launcher || +l
+I don't care about the suppressor ||
+Schalldämpfer ist mir egal ||
+suppressor doesn't matter ||
+with or without suppressor ||
+mit oder ohne Schalldämpfer ||
+suppressor egal, aber schnell || S
+fast, no grip || S
+no foregrip ||
+iron sights || -o -x
+with a grip and a stock ||
+no big mag || -m
+speed instead of accuracy || M
+range over mobility || R
+Tempo statt Präzision || M
+lieber schnell als genau || S
+fast, no matter the recoil || S
+long range no matter the mobility || R
+not fast enough || S
+mein M4 ist nicht schnell genug || S
+not enough range || R
+shoots like a laser || A
+recoil is not a problem ||
+weniger Rückstoß || A
+schade ||
+recoill || A
+schnel || S
+acurate || A
+aim speed || H
+ADS speed || H
+fast ADS || H
+quick to ADS || H
+fast handling || H
+schnelles ADS || H
+schnell im Visier || H
+No recoil and a suppressor || A +s
+I want a no recoil and silent M4 || A +s
+kein Rückstoß und Schalldämpfer || A +s
+low recoil and suppressor || A +s
+without recoil and a suppressor || A +s
+fast no apex || S
+schnell ohne Visier || S -o -x
+fast smg without a stock || S
+fast because I don't camp || S
+fast with a suppressor no optic || S +s -o -x
+100er Magazin || +m
+4x scope || +x
+50 rounds || +m
+60 round mag || +m
+DMR for medium range no suppressor || -s
+Einen Laser möchte ich nicht, einen Schalldämpfer schon || +s -r
+Es muss nicht leise sein ||
+Fast sniper, no scope glint || S
+Hardcore, leise || +s
+Hüftfeuer mit Laser || H +r
+I do not need a suppressor || -s
+I don't like scopes || -x
+I don't want a scope or a laser, but fast || S -x -r
+I don't want a scope or a silencer || -s -x
+I don't want a scope, a laser or a bipod || -x -b -r
+I don't want any recoil, just a silent weapon || A +s
+I don't want lasers. Fast. || S -r
+I don't want recoil || A
+I don't want recoil and I want a suppressor || A +s
+I have no suppressor || -s
+I need no suppressor || -s
+I never use a suppressor || -s
+I play Stairway a lot no laser || H -r
+I want a suppressor not a scope || +s -x
+I want it to be a laser || +r
+I want speed not range || M
+KEIN LASER!!! SCHNELL || S -r
+Laser aber nicht sichtbar || -v
+Laser brauche ich keinen || -r
+Laser der nicht sichtbar ist || -v
+Laser nicht, Schalldämpfer ja || +s -r
+Laser oder Zielfernrohr brauch ich nicht, aber Schalldämpfer || +s -x -r
+Laser raus, schnell || S -r
+Laser und Schalldämpfer brauche ich nicht || -s -r
+Laser will ich nicht aber Schalldämpfer || +s -r
+Laser: nein, Schalldämpfer: ja || +s -r
+Laserstrahl, kein Rückstoß || A +r
+M4 fürs Camo farmen auf Shipment || H
+M4 without a suppressor || -s
+Präzision statt Tempo || A
+Range > speed || R M
+Red dot, fast || S +o
+Reichweite ist mir egal, hauptsache schnell || S
+Reichweite ist nicht wichtig ||
+Reichweite nicht nötig ||
+RÜCKSTOSS WENIG || A
+Rückstoß darf nicht stark sein || A
+Rückstoß egal, schnell || S
+Rückstoß ist mir egal ||
+Rückstoß ist mir nicht wichtig ||
+Rückstoß ist zu stark || A
+Rückstoß soll nicht hoch sein || A
+Schaden ist egal, Hauptsache kein Rückstoß || A
+Schalldampfer || +s
+Schalldämpfer brauch ich keinen || -s
+Schalldämpfer brauche ich keinen || -s
+Schalldämpfer der die Reichweite nicht senkt || R +s
+Schalldämpfer ja oder nein egal || +s
+Schalldämpfer ja, Laser ja, Zielfernrohr nein || +s -x +r
+Schalldämpfer kein Visier || +s -o -x
+Schalldämpfer muss nicht sein ||
+Schalldämpfer muss sein || +s
+Schalldämpfer muss sein, Laser nicht || +s -r
+Schalldämpfer ohne Griff || +s
+Schalldämpfer ohne Optik || +s -o -x
+Schalldämpfer ohne Reichweitenverlust || R +s
+Schalldämpfer und kein Visier || +s -o -x
+Schalldämpfer wäre gut aber kein Muss || +s
+Schalldämpfer wäre gut, muss aber nicht || +s
+Schalldämpfer, Rest egal || +s
+Schalldämpfer, Zielfernrohr nicht || +s -x
+Schalldämpfer, aber kein Visier || +s -o -x
+Schalldämpfer, aber nicht zu langsam || S +s
+Schalldämpfer, damit ich nicht auf der Karte bin || +s
+Schalldämpfer? nein || -s
+Shipment build || H
+Shipment, no laser || H -r
+Silencer, no scope, Han 86 || +s -x
+Visier mit Vergrößerung || +x
+Zielfernrohr nein danke || -x
+Zielfernrohr ohne Glanz || +x
+Zweibein nicht || -b
+a suppressor is a must, laser isn't || +s -r
+a suppressor so they can't see me || +s
+accurrate || A
+acog || +x
+ads is not fast enough || S
+aggressive Sniper mit Zoom || S +x
+aim fast and don't kick || A H
+akimbo ||
+akimbo pistols ||
+alles außer Laser || -r
+almost no recoil, long range || R A
+am besten ohne Laser || -r
+auf keinen Fall ein Laser || -r
+auf keinen fall schalldämpfer || -s
+avoid lasers || -r
+beams like a laser || A
+best M4 ||
+bestes Setup ||
+big mag so I don't have to reload || +m
+big mag without losing speed || M +m
+big mag, never reload || +m
+bigger clip || +m
+biggest mag || +m
+bipod or mounted || A +b
+bloß kein Laser || -r
+can't have a laser || -r
+can't stand scopes || -x
+cant use a scope || -x
+ditch the laser || -r
+do not forget a suppressor, fast || S +s
+doesn't have to be silent, just fast || S
+don't care about recoil just damage || D
+don't lose range || R
+don't make it slow || S
+don't need more ammo || -m
+don't show on the minimap || +s
+don't want much kick || A
+don't want to die, fast || S
+dont care about recoil ||
+dont want recoil or a laser || A -r
+egal was, Hauptsache Schalldämpfer || +s
+ein Zielfernrohr brauche ich nicht und auch keinen Laser || -x -r
+erweitertes Magazin || +m
+everything except a laser || -r
+exclude lasers || -r
+extended mags no laser || +m -r
+fast -laser || S +r
+fast I don't care about the rest || S
+fast ads and low recoil || A H
+fast and no recoil || S A
+fast because I never camp || S
+fast build no apex || S
+fast but laser off || S -r
+fast but no suppressor or optic || S -s -o -x
+fast but not at the cost of recoil || S A
+fast everything else doesn't matter || S
+fast gun which does not kick || S A
+fast is not a must ||
+fast m4 low recoil silencer no visible laser no scope || S A +s -x -v
+fast m4 no scope || S -x
+fast nothing else || S
+fast sm || S
+fast strafe speed || S
+fast suppressor without laser || S +s -r
+fast the rest doesn't matter || S
+fast weapon that doesn't kick || S A
+fast with a grenade launcher || S +l
+fast with iron sights no optic || S -o -x
+fast with no optic || S -o -x
+fast with no suppressor and a scope || S -s +x
+fast with no suppressor and good range || S R -s
+fast without attachments I don't have || S
+fast without losing accuracy || S A
+fast without optic || S -o -x
+fast without suppressor or optic || S -s -o -x
+fast, don't care about anything else || S
+fast, laser is fine but not visible || S
+fast, laser off || S -r
+fast, not much recoil || S A
+fire rate ||
+for Forest || R
+for hardcore ||
+fsat || S
+für den Nahkampf || H
+für weite Entfernungen || R
+gegner sollen mich nicht hören || +s
+geht nicht ohne Schalldämpfer || +s
+grosses magazine || +m
+großes Magazin ohne Nachladen || +m
+großes Magazin ohne Visier || +m -o -x
+großes magazin, nie nachladen || +m
+grösseres mag || +m
+habe noch keinen Schalldämpfer || -s
+hate lasers || -r
+heimlich || +s
+hidden laser || -v
+high damage || D
+high mobility and range, no suppressor or scope || R M -s -x
+hipfire build with laser || H +r
+hipfire, no laser || H -r
+hohe Feuerrate ||
+hohe Präzision auf Distanz || R A
+i dont care about range ||
+i dont need a suppressor || -s
+i want a fast smg that is silent || S +s
+ich brauch kein Zielfernrohr und kein Laser || -x -r
+ich brauche keinen Schalldämpfer aber ein Zielfernrohr || -s +x
+ich brauche keinen Schalldämpfer, aber Reichweite || R -s
+ich habe keinen Schalldämpfer || -s
+ich hasse Laser || -r
+ich mag Laser nicht || -r
+ich mag keine Laser || -r
+ich will auf weite Distanz treffen || R
+ich will nicht verlieren ||
+if possible no laser || -r
+im Nahkampf stark || D H
+invisible laser || -v
+is a suppressor not better || +s
+it does not have to be quiet ||
+it should be a laser beam, no recoil || A
+kann ohne Schalldämpfer sein || -s
+kaum Rückstoß || A
+kaum bis kein Rückstoß, leise || A +s
+kein Bedarf an Schalldämpfer || -s
+kein Laser + Schalldämpfer || +s -r
+kein Laser Rest egal || -r
+kein Laser dafür leise || +s -r
+kein Laser mehr || -r
+kein Laser sowie Schalldämpfer || +s -r
+kein Laser, Zielfernrohr, Zweibein || +x +b -r
+kein Lärm || +s
+kein Problem mit Laser ||
+kein Reichweitenverlust || R
+kein Rückstoß aber mit Zielfernrohr || A +x
+kein Rückstoß und kein Laser || A -r
+kein Rückstoß, kein Laser, schnell || S A -r
+kein Schaft ||
+kein Visier mit Vergrößerung || -x
+kein Visier, schnell || S -o -x
+kein Zielfernrohr dafür Schalldämpfer || +s -x
+kein Zielfernrohr sondern Schalldämpfer || +s -x
+kein Zielfernrohr, kein Schalldämpfer, viel Schaden || D -s -x
+kein Zweibein und keine Trommel || -b -m
+kein grosses magazin, wenig rückstoss || A -m
+kein großes Magazin || -m
+kein lazer || -r
+kein mündungsfeuer ||
+kein scope || -x
+kein sichtbarer Laser und schnell || S -v
+kein suppressor || -s
+kein wert auf Schaden ||
+keine großen Magazine || -m
+kurze statt lange Reichweite || H M
+kurzer Lauf || S
+langer Lauf || R
+large clip || +m
+larger mag || +m
+laser accurate || A
+laser and no suppressor || -s +r
+laser and scope not needed || -x -r
+laser beam || A
+laser but not visible || -v
+laser free || -r
+laser is not necessary, fast || S -r
+laser nein || -r
+laser no, suppressor yes || +s -r
+laser not visible to enemies || -v
+laser only if it is not visible || -v
+laser or scope not needed || -x -r
+laser please || +r
+laserless || -r
+leicht || M
+leicht und schnell || S
+leise aber nicht langsam || S +s
+leise, kein Muss ||
+less recoil || A
+less recoil, no suppressor || A -s
+lieber kein Laser || -r
+lieber leise als schnell || +s
+lieber ohne Schalldämpfer || -s
+light || M
+lightweight || M
+like in warzone ||
+little to no recoil || A
+little to no recoil and silent || A +s
+long barrel, suppressor || R +s
+long range no sniper || R
+long range suppressor no apex || R +s
+long range without a sniper || R
+lose the laser || -r
+low damage doesn't matter fast || S
+low recoil but not slow || S A
+low recoil high damage no suppressor || D A -s
+low recoil without a grip || A
+low to no recoil, suppressor || A +s
+low ttk || D
+low zoom || +x
+max damage at range || D R
+mehr Genauigkeit und Reichweite || R A
+mehr Kugeln || +m
+mehr Patronen || +m
+meta build ||
+minimal recoil and max range || R A
+minus laser || +r
+mit Laser || +r
+mit Schalldämpfer ohne Laser || +s -r
+mit Schalldämpfer und ohne Laser || +s -r
+mit Schalldämpfer, nicht zu schwer || S +s
+mit oder ohne Schalldämpfer, schnell || S
+mobility over range || M
+mobilty || M
+more ammo, no laser || +m -r
+more bullets less recoil || A +m
+more mobility less recoil || A M
+more range than damage || R
+mounted no bipod || A -b
+mounted without bipod || A -b
+muss nicht schnell sein, aber genau || A
+my gun is not steady enough || A
+nah und fern || H
+neither a laser nor a silencer || -s -r
+neither laser nor scope, fast || S -x -r
+neither scope nor silencer || -s -x
+never miss || A
+nicht auf der Minimap || +s
+nicht für große Karten, sondern für kleine || H M
+nicht laut || +s
+nicht mehr Munition || -m
+nicht nur schnell, sondern auch leise || S +s
+nicht schallgedämpft || -s
+nicht schnell oder leise || -s
+nicht schnell, aber stabil || A
+nicht so langsam, bitte mit Schalldämpfer || S +s
+nicht so viel Rückstoß und schnell || S A
+nicht so viel Zoom || -x
+nicht stabil genug, zu viel Rückstoß || A
+nicht verziehen || A
+nicht viel Rückstoß || A
+nicht zu langsam || S
+nichts was langsam macht, Schalldämpfer || S +s
+nie mit Laser || -r
+nie wieder Laser || -r
+niemals Schalldämpfer || -s
+niemals ein Zielfernrohr, schnell || S -x
+ninja || +s
+no attachments on the laser slot || -r
+no attachments that slow me down || S
+no big drum mag || -m
+no big mag or drum || -m
+no bullet drop || R
+no damage range loss with suppressor || D R +s
+no drum || -m
+no drum mag, fast ads || H -m
+no extended mag please, fast || S -m
+no foregrip, no laser || -r
+no glint ||
+no grenade launcher and no laser || -l -r
+no horizontal recoil || A
+no idea, fast || S
+no kick, silent || A +s
+no large drum mag || -m
+no laser & no scope || -x -r
+no laser and quick to aim || H -r
+no laser and scope || +x -r
+no laser no scope no suppressor || -s -x -r
+no laser only a suppressor || +s -r
+no laser or silencer || -s -r
+no laser plus suppressor || +s -r
+no laser sonst egal || -r
+no laser, and no scope || -x -r
+no laser, big mag or suppressor || -s -m -r
+no laser, instead a suppressor || +s -r
+no laser, just a suppressor || +s -r
+no laser, no suppressor or scope || -s -x -r
+no laser, scope, fast || S +x -r
+no laser, suppressor or big mag || -s -m -r
+no laser, suppressor or bipod || -s -b -r
+no laser, suppressor or scope is fine || +s -r
+no lasers, scopes, bipods || +x +b -r
+no lasr || -r
+no launcher || -l
+no long range ||
+no loss of damage || D
+no more laser || -r
+no muzzle, fast || S
+no need for a suppressor || -s
+no need for speed ||
+no noise || +s
+no quiet suppressor || -s
+no range loss || R
+no recoil and no scope || A -x
+no recoil long range no laser || R A -r
+no recoil no optic || A -o -x
+no recoil no scope || A -x
+no recoil or laser || A -r
+no recoil with a scope and a bipod || A +x +b
+no recoil with scope || A +x
+no recoil, fast ads, no laser, big mag || A H +m -r
+no recoil, no laser || A -r
+no recoil, scope || A +x
+no recol || A
+no red dot || -o -x
+no scope and quiet || +s -x
+no scope but a scope || +x
+no scope but suppressor || +s -x
+no scope or laser but a suppressor || +s -x -r
+no scope, I want a suppressor || +s -x
+no scope, but suppressor or bipod || +s -x +b
+no scope, laser || -x +r
+no scope, laser or silencer || -s -x -r
+no scope, with suppressor || +s -x
+no scope, with suppressor or bipod || +s -x +b
+no scoping, quick || S
+no silencer or scope || -s -x
+no slow ads || H
+no sniper scope please || -x
+no stock ||
+no suppressor nor laser nor scope || -s -x -r
+no sway || A
+no underbarrel ||
+no underbarrel shotgun ||
+no visible laser, suppressor || +s -v
+no zoom || -x
+no-laser build || -r
+no-scope build || -x
+non suppressed || -s
+noscope || -x
+not a fan of suppressors || -s
+not a lot of recoil and a suppressor || A +s
+not accurate enough || A
+not fast but steady || A
+not fast, steady || A
+not for long range ||
+not for small maps, but for big maps || R
+not long range but close range || H
+not much kick and fast || S A
+not much recoil || A
+not only fast but also silent || S +s
+not shaky || A
+not silenced, fast || S -s
+not slow || S
+not suppressed || -s
+not too slow || S
+not without a suppressor || +s
+nothing beats a suppressor || +s
+nur Schalldämpfer, sonst nichts || +s
+nur schnell, nichts anderes || S
+off the radar || +s
+ohne Laser und Zielfernrohr und Schalldämpfer || -s -x -r
+ohne Laser und Zielfernrohr, aber leise || +s -x -r
+ohne Laser und schnell || S -r
+ohne Laser, Schalldämpfer oder Zielfernrohr || -s -x -r
+ohne Laser, Zielfernrohr und Zweibein, schnell || S -x -b -r
+ohne Laser, Zielfernrohr, Schalldämpfer || +s +x -r
+ohne Laser, ohne Schalldämpfer, ohne Zielfernrohr || -s -x -r
+ohne Laser, und ohne Zielfernrohr || -x -r
+ohne Optik || -o -x
+ohne Reichweite zu verlieren || R
+ohne Rückstoß mit Schalldämpfer || A +s
+ohne Visier || -o -x
+ohne Zielfernrohr und Silencer || -s -x
+ohne Zielfernrohr und lautlos || +s -x
+ohne Zielfernrohr und mit Schalldämpfer || +s -x
+ohne Zielfernrohr und silenced || +s -x
+ohne alles ||
+ohne großes Magazin und ohne Laser || -m -r
+ohne laser, schalldämpfer und zielfernrohr || -s -x -r
+ohne scope || -x
+ohne silencer aber mit scope || -s +x
+prone sniper with bipod not thermal || +b
+quick ads, no laser, no scope || H -x -r
+quickscope build || H
+quiet and not slow || S +s
+quiet but not too slow || S +s
+range is not important ||
+range not needed but suppressor || +s
+rather fast than steady || S
+recoil control and ads speed || A H
+recoil free || A
+recoil not important ||
+recoil not too high || A
+recoil should not be high || A
+recoile || A
+recoilless || A
+remove the laser || -r
+rotpunkt || +o
+rückstos || A
+schalldämpfer || +s
+schalli || +s
+scharfschützengewehr mit schnellem visier || H
+schell || S
+schnell Rest egal || S
+schnell aber nicht wichtig || S
+schnell ads mit wenig recoil || A H
+schnell anvisieren und wenig Rückstoß || A H
+schnell egal wie || S
+schnell mit Schalldämpfer der Rest ist egal || S +s
+schnell ohne Apex || S
+schnell ohne Genauigkeit zu verlieren || S A
+schnell ohne Schnickschnack || S
+schnell statt genau || S
+schnell und Schalldämpfer, der Rest ist egal || S +s
+schnell weil ich nicht campe || S
+schnell weil ich nie campe || S
+schnell, sonst nichts || S
+schnelle Bewegung || M
+schnelle MP ohne Visier || S -o -x
+schnelle Waffe die nicht verzieht || S A
+schnelle m4 wenig rückstoß schalli kein laser || S A +s -r
+schneller Anschlag || S
+schnelles Zielen || H
+scope if possible, no big deal if not || +x
+scope no || -x
+scope not too big || +x
+scope without glint || +x
+shalldämpfer || +s
+short barrel || S
+should not be loud || +s
+silecner || +s
+silencer || +s
+silencer on m4 || +s
+silent if possible, not required || +s
+silent so enemies do not hear me || +s
+silenzer || +s
+skip suppressor || -s
+skip the scope || -x
+small map no optic || H -o -x
+sneaky || +s
+sniper aggressive || S
+sniper no scope || -x
+speed over range || M
+sprint to fire speed, no laser || S -r
+stabel || A
+stabil || A
+stark auf Distanz || D R
+steady gun I can't aim || A
+steady so I do not miss || A
+steady without a grip || A
+sup, fast || S
+supp || +s
+suppresed m4 || +s
+suppresor pls || +s
+suppressed not needed || -s
+suppressor I don't need || -s
+suppressor and no scope || +s -x
+suppressor and not a scope || +s -x
+suppressor and not slow || S +s
+suppressor because I don't want to be seen || +s
+suppressor but don't kill my ads || H +s
+suppressor but not the barrel one || +s
+suppressor egal ||
+suppressor everything else doesn't matter || +s
+suppressor if not too slow || S +s
+suppressor instead of laser || +s -r
+suppressor no matter what || +s
+suppressor no scope || +s -x
+suppressor no stock || +s
+suppressor not necessary || -s
+suppressor not scope || +s -x
+suppressor optional ||
+suppressor or not, doesn't matter ||
+suppressor or optic not needed || -s -o -x
+suppressor rest egal || +s
+suppressor so I am not seen || +s
+suppressor so nobody sees me || +s
+suppressor that does not cost range || R +s
+suppressor that is not slow || S +s
+suppressor which does not hurt range || R +s
+suppressor with no grip || +s
+suppressor with no range penalty || +s
+suppressor without a downside || +s
+suppressor without hurting my aim || +s
+suppressor without laser || +s -r
+suppressor without losing speed || M +s
+suppressor without losing too much || +s
+suppressor without optic || +s -o -x
+suppressor without range loss || R +s
+suppressor without scope || +s -x
+suppressor would be nice but not a must || +s
+suppressor would be nice but not necessary || +s
+suppressor yes, laser no || +s -r
+suppressor yes, scope no || +s -x
+suppressor, not heavy || S +s
+suppressor? no || -s
+supressed || +s
+the suppressor can go || -s
+too loud || +s
+too much recoil || A
+too slow || S
+under no circumstances a laser || -r
+undetected || +s
+ungedämpft || -s
+unsilenced || -s
+unsuppressed || -s
+vertical grip ||
+verzichte auf Laser || -r
+verzieht nicht || A
+viel Schuss || +m
+viele Schüsse || +m
+warum nicht Schalldämpfer || +s
+warum nicht mal mit Schalldämpfer || +s
+weder Laser noch Visier, dafür Schalldämpfer || +s -r -o -x
+weder schnell noch leise || -s
+wenig Rückstoß ohne Schalldämpfer || A -s
+wenig Rückstoß, aber nicht langsam || S A
+wenig Zoom || +x
+wenig bis kein Rückstoß || A
+wenig recoil || A
+wenig rückstoß bitte!!! || A
+wenig verziehen || A
+wenn möglich kein Laser, sonst egal || -r
+why is my m4 not fast || S
+wie ein Laser || A
+with a visible laser || +v
+without a grip ||
+without a laser and fast || S -r
+without a laser, a scope, or a suppressor || -s -x -r
+without a scope and a suppressor please || -s -x
+without a scope and with a suppressor || +s -x
+without laser, suppressor and scope, fast || S -s -x -r
+without lazer || -r
+without losing range || R
+x4 zoom || +x
+zero recoil no laser || A -r
+zoom || +x
+zu langsam || S
+zu laut || +s
+zu wenig Reichweite || R

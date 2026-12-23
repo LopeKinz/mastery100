@@ -1,0 +1,348 @@
+range, damage, no laser || R D -r
+reichweite, schaden, kein laser || R D -r
+accuracy + suppressor + mag || A +s +m
+präzision + schalli + magazin || A +s +m
+speed > damage || S
+fast. quiet. small map || S +s H M
+schnell. leise. kleine map || S +s H M
+damage but also fast || D S
+schaden aber auch schnell || D S
+range but keep it quiet || R +s
+weit aber leise || R +s
+stable but mobile || A M
+stabil aber mobil || A M
+silencer, zoom, bipod || +s +x +b
+schalldämpfer, zoom, zweibein || +s +x +b
+quick, precise || S A
+flott, präzise || S A
+flott und leise || S +s
+flink mit rotpunkt || S +o
+nimble and quiet || M +s
+wendig und leise || M +s
+wendig || M
+agile || M
+mobil und tödlich || M D
+mobile and lethal || M D
+lethal at range || D R
+tödlich auf distanz || D R
+one shot kills || D
+one shot, long range || D R
+mit einem schuss töten || D
+high damage low mobility fine || D M0
+reichweite, beweglichkeit unwichtig || R M0
+damage egal, wenig rückstoß || D0 A
+damage doesnt matter, speed does || D0 S
+schaden egal hauptsache schnell || D0 S
+accuracy unimportant, ads fast || A0 H
+genauigkeit egal, schnell zielen || A0 H
+genauigkeit unwichtig, viel munition || A0 +m
+recoil whatever, big mag || A0 +m
+range irrelevant, close fights || R0 H M
+reichweite wurscht, nahkampf || R0 H M
+optic doesn't matter, quiet || o0 +s
+visier egal, leise || o0 +s
+scope egal, reichweite || x0 R
+bipod egal, stabil || b0 A
+bipod optional, low recoil || b0 A
+zweibein muss nicht, reichweite || b0 R
+mag size doesn't matter, damage || m0 D
+magazingröße egal, schaden || m0 D
+suppressor doesnt matter, range || s0 R
+schalli egal, reichweite || s0 R
+schalli egal, wenig rückstoß || s0 A
+laser egal, schnelles zielen || r0 H
+laser optional, movement || r0 M
+granatwerfer egal || l0
+launcher doesn't matter || l0
+sichtbarer laser egal || v0
+visible laser is fine whatever || v0
+speed doesnt matter, accuracy || S0 A
+tempo egal, präzise || S0 A
+tempo egal, viel schaden || S0 D
+ads egal, reichweite || H0 R
+ads speed irrelevant, damage || H0 D
+visible laser no, suppressor yes || -v +s
+sichtbarer laser nein, schalldämpfer ja || -v +s
+scope yes laser no || +x -r
+zoom ja laser nein || +x -r
+red dot yes, zoom no || +o -x
+rotpunkt ja, zoom nein || +o -x
+bipod no, mag yes || -b +m
+zweibein nein, magazin ja || -b +m
+no bipod no scope || -b -x
+weder zweibein noch zoom || -b -x
+neither laser nor suppressor || -r -s
+weder laser noch schalldämpfer || -r -s
+loud is ok, max damage || s0 D
+lautstärke egal, max schaden || s0 D
+unsuppressed, damage || -s D
+ohne schalldämpfer, viel schaden || -s D
+no silencer fast ads || -s H
+ohne schalli, schnell zielen || -s H
+no suppressor small maps || -s H M
+ohne schalli für kleine maps || -s H M
+standard magazine, fast handling || -m H
+kleines magazin, schnell || -m S
+small mag quick reload || -m
+hybrid zoom scope || +x
+acog m4 || +x
+acog low recoil || +x A
+acog wenig rückstoß han 86 || +x A
+6x scope range || +x R
+8x zoom, bipod, quiet || +x +b +s
+holo sight m4 || +o
+holo visier han 86 || +o
+holo, quick ads || +o H
+holo und schnell || +o S
+reflex sight, suppressor || +o +s
+reflexvisier schalldämpfer || +o +s
+reflex, big mag, low recoil || +o +m A
+reflexvisier, großes mag, stabil || +o +m A
+100 round mag || +m
+100 schuss magazin || +m
+50 round mag, fast || +m S
+50er magazin, schnell || +m S
+lots of ammo || +m
+viel munition || +m
+lots of ammo and range || +m R
+viel muni und reichweite || +m R
+less reloading || +m
+weniger nachladen || +m
+nicht dauernd nachladen || +m
+laser for faster aiming || +r H
+laser fürs schnelle zielen || +r H
+hidden laser only || +r -v
+nur unsichtbarer laser || +r -v
+invisible laser, fast || +r -v S
+laser den keiner sieht || +r -v
+grenade launcher, low recoil || +l A
+granatwerfer, wenig rückstoß || +l A
+grenade launcher and range || +l R
+granatwerfer und reichweite || +l R
+underbarrel launcher quiet || +l +s
+granaten verschießen und schnell || +l S
+bipod range damage || +b R D
+zweibein reichweite schaden || +b R D
+bipod for camping || +b
+zweibein zum campen || +b
+bipod, big mag || +b +m
+bipod, big mag, scope || +b +m +x
+zweibein, trommel, zoom || +b +m +x
+stealth build || +s
+stealth klasse || +s
+stealth, no laser, accuracy || +s -r A
+stealth ohne laser, genau || +s -r A
+stealth range damage || +s R D
+stealth, reichweite, schaden || +s R D
+sneaky and quick || +s S
+schleichen und leise || +s
+flanking, quiet, movement || +s M
+flanken, leise, beweglich || +s M
+flanke, schalli, rotpunkt || +s +o
+aggressive smg || H M
+aggressiv spielen vel 46 || H M
+rusher m4 low recoil || H M A
+rusher m4 wenig rückstoß || H M A
+rush no laser || H M -r
+rushen ohne laser || H M -r
+rush red dot || H M +o
+rush mit iron sights || H M -o -x
+rush, damage || H M D
+rushen mit viel schaden || H M D
+low kick high range || A R
+null rückstoß || A
+zero recoil || A
+zero recoil m4 suppressed || A +s
+null rückstoß m4 leise || A +s
+no spread || A
+kaum streuung || A
+weniger streuung, rezi 12 || A
+tight spread, range || A R
+wenig streuung, reichweite || A R
+ruhig im dauerfeuer || A
+steady full auto || A
+shoot straight, far || A R
+gerade schießen, weit || A R
+weit treffen || R
+controllable, quiet, red dot || A +s +o
+kontrollierbar, leise, rotpunkt || A +s +o
+kontrollierbar und schnell || A S
+controllable and fast || A S
+something fun ||
+irgendwas gutes ||
+new gun help ||
+hilf mir mit der vel 46 ||
+what should i pick ||
+quiet m4 || +s
+leise m4 || +s
+long range m4 || R
+strong m4 || D
+starke m4 viel schaden || D
+stable kastov || A
+stabile kastov || A
+silent sniper || +s
+leise sniper || +s
+silent sniper no bipod || +s -b
+leise sniper ohne zweibein || +s -b
+mobile sniper || M
+mobile lmg big mag || M +m
+mobiles lmg || M
+quick lmg || S
+schnelles lmg großes mag || S +m
+quickscope mosin || H
+quickscopen signal 50 || H
+quickscope, movement || H M
+quickscopen und rennen || H M
+accurate smg || A
+genaue mp || A
+smg with range || R
+mp mit reichweite || R
+smg range low recoil || R A
+mp reichweite wenig rückstoß || R A
+schrotflinte reichweite schaden || R D
+shotgun fast ads || H
+schrotflinte schnell zielen || H
+shotgun suppressor || +s
+pumpgun leise || +s
+sturmgewehr leise präzise || +s A
+assault rifle no recoil || A
+sturmgewehr großes magazin rotpunkt || +m +o
+ar with scope suppressor || +x +s
+ar mit zoom und schalli || +x +s
+range damge || R D
+schadn und reichweite || D R
+supressor and range || +s R
+schalldampfer reichweite || +s R
+wenig rückstos m4 || A
+acuracy and damage || A D
+genauikeit und schaden || A D
+moblity vel 46 || M
+no lazer || -r
+kein lazer schnell || -r S
+grenad launcher || +l
+granatwerfr m4 || +l
+erweitertes magazn || +m
+biopd scope || +b +x
+zweibien zoom || +b +x
+fsat handling || H
+red dott quiet || +o +s
+rotpunt kein laser || +o -r
+irn sights || -o -x
+kleine mpas m4 || H M
+farr range || R
+reichweitte und zoom || R +x
+rueckstoss weg || A
+wenig rueckstoss, leise || A +s
+rueckstoss egal || A0
+schalldaempfer, magazin gross || +s +m
+grosses magazin, schnell || +m S
+grosse maps, viel schaden || R D
+praezise und weit || A R
+praezise, kein laser || A -r
+schalldaempfer kein laser || +s -r
+ruhiger lauf, schalldaempfer || A +s
+suppressed rusher || +s H M
+schalldämpfer, tempo, rotpunkt || +s S +o
+suppressor, speed, red dot || +s S +o
+speed, range || S R
+tempo, reichweite || S R
+speed, accuracy, damage || S A D
+tempo, genauigkeit, schaden || S A D
+range, accuracy, damage || R A D
+reichweite, präzision, schaden || R A D
+handling, accuracy || H A
+handling, genauigkeit || H A
+handling movement quiet || H M +s
+handling bewegung leise || H M +s
+schaden handling rotpunkt || D H +o
+damage, scope || D +x
+schaden, zoom || D +x
+damage, big mag, red dot || D +m +o
+schaden, trommel, rotpunkt || D +m +o
+recoil, range, mag || A R +m
+rückstoß runter, reichweite hoch || A R
+recoil down damage up || A D
+rückstoß runter schaden rauf || A D
+speed up || S
+tempo rauf || S
+range up, no scope || R -x
+reichweite rauf, kein zoom || R -x
+ads fast, range far || H R
+schnell zielen, weit schießen || H R
+aim quick shoot far quietly || H R +s
+quiet, no recoil, no laser || +s A -r
+leise, kein rückstoß, kein laser || +s A -r
+leise, viel schaden, kein laser || +s D -r
+quiet, damage, no visible laser || +s D -v
+leise und kein sichtbarer laser || +s -v
+fast, no visible laser || S -v
+schnell, kein sichtbarer laser || S -v
+damage, no optic || D -o -x
+schaden, keine optik || D -o -x
+low recoil no optic || A -o -x
+wenig rückstoß ohne optik || A -o -x
+movement iron sights || M -o -x
+movement ohne visier || M -o -x
+range red dot || R +o
+reichweite mit rotpunkt || R +o
+range red dot suppressor || R +o +s
+reichweite rotpunkt schalli || R +o +s
+scope low recoil range || +x A R
+zoom rückstoßarm weit || +x A R
+rückstoßarm || A
+rückstoßarm, mobil, leise || A M +s
+kaum rückstoß, schnelle ads || A H
+barely any recoil, fast ads || A H
+barely any recoil, fast movement || A M
+sprint schnell, viel schaden || M D
+fast on foot, hits hard || M D
+schnell zu fuß || M
+quick feet, silencer || M +s
+fast feet, big mag || M +m
+schnell laufen, großes magazin || M +m
+schnell laufen, wenig rückstoß || M A
+schnell laufen, rotpunkt || M +o
+aiming speed, suppressor || H +s
+zieltempo, schalldämpfer || H +s
+aiming speed, iron sights || H -o -x
+zieltempo, kein laser || H -r
+sofort im visier || H
+instant ads || H
+instant ads, no recoil || H A
+sofort im visier, wenig rückstoß || H A
+gun up fast after sprint || H
+nach sprint schnell schussbereit || H
+bitte leise || +s
+please no scope || -x
+bitte kein zweibein || -b
+laser pls || +r
+with laser and suppressor || +r +s
+mit laser und schalli || +r +s
+laser, big mag, speed || +r +m S
+laser, großes magazin, tempo || +r +m S
+laser and low recoil || +r A
+laser und wenig rückstoß || +r A
+sichtbarer laser, nahkampf || +v H M
+everything for damage || D
+alles auf schaden || D
+all in on range || R
+alles auf reichweite || R
+all in accuracy || A
+alles auf präzision || A
+alles auf tempo || S
+all speed no laser || S -r
+full mobility || M
+volle beweglichkeit || M
+only handling || H
+nur handling zählt || H
+mostly range, bit damage || R D
+vor allem reichweite, bissl schaden || R D
+mainly recoil control || A
+vor allem wenig rückstoß || A
+snappy, quiet, no optic || H +s -o -x
+han 86 best attachments ||
+beste aufsätze m4 ||
+meta build kastov ||
+meta klasse bitte ||
+show me krait p68 ||
+zeig mir signal 50 ||

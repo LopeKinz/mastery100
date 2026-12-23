@@ -1,0 +1,1925 @@
+i always lose at long range || R
+everyone hears me when i shoot || +s
+my mag is empty before the second guy drops || +m
+it takes me forever to aim down sights || H
+i feel like im walking through mud with this gun || M
+need like 8 bullets to kill anybody || D
+the gun kicks up into the sky after three shots || A
+i keep showing up on the minimap every time i fire || +s
+people see my laser through the smoke || -v
+by the time i have my sights up im already dead || H
+cant make out anyone across the map || R +x
+the iron sights cover half the target || +o
+i get outrun by everybody || M
+hitmarker hitmarker hitmarker and then i die || D
+my m4 shakes so much i cant stay on target || A
+snipers see my scope glint before i even aim || -x
+always reloading when the second enemy comes around the corner || +m
+beyond 40 meters my shots do nothing || R
+the FiNN LMG is so heavy i never get to the objective in time || M
+there is a green line coming out of my gun and it tells everyone where i am || -v
+they camp in a room and i cant get them out with bullets || +l
+in close fights im always the slower one || H M
+bullets land everywhere exept on the enemy || A
+my scope is way too zoomed in for these tiny rooms || -x H M
+after sprinting it takes ages until the gun is up || H
+shots start in the right spot and then climb over his head || A
+i shoot one guy and his whole team knows where i am || +s
+i do no damage at all with the VEL 46 || D
+the enemy is just a few pixels at the other end of the map || R +x
+30 rounds is never enough when three guys push me || +m
+i lie on the roof with the lmg and the barrel jumps around like crazy || A +b
+the red dot blocks my view more than it helps || -o
+i get beamed from far away and cant shoot back || R
+the thing hardly tickles them || D
+i swap to my pistol every fight because the clip is dry || +m
+no chance against smgs up close, im too slow || H M
+kastov 762 bounces all over the place when i hold the trigger || A
+every time i sneak behind them the first shot gives me away || +s
+i strafe like a fridge || M
+my first bullet hits and the rest goes into the wall || A
+damage falls off so hard on the big maps || R
+they turn around and snap on me before i even have the sight up || H
+got killed again because someone saw the laser dot on the wall || -v
+i never win a gunfight in shoot house, everyone is on top of me instantly || H M
+standing still with the bipod gets me killed || -b
+i never use that grenade launcher and it just makes me slow || -l M
+the suppressor makes my bullets weak at distance || -s R
+cant hold the gun steady on distant heads || A R
+enemies survive with a sliver of health all the time || D
+i cant find a target in these iron sights || +o
+i get to the hardpoint last every single time || M
+had to reload twice for one squad wipe || +m
+my screen shakes so hard i lose the guy || A
+they always know which window im shooting from || +s
+too much zoom, i lose everyone who gets close || -x
+the mosin takes a year to scope in || H
+long lanes are a nightmare for me || R
+that big drum makes me crawl || -m M
+i just get melted when i fight in stairwells || H M
+no matter where i hit him he just keeps running || D
+my rezi 12 is useless past the doorway || R
+my gun waves around when i shoot at guys on the hill || A R
+i flank perfectly and then one shot pings me on the radar || +s
+somebody always jumps out of a corner and i cant raise the gun fast enough || H
+the zoom makes my aim feel like syrup || -x H
+i got the first shot off and still lost the fight || D
+the crosshair drifts up and right all the time || A
+i run dry in the middle of every spray || +m
+bullets loose all their punch halfway across the field || R
+im a sitting duck when i cross the street || M
+nobody dies on the other side of the map when i shoot || R D
+guys behind sandbags just laugh at me, i need something that explodes || +l
+i keep getting caught with my gun down || H
+my shots sound like a fire alarm for the enemy team || +s
+the signal 50 wobbles when i lie down with it || A +b
+my grouping looks like a shotgun || A
+ran out of ammo with one guy left, again || +m
+they are gone behind cover before i finish them || D
+the laser beam shows round the corner before i do || -v
+it feels like my rifle weighs a ton when i run || M
+i whiff every tap at a hundred meters || A R
+i cant see where the front post is, its all black || +o
+im behind their lines and need to stay hidden while i shoot || +s
+playing search and destroy and they always hear my shots || +s
+the maps this season are huge and my smg just doesnt reach || R
+nuketown again and i get shredded || H M
+i win nothing because i need the whole mag for one kill || D
+my M4 is loud as hell || +s
+im late to every fight || M
+aiming in is so sluggish with the X-58 Nyx || H
+auf distanz verliere ich jedes duell || R
+mein magazin ist ständig leer || +m
+alle hören mich wenn ich schieße || +s
+bis ich angelegt habe bin ich schon tot || H
+die waffe zieht mir immer nach oben weg || A
+ich komme nie rechtzeitig zum punkt || M
+ich brauch zehn treffer bis mal einer umfällt || D
+jeder sieht meinen laser || -v
+auf der anderen seite der karte erkenne ich keinen || R +x
+die kimme verdeckt mir den halben gegner || +o
+mit dem lmg lauf ich wie eine schnecke || M
+nach jedem schuss bin ich auf der karte zu sehen || +s
+im nahkampf bin ich immer der langsamere || H M
+meine kugeln fliegen überall hin nur nicht zum gegner || A
+die sitzen hinter der mauer und ich krieg sie mit kugeln nicht raus || +l
+muss immer genau dann nachladen wenn der zweite kommt || +m
+hab ihn fünfmal getroffen und er läuft einfach weiter || D
+ab 50 meter passiert gar nix mehr || R
+das zielfernrohr zoomt viel zu stark für die kleinen räume || -x H M
+nach dem sprinten dauert es ewig bis die waffe oben ist || H
+ich liege auf dem dach und die waffe hüpft trotzdem rum || A +b
+sniper sehen mein zielfernrohr blitzen || -x
+der leuchtpunkt nimmt mir nur die sicht || -o
+werde immer von weitem weggeholt und komm nicht zurück || R
+alle rennen mir davon || M
+sobald ich abdrücke dreht sich das ganze team zu mir um || +s
+30 schuss reichen mir vorne und hinten nicht || +m
+der strahl aus meiner waffe verrät mich im rauch || -v
+die kastov verzieht wie sau || A
+die gegner überleben dauernd mit einem rest leben || D
+in engen gängen hab ich keine chance || H M
+das zweibein bremst mich nur aus || -b M
+den granatwerfer benutz ich eh nie || -l
+der schalldämpfer nimmt mir die ganze reichweite || -s R
+das riesenmagazin macht mich so lahm || -m M
+ich treff auf große entfernung keinen kopf || A R
+fühlt sich an als würd ich mit erbsen schießen || D
+nach drei schüssen seh ich den gegner nicht mehr weil alles wackelt || A
+die andern haben das visier immer schneller oben || H
+beim schleichen verrät mich der erste schuss || +s
+mitten im gefecht macht es klick und ich bin leer || +m
+mit eisernem visier find ich das ziel nicht || +o
+auf den großen maps bringt meine mp nichts || R
+komm nicht schnell genug über die strasse || M
+ich hab zuerst geschossen und verlier trotzdem || D
+mein laserpunkt an der wand hat mich schon wieder verraten || -v
+die mosin braucht ein jahr bis ich durchs rohr gucke || H
+auf shipment werd ich nur zerlegt || H M
+die erste kugel sitzt der rest geht in die decke || A
+drüben auf dem hügel sind die nur noch pixel || R +x
+wenn drei auf einmal kommen is nach dem ersten schluss mit munition || +m
+hinter den feindlichen linien hört mich immer gleich jeder || +s
+mein sturmgewehr schaukelt beim dauerfeuer || A
+die schrotflinte bringt hinter der tür schon nix mehr || R
+bin immer der letzte am hardpoint || M
+sobald einer um die ecke springt krieg ich die waffe nicht hoch || H
+die laufen durch meine kugeln einfach durch || D
+der zoom nervt, gegner direkt vor mir seh ich gar nicht || -x
+meine schüsse verlieren auf dem weg die ganze wucht || R
+die lange gasse gewinn ich nie || R
+ich krieg die waffe beim liegen nicht ruhig || A +b
+die campen im raum und ich bräuchte was das knallt und alle rausholt || +l
+meine waffe fühlt sich an wie ein betonklotz beim laufen || M
+der gegner schaut jedes mal direkt zu meinem fenster wenn ich schiesse || +s
+treffer treffer treffer und dann bin ich tot || D
+ich lade mehr nach als ich schieße || +m
+mein fadenkreuz wandert beim schießen nach rechts oben || A
+das anvisieren zieht sich wie kaugummi || H
+in treppenhäusern sterb ich jedes mal || H M
+aus der ferne kitzel ich die nur || R D
+im dunkeln leuchtet mein laser wie ein leuchtturm || -v
+meine waffe ist laut wie ein presslufthammer || +s
+die M4 streut mir zu sehr || A
+steh immer mit leerer waffe vor dem letzten gegner || +m
+ich seh durch die kimme nur schwarz || +o
+auf der brücke knallen die mich ab und ich komm nicht so weit || R
+ich werde beim rennen ständig abgeknallt weil ich so lahm bin || M
+brauch für einen kill das ganze magazin || D
+beim zielen bin ich immer einen tick zu spät || H
+das große visier vorne drauf stört mich nur || -o
+mein schuss klingelt die ganze lobby wach || +s
+die Krait P68 springt mir aus der hand || A
+in kleinen maps sind die schon bei mir bevor ich ziele || H M
+my flank route is long and i arrive when its already over || M
+im waiting for ammo boxes the whole game because every mag is so tiny || +m
+why do my bullets disappear after 30 meters || R
+got spotted again because of the noise || +s
+two kills and then click click click || +m
+opponents ads twice as fast as me || H
+i hit him in the chest four times and he turned around and killed me || D
+this rifle has a mind of its own when i go full auto || A
+my legs feel like concrete with the signal 50 || M
+someone told me he just followed my laser || -v
+i squint at the horizon and cant tell if thats a player || R +x
+there is no way i can aim with those stock sights || +o
+im tired of losing every corner fight || H M
+headglitchers on the far roof own me || R
+i pull the mouse down like mad and it still climbs || A
+one guy down, four left, zero bullets || +m
+when i shoot from the bushes they find me in two seconds || +s
+tickling people with this Han 86 || D
+moving with this thing is a joke || M
+the sight comes up so late || H
+three guys sit in one corner behind a shield and i cant touch them || +l
+i cant keep the lmg still even when im prone || A +b
+the glint on my scope gets me countersniped || -x
+i dont like how the red dot clutters the screen || -o
+at range every burst goes wide || A R
+people escape me because they are quicker on foot || M
+i shoot at full auto and only two of thirty hit || A
+guy was one shot, always one shot || D
+they hear the first bang and rotate on me || +s
+my beam shines through the doorway and they prefire || -v
+in the tiny maps i die before i can react with this heavy gun || H M
+i need to reload after every single kill, so annoying || +m D
+everyone at the far end of the map lives because my gun is too weak out there || R D
+the scope fills my whole screen when somebody rushes me || -x
+raising my gun takes longer than the entire fight || H
+i try to be a ghost but my rifle is screaming || +s
+the bipod keeps snapping onto walls and i hate it || -b
+my underbarrel tube is just dead weight || -l
+since i put on the suppressor nobody dies at range anymore || -s R
+reloading that giant drum takes ages || -m
+the flag carrier always gets away from me || M
+sights bounce so much i shoot the ceiling || A
+bunny hoppers kill me before i get on target || H
+i only get assists because someone else finishes them || D
+dudes on the crane shoot me and i cant do anything from down here || R
+i sprayed and ran out right before he died || +m
+playing solo behind enemy lines, one shot and the whole squad comes || +s
+the little dot from my laser on his chest makes him jump away || -v
+the enemy looks like an ant from my hill || R +x
+sprinting to cover, never make it || M
+i can control the first five bullets and then its chaos || A
+i peek, he peeks, he is always faster || H
+cqb with this gun is suicide || H M
+hit him in the back with half a mag and he still turned on me || D
+my shots drop off before they reach the tower || R
+i suppress the hallway for two seconds and then im empty || +m
+iron sights are so chunky that i lose moving targets || +o
+the red dot on the map is always me || +s
+tracking someone while firing feels impossible, the gun jumps || A
+quickscoping isnt working because the scope takes too long || H
+my gun is a noodle past mid range || R
+everyone respawns before i cross half the map || M
+i get deleted in the hallways || H M
+they are holed up on the balcony and i wish i could blow them out || +l
+i hold a window lying down and the muzzle wont stay down || A +b
+two tap my ass, takes six || D
+the enemy always hears where i camp || +s
+ammo is gone in one second with this fire rate || +m
+my crosshair is on him but the bullets are not || A
+the sight picture is a mess without a proper optic || +o
+im the slowest guy in the lobby || M
+i get tagged from the other side of the desert and my kastov doesnt get there || R
+people armor up and shrug off my shots || D
+my gun gets stuck low after every slide || H
+that green light on my barrel is a giveaway || -v
+i was hidden perfectly until i pulled the trigger || +s
+someone pushed me while i was still changing the magazine || +m
+first gunfight fine, then a second guy and im out of bullets || +m
+cross map fights are a coin flip because the gun sways || A R
+cant catch anyone who runs from me || M
+enemies up close are a blurry mess in my big scope || -x
+it takes four burst to drop someone and thats three to many || D
+i miss the last bullet every time because of the kick || A
+the aim down animation is killing me || H
+rushers eat me alive || H M
+every fight past the fountain is lost before it starts || R
+the whole lobby knows my position after one mag || +s
+i carry so much weight i cant even dodge || M
+nobody falls over when i shoot em || D
+my optic is a magnifying glass and i play indoors || -x H M
+i see muzzle flashes far away but not the guy behind them || +x R
+niemand stirbt wenn ich schieße || D
+da hinten auf dem turm komm ich einfach nicht hin mit meinen kugeln || R
+kaum schieße ich, stehen drei leute hinter mir || +s
+ich dreh mich um, will zielen und zack tot || H
+zwei kills dann leer, jedes mal || +m
+die knarre tanzt beim schiessen || A
+meine beine sind aus blei || M
+der gegner meinte er is nur meinem laser nachgelaufen || -v
+am horizont seh ich nur punkte und keine leute || R +x
+mit dem standardvisier kann ich nicht zielen || +o
+an jeder ecke verlier ich || H M
+ich drück ab und die waffe schießt in den himmel || A
+der war immer nur noch einen schuss entfernt vom sterben || D
+hab mich perfekt versteckt aber ein schuss und alle wissen bescheid || +s
+rusher fressen mich auf || H M
+beim snipern bin ich zu langsam im visier || H
+bei langen feuerstössen treffe ich nur noch die wand || A
+die mit der flagge entwischt mir immer || M
+gegen die leute auf dem kran kann ich von unten nichts machen || R
+drei mann hocken hinter der kiste und ich kann nix machen, granate müsste rein || +l
+auf dem bauch liegend wackelt das mg immer noch || A +b
+das glitzern vom zielfernrohr hat mich verraten || -x
+das rotpunktvisier lenkt mich bloß ab || -o
+gegner in der nähe sind im zielfernrohr nur matsch || -x
+mein zweibein klebt dauernd irgendwo fest das nervt || -b
+seit der schalldämpfer drauf ist fällt weit weg keiner mehr um || -s R
+die trommel nachzuladen dauert ja ne halbe stunde || -m
+ich hör nur klick und dann bin ich tot || +m
+mein gewehr macht mehr krach als ein panzer || +s
+der rückstoß haut mich jedes mal vom ziel || A
+ich pump dem alles in den rücken und der dreht sich noch um || D
+bis ich über die halbe map bin ist die runde rum || M
+das grüne licht am lauf sieht jeder idiot || -v
+nach dem rutschen krieg ich die waffe nicht hoch || H
+ab mittlerer distanz ist meine waffe ein witz || R
+in gebäuden überrennen die mich || H M
+ich sammle nur assists weil keiner bei mir umfällt || D
+fadenkreuz ist drauf aber die kugeln nicht || A
+ein gegner geht, beim zweiten fehlt mir die munition || +m
+die standardkimme ist so klobig dass ich laufende gegner verliere || +o
+die drüben am strand sehen aus wie ameisen || R +x
+jeder peekt schneller als ich || H
+mit der schweren knarre kann ich nicht mal ausweichen || M
+wieso hört mich eigentlich immer die ganze lobby || +s
+auf weite schüsse schwankt mir die waffe zu viel || A R
+meine kugeln kommen drüben an wie wattebällchen || R D
+das ding unterm lauf zum granaten schießen ist nur ballast || -l
+der gang ist lang und ich bin nach zwei sekunden trocken || +m
+ich will leute flanken aber der knall verrät mich || +s
+mein laser scheint durch die tür und die warten schon || -v
+shoothouse ist für mich die hölle || H M
+im 1 gegen 1 brauch ich immer eine kugel mehr als der andere || D
+kein plan wo das visier hinhüpft beim ballern || A
+wer wegrennt den krieg ich nie || M
+die ziehen immer schneller als ich || H
+hinterm brunnen verlier ich jeden kampf weil es zu weit ist || R
+bei der feuerrate ist das magazin in einer sekunde weg || +m
+mein scope füllt den ganzen bildschirm wenn einer rusht || -x
+ich schleiche ne minute, schieße einmal und werde gejagt || +s
+die Rezi 12 ist schon auf 20 meter nutzlos || R
+die FiNN LMG macht mich zur schildkröte || M
+mir fehlt immer der letzte treffer || D
+mit der Signal 50 brauch ich ewig bis ich im visier bin || H
+nach fünf kugeln hab ich keine kontrolle mehr || A
+oben auf dem balkon sitzen die fest und ich würd sie gern rausbomben || +l
+liegend am fenster springt mir der lauf dauernd hoch || A +b
+am anderen ende der wüste lachen die über meine mp || R
+da schießt einer von ganz hinten und ich kann ihn nicht mal sehen || R +x
+beim nachladen erwischt mich immer der nächste || +m
+mein charakter kommt nicht vom fleck || M
+die reagieren sofort und ich fummel noch am visier || H
+alles was näher als zehn meter ist bringt mich um || H M
+meine waffe schlägt aus wie ein pferd || A
+die stecken meine schüsse einfach weg || D
+sobald ich feuer rotieren alle auf mich || +s
+das eiserne visier ist mir zu ungenau zum zielen, seh das ziel kaum || +o
+der punkt vom laser verrät meine ecke || -v
+ich hab den gegner im rücken und muss trotzdem abbrechen weil leer || +m
+komme beim sprint nie bis zur deckung || M
+die Kastov 762 kriegt keiner gebändigt || A
+fernduelle kann ich vergessen || R
+the guys in the last row of the map are tiny dots in my sights || R +x
+ich muss für jeden zweiten gegner das magazin wechseln || +m
+my thumb hurts from fighting the recoil || A
+kaum bin ich im gebäude hat mich einer von nebenan erwischt || H M
+the noise of my gun gets my whole squad killed || +s
+as soon as i open fire the entire team pushes my spot || +s
+the last enemy walked away because my gun was empty || +m
+sniper on the water tower farms me and i cant answer || R
+recoil is ruining my game || A
+somehow every enemy needs one more bullet than i have time for || D
+this gun handles like a sofa || H
+crossing open ground takes way too long || M
+my laser is basically a christmas light || -v
+i play on a small phone screen and enemies far off are invisible || R +x
+default sights are garbage || +o
+i keep getting rushed and cant respond in time || H M
+my Mosin-Nagant scope flashes in the sun and i die || -x
+im getting bullied on the small maps || H M
+they stack up on the hill behind cover and only an explosion would help || +l
+my muzzle goes for a walk when i spray || A
+anyone two houses away is safe from me || R
+i lose the race to B every round || M
+the enemy flinches, thats about it || D
+i always whip around too late || H
+the red dot thing in the middle of the sight annoys me || -o
+holding a doorway against five guys, never enough rounds || +m
+every camper i shoot at from behind has friends who heard it || +s
+my aim is fine but the rifle bucks || A
+i set up prone on the ridge and my shots still scatter || A +b
+that beam points right back to my head || -v
+i put on a 6x and now i cant hit anything in front of me || -x
+ive had this launcher for weeks and never fired it || -l
+folding out those legs under the barrel is a waste of time || -b
+i loaded up on a hundred rounds and now i move like a tank || -m M
+the silencer cut my damage range and i feel it || -s R
+got him to 5 hp again || D
+the gap between buildings is too far for my gun || R
+i shoot, i miss, i shoot, i miss more because it jumps || A
+half the lobby slides past me and i just stand there || M
+they pop out for half a second and im not zoomed in yet || H
+took down two of em and had nothing left for the third || +m
+even my teammates complain how loud i am || +s
+in the open field im useless || R
+i wish the guy would just fall over after two hits || D
+the front sight hides his head || +o
+the Krait P68 climbs like a rocket || A
+my hands are too slow for this gun, he always aims first || H
+each time i chase someone he is gone || M
+im dead before i know it in the tunnel, guys are right in my face || H M
+guess who gets spotted because of a glowing line on the wall, me || -v
+the enemy hides in the grass far away and my naked eye cant find him || +x R
+one trigger pull and im a red dot for everyone || +s
+mag dump into one guy, reload, dead || +m D
+i hate how this gun rattles || A
+bullets just give up after the parking lot || R
+i want to finish the squad but i have to reload every time || +m
+swapping from running to shooting is painfully slow || H
+heavy barrel, heavy gun, im never anywhere on time || M
+they walk off my hits like nothing happend || D
+someones always camping behind the car and i cant hit him through it, need something to lob over || +l
+cant hit a barn door when i hold the trigger down || A
+my scope is useless when they are inside my building || -x
+people get into my face and win || H M
+they have scopes and i stare over a metal stick at 100 meters || +x R
+the killcam shows my shots hitting left and right of him || A
+the killcam shows him following the sound of my gun || +s
+the killcam shows my laser sticking out of the bush || -v
+the killcam shows he had his sights up while mine were halfway || H
+the killcam says i did 90 damage in 6 hits, wtf || D
+i was in cover but too slow to get back in || M
+long street, no cover, and he outranges me || R
+i empty the gun into the smoke and then they come || +m
+no idea where to aim, the sight is just two metal bumps || +o
+my gun sings to the whole map || +s
+target switching is hopeless, the gun flies upward || A
+i get two hits from far and he just heals up || R D
+getting jumped in the kitchen every round || H M
+my gun is still down when he already shoots || H
+domination on the big map, i never hit the guys at the other flag || R A
+im such an easy target when i run || M
+the M4 needs too many hits for my taste || D
+lying behind my lmg i cant keep it on the doorway || A +b
+all those attachments sticking out and the laser gives me away anyway || -v
+behind them, unseen, then BANG and its over || +s
+always one bullet short || +m
+that guy at the far window beats me every time || R
+as an old man my reflexes are slow and the gun makes it worse when aiming || H
+gun goes left, right, up, everywhere || A
+i die in every close fight even though i shot first || D
+if someone is near me i might as well quit || H M
+i cant rotate fast enough with this brick || M
+so much zoom that i feel seasick || -x
+they see the shine of my lens from miles away || -x
+my buddy kills in three hits, i need seven || D
+its a big open map and im stuck with a pea shooter || R D
+wir spielen immer die riesigen karten und ich treff nie bis drüben || R
+jeder schuss von mir ist wie ne einladung für die gegner || +s
+der letzte gegner lief weg weil ich nix mehr im magazin hatte || +m
+der rückstoss ruiniert mir jedes spiel || A
+die waffe hebt sich so träge wie ein sofa || H
+bin beim rennen ein leichtes ziel || M
+mein kumpel braucht drei treffer und ich sieben || D
+mein laser leuchtet wie ein weihnachtsbaum || -v
+weit entfernte gegner sind auf meinem bildschirm unsichtbar || R +x
+das serienvisier ist müll || +o
+werd dauernd überrannt und kann nicht reagieren || H M
+in der sonne blitzt meine linse und ich bin tot || -x
+die hocken oben hinter der deckung, da hilft nur noch sprengstoff || +l
+bei dauerfeuer geht mein lauf spazieren || A
+wer zwei häuser weiter steht ist vor mir sicher || R
+das rennen zu B verlier ich jede runde || M
+die zucken nur kurz und das wars || D
+dreh mich immer zu spät mit der waffe rum || H
+der rote punkt in der mitte macht mich wahnsinnig, ich seh nichts || -o
+gegen fünf leute an der tür reicht die munition nie || +m
+sobald ich einen von hinten hole hören es seine freunde || +s
+ich lieg auf dem hügel und die schüsse streuen trotzdem || A +b
+hab ein sechsfach drauf und treff vor mir nix mehr || -x
+den werfer unterm lauf hab ich seit wochen nicht abgefeuert || -l
+die stützen am lauf klapp ich nie aus || -b
+mit hundert schuss im magazin beweg ich mich wie ein panzer || -m M
+seit ich den dämpfer hab komm ich nicht mehr so weit || -s R
+wieder einer mit 5 leben entkommen || D
+im tunnel stehen die sofort vor mir und ich bin weg || H M
+kurz guckt einer raus und ich bin noch nicht im visier || H
+sogar mein team beschwert sich wie laut ich bin || +s
+auf offenem feld bin ich nutzlos || R
+das korn verdeckt den kopf || +o
+die knarre rattert mir das ziel weg || A
+wenn ich einem hinterherlaufe ist er weg || M
+mein laserstrahl guckt aus dem busch raus || -v
+irgendwer liegt da hinten im gras und ich find ihn mit bloßem auge nicht || +x R
+ganzes magazin in einen rein, nachladen, tot || +m D
+hinterm parkplatz geben meine kugeln auf || R
+vom rennen ins schießen dauert viel zu lang || H
+bin nie pünktlich irgendwo mit dem schweren teil || M
+die laufen nach meinen treffern weiter als wär nichts || D
+ich treff kein scheunentor wenn ich draufhalte || A
+in der killcam läuft er einfach dem lärm meiner waffe nach || +s
+die killcam zeigt dass mein visier noch halb unten war || H
+in der killcam sieht man meine kugeln links und rechts vorbeifliegen || A
+laut killcam hab ich 6 mal getroffen für 90 schaden || D
+ich war fast in deckung aber halt zu langsam || M
+lange straße und der andere schießt weiter als ich || R
+erst ballere ich in den rauch, dann kommen sie und ich bin leer || +m
+zwei metallhöcker als visier, damit treff ich niemanden || +o
+beim zielwechsel fliegt mir die waffe hoch || A
+aus der entfernung heilt der sich schneller als ich schaden mach || R D
+in der küche springt mich jede runde einer an || H M
+der andere schießt schon und meine waffe ist noch unten || H
+beim herrschaftsmodus treff ich die leute an der anderen flagge nie || R A
+mein lmg bleibt im liegen nicht auf der tür || A +b
+ungesehen hinter denen, dann knallts und alle wissen es || +s
+mir fehlt immer genau eine patrone im magazin || +m
+der typ am fernen fenster gewinnt immer || R
+hab schon langsame reflexe und das anlegen dauert dann auch noch || H
+im nahkampf treff ich zuerst und sterb trotzdem || D
+mit dem klotz komm ich nicht schnell genug rüber || M
+bei dem ganzen zoom wird mir schlecht || -x
+meine Han 86 tut keinem weh || D
+die leute sehen den laser bevor sie mich sehen || -v
+ich kämpf mehr gegen meine waffe als gegen die gegner, so wie die hochzieht || A
+ich hol zwei und für den dritten hab ich nichts mehr || +m
+jemand kommt mir nah und ich kann gleich aufgeben || H M
+am dach gegenüber ist einer und ich reich nicht hin || R
+wenn ich schieße leuchte ich auf jeder minimap || +s
+auf 100 meter guck ich über ein stück metall und die haben zoom || +x R
+hinterm auto campt immer einer, da müsste man was drüber schießen || +l
+die Mosin-Nagant ist beim anlegen eine schlaftablette || H
+bei jedem push bin ich zehn meter hinter meinem team || M
+meine salve geht immer übers ziel || A
+schieß auf die beine auf den bauch egal, keiner fällt || D
+draussen am flugfeld bin ich chancenlos || R
+stehe nach jedem kill ohne munition da || +m
+zoom ist schuld dass ich im haus immer sterbe || -x H M
+mein geballer hört man bis zum spawn || +s
+ich bin raus aus der deckung, hoch mit der waffe, zu spät || H
+i reload in every doorway and die in every doorway || +m
+der schaut in meine richtung weil da ein bunter strahl aus meiner waffe kommt || -v
+his gun lasers me from the lighthouse, mine cant even scratch him there || R
+i put six bullets in a guy and he just turned around and laughed || D
+every time i shoot the whole lobby shows up at my window || +s
+the guy across the field is like three pixels tall for me || +x
+ran dry with two guys still standing in front of me again || +m
+by the time my gun is up i'm already watching the killcam || H
+everybody gets to the hill before me, i feel like a turtle || M
+the barrel climbs to the sky after the third bullet || A
+my bullets feel like peanuts once they are past the middle of the map || R
+some dude followed my green beam right back to my corner || -v
+these iron sights cover half the enemy, i can't see what i'm shooting || +o
+they camp behind that sandbag wall and i have nothing to blow them out with || +l
+prone on the roof and the gun still hops around like crazy || +b A
+my buddy says i pop up on the minimap whenever i fire || +s
+lost a 1v1 because i had to reload after one kill || +m
+that scope makes me blind when somebody jumps me in a hallway || -x H
+the bipod just hangs there, i never lie down anyway || -b
+i keep getting hitmarkers, never kills || D
+the silencer eats all my reach, i'd rather be loud || -s R
+i lug this huge drum around and can't even turn a corner in time || -m S
+never once fired the grenade tube, it only makes the gun heavy || -l
+he strafed out of my spray because it went everywhere but on him || A
+got outgunned by a sniper from the other end of the map, my rifle did nothing || R
+my teammate asked if i was walking backwards with that lmg || M
+i always lose the draw when two of us see each other at once || H
+the red dot thing blocks my view, i was better without anything on top || -o -x
+hipfiring in the stairwell i have no clue where my shots will land || +r
+some kid called me out because he saw my laser under the door || -v
+i died in the kitchen three times because the other guy aimed quicker || H
+my kastov 762 kicks like a donkey and i can't hold it on anyone || A
+wanted to flank but one shot and all five turned round || +s
+the m4 tickles them, i need like eight hits || D
+we play that tiny ship map all night and i am always second || H M
+everyone on this map sits a kilometre away and i can't touch them || R
+i see a head peek out far away but it's just a blurry dot || +x
+half the team pushed me and my mag was gone after the first one || +m
+i can sit still on the ledge but the gun won't || +b A
+they said my beam was dancing on the ceiling before i even came in || -v
+i never look at the ammo, always half full when i die || m0
+quiet or loud, they find me anyway || s0
+don't care that it jumps around, i'm in their face all day || A0 H M
+my last three deaths were all from guys further away than my gun can hit || R
+they all bunch up on the flag and i can only pick them one by one || +l
+i strapped a sniper glass on my vel 46 and now i can't hit anyone in a room || -x H
+i got killed mid sprint because raising the gun takes ages || H
+the heavy barrel turned me into a snail || M
+five hits, no kill, then he one taps me || D
+honestly i can't find the little post on these stock sights in the dark || +o
+the uav wasn't even up and they still knew where i shot from || +s
+my friend swears by his foregrip because his gun doesnt climb like mine || A
+always the reload that kills me, never the enemy || +m
+i was lying behind a car for ten minutes and still sprayed over his head || +b A
+tried to hit the guy in the tower and couldn't tell if he was a guy or a pole || +x
+he was hiding behind the counter and i had no way to get him out || +l
+my gun muffled everything but hits like a wet towel now || -s D
+that dot on my own wall told the whole squad where i was sitting || -v
+i run into every room and miss the first ten rounds from the hip || +r
+the magazine is so long i feel like i'm carrying a fridge || -m S
+they're gone round the corner before i can get my sights on them || H
+i die on the way to the bomb because i'm so damn slow || M
+long street, good aim, all hits and he just heals it off || D R
+this thing sounds like a church bell and everyone comes to pray || +s
+the zoom makes me lose people who run past me || -x
+the legs under my barrel are pointless, i'm always on the move || -b M
+i get one guy, then his friend, then click click click || +m
+their smg guys slide past me like i'm standing in mud || M
+even tapping, the second shot lands a meter above the first || A
+i couldnt tell friend from foe at the far end of the bridge || +x
+a guy with an lmg held the door all game and nothing i had could shift him || +l
+my mosin-nagant is up when the fight is already over || H
+from the crane my shots just fade away before they do anything || R
+funny enough i never aim down so whatever sits on top is fine || o0 x0
+the enemy keeps shouting that he can see my light beam lol || -v
+people drop me in three, i need seven for them || D
+got spun on in shipment because my gun was still pointing at the floor || H
+i hold one window all match and the gun shakes me off target every burst || A
+sneaked behind four of them, fired once, dead a second later || +s
+i can't get used to all that glass, give me back the plain sights || -o -x
+in the smoke i spray and have no idea where the middle of my aim is || +r
+my x-58 nyx runs out before the guy with armor falls over || +m D
+guys on the hill laugh at me, my bullets arrive like snowflakes || R
+the launcher under my barrel gets fired by accident all the time || -l
+i was first out of spawn and last at the point || M
+dude was ten meters away and my whole burst went over him || A
+my brother has a beam on his gun and hits from the hip, i don't || +r
+a sniper keeps dropping me before i can even make him out || +x
+all my kills turn into assists || D
+if i fire more than two rounds i'm looking at the clouds || A
+they rushed us with four and thirty rounds were a joke || +m
+i keep dying with the gun halfway to my shoulder || H
+the fight was fifty meters out and my smg just gave up || R
+i was so sneaky until i pulled the trigger || +s
+everything on my gun glows and they aim right at it || -v
+i lost him behind the thin front post of my sights || +o
+three campers in one room and me with only bullets || +l
+i mount up on the railing all game but it still sways || +b A
+i always end up nose to nose with people and lose || H M
+the guy next to me is already in cover while i'm still jogging || M
+never needed more than ten rounds in search and destroy || m0
+my can makes the bullets drop off halfway down the lane || -s R
+can't hold a head at distance, it bounces right off him || A R
+by the time i zoom in he has shot me twice, i need normal sights || -x H
+i thought i was safe in the dark but my laser lit up the dust || -v
+the big box of ammo makes me aim like an old man || -m H
+the enemy lmg just never stops shooting while i reload twice || +m
+i swear my han 86 fires marshmallows || D
+i shoot at the tiny guy on the dam and guess where he is || +x
+always outrun, always outgunned in the small rooms || H M
+someone wrote in chat thanks for the noise || +s
+i spend every round lying in the grass and my gun has nothing to rest on || +b
+i miss everything unless i'm aiming, then i'm too late || +r H
+the first bullet hits, the other nine go for a walk || A
+they stack up behind the truck and just wait for me to come || +l
+my shots connect but at that distance it takes a full mag || R D
+it feels like i'm carrying a piano up those stairs || M
+rust makes me cry, everyone is quicker on everything || S
+i have a dot on there and a plain notch would do me just as well || o0
+my aim is on him, his health just doesn't care || D
+some guy heard me from across the whole map || +s
+that tactical laser never helped me, it only gives me away || -r
+with that clunky bipod my gun swings round far too late || -b H
+when i peek the corner he's already looking down his sights || H
+i can't hit the broad side of a barn with this krait p68 || A
+i was winning until the click || +m
+the sun hits the notch and post and i see nothing at all || +o
+that fight on the airfield was over before my bullets mattered || R
+i got chased down by a guy with a shotgun because i couldn't get away || M
+the glass on top is so big i miss the guy right next to me || -x
+got flamed for noob tubing so i want that thing gone || -l
+they peek from the far balcony and i'm squinting at my tv || +x
+noise doesn't bother me, i'm just sick of losing straight gunfights || s0 D
+my gun wanders left and i can't pull it back || A
+lost the hardpoint because i walked while they flew || M
+i always give my spot away with the first burst || +s
+two in the chest and he runs off to heal || D
+nothing worse than hearing the empty click with one enemy left || +m
+i jump through the window and shoot blind, a pointer would have saved me || +r
+the other team's rifles reach my spawn, mine doesn't reach the fence || R
+they see that green line through the smoke before they see me || -v
+my rezi 12 is still coming up while he empties his whole gun || H
+one lucky nade cleared our whole room, i want to do that too || +l
+lying on that hill with the finn lmg it still bucks like a horse || +b A
+i don't care if i'm slow, i just sit there, but they survive my shots || M0 D
+the suppressor makes my gun so long that i'm late every time || -s H
+my teammates kill him from a mile off and i can't even see him || +x
+my old man reflexes need a gun that is up instantly || H
+every wall fight ends with bullets in the wallpaper instead of him || A
+i just want to stop being the last one on the objective || M
+the picture through my sight shakes so much when i hold the trigger || A
+he had half a second on me and that was enough || H
+they were healing between my hits || D
+the scope glint got me killed again, i don't even shoot that far || -x
+my gun screams so loud my own team tells me to shut up || +s
+i keep having to hide and change mags while my friend keeps shooting || +m
+out on the desert map i might as well throw stones || R
+i'm so slow with this thing even the bomb timer beats me || M
+the guy had a line coming out of his gun and never missed from the hip || +r
+i use the gun lying down once a week, so those legs are dead weight || -b
+tried sniping with the bare sights, couldn't see a thing past the bus || +x
+the flag room is always packed and i can't clear it with a rifle alone || +l
+i flick on him and the gun arrives a week later || H
+hits at the car, tickles at the tower || R
+i was hidden perfectly and then my stupid beam was on his face || -v
+i don't mind reloading but i do mind crawling across the map || m0 M
+they only need one good hit, i need a miracle || D
+the recoil throws me off as soon as he starts to move || A
+i lose sight of the target behind this fat iron ring || +o
+last night they traced every single kill back to my balcony by ear || +s
+got caught between two doors and couldn't swing round fast enough || H
+the sixty rounder feels like a brick and i die with fifty left || -m
+i keep looking through a tube while they dance around my feet || -x H
+nobody ever gets further than a couch length from me, reach is wasted on me || R0 H M
+that stand under the gun never helped me and never hurt me || b0
+my buddy argues about laser or no laser, i honestly see no difference || r0
+i sit in one chair all match, so walking slow never killed me || M0
+they see my beam or they don't, i win or lose either way || v0
+wiped two of them last round and then stood there with an empty gun || +m
+my killcam shows him aiming before i even lift the barrel || H
+i swear the enemies drink my bullets || D
+crossed the open square and got shot because i couldn't sprint fast enough || M
+shooting at the radio tower is just wasting ammo with this gun || R
+they told me on discord that my gun is the loudest thing in the match || +s
+i sprayed a whole mag and drew a flower around him || A
+whoever sits on the far roof is just a grey smudge to me || +x
+that ugly red line keeps telling people which door i'm behind || -v
+one guy glued to a headglitch and my bullets only hit concrete || +l
+i rest my signal 50 on a crate and it still slides off || +b
+i dont get along with the dot, i'm used to the bare notch || -o -x
+i can't aim in time so i shoot from the waist and pray || +r H
+i had him, he had me, his gun just hit harder || D
+the attachments make me so heavy, i'm always late to the party || M
+nobody is further than ten steps away and i keep losing || H M
+i got the last kill of the game with a gun that sounds like thunder, everyone knew || +s
+never lie down, never mount, so why is that stand on my gun || -b
+the enemy shrugs off my shots when he's by the far gate || R
+my thumb can't pull down hard enough to keep it level || A
+dropped to the floor with the mg and it kept drifting off the doorway || +b A
+that tube below the barrel only fires into my own feet || -l
+i would have had a triple with five more bullets || +m
+he heard the shot, turned, and that was my flank || +s
+my buddy can count their teeth from the tower, i see ants || +x
+i keep losing to a fella whose gun just snaps up || H
+my shots go left, right, anywhere but the chest || A
+i'm shooting pillows, not bullets || D
+he outran me with a knife, that's how slow i am || M
+the front sight is so chunky the enemy vanishes behind it || +o
+with this magnifier on i get lost in every corridor || -x
+the extra ammo costs me every quick fight || -m H
+the muffler makes me weak and they find me anyway || -s D
+from the hip my rounds scatter and i never know where i'm pointing || +r
+those lasers are for show, everyone just sees me coming || -r
+at mid field i win, at the back fence i lose every duel || R
+i emptied everything into the first guy and his mate had a free kill || +m
+they hear me from spawn to spawn || +s
+honestly my bullets just say hello to him || D
+every engagement on this map is across the river and my gun can't swim that far || R
+if he moves at all my spray falls apart || A
+those guys pre aim everything, i can't bring mine up quick enough || H
+they plant the bomb while i'm still jogging past the garage || M
+i took the scope off once and suddenly i won my close fights || -x
+a dude in the chat typed nice laser, saw you coming || -v
+i peek down the long lane and can't pick out the head || +x
+two of them barricaded the office and laughed at my rifle fire || +l
+i sit in the same bush with the lmg and my aim never stays put || +b A
+the grandma sights on this mosin-nagant give me a headache || +o
+i play so close that my gun can kick all it wants, but i move like a tractor || A0 M
+i'm always the one who dies behind the box fumbling with a new mag || +m
+they peek, shoot, and are gone before my sights settle || H
+tagged him four times on the ladder and he still made it up || D
+the whole street lit up red on their map when i opened fire || +s
+i saw a dot on the horizon and it killed me || +x R
+nuketown is just people running in circles round me || H M
+my gun jumps so hard that i only ever hit the first one || A
+i threw all my grenades and they still sit in that bunker || +l
+i can't chase anyone with this weight || M
+doesnt matter what glass is on it, i shoot from the hip anyway || x0 o0
+the shots land but he's too far for them to hurt || R
+my beam goes through the crack in the door and they wait for me || -v
+when i slide into a room my bullets go everywhere, i need something to point with || +r
+my squad says i'm the reason we get found || +s
+the under barrel launcher is just ballast on a gun i want to flick around || -l H
+i end each round with a full belt, that drum was a mistake || -m
+from the third floor my rifle turns into a water pistol || R
+i was staring at his back and he still turned and won || D
+he dropped shot me while i was still raising the damn thing || H
+i keep missing the slow guys too, the gun just won't stay flat || A
+crossing from a to c takes me forever || M
+why do i carry two metal legs through every hallway || -b
+my view is blocked by that fat sight, i just want to see the gun and the guy || -o -x
+their heavy gunner lies down and shoots straight, mine bounces all over || +b A
+one against three and thirty bullets, you can guess how it ended || +m
+last game was all long lanes and i was useless || R
+my kid says my rifle sounds like a truck crash || +s
+every fight starts even and ends with him on ten health || D
+i lost the pistol duel since i couldn't aim quicker than him || H
+i can't tell where my muzzle points when i jump round corners || +r
+the targets on the other side of the canyon are tiny || +x
+i'm a rat in a dark corner and that beam ruins it || -v
+i got kicked off the roof by a grenade launcher, want one too || +l
+can't see a thing through that thick rear sight || +o
+the zoom is so strong that i only see his shirt buttons || -x
+i arrive when the scoreboard is already up || M
+if i let go of the stick my aim flies to the roof || A
+my shots don't stop anyone, they just make him angry || D
+i fired from the back of the map and they were at my door ten seconds later || +s
+three down, the fourth stabbed me during my reload || +m
+at the pier my gun feels strong, across the water it's nothing || R
+the guy round the corner is always up and ready, i'm not || H
+with the quiet barrel i lose every long shot || -s R
+everyone in my lobby jumps and slides and i just plod along || M
+i can hear people shouting laser laser when i enter || -v
+i end up with six hitmarkers and a respawn || D
+tried to snipe a guy but he was one brown pixel in brown sand || +x
+my gun walks up the wall instead of up his body || A
+the point is full of people who never leave, i need something that goes boom || +l
+can't win any fight that starts within arm's reach || H M
+i only use this weapon standing up so the stand can go || -b
+with a hundred bullets on it i can't chase anybody || -m M
+got sprayed down by a guy who never aimed, he had a laser || +r
+i'm fine being heard, i'm not fine being outranged || s0 R
+i missed the easiest kill since the rear sight hid him || +o
+the round ended and i was still running to the bomb || M
+i get shot in the back by whoever heard the last fight || +s
+he got away with a sliver of health for the fifth time today || D
+i just learned the sound of my own empty gun || +m
+i need two business days to look down my sights || H
+i aim at the belt and end up shooting birds || A
+they poke at us from the water tower and we can't poke back || R
+i died looking for the enemy in the distance, my friend had glass || +x
+the stock sights are fine, that dot thing only distracts me || -o -x
+my own beam blinds my hiding place, everyone looks up at it || -v
+nobody dies when i shoot, they just turn round || D
+my mate keeps hitting groups with his launcher, i pick crumbs || +l
+i set up in the window and need the gun to sit dead still there || +b A
+the laser on my rifle has done nothing except attract bullets || -r
+i whiff the first shots each time i come flying round the bend || +r
+my shotgun buddy is always two rooms ahead of me || M
+we were six in the building and i was slowest to react with my gun || H
+the bigger mag slows me and i never use it up || -m S
+the gun hits hard enough, it just won't point where i want || A
+the ridge is too far, i see the bullets land and nothing happens || R
+one burst and the campers knew my window || +s
+this weapon starves after two seconds of holding the trigger || +m
+he was standing still far away and i still couldn't find him || +x
+i keep getting stuck in the scope view when they storm in || -x
+those tiny house maps punish me for my big heavy gun || H M
+he tanked a headshot and walked off || D
+can't blame the ping, my gun simply gets up too late || H
+i fire the grenade thing maybe once a month, i'd rather run quicker || -l M
+their bullets fly in one hole, mine make a cloud || A
+the plain metal sights and i will never be friends || +o
+my sneaky class isn't sneaky with that light show on the rail || -v
+i was reloading when he came, i was reloading when his friend came || +m
+people at the lighthouse just ignore me shooting at them || R
+i'm in the open too long because my feet are glued || M
+the can on the end makes it so sluggish i lose every snap fight || -s H
+it takes me half a magazine to put one man down || D +m
+he dumped a full mag at me from the ground and it was laser straight, mine isn't || A
+they were waiting because they had heard me three streets away || +s
+bots melt, real players just keep walking through my fire || D
+i need binoculars to see what is shooting at me || +x
+he was behind the couch and i couldn't get a bullet round it || +l
+got bullied by an mp player, his gun is just nimbler || S
+i throw myself on the ground every fight but have nothing to steady the gun || +b
+walked through the door spraying and hit the lamp, the fridge, the wall || +r
+i don't care how heavy it gets, just stop it from shaking || M0 H0 A
+his friend stood right there and i had two bullets left || +m
+the gun is still by my hip when he starts shooting || H
+last match i hit him perfectly from the bridge and got a two damage tickle || R D
+that ring at the back of my gun covers his whole body || +o
+i fight in stairwells, i don't need a telescope || -x
+i was hiding for a whole minute, then my beam touched his helmet || -v
+my duo says i'm holding everyone up || M
+every second shot misses because of the jump || A
+nice stealth route, shame about the bang || +s
+no matter how many rounds i have, i die before using them || m0
+i keep getting picked off from places my gun can't even reach || R
+the bipod keeps catching on my mind, never deployed it once || -b
+i got him to one shot and he got me to zero || D
+my signal 50 is lovely until somebody comes round the corner || H
+i lose guys at the end of the tunnel, too small, too dark || +x
+their machine gunner has a hundred rounds and i have hope || +m
+they hold hands behind the wall and i can't get at them || +l
+even when i crouch my muzzle dances || A
+i only shoot people from behind, so being slow on the aim is fine || H0
+launcher on, launcher off, my score stays the same || l0
+i can live with weak bullets, i can't live with missing || D0 A
+every fight i lose is across a table, long distance never comes up || R0 H
+i shoot from so close that the shaking never made me miss || A0
+red dot or iron sights, i get my kills with both || o0
+i tried the bipod for a week and my games were exactly the same || b0
+that match was awful, i hit everybody and killed nobody || D
+i squeezed the trigger once and four red names came running || +s
+my rifle needs a nap before it points at anything || H
+the other guys are already dancing on the flag when i show up || M
+i keep hitting the ceiling lamp above his head || A
+beyond the fountain my gun is basically decoration || R
+i was shooting at a bush, turns out the sniper sat next to it || +x
+had him cornered and then i needed a new magazine || +m
+when i wait in the dark there's this bright line pointing at me || -v
+the whole team hid in the container and we had no explosives || +l
+my elbows are on the ground and the lmg is still all over the place || +b A
+the metal bits on top hide everybody below the shoulders || +o
+when i spray without aiming it's a lottery || +r
+i put a big scope on for style and now i lose at close distance || -x H
+that thing under my handguard is for people who lie down, i dont || -b
+quiet shots are cute but he survives them || -s D
+fifty rounds and i never fire more than twenty, but i feel each kilo || -m S
+stuck a launcher on, now i'm the slowest in the squad || -l M
+playing hide and seek with a gun as loud as a jet || +s
+got two shotted by a dude i had already hit five times || D
+i lost to a pistol because it was out sooner || H
+the guy at the far crossing waved at me while i shot at him || R
+it starts at his knee and finishes over the rooftops || A
+they rotate twice while i rotate once || M
+the last guy walked up to me while i was swapping mags || +m
+from up here they all look like crumbs || +x
+i hate that the wall in front of me glows wherever i aim || -v
+he sat behind a riot shield in the corner, bullets were no use || +l
+room to room fighting and i lose every single one || H M
+the crosshair is gone when i jump, i shoot at nothing || +r
+i keep closing one eye and still can't line up those bare sights || +o
+my wife heard the gun from the kitchen, so did the enemy || +s
+even with a full burst in the back he turned round and killed me || D
+i pull down like a madman and it still rises || A
+i was late on every single corner today || H
+friend of mine calls my class the snail || M
+they had the high ground at the quarry and i couldn't hurt them from below || R
+my last stand lasted exactly thirty bullets || +m
+there's someone moving by the antenna but i can't make out what || +x
+the dot sits in my way, the bare gun looked cleaner || -o -x
+i mounted on the wall and nothing holds the front end down || +b A
+three times i lit up my own hiding spot with that pointer || -v
+i don't snipe, i don't camp, so that tripod thing is a waste || -b
+dude just absorbed it all like a sponge || D
+they swing the door and shoot before i've blinked || H
+i can't keep it on a guy who's just standing there || A
+i stay invisible right until i pull the trigger || +s
+the sound is whatever, i just hate missing || s0 A
+on the big snow map i'm a spectator || R
+i ran for cover and didn't make it, again || M
+i always need one more bullet than i have || +m
+the zoom shakes my head around, i only fight inside houses || -x H M
+a full squad on one couch and i didn't have a grenade to shoot || +l
+that guy at the end of the train tracks, is he even real || +x
+my first rounds go into the doorframe whenever i fire from the hip || +r
+the default sight is just a black blob at night || +o
+they said just follow the laser and you will find him || -v
+without the suppressor my kastov 762 reached further, now it's weak out there || -s R
+i got a drum on the smg and now it handles like a cannon || -m H
+i tried grenades from the barrel, hit nothing, want it off || -l
+he slid in, i flinched, my gun never came up || H
+the krait p68 barely scratches people || D
+two taps fine, then the third goes to the moon || A
+the sprint feels like running through water || M
+nobody was near me and still they all came after my first kill || +s
+i hit the guy on the crane ten times for no reward || R D
+it's always me changing magazines in the middle of the street || +m
+i can read his name but not see his head from here || +x
+i had the drop on him and he still won || D
+i would have held that lane if my gun hadn't jumped off it || A
+the window opposite is out of my league, bullets go soft || R
+in the last circle of the fight i was too slow to look down the barrel || H
+got caught in the open since i move like a loaded truck || M
+i stood behind them, fired, and all three heads turned || +s
+i was the machine gunner with the smallest magazine in the lobby || +m
+my shots scatter like birdseed || A
+he was hugging the pillar and all i did was chip paint || +l
+the enemy clip on youtube shows my beam ten seconds before i appear || -v
+they jump on me from the vents and my gun is still asleep || H
+i only play tiny maps, why does my gun handle like a field cannon || H M
+my friend borrowed my class and asked why nobody dies || D
+i can never find the enemy through these stock irons in a hurry || +o
+blind firing past the door frame i hit everything except the man || +r
+i dig in on the hill for the whole match, but the barrel keeps swimming || +b A
+two scopes later i know i'm just better without zoom || -x
+shot at a guy on the ferry and he didn't even look up || R
+i lose the race to the middle every round || M
+this gun announces me like a trumpet || +s
+he had a sliver left, i had zero bullets left || +m
+the mountain guys see me, i only see mountain || +x
+they never go down in one burst, never || D
+my sights jump from his chest to the next house || A
+he shot first, he always shoots first || H
+the laser is just a big arrow pointing at my head || -r
+i walked half the map only for the match to end || M
+i got outplayed by distance, my rounds do nothing out there || R
+my sniper buddy lies there like a rock, my gun tips over constantly || +b A
+three guys, one staircase, no boom from me || +l
+when i shoot from the shadows everybody turns to me at once || +s
+that bipod makes me clumsy when someone jumps in || -b H
+it could be loud, it could be quiet, i die to aim every time || s0 A
+i get to the fight and need to reload after the hello || +m
+the sun and those iron sights, i saw nothing and died || +o
+my aim is awful when i don't look down the gun, i miss at two meters || +r
+i can't get out of the way of anything || M
+the glass on top just slows me down in the hallway || -x H
+half a mag in his chest and he teabagged me after || D
+the hay bales are too far off for this little gun || R
+i sat in the attic all proud until my beam shone through the floor || -v
+my gun is a bull and i can't ride it || A
+he turned one eighty and still aimed quicker than me || H
+they were just little shadows on the other bank || +x
+i couldn't get anyone out of that bathroom || +l
+every kill i make costs me my hiding place || +s
+i'm out of ammo more often than out of health || +m
+the beefy guy survived a whole burst to the belly || D
+i was going for the objective and got lapped by my own team || M
+my rezi 12 is great until they stand on the other side of the yard || R
+the dot is nice for others, my eyes prefer the plain post || -o -x
+standing still, crouching, whatever, my bullets spread like butter || A
+i swing the gun like a wardrobe || H
+the magazine alone weighs more than me, i can't keep up with anyone || -m M
+that silencer cost me the duel, my shots were too weak || -s D
+why is there a grenade launcher on a gun i only use in close quarters || -l H M
+they were all shooting back at the noise i make || +s
+the last two times i died with my thumb on reload || +m
+i can only guess at who's moving over by the hangar || +x
+bullets hit, blood flies, he keeps running || D
+everything's fine till the guy is a street away, then nothing lands with power || R
+i keep dying with my crosshair just above his helmet || A
+they were around me like flies and i couldn't follow || S
+my hip fire is a joke, i don't know where the barrel looks || +r
+the back sight wobbles in front of my eye, i lose him || +o
+they saw that thin green line crossing the hallway || -v
+a trench full of them and my bullets fly over it || +l
+i cover one lane lying down and could use something under the barrel || +b
+that scope of mine is hopeless when they breathe down my neck || -x H
+four steps from cover and dead, story of my life || M
+he was up on his sights while i was still sprinting out || H
+last night it took nine shots, i counted || D
+a chopper would be quieter than my gun || +s
+the horizon guys farm me and i can't farm back || R
+i shake more than the gun but the gun shakes too || A
+i held the room till my gun went dry || +m
+could be a teammate, could be an enemy, too far to see || +x
+it has a stand, i've got no patience for standing around || -b
+i have a tiny mag and never felt i needed more || m0
+running away is not my thing, killing him in two hits is || M0 D
+the corridor is short, the enemies are quick, i'm neither || H M
+my pointer gave me away in the first ten seconds of the round || -v
+the bigger his armor the more my bullets bounce || D
+my gun drifts whenever i hold it down for longer than a second || A
+i heard him, i saw him, i still raised my gun too late || H
+i fell behind the push and died alone || M
+everybody past the parking lot is safe from me || R
+i shot a guy in the library and the whole library came || +s
+got jumped by a trio, dropped two, then dry || +m
+i can't tell a helmet from a rock on that hillside || +x
+got stuck looking at a doorway full of enemies i couldn't reach behind || +l
+all those gadgets on top, and i only want the gun's own sights || -o -x
+there's a laser on it and i still miss, take that thing away || -r
+if i let the lmg rest on the wall it still slides about || +b A
+i miss from the hip so often, my friend has that pointer thing and doesn't || +r
+i lose people in the clutter of those factory sights || +o
+that long scope got me killed in every single doorway || -x
+the mag sticks out so far that my gun turns in slow motion || -m H
+he was one bullet from death, he always is || D
+long hallway, clear shot, gun goes berserk || A
+it's so heavy that my guy needs a taxi || M
+my shots across the harbour do as much as a sneeze || R
+i aim, he aims, he's done, i'm not || H
+i got reported by my own ears, that gun is so loud || +s
+every time it gets exciting my gun is empty || +m
+the sniper duel was one sided, i had no magnification || +x
+they always know where i am anyway, so let them see the beam || v0
+we lost by one kill and mine got away with two health || D
+the server is fine, my gun just comes up like an elevator || H
+i flanked for a minute and blew it with one loud shot || +s
+i spawn, i walk, i walk, i die, i walk || M
+my grouping looks like someone threw gravel || A
+whoever holds the far ridge owns me, my rounds die on the way || R
+in the tall grass over there i can't spot anyone, my eyes aren't that good || +x
+i went for the ace and the gun said no more bullets || +m
+the wall lights up wherever i wait, that's how they catch me || -v
+they built a nest upstairs and we couldn't bomb it out || +l
+flat on my belly and the finn lmg still climbs || +b A
+those little metal prongs swallow the target || +o
+i stormed in, fired from the waist and hit only furniture || +r
+the scope is overkill, nobody here is further than a bus length || -x H M
+those fold out legs never touched the ground in fifty matches || -b
+my mate said drop the silencer, your hits are too soft || -s D
+i carry ammo for a week and die with it all || -m
+that launcher makes the gun lift so slowly || -l H
+he ate a whole burst for breakfast || D
+they track me by my shots, not by my steps || +s
+i was looking right at him but the gun wasnt || H
+i keep getting left behind when the squad pushes || M
+my crosshair takes off like a rocket || A
+those guys by the oil rig dont even flinch when i hit them || R
+is that a person or a trash can down there, no clue || +x
+reload, die, respawn, reload, die || +m
+i crouch in a dark shed with a bright green stick on my gun, genius || -v
+five people on the point, one grenade would have won it || +l
+it's never the first guy that gets me, it's the second while i'm empty || +m
+i got beaten by a level three with bare sights because he was simply quicker on the aim || H
+my bullets seem to be made of rubber || D
+the noise of my m4 brought half the enemy team upstairs || +s
+as soon as they back off a bit i can't finish them || R
+sprinting feels like jogging, jogging feels like standing || M
+i cant even hit a parked car with a long burst || A
+the enemy at the end of the pier is a dot, i need to see more || +x
+the dot never lines up for me, i'll take the naked gun || -o -x
+i hold down an angle for hours, my hands shake, the gun shakes || +b A
+the doors are so close here, whoever is slow is dead, that's me || H M
+when i leap out i spray wide, no idea where the gun is looking || +r
+the front post is thicker than the enemy || +o
+i died because my laser poked round the corner before i did || -v
+i dont touch the bipod and it's just in the way || -b
+i got a huge lens on it and lost sight of the guy at my feet || -x
+people say i should hit harder instead of more often || D
+they had nades from the barrel all game, it was hell, i want that || +l
+i fire three rounds and only the first is where i wanted it || A
+he crossed the road twice while i crossed it once || M
+at spawn they already know me by the sound of my gun || +s
+he had to aim, i had to aim, i needed twice as long || H
+my shots reach the guy on the dune but only as a greeting || R
+wave of enemies, tiny magazine, sad ending || +m
+i lost a duel against a shadow on a far away roof || +x
+two guys shared my whole magazine and both survived || D +m
+i play from the bushes and want nobody to hear where || +s
+the long range guys humiliate me and i can't shoot straight that far || R A
+i brawl in the metro all evening and always come second || H M
+the gun is a tank and i am the driver, slow as hell || S
+with the laser on i get shot, with it off i dont || -r
+the grenade launcher just hangs there, i never remember to use it || -l
+that suppressor slows the gun, noise was never my problem || -s H
+my buddy laughs because i empty the mag into the sky || A
+ten hits on the vest, he says ouch and kills me || D
+i saw the grenade coming and couldn't get out of there || M
+i win when i'm already aiming, i lose when i'm not || H
+i keep giving away my snipers nest by the bang || +s
+nobody respects my gun once they're over fifty meters away || R
+he ran out of the smoke just as i ran out of bullets || +m
+the other sniper sees my eyelashes, i see fog || +x
+my beam danced on the smoke like a disco || -v
+i couldn't dislodge that one guy behind the generator || +l
+i lie on the container with nothing under my barrel and it slips every time || +b
+the notch and the enemy have the same colour, i see nothing || +o
+no time to aim in those tunnels, and without aiming i don't hit || +r
+i have to look round my own sight to see who's coming || -o -x
+ammo was never the issue, my wobbly gun is || m0 A
+shot him twice in the head and he waved || D
+i turned the corner and he was ready, my gun was still down || H
+i hear them say there he is after each burst || +s
+i die in the middle of the road every time, legs of lead || M
+up close it's a beast, over the valley it's a toy || R
+the barrel shakes as if it was cold || A
+he hid at the far end, my eyes gave up || +x
+the enemy lmg pinned us for a minute without reloading once || +m
+i got killed through the wall because my dot was on it || -v
+every time we storm that room they sit behind the table and win || +l
+my zoom is so big i can't keep track of anybody running || -x
+that belt box drags me down, twenty rounds are plenty for me || -m
+my sneaky build is worthless when it kills nobody || D
+i lost to a guy hopping around me like a rabbit || S
+i was camping in peace till my gun woke the neighbours || +s
+i always see their backs, but never catch up || M
+the vel 46 sprays like a garden hose || A
+the shots at the statue, no problem, behind it, no effect || R
+he pulled up and shot before i had even stopped sprinting || H
+one more bullet and we win the round, but i had none || +m
+the snipers tower is a grey lump to me, no way to pick a target || +x
+there's a laser dot on my buddy's back all the time and he hates it || -r
+it's a run and gun class, who put legs on it || -b M
+those campers stacked mattresses, now what, bullets don't get through || +l
+in tight rooms i fire from the belly and miss them all || +r
+the irons on the han 86 are awful, i can't pick up a target || +o
+i spray at the door from the floor and the gun hops off target || +b A
+i got him, i thought, but he crawled off and healed || D
+everyone hears me but nobody helps me || +s
+i lose half my fights before my gun reaches my eye || H
+i can hit a barn, but only if i'm inside it || A
+the others take the shortcut, i just can't make the pace || M
+a guy with a rifle deleted me from behind the river, i couldn't answer || R
+first enemy down, second enemy down, third enemy sees me fumbling || +m
+i need glasses or a better look at those far windows || +x
+he waited with a smile because he saw my beam || -v
+quick scoping fails, i'm done with that tube on top || -x
+the quiet barrel is a lie, i lose all my punch at distance || -s R
+the launcher is a gimmick, the gun swings better without it || -l H
+big drum, slow hands, dead me || -m H
+my victims die of old age, not of my gun || D
+if two show up at once i know i won't have enough bullets || +m
+i was in the corner, unseen, and then the bang told them all || +s
+the enemy team teleports, or i'm just really slow || M
+it kicked so hard i lost him behind my own muzzle || A
+he only needed to tap aim, i needed a coffee break || H
+i lay down fire on the bridge and it just fizzles out || R
+that head popping up by the silo, i can hardly see it || +x
+my camping spot would be perfect if my gun didn't light it up || -v
+got six of them in one lift, and no grenade launcher || +l
+in domination we got squeezed in the tiny middle building and i was too sluggish || H M
+the first shot from the hip is always a surprise for me too || +r
+he vanished behind my sight post and reappeared behind me || +o
+i have a perfect spot on the wall but the lmg won't lie still || +b A
+i miss the simple look of the gun without anything on top || -o -x
+suppressed or not, the guy just doesn't fall || s0 D
+the whole recoil goes to the right and so do my kills || A
+the timer ran out ten meters before the site || M
+i tickled three people for forty damage each || D
+my gun barks and the dogs come || +s
+i got dropped in the doorway because he had his gun ready sooner || H
+the dude on the balcony took it like rain, i was too far off || R
+i had to beg him to wait while i reloaded || +m
+it's a tiny figure at the end of the runway and i'm guessing || +x
+even my own team complains about the green line in their face || -v
+i watched him bunny hop around my slow aim || H
+pushed the lobby alone, gun empty at the reception || +m
+the bullets that hit are great, there just aren't many of them that do || A
+i never get the first shot in the hallway of that small map || H M
+i got picked off by a guy my rounds would never have reached || R
+they patched themselves up right in front of my fire || D
+in a silent lobby my gun was the only sound || +s
+i was the bomb carrier and everybody overtook me || M
+turned the zoom sight into my enemy, i can't find people nearby || -x
+i dont care about ammo or noise, i just want them to drop || m0 s0 D
+someone sits in the ditch and my shots skim over the top || +l
+the legs on the barrel are for snipers, i hop through windows || -b M
+hip firing round corners is fine for him, he has a pointer || +r
+i keep checking the wrong pixel at the far treeline || +x
+that thick iron frame hides his whole head || +o
+i brace against the sill and still can't keep the front end steady || +b A
+i spray, i pray, i miss || A
+i shot him in the leg, arm, chest, and lost || D
+always one step behind the zone || M
+i was so well hidden that only my laser was visible || -v
+i flinch, he shoots, my barrel is still pointing at my boots || H
+it's as if my bullets get tired after thirty meters || R
+half the server came to see who was making that racket || +s
+great position, bad magazine, he waited for my reload || +m
+the big mag makes me crawl and i always reload early anyway || -m M
+i threw away a great flank with a slow gun and soft bullets || H D
+he lobbed one through the window and cleared us all, why can't i || +l
+the target wobbles so much i shoot around him || A
+my hits only count when i could also reach out and touch him || R
+with or without the zoom i find them just as well || x0
+i guard one door all night, nobody needs me to be fast || S0
+grenade tube or not, i forget about it as soon as the round starts || l0
+i already wait with the gun up, so aiming quicker gives me nothing || H0
+i had a laser, i lost the laser, my aim never noticed || r0
+letzte runde hab ich einem fünf kugeln gegeben und der ist einfach weitergelaufen || D
+ab vierzig metern kommt bei meiner m4 nichts mehr an || R
+nach dem dritten schuss guckt der lauf in den himmel || A
+ich komm immer als letzter am punkt an, die anderen sind längst da || M
+bis ich das ding oben hab bin ich schon tot || H
+fühlt sich an als würd ich mit nem kühlschrank rumrennen und zielen || S
+sobald ich schieße wissen alle auf der karte wo ich hocke || +s
+am andern ende der brücke sind die gegner nur noch pixel || +x
+mitten im zweiten gegner macht es klick und nix kommt mehr || +m
+der gegner hat meinen strahl gesehen bevor ich um die ecke war || -v
+im liegen wackelt die finn trotzdem wie verrückt, ich brauch was zum abstützen || +b
+die sitzen zu dritt hinter dem auto und ich krieg sie mit kugeln nicht raus || +l
+über kimme und korn verdeckt mir das visier den halben gegner || +o
+mein kumpel meinte der dämpfer kostet mich nur schaden also weg damit || -s
+im treppenhaus seh ich durch das zielfernrohr nur noch wand || -x
+aus der hüfte weiß ich nie wo meine kugeln landen, ein punkt an der wand wär hilfreich || +v
+ich leg mich nie hin, die beine vorne dran schlepp ich umsonst mit || -b
+das riesige magazin macht mich lahm und leer schieß ichs eh nie || -m M
+den granatwerfer hab ich in zehn matches kein einziges mal benutzt || -l
+im nahkampf verziehts mir jeden schuss aus der hüfte, mein bruder schwört auf laser || +r
+jeder sieht mich sofort wegen irgendeinem laser, ich will gar keinen mehr || -r
+das glas oben drauf nervt mich nur, früher ging es auch ohne || -o -x
+die haben mich doch sowieso alle auf dem radar, ob leise oder laut ist wurscht || s0
+der sniper auf dem dach hat mich dreimal erwischt und meine kugeln kamen nicht mal an || R
+hitmarker hitmarker hitmarker tot, so lief das ganze match || D
+beim dauerfeuer treff ich alles außer den typ vor mir || A
+auf shipment ist jeder schneller am abzug als ich || H M
+beim sprint zur flagge hat mich jeder überholt || M
+der andere kommt um die ecke und hat schon angelegt während ich noch hochnehme || H
+mein kolleg sagt ich spiel wie ein panzer, zu lahm in allem || S
+gestern hat mich jeder gehört, ich konnte nicht einen von hinten holen ohne besuch || +s
+ich rate nur noch ob der kleine fleck da hinten freund oder feind ist || +x
+drei gegner im raum, zwei geschafft, beim dritten war leer || +m
+im dunkeln verrät mich der grüne strich den ich mitschleppe || -v
+von der fensterbank aus würd ich gern was auflegen, freihändig zappelt es || +b A
+das ganze team verschanzt sich im bunker und ich hab nichts explosives am gewehr || +l
+diese eisenvisiere auf der kastov sind so klobig ich seh nix || +o
+seit ich den schalldämpfer drauf hab brauch ich zwei kugeln mehr || -s D
+der zoom macht mich seekrank sobald einer nah dran ist || -x
+ich seh nicht wo ich hinziele wenn ich ohne anlegen schieße, so ein sichtbarer strahl wär was || +v
+das zweibein hängt da nur rum, ich bin dauernd in bewegung || -b M
+ich lade eh nach jedem kill nach, die extra kugeln sind nur ballast || -m
+immer wenn ich aus versehen auf granate umschalte sterb ich || -l
+wer mich trifft braucht drei schuss, ich brauch gefühlt acht || D
+auf der langen straße verlier ich jedes duell weil meine kugeln verhungern || R
+meine schüsse wandern nach rechts oben und ich kann nix dagegen machen || A
+die krait zieht so doll hoch dass ich nach zwei schuss neu ansetzen muss || A
+zwischen zwei deckungen erwischen die mich jedes mal weil ich so krieche || M
+wenn ich aus dem sprint komm dauert es ewig bis ich schießen kann || H
+alle hüpfen um mich rum und ich komm mit nichts hinterher || S
+ich hab ihn von hinten geholt und zwei sekunden später stand sein ganzes team da || +s
+auf dem kran sitzt einer und ich kann ihn mit dem roten punkt nicht erkennen || +x
+ständig bin ich am nachladen wenn der nächste reinkommt || +m
+in der killcam sieht man meinen laserpunkt schon vor mir durch die tür kommen || -v
+ich lieg den ganzen abend auf demselben hügel und trotzdem hält die signal 50 nicht still || +b A
+hinter der mauer lachen die mich aus, da müsste mal was drüber fliegen || +l
+ich treff mit dem eisernen visier nicht mal ne scheune || +o
+mein dämpfer bringt nix, die finden mich trotzdem und die reichweite ist im eimer || -s R
+in den kleinen räumen hab ich vor lauter vergrößerung nur eine jacke im bild || -x
+bin schon dreimal gestorben weil ich beim nachladen von dem fetten magazin fast einschlaf || -m H
+ich steh nie lange genug für so ein gestell unterm lauf || -b
+keine ahnung ob mit oder ohne zoom, meine gegner stehen eh immer mittendrin || x0
+das rohr unterm lauf macht mir das gewehr nur schwer || -l
+ob die waffe hochzieht juckt mich nicht, die leute sterben mir einfach zu spät || D A0
+ich sitz den ganzen tag am selben fenster, laufen muss ich eh nicht || M0
+mir ist noch nie einer weiter als zehn meter weg begegnet, auf weite kann ich verzichten || R0
+bei hardcore fällt jeder nach einem treffer um, schaden hab ich mehr als genug || D0
+ich ziel schon bevor der gegner kommt, langsames anlegen stört mich also null || H0
+ich hock eh nur in der ecke, ob das ding träge ist spielt keine rolle || S0
+mein magazin war noch nie leer und noch nie zu groß, nimm was passt || m0
+ob da ein zweibein dran ist fällt mir nicht mal auf || b0
+gestern waren die server wieder komplett am sterben ||
+mein bruder hat meinen controller kaputt gemacht ||
+die neue karte sieht richtig hübsch aus find ich ||
+der typ hat mich quer über den flugplatz gelegt und ich konnt nur zugucken || R
+zwei treffer in die brust und der dreht sich um und lacht || D
+beim ersten schuss passts, beim zehnten bin ich in der decke || A
+mein messerkumpel ist dreimal um die karte bevor ich einmal am ziel bin || M
+bei jedem duell auf nah verlier ich um einen wimpernschlag || H
+die mp von meinem freund fliegt förmlich, meine schleicht in jeder hinsicht || S
+ich wollte mich anschleichen aber nach einem schuss wusste es das ganze dorf || +s
+die andern haben mich durchs fenster geholt da hab ich sie nicht mal als punkt gesehen || +x R
+gegen eine ganze gruppe reichen meine dreißig schuss vorn und hinten nicht || +m
+der rauch macht meinen strahl erst recht sichtbar, prompt kam die salve || -v
+hab mich auf den boden gelegt aber der lauf tanzt ohne stütze || +b
+die turteln da zu viert im punkt und ich bekomm keinen aufgesprengt || +l
+der vordere stift verdeckt immer genau den kopf den ich treffen will || +o
+der dämpfer macht den lauf so lang dass ich überall hängen bleib || -s
+durchs fernrohr find ich den gegner gar nicht wenn er direkt vor mir steht || -x
+ich schieß im laufen und hab keinen schimmer wohin, was sichtbares auf der wand würd helfen || +v
+zum hinlegen komm ich nie, da überrennen die mich vorher || -b
+die trommel ist so schwer dass ich beim anlegen fast einpenn || -m H
+granaten verschieß ich nur in die eigene wand, das teil kann ab || -l
+ich spray aus der hüfte alles neben die leute, ein laser fehlt mir da || +r
+alle rennen mit so nem lichtstrahl rum und sterben deswegen, ohne mich || -r
+der rote punkt blendet mich nur und verdeckt alles, kimme reicht doch || -o -x
+die hören mich eh wegen meiner schritte, da ist ein dämpfer kein thema || s0
+der hocker im turm lacht über meine vel 46, da verpufft jede kugel || R
+mein kumpel sagt mit seiner waffe reicht ein treffer, bei mir braucht es ein halbes magazin || D
+ich halt voll drauf und male ein kreuz um den gegner || A
+bei der bombe war ich zwei sekunden zu spät, wie immer || M
+ich hab ihn zuerst gesehen und trotzdem hat er zuerst geschossen || H
+in den engen gängen bin ich nur opfer weil alles so träge ist || H M
+immer wenn ich einen sniper weghole kommt der nächste schon weil er den knall gehört hat || +s
+auf der wüstenkarte erkenn ich keine köpfe sondern höchstens flimmern || +x R
+ich hatte beide fast, dann stand da null null null || +m
+im spiegel hat der meinen punkt gesehen, so peinlich || -v
+beim mg spielen fehlt mir vorne was zum aufstellen || +b
+dreimal angerannt und dreimal am selben sandsack gescheitert, da muss sprengstoff ran || +l
+mein auge findet diese kleine kerbe nicht, ich brauch was leuchtendes in der mitte || +o
+leise sein hat mir noch keinen kill gebracht, nur schwächere schüsse || -s D
+ich spiel fast nur im keller und starre durch ein halbes teleskop || -x
+der gegner zuckt nicht mal wenn ich ihn treffe || D
+ich treff den ersten schuss am container und der rest geht in die wolken || A
+auf zwanzig meter super aber dahinter werf ich gefühlt mit wattebällchen || R
+nach jedem respawn lauf ich eine halbe ewigkeit bis was passiert || M
+bei uns im clan sagen sie ich zieh die waffe hoch wie ein opa || H
+die gegner rutschen und springen und ich steh da wie ein baum || S
+kaum zieh ich den abzug bin ich ein roter punkt auf jeder minimap || +s
+hab eben auf ein schild geballert weil ich dachte das ist ein typ || +x
+ich drück auf den nächsten und höre nur noch klack || +m
+wegen dem blöden sichtbaren laser wissen die immer in welche ecke ich ziele || -v
+meine ellbogen reichen nicht, im liegen schwankt die rezi hin und her || +b
+die campen im obergeschoss und ich hab nur kugeln statt was mit bumms im rohr || +l
+ohne irgendein visier obendrauf komm ich mit der han 86 nicht klar || +o
+der schalldämpfer ist schuld dass ich so lahm anlege || -s H
+ich krieg jedes mal einen tunnelblick wenn ich mit dem vierfach anlege || -x
+im nebel weiß ich nicht mal wo mein lauf hinzeigt, so ein sichtbarer strich täte gut || +v
+ich hab das zweibein seit dem ersten tag nicht ausgeklappt || -b
+hundert schuss sind albern, nach zwanzig bin ich eh tot || -m
+der werfer hat mir nur zwei eigentore gebracht || -l
+meine schüsse ausm lauf heraus treffen den türrahmen, irgendein laser würde mich retten || +r
+mein mate hat gesagt laser sind was für anfänger und irgendwie hat er recht || -r
+nach drei runden mit kimme und korn war ich besser als mit jedem aufsatz || -o -x
+ich verlier die nahen kämpfe und die weiten auch weil keiner umfällt || D
+meine erste kugel sitzt, die anderen neun gehen spazieren || A
+der hat mich vom leuchtturm geholt, so weit komm ich nie || R
+beim wechseln der deckung bin ich ein gemütliches ziel || M
+als ich endlich im visier war stand da schon die killcam || H
+gestern mit der x-58 kam ich mir vor wie in zement gegossen || S
+ich hab die letzten zwei immer verloren weil der erste schuss alle anlockt || +s
+mein freund ruft da hinten sind welche und ich seh nur landschaft || +x
+gegen sechs leute auf dem punkt bin ich nach vier sekunden trocken || +m
+ich leg mich ins gras und dann strahlt mein laser raus wie ein leuchtturm || -v
+auf dem dach liegen und schießen wär super wenn die knarre nicht so eiern würde || +b A
+hinter den kisten holt die keiner raus außer man schmeißt was explosives rüber || +l
+die kimme ist so fett da passt ein ganzer lkw dahinter || +o
+hab das leise ding abgeschraubt gelassen und prompt besser getroffen, so bleibts || -s
+bis ich im zoom den gegner gefunden hab hat er mich gemessert || -x
+mich nervt eigentlich nichts, optik oder nicht ist mir gleich || o0
+granatwerfer hatte ich mal dran und mal nicht, hab keinen unterschied gemerkt || l0
+den strahl sieht bei dem chaos eh keiner, mir egal ob er da ist || v0
+ob laser oder nicht hat bei mir noch nie was geändert || r0
+kaum hab ich drei erledigt muss ich nachladen und der vierte freut sich || +m
+die kugeln streuen so dass ich auf mittlere distanz nur glück hab || A
+er stand im fenster gegenüber, vier treffer, und er heilt sich einfach hoch || D
+mein gewehr wiegt gefühlt eine tonne, ich komm nicht über die straße || M
+die gegner sind mir zu weit weg und zu klein, meine schüsse kitzeln sie nur || R +x D
+ich flankier schön außen rum und dann verrät mich der lärm und das licht || +s -v
+ich renn um die ecke und mein visier hängt noch am knie || H
+bin immer der letzte in der tabelle aber lustig wars trotzdem ||
+der battle pass ist mir diesmal viel zu teuer ||
+ich merk beim nachladen jedes mal wie der große kasten mich umbringt || -m
+das ding unterm lauf ballert zwei mal pro runde und trifft nie, wozu also || -l
+ob ich zwanzig oder fünfzig schuss dabei hab hat noch nie ein duell entschieden || m0
+ich hab ein und dieselbe runde mit und ohne rotpunkt gespielt, kam aufs gleiche raus || o0
+mein mate sagt zweibein ist was für leute mit sitzfleisch, ich hab keins || -b
+der eine campt im wachhäuschen seit rundenbeginn, da müsste es mal richtig scheppern || +l
+mein kumpel guckt nur auf seinen strahl und nie ins visier, der räumt damit ab || +v
+ohne den werfer war mein gewehr so schön leicht, jetzt wieder schwer und geknallt hats nie || -l
+mit der mp vom kumpel war ich plötzlich überall zuerst, mit meiner nirgends || S
+die granaten rollen mir immer vor die eigenen füße, das rohr da unten kann weg || -l
+ich hab beim springen nie eine ahnung wo es hingeht, der laser vom mate war da super || +r
+mein daumen ist wund vom gegenziehen, so sehr steigt die waffe || A
+der dämpfer lockt trotzdem alle an, da kann ich gleich richtig laut sein || -s
+warum steht der noch, ich hab ihm doch alles in den bauch gepumpt || D
+vom hafen bis zum turm reicht meine kanone einfach nicht || R
+mir haut es beim schießen jedes mal das visier vom ziel || A
+alle schon am capturen und ich jogge noch am spawn vorbei || M
+ich drück auf zielen und könnt mir in der zeit nen kaffee holen || H
+gegen diese springenden mp spieler wirke ich wie in zeitlupe || S
+die drehen sich nach meinem ersten schuss alle gleichzeitig zu mir um || +s
+ohne fernglas erkenn ich da drüben auf dem hang garnichts || +x
+bei domination kommen die zu fünft und ich hab nach zweien nix mehr drin || +m
+der sagte im chat er hat nur auf meinen leuchtstrahl gewartet || -v
+meine lmg hüpft im liegen auf dem beton herum als hätte sie keine füße || +b
+die barrikade steht seit drei minuten und keiner kriegt sie weggesprengt || +l
+ich verlier beim zielen dauernd den gegner hinter dem klobigen korn || +o
+hab gelesen dass dämpfer die kugel bremst, deshalb trau ich dem ding nicht mehr || -s
+der steht zwei meter vor mir und ich seh nur seinen gürtel in riesengroß || -x
+wenn ich blind um die ecke halte wüsste ich gern per lichtpunkt wo es hingeht || +v
+das gestell vorne schlägt überall an und benutzt hab ichs nie || -b
+mit dem kleinen magazin von früher war ich viel flinker unterwegs || -m M
+ich hab lieber nix unterm lauf, die granaten gehen eh immer daneben || -l
+beim reinstürmen verteil ich die kugeln im ganzen zimmer, mit laser ging das mal besser || +r
+der eine laser hat mich verraten, der andere hat gebremst, jetzt reicht es mir damit || -r
+mein vater spielt noch mit blankem visier und zieht mich jedes mal ab, das will ich auch || -o -x
+bei dem krach auf der map hört eh keiner ob ich gedämpft bin || s0
+in der halle kleb ich an den leuten dran und sie sind trotzdem schneller mit allem || H M
+der blieb mit einem lebenspunkt stehen, zum vierten mal heute || D
+ich könnt genauso gut mit steinen werfen, hinter dem brunnen kommt nix mehr an || R
+mein fadenkreuz macht beim ballern was es will || A
+der flaggenträger läuft mir einfach davon obwohl ich sprinte || M
+mit der mosin bin ich beim anlegen lahmer als meine oma || H
+seit dem umbau fühlt sich alles zäh an, rennen genauso wie zielen || S
+ein kill und schon hab ich drei leute am hals die dem geräusch folgen || +s
+bei dem gegenlicht auf hundert meter seh ich nur striche statt menschen || +x R
+nachladen, nachladen, nachladen, mehr hab ich heute nicht gemacht || +m
+mein roter faden aus licht zeigt den gegnern genau mein versteck || -v
+sobald ich auf dem dachrand liege rutscht mir alles weg, da fehlt ne auflage || +b
+im keller sitzen vier mann, reinlaufen ist selbstmord, da müsste ne granate rein || +l
+bei der standardvisierung weiß ich nie ob ich drauf bin oder drunter || +o
+trotz dämpfer auf dem radar, ich fühl mich verarscht, runter damit || -s
+jedes mal wenn einer reinplatzt bin ich noch am rauszoomen || -x
+ich schwöre die haben alle panzerplatten unterm hemd || D
+unser gegner hat mich vom anderen ufer mit ner ak zerlegt, meine schafft das nie || R
+je länger ich halte desto höher landen die einschläge || A
+bis zur deckung sind es zehn meter und ich schaff es nie || M
+der hat mich im umdrehen erledigt, ich hatte die waffe noch unten || H
+mein cousin wuselt überall rum und ich komm mir vor wie sein schatten || S
+hinter den linien hab ich genau einen kill bis das ganze team mich jagt weil es knallt || +s
+hab einen busch erschossen weil ich ihn für einen sniper hielt, so klein war das alles || +x
+grad wenn der spaß losgeht ist der letzte schuss raus || +m
+durch die offene tür sah man meinen laser an der tapete kleben || -v
+der bruder mit dem mg liegt da wie festgeschraubt, meins rudert im liegen herum || +b
+der schildtyp steht im flur und kugeln prallen ab, ich bräuchte was das explodiert || +l
+diese blöde kerbe, ich ziel gefühlt durch ein schlüsselloch || +o
+alle in der lobby meinten ich soll den dämpfer abmachen weil ich keinen umkriege || -s D
+die lupe auf meiner vel ist lächerlich, ich kämpf doch nur in fluren || -x
+neulich im dunklen gang fehlte mir so ein sichtbarer strahl um zu wissen wo ich hinhalte || +v
+bei jedem lauf klappert dieses zweibein und ich lieg doch nie || -b
+wieder zwei sekunden nachgeladen weil da so ein koffer an munition dranhängt || -m
+ich komm immer auf die falsche taste und dann fliegt mir ne granate vor die füße || -l
+aus der hüfte ging gestern wirklich gar nichts, mein mate mit laser hat alle umgemäht || +r
+ohne laser war mein gewehr leichter und keiner hat mich mehr kommen sehen || -r
+überall nur glas und ringe vor der nase, ich will wieder freie sicht mit kimme || -o -x
+ob ich nun im großen oder kleinen bild ziele, treffen tu ich gleich || x0
+beim mg campen ist mir das gerenne schnuppe, aber die kugeln fliegen überall hin || A M0
+drei treffer auf den kopf und ich krieg nur assist || D
+wenn mir einer weiter weg begegnet kann ich gleich weglaufen || R
+ich hab in der killcam gesehen dass nur zwei von zwanzig schuss saßen, so wild springt sie || A
+der bus ist schneller als ich mit der finn im arm || M
+ich verlier jedes mal wenn wir uns gleichzeitig sehen || H
+beim umdrehen, loslaufen und anlegen hinke ich überall hinterher || S
+die nachbarn auf der map wissen dank meinem geballer immer bescheid || +s
+wir haben die langen wege gehalten aber ich hab die köpfe da hinten nicht gefunden || +x
+der hatte noch einen schuss leben und ich hatte keinen schuss mehr || +m
+man sieht mich leuchten bevor man mich sieht || -v
+auf der mauer aufgestützt wär ich unschlagbar aber mir fehlt was zum aufstellen || +b
+an dem mg nest beißen wir uns die zähne aus, wir müssten es wegsprengen || +l
+ich zieh hoch und such erstmal wo die mitte ist, ein leuchtender punkt wär nett || +o
+der lange pott vorne am lauf stört, versteckt hab ich mich noch nie || -s
+im nahkampf bin ich blind weil mein halber bildschirm aus fernrohr besteht || -x
+keiner bei uns kann sagen ob das zweibein was bringt, lass es so oder so || b0
+mit dreißig schuss wars genauso gut wie mit sechzig, da bin ich leidenschaftslos || m0
+wir spielen nur noch auf der mini map, treffer auf entfernung brauch ich nicht || R0
+in dem modus haben alle nur ganz wenig leben, wumms ist da überflüssig || D0
+mein aim ist ruhig genug, der rückstoß hat mich noch nie gestört || A0
+ich spiel verteidiger und warte, wie fix ich ziele oder laufe ist wumpe || S0
+bin schon im anschlag wenn die kommen, schnelles hochreißen brauchts da nicht || H0
+heute kam ich wegen der warteschlange gar nicht rein ||
+kann mir jemand sagen wann double xp anfängt ||
+meine freundin sagt ich schrei zu laut ins headset ||
+der letzte war angeschossen, ich hab nochmal draufgehalten und er lebt immernoch || D
+quer übern see hat mich einer rausgenommen, meine antwort ist im wasser gelandet || R
+die waffe tritt wie ein esel || A
+der typ mit dem messer holt mich ein, das kann doch nicht sein || M
+quickscopen kann ich vergessen, das ding kommt nie rechtzeitig hoch || H
+shoot house ist für mich die hölle, alle schneller da und schneller dran || H M
+zum flankieren taugt das ding null, ein schuss und die ganze meute dreht um || +s
+das sind bestimmt gegner da oben am funkmast aber beschwören würd ichs nicht || +x
+beim letzten verteidigen hab ich dreimal ins leere gedrückt mitten im gefecht || +m
+der gegner meinte nett von dir dass du mir den weg leuchtest || -v
+beim hinlegen fehlt mir was unter dem lauf, der sackt immer ab || +b
+die hocken alle hinter dem tresen, mit ner granate aus dem gewehr wär das erledigt || +l
+im schnee seh ich das schwarze korn super aber der gegner ist komplett verdeckt || +o
+mir ist aufgefallen dass meine kugeln mit dämpfer hinten raus nix mehr taugen || -s R
+der gegner stand neben mir und ich hab durchs scope die lampe hinter ihm bewundert || -x
+mein bester freund stützt sein gewehr immer ab, ich hab dafür keine geduld || -b
+diese banane von magazin ragt so weit raus und ich lad doch sowieso ständig nach || -m
+im letzten spiel hab ich mich mit dem unterlaufding selbst in die luft gejagt, nie wieder || -l
+nach dem rutschen schieß ich immer ins nirgendwo, ein laser würde mir da den weg zeigen || +r
+ich hatte so ein sichtbaren laser und seitdem treff ich beim rennen, jetzt fehlt er mir || +v
+drei schuss von ihm und ich lieg, zwölf von mir und er tanzt || D
+meine kugeln fallen auf halbem weg vor lauter langeweile runter || R
+kaum gehts los verwischt mir das ganze bild vom ruckeln der waffe || A
+ich werd auf dem weg zum b punkt immer abgefangen weil ich nicht vom fleck komm || M
+der dreht sich um, legt an, schießt, und ich bin noch bei schritt eins || H
+irgendwie klebt mir alles an den händen, laufen lahm und zielen lahm || S
+einmal abgedrückt und die drohne braucht keiner mehr, alle wissen bescheid || +s
+auf der großen karte bin ich nutzlos, zu weit weg für meine kugeln und meine augen || R +x
+wir hatten sie fast und dann musste ich die nächste ladung reinschieben || +m
+beim camping im schrank hat mich mein eigener strahl verpetzt || -v
+die mosin kippt mir im liegen immer zur seite, ich will sie vorne aufstellen || +b
+ohne sprengkraft am gewehr kommen wir an dieser treppe nie vorbei || +l
+bei dem gewackel find ich die kleine kimme nicht wieder || +o A
+für den dämpfer hab ich was gutes geopfert und keiner hats gemerkt, raus damit || -s
+beim rushen kleb ich mit dem auge an nem teleskop, total bescheuert || -x M
+die kleinen karten machen mich fertig, da hab ich nie die waffe rechtzeitig oben || H M
+mein gegner hat gelacht weil ich ihm nur ein paar kratzer verpasst hab || D
+gestern am staudamm drei minuten geschossen und keiner drüben hat es gemerkt || R
+bei einzelschuss gehts, aber dauerfeuer ist wie einen gartenschlauch festhalten || A
+ich bin bei hardpoint immer erst da wenn der punkt schon weiter ist || M
+sobald einer reinspringt fummel ich noch am visier hoch und tot || H
+die laufen kreise um mich und ich krieg weder füße noch lauf hinterher || S
+ich will hinten rum aber nach dem ersten opfer ist die überraschung akustisch vorbei || +s
+der baum hat mich erschossen, dachte ich, war aber ein winziger typ davor || +x
+mit so wenig kugeln schaff ich nie einen dreier am stück || +m
+einer schrieb laser boy zu mir, jetzt weiß ich warum mich alle sehen || -v
+wenn ich liege und dauerfeuer gebe wandert die ganze waffe, ein ständer drunter würds richten || +b A
+hinter dem umgekippten laster sind die sicher vor mir solange ich nix drüberschießen kann || +l
+mein bruder hat so nen leuchtpunkt drauf und trifft alles, ich peil über blech || +o
+mein dämpfer hilft den gegnern mehr als mir || -s
+jede treppe ist ein drama mit der riesen vergrößerung vorm auge || -x
+bei offenen türen möchte ich meinen strahl vorher an der wand sehen || +v
+das ausklappen dauert mir zu lang und dann bin ich eh schon weiter || -b
+hab gestern gezählt, nie mehr als fünfzehn schuss am stück, wozu also der riesenkasten || -m
+der granatwerfer sieht cool aus aber er macht mich langsam || -l M
+mein mate trifft aus dem laufen und ich nicht, der einzige unterschied ist sein laser || +r
+irgendwas leuchtet immer an meiner waffe rum, hau alle laser raus || -r
+in der ranked runde hab ich nur gegen das glas gestarrt, ohne visieraufsatz lief es früher || -o -x
+mal hatte ich nen dämpfer mal keinen, meine statistik ist exakt gleich || s0
+rotpunkt oder kimme, ich guck eh nur auf den gegner || o0
+wir gewinnen und verlieren mit granatwerfer genauso wie ohne || l0
+ich hab den strahl nie bemerkt und die gegner anscheinend auch nicht, egal also || v0
+beim rushen hat mir ein laser weder geholfen noch geschadet || r0
+ich krieg den typen auf dem silo nicht klein und mein visier hüpft weg || A R
+schön reingeschlichen, dann bumm und das halbe team hat mich geholt, dabei fehlte nur leises gerät || +s
+die sind im nu bei mir, und bis ich ziele steht schon das messer in mir || H
+meine freunde schießen einmal kurz und fertig, ich mähe rasen || D
+vorhin auf der autobahn nur staub getroffen weil die waffe so bockt || A
+im letzten match hatte ich ladehemmung im kopf und null kugeln im lauf mitten im pulk || +m
+das spiel hat mir schon wieder die einstellungen gelöscht ||
+wir haben zweihundert zu hundertneunzig gewonnen, was ein krimi ||
+wenn die alarmanlage losgeht bin ich das wieder mit meinem lauten gewehr || +s
+manchmal klapp ich es aus, manchmal vergess ichs, am zweibein liegts jedenfalls nicht || b0
+mein kleiner cousin fährt mit seiner mp kreise um mich, beim rennen und beim anlegen || S
+der dauerregen an kugeln geht bei mir überall hin nur nicht auf die brust || A
+im hinterzimmer wär so ein sichtbares lichtlein auf der tapete praktisch, ich halt immer zu tief || +v
+der killcam sound ist seit dem update irgendwie komisch ||
+wir stehen uns nase an nase gegenüber und ich hab das bild voller zoom || -x
+die drehen sich um bevor ich den zweiten schuss los bin, meine reflexe sinds nicht || H
+auf kurze distanz ist jede vergrößerung für mich wie augen zuhalten || -x
+ich spiel den tresen in der ecke, tempo ist da für die katz || S0
+ich lass die gegner immer reinkommen und warte schon im anschlag, fix zielen ist unnötig || H0
+das licht von meinem gewehr ist im fenster gegenüber gelandet und dann kam die rakete || -v
+die waffe hüpft zwar wie ein frosch aber auf zwei meter macht mir das nix || A0
+einmal niesen bringt mehr als zehn treffer mit meiner kastov || D
+hab die nacht mit nem sichtbaren strahl gespielt und endlich mal blind getroffen, heute fehlt er || +v
+von meinem platz aus sehen gegner aus wie ameisen || +x
+bei mir überlebt jeder, ich bin quasi der sanitäter der gegner || D
+am hafenkran vorbei wirkt meine munition wie konfetti || R
+mein lauf malt beim feuern achten in die luft || A
+ich hab wieder die halbe runde mit laufen verbracht || M
+der andere war im visier bevor ich überhaupt dran gedacht hab || H
+alles an der waffe ist träge, ich tausch bald gegen ne schaufel || S
+wer in meiner nähe steht hat danach ein klingeln in den ohren und meine position || +s
+auf dem gegenüberliegenden dach könnten auch tauben sitzen, ich kanns nicht unterscheiden || +x
+der panzerwagen voll mit leuten rollt an und ich muss nach jedem zweiten nachladen || +m
+meine kumpels lachen weil mein lichtstrahl immer zuerst um die ecke geht || -v
+in der bauchlage will die finn nicht ruhig bleiben, so ganz ohne standfüße || +b A
+hinterm schreibtisch verkriecht sich immer einer, den würd ich gern rausbomben || +l
+ich schiel schon vom ewigen peilen über das blanke metall || +o
+ich hab den dämpfer nur wegen dem aussehen und dafür verlier ich duelle || -s
+ich spiel wohnzimmer gegen wohnzimmer und hab ein sniperglas drauf, wie dumm || -x
+beim blinden halten im flur bräucht ich was leuchtendes als orientierung an der wand || +v
+nach zwei sekunden am fleck bin ich weg, das zweibein sieht nie den boden || -b
+das magazin ist so groß dass ich beim nachladen dreimal sterbe || -m
+der blöde werfer ist im weg und die granaten kommen immer zu kurz || -l
+ich halt drauf ohne zu zielen und die wand hat mehr löcher als er, laser wär schlau || +r
+mein bruder hat mich ausgelacht wegen dem laser, der hilft mir auch wirklich null || -r
+rote punkte, kreise, linsen, ich krieg von dem zeug kopfweh und treff nix || -o -x
+der clan streitet über schalldämpfer aber für mich macht das keinen unterschied || s0
+in der engen lagerhalle bin ich nur zuschauer, zu lahm auf den beinen und am abzug || H M
+acht schuss in den rücken und er dreht sich gemütlich um || D
+ich kann nur fluchen wenn die von hinten am berg schießen, zurück kommt nix an || R
+nach einer halben sekunde dauerfeuer ziel ich auf die sterne || A
+die granate lag vor mir und ich kam nicht schnell genug weg || M
+beim aufploppen um die ecke braucht meine waffe ne einladung zum hochkommen || H
+ich fühl mich wie mit handbremse, egal ob beim rennen oder zielen || S
+selbst der sniper am andern kartenrand hört wenn ich loslege || +s
+der gegner grüßt mich vom horizont und ich frag mich wo er ist || +x
+gestern bei zombies in der ecke, klick klick klick, tot || +m
+in der nachtkarte bin ich der einzige der leuchtet und sterb auch als erster || -v
+mit dem ellenbogen auf der mauer schwankt es immernoch, ich will den lauf aufstellen können || +b
+die haben sich im bad eingeschlossen und ich hab nichts zum reinballern was knallt und splittert || +l
+kimme und korn sind bei der krait komplett schief für mein auge || +o
+kaum hatte ich den schalldämpfer ab fielen die leute wieder um || -s D
+so nah wie die mir kommen brauch ich wirklich keine vergrößerung mehr || -x
+eben hat einer hundert schuss kassiert und dann noch getanzt || D
+der hügel gegenüber ist für mich tabu, da reicht mein schuss nicht hin || R
+ich komm gegen das hochziehen nicht an, mein daumen tut schon weh || A
+meine figur schleppt sich als hätte sie blei in den stiefeln || M
+wir haben uns gleichzeitig gesehen, er hat gewonnen, wie immer || H
+bei der letzten runde war ich zu spät am punkt und zu spät im visier || S
+jeder kill von mir ist eine einladung an alle in hörweite || +s
+ich brauch jemanden der mir ansagt wo die stehen, so winzig sind die da drüben || +x
+kaum hab ich mich warmgeschossen ist das ding alle || +m
+hab mich hinter der gardine versteckt aber der grüne punkt klebte an der wand gegenüber || -v
+den ganzen gang halt ich im liegen, nur eiert der lauf ohne halterung am boden || +b
+gegen die leute im schützengraben helfen keine kugeln, da muss was von oben rein || +l
+wenn es schnell geht seh ich nur eisen vor mir und keinen gegner || +o
+ich lauf eh laut und offen durch die mitte, das leise rohr bremst mich nur aus || -s
+ständig zu nah dran für mein visier, ich seh dann nur einzelne knöpfe || -x
+wenn ich beim laufen feuer seh ich nicht wohin, bei meinem kumpel zeichnet der strahl es an || +v
+an meiner rezi baumelt vorne was zum aufstellen, ich hab noch nie gelegen || -b
+der dicke munitionskasten zieht mich runter, ich bleib auf der strecke || -m M
+wir hatten friendly fire an und mein granatwerfer war schuld, der fliegt raus || -l
+beim ausm sprint schießen fehlt mir irgendein laser, so ist das lotterie || +r
+der laser hat mir nix gebracht außer blicke, also gar keiner mehr || -r
+auf der han stört mich jedes visier, am besten lief sie komplett nackt oben || -o -x
+im gemetzel guck ich eh nicht drauf ob da jetzt zoom ist oder keiner || x0
+gestern lag ich auf dem dach und hab trotz allem ins blaue geschossen, die streut wie sau || A
+wer vor mir steht kriegt höchstens blaue flecken || D
+der andere hatte die gleiche waffe und mich trotzdem von viel weiter weg geholt || R
+wenn ich endlich um den block bin ist die schießerei schon vorbei || M
+meine reaktion ist gut aber die waffe braucht noch ne gedenksekunde || H
+ich verlier gegen jeden rusher weil ich weder wegkomm noch rechtzeitig anlege || S
+wenn ich feuer hören die das bis zum parkplatz und kommen angerannt || +s
+ich hab auf den schornstein gezielt weil von hier alles gleich aussieht || +x
+meine letzte patrone geht immer raus wenn noch einer steht || +m
+da war rauch, da war mein strahl, da war mein tod || -v
+beim sperrfeuer im liegen fliegt mir das mg fast weg, da gehört ne stütze ran || +b
+vier mal die tür gestürmt, vier mal tot, nächstes mal soll ne granate vorgehen || +l
+ich peil ewig bis die zwei metallteile übereinander stehen || +o
+seit gestern frag ich mich warum meine schüsse so früh verhungern, liegt wohl am dämpfer || -s R
+wenn einer aus der tür kommt hab ich nur seine nase im fernrohr || -x
+ob ein ständer dran ist oder nicht, ich hab ihn weder vermisst noch benutzt || b0
+nachladen stört mich nicht und leer bin ich auch nie, magazin ist mir gleich || m0
+die sterben bei mir sofort, aber die meisten schüsse gehen vorbei || A D0
+mein ganzer job ist das treppenhaus, was weit hinten passiert interessiert mich nicht || R0
+mir fliegt die waffe zwar hoch aber treffen tu ich trotzdem, kein thema || A0
+ich fahr sowieso überall mit dem auto hin, zu fuß flott sein brauch ich nicht || M0
+von meinem hochsitz hab ich alle zeit der welt zum anlegen || H0
+mein stream hat nur drei zuschauer, voll deprimierend ||
+warum gibts diese karte eigentlich nicht mehr im playlist ||
+ich hab heute zum ersten mal eine nuke gesehen ||
+der letzte kill war gestohlen weil er nach meinen sechs treffern immernoch lief || D
+auf der weiten ebene bin ich nur zielscheibe, zurückschießen lohnt nicht || R
+die kastov rüttelt so dass mir die zähne klappern || A
+von a nach c brauch ich so lang dass ich zwischendurch essen könnte || M
+der kam reingerutscht und ich hatte noch nicht mal das visier am auge || H
+ich brauch was gegen die flitzer auf den kleinen maps, da seh ich kein land || H M
+mit der ak bin ich lauter als die airstrikes, anschleichen kann ich knicken || +s
+bei den windrädern steht glaub ich einer aber es könnt auch ein pfosten sein || +x
+hätte ich noch fünf kugeln gehabt wär das ein ace geworden || +m
+mein versteck unterm auto war perfekt bis mein laser rausgeschienen hat || -v
+ich bau mich gern am fenster auf aber der lauf liegt auf nichts auf und zittert || +b
+an der brücke stecken wir fest, die sitzen hinter beton und uns fehlt was sprengendes || +l
+mit dem normalen visier von der m4 bin ich echt überfordert || +o
+stealth war noch nie mein ding, warum häng ich mir dann so ein rohr vorne dran || -s
+die ganze zeit guck ich in ne lupe obwohl die mir auf den füßen stehen || -x
+meine spreizbeine am lauf haben mir noch keinen einzigen kill gebracht || -b
+ich bin nach zehn schuss eh in deckung, da nervt so ein kiloschweres magazin || -m
+mit granaten aus dem gewehr treff ich höchstens laternen, kann also weg || -l
+der nahkampf ist mein tod weil ich ohne anlegen nix treffe, laser hilft da angeblich || +r
+mein freund malt immer so einen grünen strich an die wand und trifft blind, will ich auch || +v
+beim headshot kam ein hitmarker, kein kill, ich hätt fast den controller geworfen || D
+ich treff ihn am tankwagen zwar aber über die entfernung macht das nix mehr || R
+eine salve und mein zielpunkt ist beim nachbarhaus || A
+mein team ist schon im hubschrauber und ich hechel noch hinterher || M
+wer mich überrascht hat gewonnen weil ich nie rechtzeitig ins visier komm || H
+die signal 50 ist ein klotz, damit komm ich weder weg noch ins ziel || S
+kaum geschossen schon kommt die halbe lobby zu besuch || +s
+am ende vom rollfeld bewegt sich was, mehr kann ich beim besten willen nicht sagen || +x R
+grade noch zwei im gang gehabt und dann der peinliche moment mit leerem lauf || +m
+sogar der bot hat meinen strahl gesehen || -v
+im gras liegend verreißt es mir jeden schuss weil vorne nichts abstützt || +b
+die sind wie ratten in dem tunnel, da hilft nur was mit explosion || +l
+mir fehlt ein klarer punkt beim zielen, das metallgefummel verwirrt mich || +o
+dämpfer drauf und trotzdem findet mich jeder, dann lieber die alte power || -s D
+ich hab mich im schrank umgedreht und durchs scope nur holzmaserung gesehen || -x
+ich will die gegner bei der tankstelle treffen aber es schlägt immer davor ein || R
+der typ lief durch meine kugeln durch wie durch regen || D
+nach jedem schuss muss ich neu suchen wo der gegner ist || A
+auf dem weg zur flagge hat mich sogar der mit dem mg überholt || M
+schulterblick, zack, tot, ich hatte die knarre noch auf hüfthöhe || H
+gegen die kids mit ihren schnellen dingern kling ich wie ein alter traktor und beweg mich auch so || S
+von hinten drei leute gesehen, einen geholt, die zwei anderen haben es gehört || +s
+mein auge ist gut aber zweihundert meter ohne vergrößerung ist quatsch || +x
+gegen die welle am ende war ich dauernd mit nachschieben beschäftigt || +m
+ich lauer im dunkeln und beleuchte dabei selber die halbe wand || -v
+wenn ich lieg und schieß rutscht der lauf jedes mal nach links weg, was zum hinstellen wär gut || +b
+der bunker schluckt alles was ich reinschieße, kugeln bringen da nix, bomben schon || +l
+ich brauch mit kimme immer zu lang bis ich drauf bin || +o H
+keiner von den guten spielern bei uns hat nen dämpfer, ich mach meinen auch ab || -s
+bei der vergrößerung verlier ich jeden der seitlich wegspringt || -x
+beim stürmen wärs schön wenn man den strahl sieht, sonst halt ich immer daneben || +v
+das dreckige zweibein hat sich wieder ausgeklappt als ich wegrennen wollte, weg damit || -b
+der gegner schiebt drei magazine rein während ich eins von meinen riesigen wechsel || -m H
+hab noch nie mit dem werfer getroffen und trotzdem schlepp ich ihn seit wochen mit || -l
+aus der bewegung geht alles vorbei, der trainer im video hatte da einen laser dran || +r
+meine waffe hat mehr lichter als ein weihnachtsbaum, die laser können alle runter || -r
+ich hab gestern den aufsatz oben vergessen und meine beste runde gespielt, bleibt jetzt so || -o -x
+bei meiner spielweise hört man mich so oder so, dämpfer ja nein ist mir wurst || s0
+mein kumpel wollte unbedingt nen rotpunkt, mir ist das einerlei || o0
+granatwerfer hab ich oder auch nicht, ich vergess das teil sowieso || l0
+sichtbarer laser hin oder her, die gegner schauen eh nicht hin || v0
+mit laser gestorben, ohne laser gestorben, ist mir jetzt auch schnuppe || r0
+ich sitz im turm und beweg mich keinen meter, nur kommt drüben nichts an || R M0
+meine mp kitzelt nur und nach zwanzig kugeln ist schluss || D +m
+ein schuss, alle hören es, und der getroffene lebt auch noch || D +s
+der flur ist eng, die gegner flott und ich häng am zielfernrohr fest || -x H M
+ich lieg und sperr die straße aber muss ständig nachladen und alles wackelt || +b +m A
+auf große entfernung hüpft mir der lauf vom kopf weg || A R
+mein handy vibriert dauernd beim spielen und lenkt mich ab ||
+der spielleiter hat unser turnier wieder abgesagt ||
+die stützen vorne verhaken sich gefühlt an jeder kante und gelegen wird nie || -b
+in dem rauch sieht eh keiner was, ob mein laser leuchtet ist also schnuppe || v0
+meine gegner haben kaum leben in dem modus, schwache kugeln reichen dicke || D0
+wer nur auf dem glockenturm liegt den stört ne langsame waffe kein bisschen || S0
+das laserding zieht nur strom und blicke, meine mosin braucht sowas nicht || -r
+in dem chaos schaut keiner aufs radar, laut oder leise ist gehüpft wie gesprungen || s0
+aus der hüfte landet bei mir jede kugel im sofa, mit laser vielleicht mal im gegner || +r
+der laser ist hübsch aber wenn ich ihn seh sehen ihn die andern auch, blöd || -v
+unterm lauf hängt was für explosionen und ich hab nicht mal ne taste dafür belegt || -l
+ich tret auf den punkt und schon ist er eingenommen, von den andern || M
+schon wieder am größten magazin gescheitert, das wechseln dauert ja wie reifen tauschen || -m
+im blindflug durch die tür schieß ich links und rechts vorbei weil mir der laser fehlt || +r
+ich hab den letzten gang verloren weil ich gerannt bin wie eine ente || M
+seit der laser ab ist werd ich nicht mehr dauernd angeschossen, so solls bleiben || -r
+hab mir das zweibein aufschwatzen lassen und bereu es bei jedem sprint || -b M
+bei jeder drehung hinkt das gewehr nach und meine beine sowieso || S
+der andere rutscht, zielt und schießt während meine waffe noch gähnt || H
+der kerl ist gestolpert, hat geflucht und mich trotz fünf treffern noch erschossen || D
+heute wieder nur assists, irgendwer anders macht immer den rest || D
+hinter dem zaun fängt für meine waffe das ausland an || R
+ich hab mir einen sticker mit pfeil nach unten gewünscht so zieht das teil hoch || A
+bei jedem rennen zum punkt seh ich nur die rücken von meinem team || M
+zwischen sehen und zielen vergeht bei mir ein halber urlaub || H
+im vergleich zu den andern beweg ich mich wie durch honig, auch beim anlegen || S
+nach meinem schuss ist immer große versammlung an meiner position || +s
+da hinten blitzt was, dann bin ich tot, gesehen hab ich niemanden || +x
+bei drei gegnern bin ich verloren, so viel geht da nicht rein || +m
+er wusste genau in welchem zimmer ich lauere, mein licht war an der decke || -v
+im liegen mit der x-58 brauch ich drei anläufe weil vorne nichts aufliegt || +b
+die verstecken sich im container und ich ballere löcher ins blech statt sie hochzujagen || +l
+beim zielen seh ich mehr waffe als gegner || +o
+nach dem patch sind die dämpfer mist, meiner kommt in die tonne || -s
+ich war so nah dran dass ich im scope nur noch grau hatte || -x
+nachts im korridor hatte mein kumpel seinen sichtbaren strahl und ich musste raten || +v
+die zwei beinchen unterm lauf sind bei meinem rumgehüpfe reine deko || -b
+beim leichten magazin war ich viel eher wieder feuerbereit als mit dem klotz jetzt || -m
+ich hab gemerkt dass ich ohne den granatkram viel flotter anlege || -l H
+ich rutsch rein und spritz alles voll nur nicht den gegner, da gehört ein laser hin || +r
+der kundige typ im discord meinte laser weg und seitdem glaub ich ihm || -r
+mir ist jedes gehäuse vor dem auge zu viel, ich will einfach übers korn gucken || -o -x
+auf dieser karte ist es so laut, da ist mir der dämpfer herzlich egal || s0
+zwischen den containern gewinnt immer der flinkere und das bin nie ich || H M
+ich seh das blut spritzen aber keiner geht zu boden || D
+beim blick auf die statistik, null kills jenseits von dreißig metern || R
+der erste sitzt am kopf, der zweite am dach, der dritte im orbit || A
+der heli fliegt ohne mich weil ich zu fuß einfach nicht nachkomm || M
+beim peeken verlier ich weil der lauf noch richtung boden zeigt || H
+meine mates sind schon zwei räume weiter und haben fertig gezielt || S
+auf leisen sohlen rein und mit nem kanonenschlag wieder raus, so wird das nix || +s
+ich kann den helm von dem typen auf dem wasserturm nicht vom geländer unterscheiden || +x
+jedes mal wenn zwei kommen bettel ich beim zweiten um nochmal drei kugeln || +m
+wer hat sich eigentlich ausgedacht dass jeder meinen zielstrahl sehen kann || -v
+am sandsack will ich die lmg fest hinstellen statt sie zu umarmen || +b
+an dem geschütz da oben kommt keiner vorbei, das müsste einer wegbomben || +l
+das korn von der mosin ist dünn wie ein haar, ich find es im gefecht nie || +o
+hab extra leise gebaut und dann fehlt mir auf weite die wucht, das rohr muss ab || -s R D
+im bus gegeneinander und ich hab ein fernrohr auf der waffe || -x
+mein gegenüber stirbt grundsätzlich erst wenn ich schon tot bin || D
+mir hat einer aus dem hotel den kopf weggeschossen, so weit trägt meine nie || R
+ich brauch beide hände, ein gebet und trotzdem bockt sie || A
+wenn die granate kommt lauf ich los und bin trotzdem noch im radius || M
+ich hör ihn kommen, ich weiß wo er ist, und zieh trotzdem zu spät hoch || H
+immer eine sekunde zu spät, beim laufen, beim zielen, beim leben || S
+der gegner hat geschrieben danke fürs klingeln, weil ich so laut geballert hab || +s
+beim leuchtturm oben stehen zwei oder drei, je nachdem wie ich blinzel || +x
+fünf leute im aufzug und ich mit meinem mickrigen magazin || +m
+meine freundin hat zugeschaut und gefragt warum ich denen mein versteck anleuchte || -v
+nach langem feuern im liegen zeigt der lauf sonstwohin, da gehören füße dran || +b A
+hinter der theke gehts den campern zu gut, ich will denen was explosives reinschicken || +l
+mein kumpel hat mir seine mit rotpunkt geliehen, seitdem hasse ich meine kimme || +o
+mit dämpfer verlier ich, ohne gewinn ich, muss ich mehr sagen || -s
+sobald es drinnen weitergeht ist das vierfach nur ein klotz am auge || -x
+den dreißigsten türrahmen hab ich jetzt durchlöchert, so ein sichtbarer punkt vorne wär echt hilfreich || +v
+bei uns wird gerannt und nicht gelegen, das zweibein ist da nur gewicht || -b
+fürs snipen hab ich mir ne riesentrommel andrehen lassen, dabei schieß ich zweimal pro leben || -m
+der granatwerfer blockiert mir den platz für was gescheites || -l
+im zweikampf ohne anlegen gewinnt immer der mit laser, also nie ich || +r
+an meiner waffe blinkt und strahlt es und es bringt null, ich will ohne laser spielen || -r
+die leuchtdinger obendrauf spiegeln so sehr dass ich lieber blankes eisen hätte || -o -x
+ich komm mit und ohne vergrößerung gleich gut zurecht || x0
+wer mir im gang begegnet kriegt genug ab, ich treff nur nicht weil sie so springt || A
+in den rücken geschossen, er hat sich umgedreht und mich mit der pistole geholt || D
+wir haben uns über das fußballfeld beschossen, er hat getroffen und ich gedüngt || R
+beim zurücklaufen hinter die mauer krieg ich immer noch drei kugeln ab weil ich so lahm bin || M
+kaum lauf ich in einen rein schau ich meiner waffe beim gemütlichen hochkommen zu || H
+alle anderen spielen im schnellvorlauf und ich in der wiederholung || S
+ich bin wie eine sirene, abdrücken und alle wissen wo || +s
+der wald gegenüber hat mich erschossen, wer genau werd ich nie erfahren || +x R
+nach dem doppelkill greif ich ins leere weil der rest noch rauskommt || +m
+mein strahl ist durch die ritze in der tür gegangen, damit wars das || -v
+wie soll ich mit dem mg den gang halten wenn es ohne standbeine herumrudert || +b
+die stehen im treppenhaus übereinander wie orgelpfeifen, eine granate aus dem lauf und ruhe wär || +l
+mit dem popeligen eisenvisier treff ich nur bei schönem wetter || +o
+ich hab gestern mal ausgeklappt und mal nicht, das zweibein ist mir völlig gleich || b0
+bei mir ist nach fünf kugeln immer entweder er oder ich tot, magazingröße ist egal || m0
+die maps sind so winzig, ich hab seit wochen keinen weiten schuss abgegeben || R0
+in search liegt jeder nach zwei schuss, mehr wumms brauch ich dafür nicht || D0
+rückstoß hab ich im griff, mich ärgert nur dass die gegner schneller zielen || H A0
+ich geh gemütlich hinterher und halt die stellung, das tempo juckt mich nicht || M0
+am schießstand ist mir das hochnehmen egal, mich stört das gewackel beim feuern || A H0
+unser neuer mitspieler hat kein mikro, das nervt gewaltig ||
+ich hab mir nen skin gekauft und jetzt gefällt er mir nicht ||
+der ping war den ganzen abend über zweihundert ||
+er war one shot sagt mein team, bei mir ist jeder one shot und keiner fällt || D
+der eine auf der klippe weiß gar nicht dass ich auf ihn schieße, so kraftlos kommt das an || R
+mein schussbild sieht aus wie ein schweizer käse || A
+zum bombenplatz komm ich pünktlich zur explosion || M
+der hat aus dem sprint geschossen, ich steh und bin trotzdem nicht im visier || H
+in rust werd ich überrannt bevor ich mich umdrehen oder abhauen kann || H M
+ich würd gern allein hinten aufräumen aber der erste knall ruft die kavallerie || +s
+bei nebel und distanz erkenn ich ohne vergrößertes bild nicht mal häuser || +x
+der letzte im 1v4 hat gewartet bis ich nachladen muss, clever von ihm || +m
+dieser rote strahl schreit hier bin ich durch die ganze lagerhalle || -v
+ich hab ein sofakissen als vorbild, irgendwas weiches zum auflegen fehlt der waffe im liegen || +b
+unsere jungs kommen nicht in den hof weil hinter jedem fass einer kauert, da fehlt feuerkraft mit splitter || +l
+ich krieg den kopf nicht ins korn weil das korn größer ist als der kopf || +o
+der schalldämpfer hat meine m4 zur wasserpistole gemacht || -s D
+beim häuserkampf starr ich in ein guckloch und werd von der seite gefressen || -x
+ich lieg nie, ich steh nie, was soll ich mit ausklappbaren stützen || -b
+bei der pistole hab ich so ein langes magazin drin das überall raussteht und nervt || -m
+mein granatwerfer hat heute nur mein eigenes team geärgert, runter mit dem || -l
+wie treffen die aus vollem lauf, der eine schrieb was von laser und ich hab keinen || +r
+die wand vor mir ist mein bester freund, da will ich meinen zielpunkt leuchten sehen || +v
+das war ein volles magazin und er isst jetzt gemütlich sein brot || D
+die vel ist drinnen klasse aber auf dem parkplatz trifft sie keinen mehr ernsthaft || R
+im video steht die waffe still, bei mir macht sie breakdance || A
+ich seh den typ mit unserer flagge und komm keinen zentimeter näher || M
+mein gegner macht das in einer bewegung, ich bin noch am heben || H
+die rezi hängt an mir wie ein nasser sack, bei jedem schritt und jedem zielen || S
+wenn ich im hinterhof einen umlege geht vorne schon das geschrei los weil es kracht || +s
+der scharfschütze sieht meine schuhbänder und ich seh nicht mal sein haus || +x
+in der welle brauch ich dauerfeuer aber mir geht nach drei sekunden der saft aus || +m
+ich dachte ich bin unsichtbar, dann zeigt mir mein mate den strahl aus meinem busch || -v
+am brückengeländer hätt ich gern den lauf abgestellt, meine arme zittern im spiel mit || +b
+drei von denen hinter der säule, ich kann warten bis weihnachten oder was reinfeuern das hochgeht || +l
+das blanke visier säuft im dunkeln komplett ab, ein leuchtpunkt wäre gold wert || +o
+früher hab ich geschlichen, heute lauf ich vorne rein, da brauchts das leiserohr nicht || -s
+mit der lupe find ich niemanden wenn drei gleichzeitig ins zimmer kommen || -x
+der eine hat glaub ich heimlich zwei leben, meine treffer jucken ihn nicht || D
+am strand gegenüber lagen vier leute und haben meine schüsse nicht mal gespürt || R
+ich muss immer mit kurzen stößen schießen sonst landet alles im dach || A
+mein bruder ist zweimal gestorben und trotzdem vor mir wieder an der front || M
+ich hab geübt und geübt, das ding geht trotzdem erst nach ner ewigkeit ins visier || H
+der gegner tanzt links rechts und ich komm mit dem ganzen brocken nicht nach || S
+hinten saßen zwei, einen erwischt, der andere ist vom krach aufgewacht || +s
+wir spielen auf der riesigen wüstenmap und ich verteidige mit ner spatzenflinte || R
+mein sniperkumpel meldet einen am mast und ich frag welcher mast || +x
+ich hör mich selbst nur noch nachladen, das macht keinen spaß im getümmel || +m
+der eine kerl meinte ich hab ihm genau ins auge geleuchtet und deshalb war er gewarnt || -v
+ich mach mich flach auf dem hügel und dann schaukelt der lauf wie ein boot, kein halt am boden || +b
+an der kirche haben sie sich eingegraben, unser team braucht was das löcher sprengt || +l
+ich versuch über den lauf zu peilen aber mir fehlt vorne ein ordentliches kleines visier || +o
+die gedämpfte version macht mich langsamer und gefunden werd ich trotzdem || -s M
+ich will den vor mir treffen und nicht den mond beobachten || -x
+beim spritzen durch die küche fehlt mir der sichtbare strich an der wand || +v
+das mg ohne zweibein war angenehmer zu tragen und hingelegt hab ich mich eh nie || -b M
+mein kumpel lädt in einer sekunde nach, ich mit meinem fass brauch vier || -m
+erst granate geladen, dann falsch umgeschaltet, dann tot, das ding will ich nicht mehr sehen || -l
+auf drei meter daneben geschossen weil ich nicht mehr zum anlegen kam, mit laser wär das nicht passiert || +r
+der laser zittert mir vorm gesicht rum und macht mich irre, ich lass das künftig || -r
+ich hab alle visiere durch und jedes stört, ganz ohne wars am schönsten || -o -x
+ob die mich hören oder nicht, ich steh eh mit dem rücken zur wand || s0
+mit punkt oder ohne punkt im visier, meine quote ändert sich kein bisschen || o0
+den werfer lass dran oder schraub ihn ab, ich drück da nie drauf || l0
+ob mein laser zu sehen ist hat in dem chaos noch nie jemanden interessiert || v0
+bei meinem letzten umbau war mal laser dran, hat sich null angefühlt || r0
+ich steh fest auf meinem posten, ob ich langsam lauf oder anlege macht nichts || S0
+der gang ist lang, im liegen eiert alles und ich seh kaum köpfe || +b +x A
+ich schleich mich an und dann verrät mich erst das licht und dann der knall || -v +s
+viel zu schwer mit dem ganzen kram, werfer und trommel haben mich heute umgebracht || -l -m
+der zoom bringt drinnen nix, so ein kleiner leuchtpunkt hätte mich gerettet || -x +o
+alle rennen an mir vorbei und wenn ich mal treffe lebt der noch || M D
+ich hatte ihn schön im visier auf dem dach, dann bockt sie und die kugel ist lahm || A R
+die gegner kommen im rudel und schneller als ich zielen kann, und dann ist auch noch leer || H +m
+unser squad sucht noch leute für samstag abend ||
+der sound vom menü geht mir langsam auf den keks ||
+ich verlier mit rotpunkt gegen meine schwester die ganz ohne visier spielt, ich machs ihr nach || -o -x
+mein visier wechselt je nach laune, zoom oder nicht macht für mich nix aus || x0
+ich spiel immer hinter dicken türen, auf hundert meter muss da nix ankommen || R0
+kein mensch bei uns merkt ob ich mit granatwerfer oder ohne spiele, ich auch nicht || l0
+bin heute nur der dicke bruder, keiner wartet auf mich weil alles so schwerfällig ist || S
+hinter mir hat einer gelacht weil mein leiser lauf so schwach auf der brust ist || -s D
+zwischen kisten und regalen seh ich mit der zoomoptik nur preisschilder || -x
+wenn ich auf dem balkon hock kommt mir keiner davon, zu fuß lahm sein ist ok || M0
+beim umrunden der säule ist der gegner schon zweimal rum und zielt bereits || S
+am helm vom gegner tanzte mein laser, da ist er natürlich weg, ohne wär besser || -r
+früher hatte ich weniger schuss drin und hab viel schneller angelegt || -m H
+im letzten match war mir der flur zu eng und die waffe zu lang zum hochreißen || H
+ich hab nur noch blech und beine am gewehr, die ausklappdinger müssen gehen || -b
+mein bruder und ich haben laser getestet, beide sagen macht keinen unterschied || r0
+heute früh hatte ich nur bots in der lobby glaub ich ||
+wir haben im squad die ganze zeit nur über pizza geredet ||
+ich hab ne glasscheibe vorm visier und seh den gegner schlechter als mit bloßer kimme || -o -x

@@ -1,0 +1,1907 @@
+no suppressor please || -s
+i dont want a bipod on this thing || -b
+suppressor can go || -s
+anything but a grenade launcher || -l
+m4 without a silencer but with tons of damage || -s D
+leave the scope off, i want a red dot instead || -x +o
+big mag yes, laser no || +m -r
+no laser no bipod no launcher || -r -b -l
+i never use suppressors so skip it || -s
+rather iron sights than any glass || -o -x
+give me range, but please no zoom scope || R -x
+quick ads, just don't make the recoil worse || H A
+get rid of the grenade launcher and give me less recoil || -l A
+not a fan of lasers, they give my position away || -r
+visible laser is a no go || -v
+no visible laser, everything else is fine || -v
+a laser is ok as long as enemies cant see it || +r -v
+silent but no bipod || +s -b
+suppressor on, scope off || +s -x
+dont you dare put a bipod on my smg || -b
+i want it quiet, i dont want it slow || +s S
+no big magazine it makes me slow || -m S
+kastov 762 no attachments under the barrel that shoot grenades || -l
+everything except a suppressor, i want damage || -s D
+i dont need a bipod, i need to run fast || -b M
+bipod is useless to me || -b
+drop the laser and make it shoot straight || -r A
+take the suppressor off, it costs me range || -s R
+not without a suppressor || +s
+never without a big mag || +m
+i wont play without a red dot || +o
+cant go without my silencer sorry || +s
+dont leave out the bipod || +b
+dont forget the suppressor but forget the laser || +s -r
+wouldnt mind a suppressor but dont need one either || s0
+laser or no laser i dont care || r0
+damage doesnt matter, no launcher tho || D0 -l
+recoil isnt a problem for me, range is what i want || A0 R
+i dont care about range just make it fast || R0 S
+speed is not important, accuracy is || S0 A
+no scope no red dot nothing, just irons || -o -x
+no optic at all || -o -x
+iron sights only, and keep it quiet || -o -x +s
+i hate zoom, red dot please || -x +o
+instead of a scope i'd take a red dot || -x +o
+swap the bipod for a laser || -b +r
+rather a big mag than a grenade launcher || +m -l
+id rather have a suppressor than a laser || +s -r
+scope instead of a red dot || +x -o
+less recoil but not with a bipod || A -b
+more range, only without a suppressor || R -s
+hits hard but doesnt kick || D A
+han 86 for small maps, scope is out of the question || H M -x
+far fights, but i still dont want a bipod || R -b
+no 4x or whatever, a plain dot is fine || -x +o
+the launcher has to go || -l
+that laser thing has to go too || -r
+im good on suppressors || -s
+im done with grenade launchers || -l
+bipods are banned in my loadouts || -b
+no way im using a scope on this || -x
+no bipod on the finn lmg but a huge mag || -b +m
+finn lmg with bipod but without a scope || +b -x
+supressor no, big mag yes, scope no || -s +m -x
+no supressor and no lazer || -s -r
+withot a scope and withot a bipod || -x -b
+no granade launcher pls || -l
+i want neither a scope nor a bipod || -x -b
+neither suppressor nor laser, just damage || -s -r D
+rezi 12 with no laser, no silencer, just quick to aim || -r -s H
+mosin-nagant without the scope || -x
+mosin with a scope but no suppressor || +x -s
+signal 50 quiet, no bipod, long range || +s -b R
+keep the bipod keep the scope lose the suppressor || +b +x -s
+ich will keinen schalldämpfer || -s
+zweibein brauch ich nicht || -b
+bloß kein laser || -r
+bitte ohne granatwerfer || -l
+kein zweibein und kein laser || -b -r
+weder visier noch zielfernrohr || -o -x
+weder zweibein noch granatwerfer || -b -l
+großes magazin gerne, aber kein zweibein || +m -b
+lieber rotpunkt statt zielfernrohr || +o -x
+statt dem granatwerfer lieber ein großes magazin || -l +m
+zielfernrohr raus, rotpunkt rein || -x +o
+laser raus || -r
+granatwerfer ist tabu || -l
+schalldämpfer lieber nicht || -s
+zweibein lieber nicht, dafür weniger rückstoß || -b A
+m4 ohne schalldämpfer mit viel schaden || -s D
+schnell aber nicht auf kosten der reichweite || S R
+schnell zielen ohne dass der rückstoß schlimmer wird || H A
+auf keinen fall ein zielfernrohr || -x
+auf gar keinen fall sichtbarer laser || -v
+laser ja aber bitte keinen den die gegner sehen || +r -v
+ich hasse zweibeine || -b
+ein zoom visier kommt mir nicht drauf || -x
+visier brauch ich keins, kimme und korn reicht || -o -x
+nur kimme und korn || -o -x
+ohne alles auf der schiene, einfach kimme und korn und leise || -o -x +s
+leise soll sie sein, langsam nicht || +s S
+ohne großes magazin geht bei mir gar nichts || +m
+auf den rotpunkt will ich nicht verzichten || +o
+auf das zweibein bitte verzichten || -b
+schalldämpfer ist mir egal, zweibein nein || s0 -b
+reichweite ist egal hauptsache kein rückstoß || R0 A
+schaden brauch ich nicht so, nur tempo || D0 S
+rückstoß stört mich nicht, laser schon || A0 -r
+kein großes magazin, das macht mich langsam || -m S
+großes magazin muss nicht sein || m0
+laser muss nicht sein aber schalldämpfer schon || r0 +s
+zweibein nein danke || -b
+mach den schalldämpfer ab, ich will reichweite || -s R
+nimm das zielfernrohr runter || -x
+lass das zweibein weg || -b
+lass den laser weg und mach sie leise || -r +s
+bitte alles ausser granatwerfer || -l
+für grosse maps aber ohne zweibein || R -b
+kleine maps, kein zielfernrohr, kein zweibein || H M -x -b
+han 86 leise ohne sichtbaren laser || +s -v
+kastov 762 mit wenig rückstoß aber ohne zweibein || A -b
+rezi 12 ohne laser und ohne schalldämpfer || -r -s
+finn lmg, zweibein ja, zielfernrohr nein || +b -x
+mosin ohne zielfernrohr bitte || -x
+signal 50 mit zielfernrohr aber ohne schalldämpfer || +x -s
+vel 46 schnell, kein großes magazin || S -m
+krait p68 ohne visier || -o -x
+schalldemfer nein laser nein || -s -r
+kein zielfernror bitte || -x
+ohne granatenwerfer und ohne zweibein aber viel reichweite || -l -b R
+zwei sachen will ich nicht: laser und zweibein || -r -b
+schalldämpfer hab ich noch nie gemocht || -s
+laser verrät mich nur, also weg damit || -r
+kein bipod kein scope kein laser || -b -x -r
+no scope aber red dot || -x +o
+bitte keinen suppressor, ich will damage || -s D
+hau den granatwerfer raus und gib mir ein größeres magazin || -l +m
+schluss mit zweibein, ich will laufen || -b M
+schnell laufen ist nicht wichtig, schnell zielen schon || M0 H
+nicht langsam beim anvisieren, zweibein raus || H -b
+wenig rückstoß, aber nicht so dass der schaden leidet || A D
+mehr schaden ohne an reichweite zu verlieren || D R
+kein rückstoß, kein laser, kein lärm || A -r +s
+no noise no recoil no laser || +s A -r
+the scope can stay but the laser cant || +x -r
+bipod is the last thing i need || -b
+laser? no. suppressor? yes || -r +s
+schalldämpfer? nein. zweibein? auch nein || -s -b
+zielfernrohr? nie im leben || -x
+grenade launcher? hard pass || -l
+i said no scope || -x
+what i dont want is a suppressor || -s
+was ich nicht will ist ein laser || -r
+was gar nicht geht: granatwerfer || -l
+a long barrel is fine but no bipod, need reach || -b R
+vel 46 with no bipod, no launcher, and quick on its feet || -b -l M
+my gun shouldnt have a laser || -r
+the thing shouldnt be loud || +s
+sie darf nicht laut sein || +s
+sie darf nicht verziehen || A
+an meine waffe kommt kein laser || -r
+das zweibein kann weg || -b
+der schalldämpfer kann bleiben, der laser muss weg || +s -r
+rotpunkt kann drauf bleiben, granatwerfer runter || +o -l
+no red dot, i want proper zoom || -o +x
+kein rotpunkt sondern ein richtiges zielfernrohr || -o +x
+nicht das zielfernrohr sondern den rotpunkt || -x +o
+not the scope, the red dot || -x +o
+build me a kastov 762, i really dont want anything visible like a laser beam || -v
+x-58 nyx, skip the silencer, max the damage || -s D
+could you make the m4 accurate without hanging a bipod on it || A -b
+big maps, silencer yes, laser absolutely not || R +s -r
+keep it light, so no large mag || -m S
+a large mag is not worth it to me || -m
+id skip the optic completely || -o -x
+no glass on top, just the irons and fast aim || -o -x H
+the only thing i refuse is a grenade launcher || -l
+all good but please no bipod || -b
+suppressors are for campers, not for me || -s
+i play loud, no silencer || -s
+dont need to be quiet || s0
+stealth doesnt matter to me, damage does || s0 D
+mobility over everything, bipod and big mag can go || M -b -m
+take away the scope and the bipod, leave the silencer || -x -b +s
+minus the laser, plus a suppressor || -r +s
+more damage, minus the launcher || D -l
+range without a zoom scope if thats possible || R -x
+low recoil without a silencer || A -s
+low recoil please but dont kill my ads speed || A H
+strong at distance but not sluggish || R S
+as much damage as possible while still being quick to aim || D H
+dont sacrifice accuracy for speed || A
+i want speed but i wont give up damage for it || S D
+aim fast without losing range || H R
+quiet without losing any damage || +s D
+more mobility but the recoil cant get worse || M A
+not too slow, not too much kick || S A
+i dont want to run like a turtle || M
+it takes forever to aim, no more scopes || H -x
+no more bipods, i never lie down || -b
+no longer want the launcher || -l
+i stopped using lasers || -r
+i used to run a suppressor, not anymore || -s
+last time you gave me a scope, dont do that again || -x
+please dont add a scope this time || -x
+stop giving me grenade launchers || -l
+stop putting lasers on my guns || -r
+if there is a laser it must not be visible || -v
+infrared laser is ok, visible one isnt || +r -v
+no beam that people can see, but quick handling || -v H
+i dont want people to see my laser, i do want one tho || +r -v
+no laser of any kind || -r
+zero lasers || -r
+zero recoil, zero bipod || A -b
+less zoom more speed, just a red dot || -x +o S
+magnification is not my thing || -x
+nothing with zoom || -x
+no zoom optics but some kind of dot || -x +o
+holo or red dot, never a scope || +o -x
+i need a scope, red dots dont help me || +x -o
+red dot out, scope in || -o +x
+scope out, irons in || -o -x
+silencer out, big mag in || -s +m
+trade the suppressor for more damage || -s D
+trade the big mag for faster handling || -m H
+id give up the suppressor for range || -s R
+forget the bipod || -b
+forget about stealth, go for range || s0 R
+screw the laser || -r
+ditch the silencer and the launcher || -s -l
+ditch the zoom || -x
+remove bipod add suppressor || -b +s
+remove everything that makes me slow || S
+exclude launchers and visible lasers || -l -v
+excluding bipods, whats the steadiest build || -b A
+except for the bipod im open to anything || -b
+han 86 minus scope minus laser || -x -r
+signal 50 but dont put a suppressor on it || -s
+krait p68 aint getting a silencer || -s
+this shotgun aint need no scope || -x
+theres no need for a laser on the rezi 12 || r0
+no need for a bipod honestly || b0
+scope optional, suppressor forbidden || x0 -s
+suppressor optional, bipod forbidden || s0 -b
+bipod optional || b0
+launcher forbidden, everything else optional || -l
+its not that i dislike suppressors, i just dont want one here || -s
+its not that i need more damage, i need less recoil || D0 A
+not damage, range || R
+not range but speed || S
+the problem isnt damage its the recoil || A
+i have enough damage, give me range || D0 R
+dont bother with range, im always up close || R0 H M
+dont bother with a suppressor || s0
+ich brauch keine reichweite, bin eh immer nah dran || R0 H M
+nicht schaden sondern reichweite || R
+nicht reichweite sondern tempo || S
+schaden hab ich genug, ich brauch weniger rückstoß || D0 A
+das problem ist nicht der schaden sondern der rückstoß || A
+ich will nicht rumkriechen wie ne schnecke || M
+gib mir nie wieder ein zielfernrohr || -x
+nie wieder zweibein || -b
+beim letzten mal war ein laser dran, das will ich nicht mehr || -r
+hör auf mir granatwerfer zu geben || -l
+diesmal bitte ohne schalldämpfer || -s
+früher hatte ich immer schalldämpfer, jetzt nicht mehr || -s
+ich mag keine laser || -r
+zoom mag ich nicht || -x
+nix mit zoom || -x
+nix sichtbares, also kein sichtbarer laser || -v
+wenn laser dann unsichtbar || -v
+der laser darf auf keinen fall sichtbar sein || -v
+unsichtbarer laser ok, sichtbarer nicht || +r -v
+ich will nen laser aber die gegner sollen ihn nicht sehen || +r -v
+null laser || -r
+null bock auf zweibein || -b
+kein bock auf schalldämpfer || -s
+keine lust auf großes magazin, das dauert ewig beim zielen || -m H
+magazin kann normal bleiben, will kein großes || -m
+ein großes magazin will ich nicht, einen schalldämpfer schon || -m +s
+einen granatwerfer will ich nicht, ein zweibein schon || -l +b
+zweibein will ich schon, nur kein zielfernrohr || +b -x
+reichweite ja, zielfernrohr nein || R -x
+schaden rauf, schalldämpfer runter || D -s
+visier runter, nur kimme und korn, schnell anlegen || -o -x H
+gar kein visier || -o -x
+visiere aller art sind raus || -o -x
+nur rotpunkt, alles andere mit vergrößerung fliegt raus || +o -x
+rotpunkt brauch ich nicht, ich will vergrößerung || -o +x
+statt rotpunkt ein zielfernrohr || -o +x
+statt zweibein ein laser || -b +r
+statt laser schalldämpfer || -r +s
+anstelle vom schalldämpfer mehr schaden || -s D
+anstatt großem magazin lieber schnelleres zielen || -m H
+lieber leise als mit laser || +s -r
+lieber ohne schalldämpfer, dafür mehr reichweite || -s R
+lieber kein granatwerfer || -l
+lieber kein laser aber gern rotpunkt || -r +o
+lieber mehr tempo als mehr schaden || S
+eher ohne zweibein || -b
+eher kein zielfernrohr, eher rotpunkt || -x +o
+schalldämpfer verboten || -s
+laser verboten, zweibein erlaubt || -r b0
+zweibein ist für mich tabu || -b
+zielfernrohr tabu, auch auf der mosin-nagant || -x
+sichtbare laser sind tabu || -v
+streich den granatwerfer || -l
+streich das große magazin und mach sie schneller || -m S
+schmeiß das zweibein runter || -b
+schmeiss den laser raus und tu nen schalldämpfer drauf || -r +s
+pack bloß keinen granatwerfer dran || -l
+pack mir kein zielfernrohr drauf || -x
+mach mir da kein zweibein dran || -b
+bitte nix was mich langsam macht || S
+bitte nichts was den schaden senkt || D
+darf nicht auf den schaden gehen, soll aber leise sein || D +s
+leise aber ohne reichweite einzubüßen || +s R
+beweglich aber der rückstoß darf nicht mehr werden || M A
+wenig rückstoß aber nicht träge beim zielen || A H
+viel schaden aber bitte nicht zu lahm || D S
+reichweite nur wenn ich nicht langsamer werde || R S
+schnell laufen und trotzdem nicht auf schaden verzichten || M D
+schaden will ich nicht opfern, tempo schon || D S0
+präzision darf nicht leiden, laser weg || A -r
+für entfernung, aber ich will kein zweibein und keinen laser || R -b -r
+tarnung ist mir wurscht, kein zoom || s0 -x
+ob mit oder ohne schalldämpfer ist mir gleich || s0
+ob zweibein oder nicht ist egal, hauptsache kein granatwerfer || b0 -l
+visier egal, laser auf keinen fall || o0 -r
+kein muss: großes magazin. ein muss: schalldämpfer || m0 +s
+zweibein kann, muss aber nicht || b0
+unnötig find ich laser, lass die weg || -r
+überflüssig: zweibein und granatwerfer || -b -l
+m4 mit allem außer schalldämpfer || -s
+kastov ohne den ganzen kram wie laser und granatwerfer || -r -l
+finn lmg mit riesen magazin und ohne zweibein bitte || +m -b
+krait p68 mit zoom, kein zweibein || +x -b
+vel 46 ohne schaldämpfer, schnell in der hand || -s H
+signal 50, zweibein weg, zielfernrohr bleibt || -b +x
+keinen schaldämpfer aber nen rotpunkt || -s +o
+ohne zweibien und ohne laser || -b -r
+kein granatwefer auf der m4 || -l
+hey can you do an m4 that is good far away, one thing tho, no suppressor || R -s
+smg for rushing and i mean rushing so no bipod no scope || H M -b -x
+i know everyone runs a silencer but i dont want it || -s
+the laser everybody uses, yeah not for me || -r
+a bipod on an assault rifle is dumb, leave it out || -b
+i suck with scopes || -x
+scopes make me aim too slow so get rid of it || -x H
+lasers just get me killed || -r
+that big mag slows my aim, take it off || -m H
+silencer hurts my range so no || -s R
+grenade launcher makes the gun heavy and i want to be fast, out with it || -l S
+out with the bipod || -b
+away with the scope, im happy with irons || -o -x
+im happy without an optic || -o -x
+im fine without a suppressor || s0
+works for me without a laser, but i need the mag || r0 +m
+as long as theres no scope im happy || -x
+as long as its not loud || +s
+as long as it doesnt jump around || A
+only if it has no visible laser || -v
+only without a bipod || -b
+unless its silenced i dont want it || +s
+i wont touch it unless it has a big mag || +m
+theres no way i play this without a scope || +x
+no build is complete without a suppressor || +s
+who needs a bipod, give me legs || -b M
+i do want a laser, i dont want a launcher || +r -l
+i dont want a laser, i do want a launcher || -r +l
+launcher yes scope no || +l -x
+a launcher would be great, a bipod wouldnt || +l -b
+yes to silencers, no to bipods || +s -b
+no to scopes, yes to dots || -x +o
+hell no to lasers || -r
+thumbs down for the bipod, thumbs up for a big mag || -b +m
+suppressor: no, bipod: yes, scope: yes || -s +b +x
+laser no / suppressor no / big mag yes || -r -s +m
+no: laser, scope. yes: suppressor || -r -x +s
+want: damage. dont want: bipod || D -b
+wants range, no silencer, no visible laser || R -s -v
+without suppressor, without laser, without bipod, without launcher || -s -r -b -l
+no silencer or laser || -s -r
+no scope or bipod but a good amount of bullets || -x -b +m
+no suppressor, laser or grenade launcher please || -s -r -l
+nothing that sticks out like a bipod, and make it snappy || -b H
+non suppressed m4 with range || -s R
+unsuppressed kastov 762, high damage || -s D
+unscoped mosin-nagant that aims quick || -x H
+suppressorless build || -s
+laserless han 86 || -r
+bipod free lmg for running around || -b M
+standard mag not the extended one || -m
+regular mag is enough, dont give me the big one || -m
+i reload often anyway, no big mag || -m
+i never reload in time so not the small mag please || +m
+not the small mag || +m
+i dont wanna run out of ammo, and i dont wanna be on the radar || +m +s
+dont want to show up on the map when i shoot || +s
+dont want to reload every two seconds || +m
+no scope even on big maps || -x R
+no bipod even though i want low recoil || -b A
+even for long range i refuse to use zoom || R -x
+i want to snipe but silently and not with a laser || R +s -r
+damage first, then range, and absolutely no launcher || D R -l
+movement is king, scope is trash || M -x
+handling matters, running speed doesnt || H M0
+running speed matters, handling not so much || M H0
+range matters way more than recoil, i dont care about recoil || R A0
+accuracy is irrelevant at this distance, i just need to be fast || A0 S
+i couldnt care less about damage, make it silent || D0 +s
+i couldnt care less about a red dot || o0
+scope? dont mind either way || x0
+a bipod is neither here nor there for me || b0
+big mag doesnt matter || m0
+no strong feelings about the launcher || l0
+with or without laser, but never a visible one || r0 -v
+suppressor isnt a must but a red dot is || s0 +o
+suppressor would be nice but isnt needed || s0
+laser isnt necessary || r0
+fast, but i dont want to lose accuracy || S A
+steady, but dont make it heavy to carry || A M
+range up but not if it makes aiming slower || R H
+hard hitting yet not slow || D S
+quiet yes but not if the range suffers || +s R
+speed up my ads, just dont touch the damage || H D
+speed is good but id never give up low recoil || S A
+i want both damage and speed, no compromise on either || D S
+no compromise on range || R
+no compromises on accuracy and no scope || A -x
+no suppresor cause it lowers my damge || -s D
+no bypod please, just low recoil || -b A
+i dont want a scoep || -x
+red dot insted of the scope || +o -x
+no lasar on the vel 46 || -r
+grenade launchr can go || -l
+rather no suppressor || -s
+rather not a laser || -r
+id rather not have a bipod || -b
+id prefer it without a scope || -x
+prefer irons to optics || -o -x
+preferably no launcher, preferably a big mag || -l +m
+better no bipod, better a laser || -b +r
+kann man die m4 auch ohne laser gut auf distanz bauen || -r R
+ich renne viel, also kein zweibein und kein zielfernrohr || M -b -x
+alle spielen mit schalldämpfer, ich nicht || -s
+zielfernrohre machen mich zu langsam beim zielen, weg damit || -x H
+das große magazin bremst mich nur, runter damit || -m S
+schalldämpfer kostet reichweite, also nein || -s R
+runter mit dem granatwerfer || -l
+raus mit dem zweibein, rein mit dem schalldämpfer || -b +s
+weg mit laser und zoom || -r -x
+hauptsache kein laser || -r
+hauptsache nicht laut || +s
+hauptsache kein zielfernrohr und kein rückstoß || -x A
+solange kein zweibein dran ist passt alles || -b
+nur ohne granatwerfer || -l
+ohne zielfernrohr treff ich nix || +x
+ohne rotpunkt seh ich nichts, laser brauch ich nicht || +o -r
+ohne zweibein ist die finn lmg nix, also drauf damit || +b
+bitte nicht ohne laser || +r
+bitte nicht ohne zoom aber ohne schalldämpfer || +x -s
+da darf der schalldämpfer nicht fehlen || +s
+das große magazin darf nicht fehlen, das zweibein schon || +m b0
+es geht nicht ohne schalldämpfer aber sehr gut ohne zweibein || +s -b
+ich verzichte auf den schalldämpfer für mehr schaden || -s D
+ich verzichte gern auf den laser || -r
+ich verzichte nicht auf mein zielfernrohr || +x
+verzichte auf visier komplett || -o -x
+nein zu laser, ja zu rotpunkt || -r +o
+ja zu großem magazin nein zu zweibein || +m -b
+ja schalldämpfer nein granatwerfer || +s -l
+granatwerfer ja bitte, schalldämpfer nein danke || +l -s
+granatwerfer drauf, zielfernrohr runter || +l -x
+will: reichweite. will nicht: laser || R -r
+schalldämpfer nein, zweibein nein, großes magazin ja || -s -b +m
+kein schalldämpfer, laser oder granatwerfer || -s -r -l
+kein zweibein oder zielfernrohr bitte, dafür handlich || -b -x H
+keinen laser, keinen schalldämpfer, nur rohe gewalt || -r -s D
+keinerlei visier || -o -x
+keinerlei laser || -r
+nichts lautes bitte || +s
+nichts mit laser aber mit viel munition || -r +m
+schalldämpferlos und mit wumms || -s D
+ich will nicht dauernd nachladen || +m
+ich will nicht auf der karte auftauchen wenn ich schieße || +s
+ich will nicht dass sie so hochzieht || A
+ich will nicht ewig brauchen bis ich im visier bin || H
+ich lade eh dauernd nach, großes magazin raus || -m
+kleines magazin reicht, kein großes || -m
+kein kleines magazin bitte || +m
+auch auf großen maps kein zielfernrohr || R -x
+auch wenns wackelt, kein zweibein || -b
+trotz großer entfernung bitte kein zoom || R -x
+schaden zuerst, zielfernrohr nie || D -x
+tempo ist mir schnuppe, aber leise muss sie sein || S0 +s
+schaden ist nebensache, rückstoß muss weg || D0 A
+rückstoß weg, laser auch weg || A -r
+der rückstoß muss raus, das zweibein aber auch || A -b
+rotpunkt ist mir egal, nur nicht zoomen || o0 -x
+laser kann dran sein oder nicht, juckt mich nicht || r0
+ein schalldämpfer wär nett aber kein muss || s0
+kein muss ist der granatwerfer || l0
+nicht zwingend zweibein || b0
+nicht unbedingt schalldämpfer, aber unbedingt großes magazin || s0 +m
+nicht unbedingt ein zielfernrohr || x0
+keine kompromisse bei der reichweite, zweibein trotzdem nicht || R -b
+schneller zielen, am schaden aber nichts ändern || H D
+ruhig etwas langsamer, aber bloß kein laser || S0 -r
+genauer aber nicht schwerfälliger beim laufen || A M
+leise ja, aber nicht wenn der schaden drunter leidet || +s D
+mosin-nagant mit kimme und korn statt optik || -o -x
+kein zweibei auf der krait || -b
+bitte kein schaldempfer || -s
+ohne zielfehrnrohr und ohne laser || -x -r
+lose the silencer and give me a bigger magazine || -s +m
+strip the bipod off my finn lmg || -b
+i want the suppressor to stay but the laser has to go || +s -r
+ditch the red dot, irons only || -o -x
+slap a drum mag on it and forget the scope || +m -x
+keep it quiet, skip the grenade launcher || +s -l
+i'd rather have a red dot than a big scope || +o -x
+bipod is dead weight, take it off || -b
+don't you dare remove my suppressor || +s
+swap the scope out for a red dot || -x +o
+extended mag stays, everything loud is fine || +m s0
+can we get rid of that ugly laser everyone can see || -v
+i can live without the bipod but not without a scope || -b +x
+drop the noob tube, i never use it || -l
+put a grenade launcher under the barrel pls || +l
+silencer nah, large mag yeah || -s +m
+leave the optic off, i like iron sights || -o -x
+i wouldn't mind a suppressor gone if it means more damage || -s D
+never been a fan of lasers || -r
+who needs a bipod on an smg lol || -b
+stick with the 60 rounder and lose the zoom || +m -x
+sniper scope on, visible laser off || +x -v
+the launcher just slows me down so get rid of it || -l M
+go without a suppressor on the kastov 762 || -s
+replace the zoom scope with something 1x || -x +o
+reflex sight please, and no beam giving me away || +o -v
+unscrew that silencer || -s
+suppressor yes, scope no, bigger mag yes || +s -x +m
+hang on to the bipod, dump the laser || +b -r
+i love my red dot dont touch it || +o
+laser can stay as long as enemys cant see it || +r -v
+could you leave out the scope on the mosin-nagant || -x
+i don't not want a suppressor, i do want one || +s
+no need for extra ammo, the normal mag is fine || -m
+get that holo sight on there and bin the bipod || +o -b
+suppressors ruin guns, keep them away from mine || -s
+bring back the scope, i cant see anything far away || +x R
+take the grenade launcher away and give me a silencer instead || -l +s
+small mag so i aim quicker || -m H
+bipod, big mag, scope, the full camper package || +b +m +x
+everything but a laser on my m4 would be fine || -r
+i'm good without a silencer || -s
+grenade launcher? hell yes || +l
+grenade launcher? hell no || -l
+the tube has to stay on the m4 || +l
+red dot in, scope out, laser out || +o -x -r
+toss the suppressor, i want range || -s R
+i dont care if theres a suppressor or not but no scope || s0 -x
+get the bigger magazine back on || +m
+please no attachments that glow and give away where i am || -v
+rather a silencer than a grenade launcher || +s -l
+i hate iron sights so give me a red dot || +o
+i hate scopes so give me irons || -x -o
+chuck the bipod in the bin and make me faster || -b S
+keep suppresor, remove lazer || +s -r
+more bullets in the mag and less stuff on the barrel, no silencer || +m -s
+i'm tired of reloading, slap on the biggest mag you got || +m
+lasers are pointless to me but i need the suppressor || -r +s
+zoomed optics make me dizzy || -x
+bipod wouldn't be bad at all || +b
+i could do without the grenade launcher || -l
+i can't do without the grenade launcher || +l
+make sure the vel 46 stays silenced and drop its optic || +s -o -x
+i want nothing on top of the rail || -o -x
+4x scope and nothing sticking out underneath like a bipod || +x -b
+let me keep the laser but trade the scope for a dot || +r -x +o
+suppressor off, bipod on, scope on || -s +b +x
+don't bother with a bipod || -b
+the visible laser is a dead giveaway, cut it || -v
+the big mag is way too heavy, get rid of it || -m
+no silencer needed on the lmg just tons of ammo || -s +m
+silent krait p68 without any scope || +s -x
+can i have the han 86 with a grenade launcher and no laser || +l -r
+optic doesnt matter, suppressor does || o0 +s
+if it has a bipod i'm not using it || -b
+if it doesnt have a suppressor i'm not using it || +s
+stop putting scopes on my smg || -x
+stop putting silencers on everything || -s
+let me run a red dot instead of irons || +o
+take off everything that lights up, keep the silencer || -v +s
+laser for hipfire, no optic || +r -o -x
+drop the extended mag and go fast || -m S
+throw on a bipod so it stops kicking || +b A
+leave the bipod home, we're playing shipment || -b H M
+the suppressor stays on, the mag goes bigger, the laser comes off || +s +m -r
+nix the launcher || -l
+yes to the red dot, no to the bipod || +o -b
+a scope would be wasted on me || -x
+a suppressor would be nice, a laser wouldnt || +s -r
+im fine with being loud || -s
+rip the scope off || -x
+hold on to that big magazine || +m
+add a suppressor, subtract the grenade launcher || +s -l
+sure throw in a laser || +r
+i need my zoom back and my bipod gone || +x -b
+thermal or acog, whatever, just some magnification || +x
+no magnification at all, just a dot || -x +o
+bipod? only gets in the way || -b
+mag? big one. silencer? nope || +m -s
+silencer? always. laser? never || +s -r
+scope and bipod can both go || -x -b
+both the scope and the bipod should stay || +x +b
+neither a silencer nor a launcher please || -s -l
+visible laser out but a hidden one is okay || -v
+get me a build that isnt suppressed || -s
+get me a build that isnt loud || +s
+i keep dying because of that laser beam, take it off || -v
+swap bipod for big mag || -b +m
+trade the launcher for more ammo || -l +m
+exchange the red dot for a real sniper scope || -o +x
+the rezi 12 doesn't need a scope, just a laser || -x +r
+i wanna see the target close up so put a scope on || +x
+suppressor is a must, the rest i dont mind || +s
+bipod is a must on this thing || +b
+minus the suppressor plus a grenade launcher || -s +l
+my finn needs a bipod and definitely no laser || +b -r
+no more tiny mags || +m
+cut the bipod, cut the launcher, keep the scope || -b -l +x
+i never lie down so whats the bipod for, remove it || -b
+i always lie down so leave the bipod on || +b
+unsilenced, red dot, fast ads || -s +o H
+less junk on the gun: no laser, no launcher || -r -l
+suppressor would only hurt my range so leave it off || -s R
+i'd be mad if you took my scope || +x
+wouldnt be sad if the red dot was gone || -o
+i need a dot sight, not a telescope || +o -x
+irons are blocking my view, give me an optic without zoom || +o
+get the silencer off, i want to be heard || -s
+the mag is too small, fix that, and drop the laser || +m -r
+the thing on the barrel that makes it quiet, i want that || +s
+the thing you put on the ground when lying down, get rid of it || -b
+that green beam has to go || -v
+green laser on please, i like it visible || +v
+i want people to see my laser || +v
+forget stealth, forget the silencer || -s
+have the laser hidden or not at all || -v
+no scoop on the m4 please || -x
+bipod off but recoil still low || -b A
+ditch the silencer if it makes me slower || -s M
+standard mag will do, no extended || -m
+keep the standard mag but add a suppressor || -m +s
+lose the laser || -r
+red dot instead of scope || +o -x
+suppressor instead of laser || +s -r
+gimme extended mags instead of the bipod || +m -b
+i'd take a launcher over a silencer any day || +l -s
+the scope was a mistake, back to iron sights || -x -o
+bigger mag, or i'm out || +m
+with silencer, without anything on top || +s -o -x
+with bipod, without silencer || +b -s
+without laser, with red dot || -r +o
+without a launcher but with loads of ammo || -l +m
+all i ask is no visible laser || -v
+all i ask is a decent red dot || +o
+suppressor's optional, big mag isn't || s0 +m
+scope's optional, silence isn't || x0 +s
+laser or no laser, dont care, but no launcher || r0 -l
+you can leave the bipod or take it, i dont mind || b0
+mag size is whatever, just no scope || m0 -x
+signal 50 with the scope on and the silencer off || +x -s
+nyx with a red dot and none of that laser stuff || +o -r
+take the silencer off my x-58, i want damage || -s D
+i prefer it naked, no optic no laser no silencer || -o -x -r -s
+mosin no scope challenge, irons only || -x -o
+could use a bipod, could not use a laser || +b -r
+sacrifice the suppressor for more range || -s R
+sacrifice mobility for a big mag || +m M0
+i'll give up the scope if i can keep the silencer || -x +s
+i'll give up ammo for speed, small mag || -m S
+let's lose the tube and get a suppressor on || -l +s
+just want my old red dot back || +o
+get rid of bipod n scope, put a dot on || -b -x +o
+grenades from the rifle pls, launcher on, laser off || +l -r
+silencers feel cheap, build it without one || -s
+honestly the bipod is the best part, leave it || +b
+im begging you no more scopes || -x
+unsuppressed but with a fat magazine || -s +m
+the laser is great but the bipod sucks || +r -b
+the bipod is great but the laser sucks || +b -r
+quiet gun, clean sights, nothing on top || +s -o -x
+wanna spray forever so give it a drum || +m
+wipe that laser off my gun || -r
+kill the beam, keep the dot sight || -v +o
+i've got enough grenades, no need for the launcher || -l
+a noob tube would make my day || +l
+drop the zoom, i play up close || -x H M
+i play far back so zoom stays and bipod too || +x +b R
+nothing against a suppressor, put it on || +s
+i have something against suppressors, take it off || -s
+take the red dot off, i want a proper scope || -o +x
+optics are for people who cant aim, irons all the way || -o -x
+is there a way to get rid of the bipod || -b
+is there room for a grenade launcher || +l
+can you fit a silencer and a big mag on the han 86 || +s +m
+please swap my suppressor for a grenade launcher || -s +l
+suppressed yes, zoomed no || +s -x
+suppressed no, zoomed yes || -s +x
+magazine as large as possible, optics as small as possible, just a dot || +m +o -x
+reloading after every kill is annoying, more rounds pls || +m
+i dont need 60 bullets, keep the mag small || -m
+the extended mag kills my ads, bin it || -m H
+i want a launcher, i dont want a suppressor || +l -s
+i dont want a launcher, i want a suppressor || -l +s
+remove everything that makes a visible light || -v
+get a laser on there but not one they can see || +r -v
+laser sight yes please, red dot no thanks || +r -o
+red dot yes please, laser sight no thanks || +o -r
+no thanks on the bipod || -b
+suppressor stays put || +s
+scope goes bye bye || -x
+adios grenade launcher || -l
+welcome back silencer, goodbye scope || +s -x
+let the bipod go already || -b
+pull the scope off the krait and throw a laser on || -x +r
+im not a sniper so why is there a scope, take it off || -x
+im a sniper so obviously i need the scope || +x
+im a sniper but the bipod i can skip || -b
+no sneaking today, silencer off || -s
+sneaky class, silencer on, laser off || +s -r
+anything but irons, a red dot is good || +o
+a laser's fine if it's invisible || -v
+make it silent but not at the cost of a big mag || +s +m
+rather loud than weak, no silencer || -s D
+rather slow than out of ammo || +m M0
+rather iron sights than a scope || -x -o
+rather scoped than blind || +x
+i could care less about a laser, but give me the silencer || r0 +s
+bipod means nothing to me either way || b0
+launcher on or off is all the same to me || l0
+if theres a silencer cool, if not also cool || s0
+red dot or irons, both work, just no zoom || o0 -x
+do whatever with the scope, i just want the bipod off || x0 -b
+get the big mag off, it slows me when running || -m M
+strip it down, no optic, no laser, i need speed || -o -x -r S
+strip the silencer for bullet speed and range || -s R
+lets not have a laser this time || -r
+lets have a laser this time || +r
+time to say goodbye to the bipod || -b
+mount a scope, unmount the launcher || +x -l
+attach a silencer, detach the bipod || +s -b
+detach the red dot || -o
+attach the grenade launcher and the big mag || +l +m
+fit a bipod, bigger mag as well, no suppressor || +b +m -s
+include a red dot, exclude any laser || +o -r
+exclude suppressors from the build || -s
+exclude scopes and bipods, include silence || -x -b +s
+suppressor is non negotiable || +s
+no launcher, thats non negotiable || -l
+i insist on the large mag || +m
+i refuse to use a laser || -r
+i refuse to play without a red dot || +o
+i refuse to play without a silencer or with a scope || +s -x
+cant stand bipods || -b
+cant stand short mags || +m
+cant stand loud guns or visible lasers || +s -v
+cant aim without a scope sorry || +x
+cant aim with a scope, need a dot || -x +o
+didnt ask for a grenade launcher, so why is it there, remove || -l
+didnt ask for a scope but keep the silencer || -x +s
+give the scope to someone else || -x
+nobody needs a launcher on that || -l
+everybody runs the silencer, i dont want it || -s
+the red dot is ok, the laser is not || +o -r
+the laser is ok, the silencer is not || +r -s
+the silencer is ok, just get the bipod off || +s -b
+the supressor makes it so weak, off with it || -s D
+quiet is good but damage is better, so no supressor || -s D
+off with the bipod || -b
+off with the scope, on with the red dot || -x +o
+on with the silencer || +s
+in with the big mag, out with the launcher || +m -l
+switch from red dot to scope || -o +x
+switch from scope to irons || -x -o
+switch the launcher for a laser || -l +r
+switch the laser for a bipod || -r +b
+change the optic to one with zoom || +x
+change the scope to one without zoom || -x +o
+change nothing about the suppressor, i like it || +s
+upgrade the mag, downgrade nothing else || +m
+scope, silencer, and thats it, no bipod || +x +s -b
+red dot, launcher, and for the love of god no laser || +o +l -r
+keep the sights clean, no scope no dot || -x -o
+clear view please so no optics || -o -x
+i keep getting spotted on the minimap, silence it || +s
+i dont care about the minimap, no silencer || -s
+they see my laser through smoke, turn it off || -v
+the scope glint gets me killed, take the scope away || -x
+glint or not i want that scope || +x
+bipod's cool but only if there's also a silencer || +b +s
+suppressor and bipod together, no visible laser || +s +b -v
+i'd swap the big mag for quicker aiming || -m H
+i'd swap the bipod for running speed || -b M
+give me less mag and more legs || -m M
+no scope but still good at long range || -x R
+no bipod but still barely any kick || -b A
+no silencer but i still want speed || -s S
+scope with a small mag, sniper style || +x -m
+dont take the silencer away from my vel 46 || +s
+dont take the launcher from me || +l
+dont take the laser off, take the scope off || +r -x
+dont remove the bipod, remove the silencer || +b -s
+dont give me a bipod again || -b
+dont give me irons, i want a dot || +o
+dont want suppressed || -s
+dont want it to be loud but dont want a scope either || +s -x
+dont need zoom || -x
+dont need a laser, dont need a launcher, do need ammo || -r -l +m
+do keep the dot, do drop the bipod || +o -b
+wouldnt touch a launcher with a stick || -l
+wouldnt play a gun without extended mag || +m
+wouldnt say no to a silencer || +s
+wouldnt say no to a grenade launcher || +l
+would say no to a bipod || -b
+wouldnt miss the laser || -r
+would really miss the scope || +x
+would miss the suppressor but not the bipod || +s -b
+missing a red dot on this thing || +o
+missing a silencer, otherwise perfect || +s
+missing a big mag, and theres a laser too much || +m -r
+one silencer, one red dot, zero lasers || +s +o -r
+zero interest in a bipod || -b
+no interest in being quiet || -s
+all in on ammo, no silencer, no scope || +m -s -x
+the m4 with launcher but no big mag || +l -m
+the kastov minus scope || -x
+the kastov plus scope minus silencer || +x -s
+mosin with bipod and without silencer || +b -s
+finn lmg, no bipod, i want to run with it || -b M
+finn lmg, bipod down, huge mag, no silencer || +b +m -s
+shotgun without laser || -r
+rezi 12 with extended mag and no choke on speed || +m S
+smg, silenced, lasered, no optic || +s +r -o -x
+x-58 nyx no suppresor just a red dot || -s +o
+han 86 loud and proud, big mag || -s +m
+krait with zoom, no launcher, no laser || +x -l -r
+let me snipe without the bipod || -b
+let me snipe without the scope || -x
+tripod legs thing on the front can go || -b
+the little legs in front should stay || +b
+barrel quiet, top empty || +s -o -x
+top empty, mag full, i mean big || -o -x +m
+no can on the barrel || -s
+put a can on it and lose the tube || +s -l
+actually never mind the suppressor, give me mag size || -s +m
+hmm bipod no, laser maybe not either || -b -r
+yeah nah no scope || -x
+yep silencer, nope launcher || +s -l
+okay so red dot stays, but the bipod is out || +o -b
+first thing, get rid of the laser || -r
+second thought, leave the silencer on || +s
+on second thought no grenade launcher || -l
+thinking of going without a scope this season || -x
+im done with bipods forever || -b
+im done with suppressors, too weak || -s D
+im so over iron sights, dot please || +o
+been running a silencer for years and it stays that way || +s
+been using the laser but it gives me away so no || -v
+used to like the scope, now i want it gone || -x
+used to hate the bipod, now i need it || +b
+my build has a launcher and i want it out || -l
+my build has a silencer and i want to keep that || +s
+my build is missing zoom || +x
+my friend says get a silencer but i say no || -s
+my friend told me the big mag is op so add it || +m
+everyone hates campers but i want my bipod and scope || +b +x
+sorry but that scope is trash, take a red dot || -x +o
+sorry not sorry, launcher stays || +l
+is it possible without a laser || -r
+is it possible to have it silent with a drum mag || +s +m
+why would i want a bipod, get it off || -b
+why is there no silencer, put one on || +s
+why is there no launcher on my m4, fix that || +l
+what about no optic at all || -o -x
+what about a red dot and no silencer || +o -s
+how about we skip the laser and add a bipod || -r +b
+how about a bigger mag in place of the scope || +m -x
+can the laser be one that stays hidden || +r -v
+can the scope come off || -x
+can the suppressor come off but the red dot stay || -s +o
+could the mag be bigger and the gun quieter || +m +s
+could you spare me the grenade launcher || -l
+could you hide my laser || +r -v
+may i have it unsilenced || -s
+i'd love a scope, i'd hate a bipod || +x -b
+i'd love a silencer || +s
+i'd love a bipod under my lmg and more rounds || +b +m
+i'd hate to lose the red dot || +o
+i'd hate to lose the big magazine, silencer you can take || +m -s
+i'd leave the zoom out and use a holo || -x +o
+i'd leave the silencer out || -s
+i'd skip the bipod but keep the launcher || -b +l
+i'd be happier with irons || -o -x
+i'd be happier with more ammo and no laser || +m -r
+i'd go bipod free || -b
+optic free please || -o -x
+laser free and silenced || -r +s
+scope free zone || -x
+suppressor free, i want max bullet reach || -s R
+hands off my scope || +x
+hands off the silencer, but the launcher is yours || +s -l
+hands off lasers, they give you away || -r
+keep your hands off my extended mag || +m
+keep your bipod, i dont want it || -b
+keep ur silencer i want boom || -s
+keep things quiet and take the zoom away || +s -x
+keep both red dot and laser || +o +r
+keep laser and mag, lose silencer and bipod || +r +m -s -b
+keep the irons || -o -x
+keep it loud || -s
+lose nothing except the bipod || -b
+lose scope, lose silencer, lose laser || -x -s -r
+lose the red dot and the launcher || -o -l
+lose the extra rounds || -m
+cut all lasers || -r
+cut the zoom but not the silencer || -x +s
+cut the launcher and spend the slot on a bipod || -l +b
+cut the drum mag down to a normal one || -m
+drop scope add dot || -x +o
+drop silencer add scope || -s +x
+drop the bipod so i can move || -b M
+drop the red dot and use what the gun came with || -o -x
+slap a silencer on and call it a day || +s
+slap on a scope but no bipod || +x -b
+slap a tube on the han || +l
+slap a laser on that shotgun, no optic || +r -o -x
+bolt a bipod to it || +b
+screw a silencer on || +s
+screw the scope i want irons || -x -o
+screw lasers, screw bipods || -r -b
+forget about the bipod || -b
+forget the scope, forget the dot || -x -o
+dont forget the silencer || +s
+dont forget a big mag and leave out the laser || +m -r
+dont forget the red dot this time || +o
+leave the laser in the locker || -r
+leave the launcher out of it || -l
+leave the silencer on || +s
+leave the silencer off || -s
+leave the scope where it is and delete the bipod || +x -b
+leave the mag alone, its big and good || +m
+delete the grenade launcher || -l
+delete the laser and give me zoom || -r +x
+delete silencer, keep bipod, keep mag big || -s +b +m
+uninstall that scope lol || -x
+take out the laser, put in a silencer || -r +s
+take away the visible laser, nothing else || -v
+take the dot off || -o
+take my bipod but leave my ammo || -b +m
+take the lid off, i mean the silencer, get rid of it || -s
+get the scope off my face || -x
+get a dot on it, get the silencer off it || +o -s
+get rid of whatever makes it quiet || -s
+get rid of the zoom because i only play small maps || -x H M
+get rid of the noobtube its embarassing || -l
+do away with the bipod || -b
+do away with the red dot and the laser || -o -r
+part ways with the silencer || -s
+part with the scope? never || +x
+part with the bipod? gladly || -b
+part with my silencer? no chance || +s
+quit adding launchers || -l
+quit adding red dots, i want the scope || -o +x
+no way im using a visible laser || -v
+no way im playing without a bipod || +b
+no way im giving up the drum || +m
+no chance you get me to use irons, red dot || +o
+no point in a silencer when everyone has uav || -s
+no point in a scope on nuketown || -x H M
+no bipod nonsense || -b
+no launcher crap and no laser crap || -l -r
+no small mag please || +m
+no suppressor but yes to bipod and yes to dot || -s +b +o
+no silencer? no deal || +s
+no scope no silencer no problem || -x -s
+no red dot no party || +o
+no laser on this one, silencer on this one || -r +s
+not a fan of zoom || -x
+not a fan of the bipod, big fan of the silencer || -b +s
+not without my silencer || +s
+not without my scope, but without that laser || +x -r
+not feeling the grenade launcher || -l
+not feeling the red dot, scope me up || -o +x
+not into silencers || -s
+not into tiny magazines, not into bipods || +m -b
+nothing with a laser || -r
+nothing with zoom, nothing with legs || -x -b
+nothing on the muzzle that makes it quiet || -s
+silencers are op, i need one || +s
+silencers are overrated || -s
+scopes are overrated, dots are king || -x +o
+bipods are underrated, add one || +b
+bipods are overrated, big mags arent || -b +m
+lasers are overrated || -r
+launchers are fun so yes || +l
+launchers are for noobs so no || -l
+irons are underrated || -o -x
+extended mags are overrated, i reload anyway || -m
+big mag is king, silencer is trash || +m -s
+laser good, scope bad || +r -x
+silencer good, laser bad, bipod bad || +s -r -b
+useless bipod, useful scope || -b +x
+annoying laser, away with it || -r
+heavy bipod off, light setup, i want to sprint || -b M
+stupid scope blocks my whole screen, off || -x
+pretty red dot, leave it on || +o
+trusty old silencer stays, new laser goes || +s -r
+needless bipod on the krait, remove || -b
+scopeless and quick || -x S
+scopeless sniping is my thing || -x
+bipodless and quiet || -b +s
+quiet, but i dont want the big mag || +s -m
+loud, with a launcher, and lots of bullets || -s +l +m
+sniper scope off and i want fast aim || -x H
+silencer off if that gives less recoil || -s A
+laser off and silent for flanking || -r +s
+there shouldnt be a silencer on it || -s
+there should be a scope and there should not be a laser || +x -r
+there has to be a big mag || +m
+theres a bipod on it that i never asked for || -b
+its got a scope i dont want || -x
+its perfect apart from the launcher || -l
+its perfect, just quiet it down || +s
+its too loud || +s
+its too quiet, i like a good bang so no silencer || -s
+its too heavy with the bipod and drum, remove both || -b -m
+that dot is fine but the silencer isnt || +o -s
+that grenade thing below the barrel, keep it || +l
+that grenade thing below the barrel, lose it || -l
+that scope zooms way too much, just a holo please || -x +o
+this gun begs for a bipod || +b
+this gun has no buisness having a scope || -x
+this gun works best without a silencer || -s
+this gun without a drum mag is a joke || +m
+these lasers do nothing for me || -r
+these legs under the barrel, off || -b
+instead of the silencer i want a bipod || -s +b
+instead of the scope just irons || -x -o
+instead of a laser put a launcher on || -r +l
+instead of the dot use a scope and add a silencer || -o +x +s
+instead of more ammo give me faster handling || -m H
+instead of a grenade launcher id like a red dot || -l +o
+bipod over laser || +b -r
+scope over red dot || +x -o
+silencer over scope || +s -x
+irons over optics always || -o -x
+if possible no laser || -r
+if possible with silencer, but no scope || +s -x
+if i have to pick, mag over silencer || +m -s
+if i wanted a scope id play sniper, take it off || -x
+if you add a laser make sure its not visible || -v
+if the bipod helps with recoil keep it || +b A
+only a silencer, no optic || +s -o -x
+only thing i dont want is a bipod || -b
+only thing i dont want is a silencer || -s
+only thing i really want is the launcher || +l
+only irons, only loud || -o -x -s
+only with a scope, never with a laser || +x -r
+just no launcher ok || -l
+just no scope and im happy || -x
+just a silencer would do || +s
+just add rounds || +m
+just take the laser off already || -r
+one m4, no silencer, extra bullets || -s +m
+one kastov with everything except a scope || -x
+i want it all, scope, bipod, silencer, drum || +x +b +s +m
+i want a silencer, that part is clear, but a laser no || +s -r
+i want the zoom gone || -x
+i want the bipod gone and a grenade launcher there || -b +l
+i want the magazine to stay big || +m
+i want to look through a dot not a tube || +o -x
+i want to look over the irons || -o -x
+i want nobody to hear me and nobody to see my laser || +s -v
+i want everybody to hear me || -s
+i need a silencer, not a grenade launcher || +s -l
+i need a grenade launcher, not a silencer || +l -s
+i need zoom, i dont need silence || +x -s
+i need less zoom, like none || -x
+i need a laser badly || +r
+i need no laser || -r
+i need no bipod and no silencer to win || -b -s
+i need more in the clip and less on the rail, no optic || +m -o -x
+i like the drum, i like the silencer, i dislike the scope || +m +s -x
+i like lasers || +r
+i like my guns without silencers || -s
+i like my guns with a bipod || +b
+i like it quiet but the scope bugs me || +s -x
+i dislike bipods and lasers || -b -r
+i dislike red dots, but zoom is fine || -o +x
+i prefer a silencer to a scope || +s -x
+i prefer a normal mag || -m
+i prefer the gun without launcher but with dot || -l +o
+i prefer invisible over visible for the laser || +r -v
+i use the bipod constantly so it stays || +b
+i use the launcher maybe once a year, get it off || -l
+i use a red dot on everything || +o
+i use no silencer on principle || -s
+i ran out of ammo again, bigger mag, and no bipod || +m -b
+i never run out of ammo so the big mag can go || -m
+i never use zoom || -x
+i never play without a silencer || +s
+i never want to see irons again || +o
+i never want to see a bipod again || -b
+i never aim down sights, so laser yes optic no || +r -o -x
+i got rid of the silencer and it should stay that way || -s
+i got a scope, now i want a silencer too || +x +s
+i got killed over that visible laser again, remove || -v
+i only want the bipod if im also getting a scope || +b +x
+i guess the silencer can go || -s
+i guess a laser would help || +r
+i think a scope is wrong here, a dot is better || -x +o
+i think id drop the launcher first || -l
+i think the big mag should win over the silencer || +m -s
+i feel naked without a silencer || +s
+i feel blind without a scope || +x
+i feel slow with that bipod, take it off || -b M
+i feel slow aiming with the drum, normal mag please || -m H
+i miss my grenade launcher || +l
+i miss my red dot, the scope is horrible || +o -x
+i wont use a scope || -x
+i wont use anything without a scope || +x
+i wont cry over a missing bipod || -b
+i wont give up on my drum mag || +m
+im ok losing the silencer for damage || -s D
+im ok losing the scope for speed || -x S
+im ok losing the laser but not the dot || -r +o
+im allergic to silencers || -s
+im allergic to visible lasers || -v
+im allergic to iron sights || +o
+im a fan of launchers, less so of bipods, leave those off || +l -b
+im looking for a build with no optic whatsoever || -o -x
+im looking for a quiet build with no launcher || +s -l
+im looking for a build with bipod but w/o silencer || +b -s
+im trying to stay hidden so silencer on, visible laser off || +s -v
+w/ silencer w/o bipod || +s -b
+w/ big mag and red dot, w/o laser || +m +o -r
++ silencer - scope || +s -x
+bipod: no. mag: big. optic: red dot || -b +m +o
+laser: off. silencer: on || -r +s
+scope: yes. launcher: no. silencer: dont care || +x -l s0
+suppressor: off, bipod: on || -s +b
+a silencer? why not, sure || +s
+a bipod? what for, no || -b
+a laser? not on my gun || -r
+a laser? yeah go for it || +r
+a scope? on an smg? no lol || -x
+a launcher? tempting but no || -l
+a launcher? you know it || +l
+bigger mag? obviously. scope? obviously not || +m -x
+red dot? fine. silencer? not fine || +o -s
+irons? ew, red dot || +o
+silencer doesnt have to be there, bipod does || s0 +b
+red dot doesnt have to be there || o0
+scope is up to you but the drum is a must || x0 +m
+the laser is your call, just no silencer || r0 -s
+big mag or not makes no difference to me || m0
+launcher whatever, silencer please || l0 +s
+silencer whatever, but get me range || s0 R
+visible laser or not i really dont care || v0
+bipod dosent matter, zoom does || b0 +x
+i dont mind losing range if it stays silenced || +s R0
+i dont mind the kick, no bipod || -b A0
+damage isnt important, silencer and drum are || +s +m D0
+speed is not important, give me bipod and scope || +b +x S0
+aiming speed can suffer, i want the drum and the scope || +m +x H0
+silnecer off, big mag on || -s +m
+remove teh scope and add a red dot || -x +o
+bipodd off please || -b
+grenade luncher on my m4 || +l
+no lazer, supressor yes || -r +s
+exteneded mag but no scoep || +m -x
+reddot yes bipod no || +o -b
+withuot silencer thx || -s
+iron sigths only please || -o -x
+visable laser is a no go || -v
+magazin bigger, launcher away || +m -l
+swap out the visible laser for an invisible one || -v +r
+swap out the irons for a dot and go suppressed || +o +s
+my signal 50 should be quiet and the scope has to stay || +s +x
+whoever invented the bipod never played tdm, get it off mine || -b
+got no love for launchers but plenty for drum mags || -l +m
+the silencer is the last thing i would take off || +s
+the scope is the first thing i would take off || -x
+please unequip the laser and equip a holo || -r +o
+running out of bullets sucks more than being heard, so drum yes silencer no || +m -s
+its not that i need a scope, its that i need a laser || -x +r
+without the bipod my lmg is useless so put it back || +b
+free up the barrel, the silencer is wasting a slot || -s
+a gun with no launcher and no optic looks best to me || -l -o -x
+not one more match with this scope, i want my dot || -x +o
+silencer yes, but i wont trade my drum for it || +s +m
+all that zoom and i still miss, back to a red dot || -x +o
+the bipod earns its place, the grenade launcher doesnt || +b -l
+theres nothing worse than a visible laser on a stealth class || -v +s
+you can have the launcher back, i want the scope back || -l +x
+my clip should be huge and my muzzle should be loud || +m -s
+hide me from the radar but leave out the bipod || +s -b
+two things i hate, reloading and lasers || +m -r
+schalldämpfer ab, großes magazin dran || -s +m
+zielfernrohr? nö, lass mal || -x
+mach mir das zweibein weg || -b
+statt laser lieber nen granatwerfer || -r +l
+rotpunkt ja, zielfernrohr nein || +o -x
+ich will auf keinen fall ohne schalldämpfer spielen || +s
+der granatwerfer kann weg, das große magazin bleibt || -l +m
+kein laser, kein zweibein, kein granatwerfer || -r -b -l
+pack nen schalli drauf und schmeiß das zoomvisier runter || +s -x
+laser ist bei mir tabu || -r
+großes magazin ist pflicht, rest egal || +m
+tausch das zielfernrohr gegen ein red dot || -x +o
+ich verzichte auf den schalldämpfer, dafür mehr schaden || -s D
+zweibein brauch ich echt nicht || -b
+sichtbarer laser unerwünscht || -v
+nimm den schalldämpfer runter der bremst nur || -s
+ein laser wär schön, aber einer den keiner sieht || +r -v
+bitte ohne optik, ich ziele über kimme und korn || -o -x
+behalte das trommelmagazin aber weg mit dem laser || +m -r
+m4 mit rotpunktvisier und ohne schalldämpfer || +o -s
+nicht ohne mein zielfernrohr || +x
+zweibein dran, zoom drauf, laser weg || +b +x -r
+granatwerfer finde ich albern, lass den weg || -l
+extra große magazine sind super, sowas will ich haben || +m
+schalldämpfer muss drauf, granatwerfer muss nicht || +s l0
+ob mit oder ohne laser ist mir wurscht || r0
+leise soll sie sein, aber ohne zweibein || +s -b
+kein zoom sondern rotpunkt || -x +o
+hau den schalldämpfer runter und mach ein fettes magazin rein || -s +m
+visierung brauch ich gar keine, eisenvisier passt || -o -x
+unnötig: laser und granatwerfer || -r -l
+vermeide sichtbare laser || -v
+das ding soll leise sein und viel munition im magazin haben || +s +m
+bipod? gerne, pack dran || +b
+bipod? niemals im leben || -b
+lieber schalldämpfer als granatwerfer || +s -l
+ich möchte nicht auf das große magazin verzichten || +m
+laser raus, der verrät mich ständig || -r
+den laser sieht jeder, mach den sichtbaren weg || -v
+für die signal 50 zielfernrohr und zweibein, schalldämpfer nicht || +x +b -s
+optik runter, nur eisen || -o -x
+so ein holo ist mir lieber als ein zielfernrohr || +o -x
+granatwerfer drunter und gut ist || +l
+kann der schalldämpfer bitte ab || -s
+ich brauche weder zweibein noch laser || -b -r
+schalldämpfer hätte ich gern, laser eher nicht || +s -r
+mit zweibein kann ich nix anfangen, mit nem großen mag schon || -b +m
+lass das zielfernrohr dran, nimm nur den laser ab || +x -r
+red dot gehört für mich auf jede waffe || +o
+bitte keinen granatwerfer mehr vorschlagen || -l
+magazin groß, visier klein ohne zoom, laser aus || +m +o -r
+ein zweibein stört beim rennen, weg damit || -b M
+schalldämpfer rauf, zweibein runter || +s -b
+wozu ein zielfernrohr auf der VEL 46? weg damit || -x
+das normale magazin reicht, kein großes nötig || -m
+laser nur wenn ihn der gegner nicht sieht || -v
+zoomoptik ist unnötig, ich spiel nur nahkampf || -x H M
+weg mit dem ganzen zeug: laser, zweibein, zielfernrohr || -r -b -x
+ohne schalldämpfer bin ich ständig auf der minimap, also drauf damit || +s
+granatwerfer statt zweibein bitte || +l -b
+großes mag statt schalldämpfer || +m -s
+nicht das große magazin, das macht zu langsam || -m S
+ich mag rotpunktvisiere und sonst nix auf der waffe || +o
+den schalldämpfer finde ich überbewertet, lass ihn weg || -s
+schalldämfer drauf lassen bitte || +s
+zielfernrohr behalten, zweibein abmontieren || +x -b
+auf laser verzichte ich gern wenn sie dafür schneller anlegt || -r H
+der granatwerfer darf bleiben || +l
+der laser fliegt raus || -r
+trommel rein, laser raus, dämpfer drauf || +m -r +s
+kimme und korn reichen mir völlig || -o -x
+zweibein ist ein muss bei der FiNN LMG || +b
+zweibein ist kein muss bei der FiNN LMG || b0
+ein visier mit zoom kommt mir nicht auf die knarre || -x
+laser ja aber nicht sichtbar, schalldämpfer auch || +r -v +s
+nimm alles leise und lass den granatenwerfer daheim || +s -l
+will nen granatwerfer, dafür kein zweibein und keinen dämpfer || +l -b -s
+ein schalldämpfer kostet zu viel reichweite, ohne bitte || -s R
+bloß kein zweibein || -b
+bloß nicht den schalldämpfer weglassen || +s
+ich hätt gern mehr schuss im magazin und keinen laserpointer || +m -r
+rotpunkt weg, zielfernrohr hin || -o +x
+für große maps zielfernrohr drauf, granatwerfer ab || R +x -l
+zielfernrohr nein danke, red dot ja bitte || -x +o
+schalldämpfer hab ich nie gebraucht und brauch ich auch jetzt nicht || -s
+mir fehlt ein laser, sonst passt alles || +r
+mir reicht ein laser den man nicht sehen kann || +r -v
+mach das magazin größer und das zweibein ab || +m -b
+ob da ein granatwerfer dran ist juckt mich nicht || l0
+schalldämpfer ist egal, hauptsache kein laser || s0 -r
+nichts mit laser, nichts mit zoom || -r -x
+ich will hören wie es knallt, also kein schalldämpfer || -s
+soll keiner hören, soll keiner sehen: dämpfer ja, sichtbarer laser nein || +s -v
+gib mir ein zweibein und spar dir den laser || +b -r
+das zielfernrohr von der Han 86 muss runter || -x
+rotpunkt drauf und das wars || +o
+wenn schon ein laser dann unsichtbar || -v
+statt zoom reicht mir ein einfacher leuchtpunkt || -x +o
+der zweibeinständer kann in den müll || -b
+großes magazin? unbedingt. laser? auf keinen fall || +m -r
+schalldämpfer? ist mir gleich || s0
+granatwerfer? ja man || +l
+grosses magazin behalten, schalldaempfer abnehmen || +m -s
+kein schalldaempfer aber rotpunkt || -s +o
+lass den granatwerfer dran, der hat mir schon oft geholfen || +l
+bei der kastov 762 bitte dämpfer und trommelmagazin || +s +m
+ein zielfernrohr verdeckt mir nur die sicht || -x
+rückstoß runter, zweibein trotzdem nicht || A -b
+wenig rückstoß und kein zweibein bitte || A -b
+ich komm ohne laser besser klar || -r
+ich komm ohne schalldämpfer nicht klar || +s
+ersetze den laser durch ein zweibein || -r +b
+ersetz den granatwerfer mit nem großen magazin || -l +m
+visier ohne vergrößerung, unterlauf ohne granatwerfer || +o -l
+schraub den dämpfer ab || -s
+schraub nen dämpfer an || +s
+häng mir ein granatwerfer unten dran || +l
+mach laser und rotpunkt drauf, dämpfer weg || +r +o -s
+ne optik brauch ich nicht, aber großes magazin || -o -x +m
+40 schuss und mehr will ich im magazin, schalldämpfer nicht || +m -s
+unerwünscht sind bei mir zweibein und zielfernrohr || -b -x
+gewünscht: schalldämpfer. nicht gewünscht: laser || +s -r
+pflicht: rotpunkt, tabu: granatwerfer || +o -l
+das zweibein klappt eh nie, lass stecken || -b
+mosin-nagant ohne zielfernrohr bitte || -x
+mosin nagant mit zielfernrohr aber ohne dämpfer || +x -s
+kein sichtbarer laser, aber rotpunkt und großes magazin || -v +o +m
+sniper ohne zweibein, dafür mit schalldämpfer || -b +s
+zielfernrohr ist nicht verhandelbar || +x
+großes magazin ist nicht nötig || m0
+auf den dämpfer könnte ich nie verzichten || +s
+auf den dämpfer kann ich locker verzichten || -s
+hab lieber mehr kugeln als nen dämpfer || +m -s
+hab lieber nen laser als nen granatwerfer || +r -l
+nimm das riesen magazin raus || -m
+das trommelmagazin ist mir zu klobig, weg || -m
+dieser laserstrahl nervt mich, mach ihn ab || -r
+sichtbarer laser gefällt mir, lass dran || +v
+grüner laser den jeder sieht? find ich geil, rauf damit || +v
+kein red dot, kein scope, nur eisenvisier || -o -x
+schmeiß den red dot runter, ich will zoom || -o +x
+mit schalldämpfer, mit laser, ohne granatwerfer || +s +r -l
+ohne schalldämpfer, ohne laser, mit granatwerfer || -s -r +l
+bitte alles drauf nur kein zweibein || -b
+ein großes magazin wäre mir wichtiger als ein rotpunkt || +m
+bitte keine zielhilfen oben drauf || -o -x
+zoom brauch ich für weite maps, zweibein aber nicht || +x R -b
+keine lust auf laser || -r
+hab bock auf nen granatwerfer || +l
+der schalldämpfer soll verschwinden, der rotpunkt nicht || -s +o
+weder dämpfer noch großes magazin, soll schnell sein || -s -m S
+schnell rennen, kein großes mag, kein zweibein || M -m -b
+so leise wie möglich, laser weglassen || +s -r
+dämpfer drauf ist ja wohl klar || +s
+zielfernrohr und laser gleichzeitig ist quatsch, nur zielfernrohr || +x -r
+ich steh auf große magazine, dämpfer sind nix für mich || +m -s
+nix mit bipod || -b
+ich finde ein zweibein gar nicht schlecht, dran damit || +b
+der granatwerfer macht die waffe lahm, runter || -l S
+nehmt mir bloß nicht das zielfernrohr weg || +x
+tausche schalldämpfer gegen laser || -s +r
+tausche zweibein gegen granatwerfer || -b +l
+rotpunkt nehm ich, den rest an visieren nicht || +o -x
+laser weg schalli weg magazin gross || -r -s +m
+krait p68 mit laser aber ohne visier || +r -o -x
+rezi 12 bitte ohne laser und ohne schalldämpfer || -r -s
+so ein bipod muss nicht unbedingt sein || b0
+hauptsache zoom, auf dämpfer pfeif ich || +x -s
+x-58 nyx mit dämpfer, großem magazin und nem red dot || +s +m +o
+kein mensch braucht granatwerfer || -l
+visier mit zoom? hab ich nix gegen, muss aber nicht || x0
+bitte zweibein entfernen und schalldämpfer hinzufügen || -b +s
+laser entfernen, rotpunkt hinzufügen, magazin vergrößern || -r +o +m
+ich spiel gern leise, also nicht am schalldämpfer sparen || +s
+was soll ich mit nem zweibein auf shipment || -b
+nimm mir den granatwerfer ab und gib mir dafür zoom || -l +x
+laser hin oder her, der dämpfer muss sein || r0 +s
+ne trommel wär nice aber den laser kannst behalten || +m -r
+bei mir kommt kein schalldämpfer auf die waffe || -s
+bei mir kommt immer ein schalldämpfer auf die waffe || +s
+rotpunkt bleibt drauf, laser geht runter || +o -r
+wegen mir ohne visier, aber nie ohne großes magazin || +m
+das zielfernrohr stört mich im nahkampf, hol es runter || -x H M
+streich den laser von der liste || -r
+streich zweibein und granatwerfer, füg nen dämpfer hinzu || -b -l +s
+ich bin kein fan von schalldämpfern || -s
+ich bin ein riesen fan von zweibeinen || +b
+wenn möglich ein größeres magazin, zoom ist überflüssig || +m -x
+überflüssiger kram wie laser soll weg || -r
+auf granatwerfer hab ich null bock, rotpunkt dagegen gern || -l +o
+nicht so viel zoom sondern gar keinen || -x
+nicht nur dämpfer sondern auch großes magazin || +s +m
+sowohl rotpunkt als auch laser || +o +r
+entweder mit oder ohne zweibein, mir egal || b0
+mach bitte nix drauf was leuchtet, also keinen sichtbaren laser || -v
+hol das bipod raus und den dämpfer dazu || +b +s
+schalldämpfer hab ich abgewählt weil ich mehr schaden will || -s D
+den granatwerfer brauch ich noch, das zweibein nicht || +l -b
+zielfernrohr drauflassen, alles andere ist mir schnuppe || +x
+spar dir das zielfernrohr || -x
+spar nicht am magazin, das soll groß sein || +m
+ein laser gehört da nicht hin, ein dämpfer schon || -r +s
+kein laser bitte aber trotzdem schnell im anschlag || -r H
+hab den laser satt || -r
+hab die kleinen magazine satt || +m
+könntest du den schalldämpfer gegen ein großes magazin tauschen || -s +m
+ich würde den rotpunkt gegen ein zielfernrohr tauschen || -o +x
+bitte auf zielfernrohre verzichten und rotpunkt nehmen || -x +o
+finger weg von sichtbaren lasern || -v
+finger weg von meinem schalldämpfer, der bleibt || +s
+das zweibein bleibt zuhause || -b
+große magazine sind mir zu schwer, ich will flitzen || -m M
+drauf soll: dämpfer, rotpunkt. weg soll: laser || +s +o -r
+granatwerfer dran, laser ab, dämpfer egal || +l -r s0
+am liebsten ganz ohne optik und ohne laser || -o -x -r
+am liebsten mit zoom und mit zweibein, wie ein sniper || +x +b
+am besten kein laser weil mich sonst jeder sieht || -r
+dämpfer nein laser nein zweibein ja || -s -r +b
+magazin ja groß, dämpfer ja, zoom nein || +m +s -x
+zielfernrohr find ich doof, eisenvisier auch, ich will rotpunkt || -x +o
+ich seh mit eisenvisier nix, mach nen rotpunkt drauf || +o
+eisenvisier ist besser als jeder rotpunkt || -o -x
+kannst du das zoom ding da oben wegmachen || -x
+kannst du unten so ein granatending ranmachen || +l
+der laser ist kein problem, solange er unsichtbar ist || -v
+ich will das zweibein nicht mehr sehen || -b
+ohne zweibein wackelt mir die waffe zu viel, also dran || +b A
+laser mag ich nicht, zielfernrohr mag ich nicht, dämpfer mag ich || -r -x +s
+niemand soll mich hören, der granatwerfer kann also weg || +s -l
+runter mit dem schalli || -s
+rauf mit dem schalli || +s
+raus mit dem trommelmagazin || -m
+her mit dem großen magazin || +m
+her mit dem zoom, fort mit dem laser || +x -r
+sei so gut und nimm das zweibein ab || -b
+der dämpfer bleibt wo er ist || +s
+kein bedarf an nem granatwerfer || -l
+bedarf an zoom hab ich nicht, an munition schon || -x +m
+kein dämpfer, klar? aber laser || -s +r
+schalldämpfer ist scheißegal aber kein zweibein bitte || s0 -b
+die m4 soll nen red dot kriegen, der granatwerfer fliegt || +o -l
+VEL 46 leise, großes magazin, kein zoom || +s +m -x
+finn lmg ohne zweibein, ich lauf damit rum || -b M
+signal 50 aber kein zweibein und kein laser || -b -r
+han 86 mit granatwerfer statt laser || +l -r
+für die kastov kein zielfernrohr, nur nen leuchtpunkt || -x +o
+rezi 12 mit laser und fetter trommel || +r +m
+krait p68 ohne dämpfer, das ding darf laut sein || -s
+darf ruhig laut sein, dafür viel schuss || -s +m
+muss unbedingt leise sein und darf keinen sichtbaren laser haben || +s -v
+ich lehne granatwerfer ab || -l
+ich bestehe auf ein zielfernrohr || +x
+ich bestehe nicht auf ein zielfernrohr || x0
+ich setz auf dämpfer und eisenvisier || +s -o -x
+visier abnehmen, ich ziel lieber über das korn || -o -x
+wenn du den laser weglässt bin ich glücklich || -r
+wenn du den dämpfer weglässt bin ich sauer || +s
+wär schade um den granatwerfer, lass dran || +l
+wär nicht schade um das zweibein, kann weg || -b
+trotz weiter maps kein zielfernrohr || R -x
+trotz enger maps ein zielfernrohr bitte || H M +x
+leichte waffe ohne dämpfer ohne großes mag || S -s -m
+zoom gern, zweibein ungern || +x -b
+laser ungern, rotpunkt sehr gern || -r +o
+großes magazin nur ungern, das nachladen dauert ewig || -m
+das große magazin nervt, der dämpfer nicht || -m +s
+hab noch nie nen granatwerfer benutzt und will auch keinen || -l
+benutze immer rotpunkt, nie zielfernrohr || +o -x
+benutz nie laser || -r
+spiele grundsätzlich mit schalldämpfer || +s
+spiele grundsätzlich ohne schalldämpfer aber mit zweibein || -s +b
+zweibein her, ich lieg eh nur in der ecke || +b
+sichtbaren laser ab und dafür unsichtbaren dran || -v +r
+laser ist ok, nur nicht so ein sichtbarer || -v
+laser behalten auch wenn man ihn sieht || +r v0
+kein ausschlusskriterium wenn der laser sichtbar ist || v0
+mich störts nicht wenn man den laser sieht || v0
+ich brauch zoom, rotpunkt ist mir zu wenig || +x -o
+rotpunkt ist mir zu wenig zoom, mach was mit vergrößerung drauf || +x -o
+vergrößerung raus, punkt rein || -x +o
+so ein acog mit zoom will ich nicht || -x
+acog drauf und zweibein dran || +x +b
+holovisier ohne zoom bitte und kein dämpfer || +o -s
+reflexvisier statt eisenvisier || +o
+eisenvisier statt reflexvisier || -o -x
+ich habe mich entschieden: kein laser, kein rotpunkt, dafür zoom || -r -o +x
+doch kein schalldämpfer || -s
+doch lieber mit schalldämpfer, dafür ohne granatwerfer || +s -l
+vergiss das zweibein || -b
+vergiss das große magazin nicht und lass den laser sein || +m -r
+denk an den dämpfer, zoom ist unwichtig || +s x0
+bitte keine riesigen magazine || -m
+keine kleinen magazine bitte, und keine zweibeine || +m -b
+niemals sichtbarer laser, immer rotpunkt || -v +o
+unter den lauf soll ein granatwerfer, vorne kein dämpfer || +l -s
+vorne dämpfer, oben nix, unten zweibein || +s -o -x +b
+oben rotpunkt, unten nix, also kein granatwerfer || +o -l
+an die mündung kommt mir kein dämpfer || -s
+mündung mit dämpfer, seite ohne laser || +s -r
+an der seite kein laser, unten kein bipod || -r -b
+der dämpfer klingt so cool, den will ich || +s
+das zielfernrohr spiegelt und verrät mich, runter || -x
+das zielfernrohr glänzt zwar, bleibt aber trotzdem || +x
+zwar laut ohne dämpfer, aber so mag ich es || -s
+granatwerfer is lame || -l
+noobtube drauf bitte || +l
+noob tube kommt nicht in frage || -l
+noobtube runter, trommel rein || -l +m
+silencer ist mir latte || s0
+silencer rauf, scope runter || +s -x
+scope drauf, silencer runter, bipod runter || +x -s -b
+mag soll groß sein, scope gibts nicht || +m -x
+weder scope noch silencer will ich sehen || -x -s
+ohne bipod wär sie perfekt || -b
+extended mag ist ein muss, silencer ein no go || +m -s
+laser is ein no go || -r
+zweibein is für mich ein dealbreaker, weg || -b
+rotpunkt is das einzige was ich will || +o
+ich verzichte lieber auf den laser als auf den dämpfer || -r +s
+eher verzichte ich auf den zoom als auf das große magazin || -x +m
+lieber zu viele schuss als zu wenig, dämpfer weg || +m -s
+bevor du nen granatwerfer dranhängst lieber ein zweibein || -l +b
+anstelle vom zweibein ein laser || -b +r
+anstatt dämpfer ein größeres mag bitte || -s +m
+austauschen: rotpunkt raus, zielfernrohr rein || -o +x
+laser gegen dämpfer tauschen || -r +s
+alles leise, aber wehe da ist ein laser dran || +s -r
+wehe du machst den rotpunkt ab || +o
+wehe da kommt ein zielfernrohr drauf || -x
+schalldämpfer abmachen und mündung frei lassen || -s
+kein dämpfer mehr, der frisst mir die reichweite weg || -s R
+ohne dämpfer und mit laser, dann passt es || -s +r
+der sichtbare laser muss weg, der dämpfer her || -v +s
+zielfernrohr wird entfernt, großes magazin kommt dazu || -x +m
+sag nein zum bipod || -b
+nein zum laser, ja zum granatwerfer || -r +l
+ja zum dämpfer, nein zum sichtbaren laser || +s -v
+ein ja für rotpunkt, ein nein für zoom || +o -x
+weniger anbauteile, vor allem kein zweibein || -b
+schalldäpfer weg bitte || -s
+zielfernror ab, rotpunkt dran || -x +o
+granatwefer drauf und magazin gross || +l +m
+zweibeim kann ab || -b
+lazer weg, dämpfer bleibt || -r +s
+grosses magazien rein, lazer raus || +m -r
+schaldämpfer is pflicht || +s
+von mir aus auch mit granatwerfer, nur kein dämpfer || l0 -s
+bau mir was leises zusammen, aber lass den zoom weg || +s -x
+ich hab genug von diesem zweibein, tu es weg || -b
+nen dämpfer lass ich mir gefallen, nen laser nicht || +s -r
+zu viel zoom macht mich blind, nur rotpunkt || -x +o
+kein großes magazin, ich lad gern oft nach || -m
+mehr munition ja, mehr gewicht durch zweibein nein || +m -b
+was ich nicht will ist ein sichtbarer laser || -v
+was ich will ist ein dämpfer und ein zielfernrohr || +s +x
+was nicht fehlen darf: großes magazin || +m
+was wegfallen soll: zweibein und laser || -b -r
+dass da ein granatwerfer dranhängt gefällt mir nicht || -l
+dass da ein rotpunkt drauf ist gefällt mir, lass das so || +o
+der laser hilft mir beim zielen aus der hüfte, dran lassen || +r
+der laser bringt mir gar nix, ab damit || -r
+das große magazin bringt mir mehr als der dämpfer, also tauschen || +m -s
+bei dämpfern bin ich raus || -s
+bei zoom bin ich dabei, bei granatwerfern nicht || +x -l
+ist mir zu laut, mach was dagegen || +s
+zu laut ist egal, hauptsache kein laser || s0 -r
+hab nix gegen laser, aber will keinen zoom || r0 -x
+hab was gegen laser || -r
+hab was gegen schalldämpfer und gegen zweibeine || -s -b
+bin gegen granatwerfer, bin für große magazine || -l +m
+für mich bitte ohne den ganzen optikkram || -o -x
+für mich zählt nur dämpfer und trommel || +s +m
+nix gegen den rotpunkt, aber eisenvisier ist mir lieber || -o -x
+den rotpunkt kannste drauflassen, das bipod kannste knicken || +o -b
+den zoom kannste vergessen || -x
+kannste nen dämpfer draufmachen und dafür den granatwerfer ab || +s -l
+machste mir noch ein großes mag rein || +m
+mach mal den laser aus, für immer || -r
+mach mal zoom drauf, aber den laser lass weg || +x -r
+tu mir den gefallen und lass das zweibein weg || -b
+tu nen granatwerfer dran || +l
+tu alles weg was leuchtet, laser und rotpunkt || -r -o
+gib mir alles außer laser || -r
+alles außer nem dämpfer ist okay || -s
+bis auf den schalldämpfer kann alles weg || +s
+bis auf den laser passt alles || -r
+nur das zielfernrohr soll bleiben || +x
+nur das zielfernrohr stört || -x
+einzig den granatwerfer will ich behalten || +l
+einzig das zweibein muss noch weg || -b
+ich nehm nen dämpfer, aber nix von wegen laser || +s -r
+laserpointer sind was für katzen, nicht für mich || -r
+ein zweibein ist was für camper, brauch ich nicht || -b
+granatwerfer sind was für anfänger, weg || -l
+rotpunkt ist was feines, zoom ist mist || +o -x
+dämpfer ist mist || -s
+dämpfer ist gold wert || +s
+ein großes magazin rettet mir oft das leben, will ich haben || +m
+ein großes magazin rettet mich nicht wenn ich langsam bin, also weg || -m S
+ich komm nicht ohne rotpunkt aus, ohne laser schon || +o -r
+das zweibein ist nicht unwichtig für mich || +b
+ein dämpfer ist nicht verkehrt, mach drauf || +s
+gar nicht verkehrt so ein granatwerfer, will ich || +l
+nicht schlecht der laser, aber man sieht ihn, also weg damit || -r
+es muss kein großes magazin sein || m0
+es muss kein rotpunkt sein, zoom geht auch || o0 x0
+es darf kein zoom sein || -x
+es soll kein laser dran, aber ein dämpfer || -r +s
+es geht auch ohne granatwerfer || l0
+es geht nicht ohne dämpfer || +s
+ohne geht nicht: rotpunkt und großes mag || +o +m
+schalldämpfer optional, großes magazin nicht optional || s0 +m
+zweibein ist optional || b0
+laser optional, zoom verboten || r0 -x
+verboten sind granatwerfer und sichtbare laser || -l -v
+verbiete ihm den laser und gib ihm nen dämpfer || -r +s
+erlaubt ist alles außer zielfernrohr || -x
+zweibein ausgeschlossen, großes magazin gesetzt || -b +m
+dämpfer ist gesetzt, über den laser können wir reden || +s r0
+abgelehnt: zweibein. angenommen: rotpunkt || -b +o
+weglassen: granatwerfer, dämpfer. behalten: trommel || -l -s +m
+liste: rotpunkt, dämpfer, großes magazin, kein laser || +o +s +m -r
+nicht auf die waffe: laser, zielfernrohr, bipod || -r -x -b
+auf die waffe: zoom, zweibein, dämpfer || +x +b +s
+kein laser + kein dämpfer + großes mag || -r -s +m
+dämpfer plus zoom minus laser || +s +x -r
+rotpunkt anstatt zoom und laser anstatt granatwerfer || +o -x +r -l
+raus: laser. rein: dämpfer. fertig || -r +s
+zweibein minus, magazin plus || -b +m
+kein bock auf zweibein, viel bock auf trommelmagazin || -b +m
+hast du auch was ohne laser || -r
+gibts die auch ohne zielfernrohr aber mit dämpfer || -x +s
+geht das auch ohne granatwerfer? ich will den nicht || -l
+geht da noch ein größeres magazin dran || +m
+warum ist da ein laser dran? mach weg || -r
+warum ist da kein dämpfer drauf? ich will einen || +s
+wieso zoom? ich wollte doch rotpunkt || -x +o
+wer braucht bitte ein zweibein, ich nicht || -b
+wer braucht schon ein zielfernrohr wenn er ein korn hat || -o -x
+braucht die waffe nen dämpfer? ich finde nein || -s
+braucht die waffe nen laser? find schon || +r
+soll ein dämpfer drauf? ja. soll ein laser dran? nein || +s -r
+granatwerfer? egal. zweibein? weg || l0 -b
+optik? will ich keine || -o -x
+optik? rotpunkt. laser? keiner || +o -r
+magazin? das größte. dämpfer? nee || +m -s
+schalli? jo. zoom? ne || +s -x
+bipod? jup, und nen zoom dazu || +b +x
+laser? höchstens unsichtbar || -v
+sichtbarer laser? bloß nicht, dämpfer? immer || -v +s
+trommel? zu groß, lass || -m
+rotpunkt? hab ich nie verstanden, lieber eisen || -o -x
+ich zieh mit rotpunkt schneller, zoom macht mich langsam || +o -x H
+ohne zoom bin ich schneller im visier || -x H
+schnell anlegen ohne laser und ohne dämpfer || H -r -s
+schnell anlegen dank laser, aber kein zoom || H +r -x
+viel schaden, kein dämpfer, kein laser || D -s -r
+wenig rückstoß gern mit zweibein || A +b
+präzise auf distanz mit zoom, aber ohne dämpfer || A R +x -s
+genau soll sie schießen, zweibein aber nein || A -b
+rückstoß egal, dafür kein zweibein || A0 -b
+reichweite unwichtig, zoom also auch raus || R0 -x
+schaden rauf, dämpfer runter || D -s
+tempo ist wichtiger als ein großes magazin, lass das weg || S -m
+ich renn viel rum, also bitte kein zweibein und kein riesenmagazin || M -b -m
+kleine karten, daher kein zoom und kein zweibein || H M -x -b
+große karten, daher zoom, aber der laser muss weg || R +x -r
+für häuserkampf laser dran und zielfernrohr weg || H M +r -x
+nahkampf mit rotpunkt und trommel || H M +o +m
+auf weite entfernung ist der laser nutzlos, mach ihn ab || R -r
+weit schießen ja, dämpfer nein || R -s
+aus der ferne lautlos, ohne zweibein || R +s -b
+mein kumpel hat nen dämpfer drauf, ich will das nicht || -s
+mein kumpel hat ein zielfernrohr, ich will auch eins || +x
+mein bruder sagt laser ist schlecht, also weg || -r
+alle nehmen granatwerfer, ich nicht || -l
+alle spielen mit rotpunkt, ich lieber mit zoom || -o +x
+früher hatte ich nen dämpfer, jetzt will ich keinen mehr || -s
+bisher ohne zweibein gespielt, jetzt mal mit || +b
+bisher mit zoom gespielt, ab jetzt rotpunkt || -x +o
+diesmal ohne dämpfer und mit trommel || -s +m
+heute mal ohne laser || -r
+heute mal mit granatwerfer und ohne zoom || +l -x
+nächstes mal ohne zweibein bitte, das nervte || -b
+letztes mal war ein laser dran, den will ich nicht mehr || -r
+wie vorher, nur mit größerem magazin und ohne dämpfer || +m -s
+gleiches setup aber ohne granatwerfer || -l
+alles lassen, nur zoom gegen rotpunkt || -x +o
+der dämpfer kann bleiben, muss er aber nicht || s0
+das zweibein kann bleiben, muss es aber nicht, laser weg || b0 -r
+der zoom muss bleiben, der laser muss gehen || +x -r
+der granatwerfer muss gehen || -l
+laser verschwindet, bipod kommt || -r +b
+rotpunkt kommt weg, eisen reicht || -o -x
+zielfernrohr kommt drauf und zwar sofort || +x
+schalldämpfer hat auf der rezi 12 nix verloren || -s
+zoom hat auf ner pistole nix verloren || -x
+zweibein hat auf der vel 46 nix zu suchen, trommel schon || -b +m
+die mosin-nagant bitte pur ohne optik || -o -x
+x-58 nyx ohne laser und granatwerfer aber leise || -r -l +s
+kastov 762: dämpfer weg, granatwerfer dran || -s +l
+m4: rotpunkt, dämpfer, kein sichtbarer laser || +o +s -v
+han 86 bitte mit zoom, laser stört || +x -r
+signal 50 mit dämpfer, zweibein ist mir wumpe || +s b0
+finn lmg mit dem größten magazin und mit zweibein || +m +b
+beim krait p68 will ich kein großes magazin sondern tempo || -m S
+sturmgewehr mit granatwerfer, dämpfer nicht nötig || +l s0
+mp ohne zoom, mit laser und mit schalli || -x +r +s
+lmg ohne zweibein aber mit rotpunkt || -b +o
+sniper mit dämpfer und bipod, laser wozu || +s +b -r
+pistole mit dämpfer und ohne visier || +s -o -x
+schrotflinte mit laser, ohne optik || +r -o -x
+schalldempfer dran und zweibein ab || +s -b
+rotpunt drauf, zielfehrnrohr weg || +o -x
+kein granatwerfer un kein laser || -l -r
+grosses magazin brauch ich, laser net || +m -r
+i brauch koan dämpfer || -s
+zoom is nix für mich, eisenvisir langt || -o -x
+dämpfer drauf is wichtich, laser runter || +s -r
+nen bipot brauch ich nich || -b
+sichtbaren laser vermeidn, rotpunkt nehmen || -v +o
+hört mich jeder wenn kein dämpfer drauf ist, das will ich nicht || +s
+am granatwerfer hängt mein herz, am zweibein nicht || +l -b
+mit laser seh ich aus wie ein weihnachtsbaum, weg damit || -r
+der zoom ist mein ding, laserkram nicht || +x -r
+montier das zielfernrohr ab und das große magazin an || -x +m
+demontiere bitte laser und granatwerfer || -r -l
+befestige ein zweibein, entferne den dämpfer || +b -s
+klemm da nen rotpunkt drauf || +o
+klemm den laser ab, klemm nen dämpfer vorne dran || -r +s
+steck ein größeres magazin rein und zieh den schalli ab || +m -s
+setz ein zielfernrohr drauf, zweibein lass aus || +x -b
+wirf den granatwerfer weg || -l
+wirf alles weg außer rotpunkt und dämpfer || +o +s
+schmeiß die trommel raus, normales magazin genügt || -m
+kick den laser, behalt den zoom || -r +x
+lösch den schalldämpfer || -s
+lösch das zweibein und nimm stattdessen nen laser || -b +r
+wechsel vom zielfernrohr auf eisenvisier || -x -o
+wechsel vom rotpunkt auf nen richtigen zoom || -o +x
+rüste auf dämpfer um, laser fällt weg || +s -r
+rüste das magazin auf, je größer desto besser || +m
+bau den granatwerfer aus und ein zweibein ein || -l +b
+bau den laser aus || -r
+verpass ihr nen dämpfer aber keinen zoom || +s -x
+verpass der m4 ein fettes magazin, optik lass weg || +m -o -x
+erspar mir den laser || -r
+erspar mir zweibein und zielfernrohr || -b -x
+schenk dir den dämpfer || -s
+schenk mir nen granatwerfer und lass den dämpfer weg || +l -s
+halte dich von zoomvisieren fern || -x
+halt den laser unsichtbar und den lauf leise || +r -v +s
+ignoriere zweibeine, nimm große magazine || -b +m
+meide laser wo es geht || -r
+meide große magazine, die machen träge || -m S
+umgeh bitte den granatwerfer und greif zum rotpunkt || -l +o
+greif ruhig zum schalldämpfer, aber nie zum sichtbaren laser || +s -v
+such was mit zoom, ohne dämpfer || +x -s
+suche was ohne zweibein, ohne laser, mit viel schuss || -b -r +m
+zeig mir nix mit granatwerfer || -l
+zeig mir was mit dämpfer und eisenvisier || +s -o -x
+stell mir was ohne zielfernrohr zusammen || -x
+stell was zusammen mit laser, großem mag, ohne dämpfer || +r +m -s
+empfiehl mir keine dämpfer || -s
+rate mir nicht zum zweibein, das nehm ich eh nicht || -b
+komm mir nicht mit granatwerfern || -l
+komm mir nicht mit zoom, komm mir mit rotpunkt || -x +o
+hör auf mit den lasern || -r
+bleib mir weg mit dem bipod, aber dämpfer her || -b +s
+bleib beim großen magazin und beim rotpunkt || +m +o
+ich lauf nicht mit nem schalldämpfer rum || -s
+ich geh nicht ohne trommelmagazin raus || +m
+ich trau mich nicht ohne zielfernrohr auf große maps || +x R
+ich kann mit laser nix anfangen || -r
+ich kann mit rotpunkt nicht zielen, brauch zoom || -o +x
+ich kann mit zoom nicht umgehen || -x
+ich kann nicht ohne dämpfer || +s
+ich kann gut ohne zweibein leben || -b
+ich kann schlecht ohne großes mag leben || +m
+ich seh keinen sinn im granatwerfer || -l
+ich seh keinen sinn im dämpfer, im laser schon || -s +r
+ich halte viel von zweibeinen, wenig von lasern || +b -r
+ich halte nix von schalldämpfern || -s
+ich glaub der zoom muss weg und ein rotpunkt her || -x +o
+ich denke ein dämpfer schadet nicht, mach einen dran || +s
+ich finde laser unfair, daher nein || -r
+ich finde granatwerfer mega, bitte dran || +l
+ich möchte weder zoom noch rotpunkt || -x -o
+ich möchte sowohl zoom als auch zweibein, nur keinen laser || +x +b -r
+ich möchte bitte nichts sichtbares am laser || -v
+ich wünsche mir nen dämpfer, aber kein großes magazin || +s -m
+ich wünsche keinen granatwerfer || -l
+ich hab gern alles leise, zweibein muss nicht || +s b0
+ich leg wert auf ein großes magazin, nicht auf nen dämpfer || +m s0
+ich leg keinen wert auf laser || r0
+mir ist zoom wichtig, mir ist laser zuwider || +x -r
+mir ist völlig egal ob rotpunkt oder nicht || o0
+mir ist lieber wenn kein zweibein dran ist || -b
+mir ist lieber wenn ein dämpfer dran ist als ein granatwerfer || +s -l
+mir egal ob das magazin groß ist, aber dämpfer drauf || m0 +s
+mir gefällt der sichtbare laser nicht, der rotpunkt schon || -v +o
+mir passt der zoom nicht || -x
+mir graut es vor zweibeinen || -b
+mir gehen granatwerfer auf den keks, laser auch || -l -r
+mir wäre kein dämpfer lieber || -s
+mir taugt der schalldämpfer, das scope nicht || +s -x
+mir langt das eisenvisier, aber großes mag brauch ich || -o -x +m
+nie wieder ohne schalldämpfer || +s
+nie mit laser, immer mit dämpfer || -r +s
+immer schön leise, bloß kein laser || +s -r
+immer dieser blöde laser, kann der weg || -r
+immer her mit dem granatwerfer || +l
+auf gar keinen fall zoom || -x
+auf jeden fall zoom || +x
+auf jeden fall dämpfer, auf keinen fall granatwerfer || +s -l
+unter keinen umständen ein sichtbarer laser || -v
+unter keinen umständen auf den rotpunkt verzichten || +o
+keinesfalls einen schalldämpfer draufmachen || -s
+keinesfalls den dämpfer abnehmen || +s
+gerne laser, gerne trommel, ungern dämpfer || +r +m -s
+absolut kein zweibein || -b
+bitte unbedingt ein zweibein, zoom ist nebensache || +b x0
+definitiv großes magazin, definitiv kein zoom || +m -x
+nen dämpfer nehm ich sicher, laser aber sicher nicht || +s -r
+eventuell ohne laser wäre besser || -r
+eigentlich mag ich zoom, aber hier bitte rotpunkt || -x +o
+eigentlich brauch ich den granatwerfer nicht, kann weg || -l
+eigentlich reicht ein dämpfer, der laser ist zu viel || +s -r
+ehrlich gesagt ist das zweibein nur ballast || -b
+ehrlich gesagt will ich zoom und sonst nix || +x
+klar mit dämpfer, klar ohne laser || +s -r
+logisch kein zoom auf ner mp || -x
+zum glück gibts trommelmagazine, eins bitte || +m
+leider ist der laser sichtbar, das will ich nicht || -v
+schade dass kein rotpunkt drauf ist, bitte ergänzen || +o
+ein dämpfer? muss sein. ein zweibein? muss nicht || +s b0
+ein laser wäre das letzte was ich will || -r
+ein rotpunkt wäre das erste was ich draufmache || +o
+ein visier ohne zoom, ein magazin mit viel drin || +o +m
+ein zielfernrohr mehr oder weniger, egal, aber leise || x0 +s
+ein bisschen leiser wäre gut, das bipod dafür ab || +s -b
+zwei sachen: kein laser und kein granatwerfer || -r -l
+drei dinge sollen drauf, dämpfer, zoom und zweibein || +s +x +b
+erstens dämpfer, zweitens großes mag, drittens kein laser || +s +m -r
+erst dachte ich dämpfer, aber nein, lieber laut || -s
+zuerst kommt das zweibein ab, dann der rotpunkt drauf || -b +o
+hinterher bitte nix mit zoom || -x
+notfalls ohne rotpunkt, aber nicht ohne dämpfer || +s
+sogar ohne optik treff ich besser, also ab damit || -o -x
+selbst auf langer distanz will ich keinen zoom || R -x
+obwohl er laut macht will ich keinen dämpfer sondern schaden || -s D
+obwohl es schwer ist will ich das große magazin || +m
+weil ich viel sprinte: zweibein weg, großes mag weg || M -b -m
+weil ich gern liege: zweibein her || +b
+da ich schleiche: dämpfer an, sichtbarer laser aus || +s -v
+damit mich keiner sieht soll der laser weg || -r
+damit ich nicht dauernd nachlade ein großes mag, kein dämpfer || +m -s
+sonst gern laser, hier aber nicht || -r
+ansonsten passt alles, nur der dämpfer nervt mich || -s
+hauptsache ein granatwerfer hängt dran || +l
+hauptsache kein zoom und kein bipod || -x -b
+hauptsache leise, magazingröße ist egal || +s m0
+nebensache ist der laser, wichtig ist der rotpunkt || r0 +o
+wichtig: kein schalldämpfer || -s
+wichtig wäre zoom, unwichtig ein zweibein || +x b0
+bitte laser meiden, rotpunkt wählen, dämpfer aufsetzen || -r +o +s
+schallgedämpft bitte und mit trommel, zoom ist unnötig || +s +m -x
+ungedämpft und mit granatwerfer, richtig schön laut || -s +l
+laserfrei soll sie sein || -r
+laserfrei, leise, mit zoom || -r +s +x
+gedämpft ja, vergrößert nein || +s -x
+der lauf ohne topf vorne, also kein dämpfer || -s
+stützbeine unten dran wären gut, laser nicht || +b -r
+die beinchen unten können ab || -b
+der rote punkt soll bleiben, der dämpfer nicht || +o -s
+das dicke magazin raus und den dämpfer auch || -m -s
+das dicke magazin rein, die optik runter || +m -o -x
+die trommel ist top, das scope ist flop || +m -x
+die granaten vom unterlauf brauch ich nicht || -l
+der unterlaufgranatwerfer ist pflicht, zweibein ist tabu || +l -b
+zweibein und dämpfer schließen sich bei mir nicht aus, beides dran || +b +s
+beides weg, zoom und laser || -x -r
+beides dran, rotpunkt und laser || +o +r
+keins von beiden, weder granatwerfer noch bipod || -l -b
+weder noch bei laser und dämpfer, aber viel munition im magazin || -r -s +m
+nur eins: der dämpfer darf nicht fehlen || +s
+nur eins: der laser darf nicht dran sein || -r
+nix dranbauen was mich verrät, also dämpfer ja laser nein || +s -r
+kein schnickschnack, vor allem kein granatwerfer || -l
+fadenkreuz mit vergrößerung will ich, aber kein laser || +x -r
+schalldämper weglassen, zilfernrohr behalten || -s +x
+gibs mir ohne leiser äh laser || -r
+grantwerfer ab, dämpfer an || -l +s
+zweibein nein danke, trommelmagzin ja || -b +m
+rotpunktvisir dran, schaldämpfer ab || +o -s

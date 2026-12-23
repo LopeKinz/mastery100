@@ -15,7 +15,7 @@ final class PreviewTests: XCTestCase {
     }
 
     /// Starts the app with a prepared profile on a certain screen (the format of Router.save()).
-    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil) throws {
+    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil, sentence: String? = nil) throws {
         let progress = FileManager.default.temporaryDirectory.appendingPathComponent("progress-\(UUID().uuidString).json")
         if let state { try FileManager.default.copyItem(at: states.appendingPathComponent(state + ".json"), to: progress) }
         var place: [String: Any] = ["tab": tab, "paths": [tab, path]]
@@ -24,6 +24,7 @@ final class PreviewTests: XCTestCase {
         app = XCUIApplication()
         app.launchEnvironment = ["PREVIEW_PROGRESS": progress.path, "PREVIEW_FRESH": "1"]
         app.launchArguments = ["-lastPlace", "<\(hex)>", "-lastPlaceTrying", "NO"]
+        if let sentence { app.launchArguments += ["-builderSentence", sentence] }
         if let textSize { app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize] }
         app.launch()
         XCTAssert(app.wait(for: .runningForeground, timeout: 20))
@@ -125,6 +126,13 @@ final class PreviewTests: XCTestCase {
         XCTAssert(app.buttons["No laser"].waitForExistence(timeout: 5) && has("I put this on"), "after the restart the sentence and the weapon are there again")
         XCTAssertFalse(app.buttons["Close range"].isSelected, "and what was struck out still is")
         try picture("builder-restart")
+    }
+
+    /// Single words would put the scope on. Only the network in the app knows what "cut" means.
+    func testReadsWholeSentences() throws {
+        try open("middle", tab: "weapons", [["builder": ["weapon": "m4"]]], sentence: "cut the scope, keep the bipod")
+        XCTAssert(app.buttons["No scope"].waitForExistence(timeout: 5) && app.buttons["Bipod"].exists, "the network is in the app and reads the sentence")
+        try picture("builder-sentence")
     }
 
     /// The first start: choosing a weapon keeps the sheet open, and it says what is still missing.

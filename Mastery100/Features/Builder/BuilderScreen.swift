@@ -86,6 +86,8 @@ struct BuilderScreen: View {
             if let maker { result(maker, career, request) }
         }
         .task(id: request) { await work(maker, request) }
+        // Loading it takes a moment, so it is there before the first sentence is.
+        .task { await Task.detached { _ = WishNet.shared }.value }
     }
 
     private func request(_ career: Career) -> Request {
@@ -184,7 +186,7 @@ private struct WordsField: View {
                 Text(reading.items.isEmpty ? "None of it was understood. Say what matters to you: fast, steady, long range, no laser." : "Understood. Tap what you meant differently.").font(.subheadline).foregroundStyle(.inkSecondary)
                 FlowRow(spacing: 8) { ForEach(reading.items) { item in Chip(text: item.label.prefix(1).uppercased() + item.label.dropFirst(), isOn: !isStruck(item)) { strike(item) }.accessibilityHint("Leaves it out or takes it in again") } }
                 if isThinking { Label("Apple's model on this iPhone is reading it", systemImage: "ellipsis").font(.footnote).foregroundStyle(.inkTertiary) }
-                if usedModel { Text("Apple's model on this iPhone has read it as well. It only sets the goals; the parts and numbers come from the data.").font(.footnote).foregroundStyle(.inkTertiary) }
+                if usedModel { Text("Apple's model on this iPhone has read it as well and reads some of it differently. The parts and numbers never come from it.").font(.footnote).foregroundStyle(.inkTertiary) }
                 if let other = reading.weapon.flatMap(data.weapon), other.id != weapon.id, !other.slots.isEmpty {
                     Button("Do it for the \(other.name)") { router.open(.builder(weapon: other.id)) }.buttonStyle(.secondary)
                 }
@@ -207,10 +209,10 @@ private struct WordsField: View {
     /// A new sentence starts with everything that is understood of it. The one from before a restart keeps what was struck out.
     private func start() {
         struckText = ""
-        read()
+        read(isNew: true)
     }
 
-    private func read() {
+    private func read(isNew: Bool = false) {
         let text = sentence.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !text.isEmpty else { return }
         isTyping = false
@@ -220,12 +222,13 @@ private struct WordsField: View {
         if #available(iOS 26.0, *), WishModel.isAvailable {
             isThinking = true
             Task {
-                let wish = await WishModel().read(text, known: known)
+                let opinion = await WishModel().read(text, known: known)
                 isThinking = false
-                guard let wish, reading == known, wish != known.wish else { return }
-                usedModel = true
-                // What it has added can be seen and struck out like everything else.
-                reading?.items += WishReader.Item.added(by: wish, to: known.wish).filter { new in !known.items.contains { $0.label == new.label } }
+                guard let opinion, reading == known else { return }
+                // Both can be seen and turned around with a tap. After a restart the player may have done that already.
+                reading?.items += opinion.added.filter { new in !known.items.contains { $0.label == new.label } }
+                if isNew { struckText = opinion.denied.sorted().joined(separator: "\n") }
+                usedModel = !opinion.added.isEmpty || !opinion.denied.isEmpty
             }
         }
     }
