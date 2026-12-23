@@ -1,5 +1,7 @@
 <div align="center">
 
+<picture><img src="docs/icon.png" width="96" alt="App icon: a level meter made of lamps"></picture>
+
 # Mastery 100%
 
 **What do I play in the next match?**
@@ -13,6 +15,17 @@ Not in the App Store: [how to install it](#install).<br>iOS 17 or later, in Engl
 [What it does](#what-it-does) &emsp; [Is it safe?](#is-it-safe) &emsp; [Report a mistake](#found-a-mistake)
 
 </div>
+
+<p align="center">
+  <img src="docs/now.webp" width="32%" alt="What do I play next? One weapon, one task, how much is left, and why">
+  <img src="docs/match.webp" width="32%" alt="After the match: tap the new total, and the seven new kills light up green">
+  <img src="docs/weapon.webp" width="32%" alt="How far is this weapon? Its level as a fader, with every camo where it opens">
+  <img src="docs/build.webp" width="32%" alt="Which attachments? Say it in your own words and get a build from what you have unlocked">
+  <img src="docs/attachments.webp" width="32%" alt="What does an attachment change? Five level meters, green for what it adds">
+  <img src="docs/progress.webp" width="32%" alt="How far am I? Every weapon is a column of lamps, one for each camo">
+</p>
+
+<p align="center"><sub>Tap a picture to enlarge it. Pictures of weapons and camos: Activision.</sub></p>
 
 ## What it does
 
@@ -72,7 +85,7 @@ You do not need a Mac: GitHub Actions builds the app, also in your own fork. [CO
 
 - Facts come from Activision's own posts and patch notes and from sites by players, among them [COD Central](https://codcentral.net), [ggranked](https://ggranked.com), [GamesAtlas](https://www.gamesatlas.com) and the [community workbook by Axolwaffles](https://docs.google.com/spreadsheets/d/1bTeaSbvtP4tEiKPoqLKznznqnu3AzlhVouOJh1gM53w/edit). Every page in the app names its sources.
 - The values of the Han 86 were read in the game by [toryuengine](https://github.com/toryuengine/mw4-data-analysis).
-- Pictures belong to Activision. The app loads them from Activision's posts on Steam and stores none of them in this repository.
+- Pictures belong to Activision. The app loads them from Activision's posts on Steam; this repository only shows them in the screenshots above.
 
 ## Disclaimer
 
