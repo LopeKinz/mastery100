@@ -12,17 +12,21 @@ enum WishReader {
         var group: String?
         /// In the player's words: "fast", "no visible laser".
         var understood: [String] { items.map(\.label) }
-        var wish: BuildWish { wish(without: []) }
+        var wish: BuildWish { wish(tapped: []) }
 
-        /// What is left if the player strikes some of it out.
-        func wish(without struck: Set<String>) -> BuildWish { items.filter { !struck.contains($0.label) }.reduce(into: BuildWish()) { $1.apply(to: &$0) } }
+        /// What the app has read counts until the player taps it. What Apple's model adds counts once they do, because how well it
+        /// reads could not be measured yet. Only where the app itself has understood nothing it counts right away.
+        func isOn(_ item: Item, tapped: Set<String>) -> Bool { tapped.contains(item.label) == (item.isFromModel && items.contains { !$0.isFromModel }) }
+
+        func wish(tapped: Set<String>) -> BuildWish { items.filter { isOn($0, tapped: tapped) }.reduce(into: BuildWish()) { $1.apply(to: &$0) } }
     }
 
     /// One thing that was understood. A sentence can be misread, so the screen shows them one by one.
-    struct Item: Equatable, Sendable, Identifiable {
-        enum Effect: Equatable, Sendable { case more([Bar: BuildWish.Weight]), with(String), without(String), empty([String]), bonus(String), noApex }
+    struct Item: Equatable, Codable, Sendable, Identifiable {
+        enum Effect: Equatable, Codable, Sendable { case more([Bar: BuildWish.Weight]), with(String), without(String), empty([String]), bonus(String), noApex }
         let label: String
         let effect: Effect
+        var isFromModel = false
         var id: String { label }
 
         fileprivate func apply(to wish: inout BuildWish) {
@@ -34,19 +38,6 @@ enum WishReader {
             case .bonus(let trait): wish.ifPossible.insert(trait)
             case .noApex: wish.apex = false
             }
-        }
-
-        /// What a wish has more than another one.
-        static func added(by wish: BuildWish, to old: BuildWish) -> [Item] {
-            // One after the other: as one expression it takes the compiler longer than it is given.
-            var items: [Item] = []
-            for bar in Bar.allCases {
-                guard let weight = wish.weights[bar], weight.rawValue > (old.weights[bar] ?? .none).rawValue else { continue }
-                items.append(Item(label: "more \(bar.name.lowercased())", effect: .more([bar: weight])))
-            }
-            for trait in wish.must.subtracting(old.must).sorted() { items.append(Item(label: SearchIndex.slotName(trait).lowercased(), effect: .with(trait))) }
-            for trait in wish.never.subtracting(old.never).sorted() { items.append(Item(label: "no \(SearchIndex.slotName(trait).lowercased())", effect: .without(trait))) }
-            return items
         }
     }
 
@@ -240,31 +231,22 @@ enum WishReader {
         var unwanted: Set<String> = []
     }
 
-    /// What it reads otherwise than the app.
-    struct Opinion: Equatable, Sendable {
-        let added: [Item]
-        /// Labels of what it takes for a misunderstanding.
-        let denied: Set<String>
-    }
-
-    /// Where the model says nothing about a word that the app knows, the word counts. Where it says the opposite, it has read
-    /// the sentence as a whole.
-    static func opinion(of draft: Draft, on known: Reading) -> Opinion {
-        let unwanted = draft.unwanted.subtracting(draft.wanted)
-        let denied = Set(known.items.filter { item in
-            switch item.effect {
-            case .more(let weights): return weights.filter { $0.value == .most }.keys.allSatisfy { draft.levels[$0] == 0 }
-            case .with(let trait): return unwanted.contains(trait)
-            case .without(let trait): return draft.wanted.contains(trait)
-            case .empty, .bonus, .noApex: return false
-            }
-        }.map(\.label))
-        let kept = known.wish(without: denied)
-        var wish = BuildWish()
-        wish.weights = draft.levels.filter { $0.value > 1 }.mapValues { $0 == 2 ? .important : .most }
-        wish.must = draft.wanted.subtracting(kept.never).subtracting(kept.without.contains("laser") ? ["visible-laser"] : [])
-        wish.never = unwanted.subtracting(kept.must)
-        return Opinion(added: Item.added(by: wish, to: kept), denied: denied)
+    /// What it has read on top. Nothing that contradicts what the app has understood.
+    static func added(by draft: Draft, to known: Reading) -> [Item] {
+        let wish = known.wish
+        var items: [Item] = []
+        for bar in Bar.allCases {
+            let level = draft.levels[bar] ?? 0, weight: BuildWish.Weight = level > 2 ? .most : .important
+            guard level > 1, weight.rawValue > (wish.weights[bar] ?? .none).rawValue else { continue }
+            items.append(Item(label: "more \(bar.name.lowercased())", effect: .more([bar: weight]), isFromModel: true))
+        }
+        for part in draft.wanted.symmetricDifference(draft.unwanted).sorted() {
+            let slot = part == "visible-laser" ? "laser" : seats[part] ?? "", name = SearchIndex.slotName(part).lowercased()
+            guard !wish.must.contains(part), !wish.never.contains(part), !wish.without.contains(slot) else { continue }
+            let isWanted = draft.wanted.contains(part)
+            items.append(Item(label: isWanted ? name : "no \(name)", effect: isWanted ? .with(part) : .without(part), isFromModel: true))
+        }
+        return items
     }
 
     /// What the single words say, and the words for the network. The tool that prepares its training calls this as well.

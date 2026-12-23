@@ -43,7 +43,13 @@ enum WishPart {
 @available(iOS 26.0, *)
 @MainActor
 enum WishModel {
+    #if DEBUG
+    /// An answer for the preview run: the simulator says it has the model, but GitHub's Macs lack its files and every request fails.
+    private static let played = ProcessInfo.processInfo.environment["PREVIEW_MODEL"]
+    static var isAvailable: Bool { played != nil || SystemLanguageModel.default.isAvailable }
+    #else
     static var isAvailable: Bool { SystemLanguageModel.default.isAvailable }
+    #endif
 
     // Fixed text only: instructions outrank the prompt, so the player's sentence never belongs in here.
     private static let instructions = """
@@ -64,10 +70,19 @@ enum WishModel {
     }
 
     static func read(_ sentence: String) async throws -> WishReader.Draft {
+        #if DEBUG
+        if let played {
+            try await Task.sleep(for: .seconds(3))
+            return plain(try WishDraft(GeneratedContent(json: played)))
+        }
+        #endif
         let session = ready ?? LanguageModelSession(instructions: instructions)
         ready = nil
         let text = String(sentence.trimmingCharacters(in: .whitespacesAndNewlines).prefix(300))
-        let draft = try await session.respond(to: "PLAYER: \(text)", generating: WishDraft.self, options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 200)).content
+        return plain(try await session.respond(to: "PLAYER: \(text)", generating: WishDraft.self, options: GenerationOptions(sampling: .greedy, maximumResponseTokens: 200)).content)
+    }
+
+    private static func plain(_ draft: WishDraft) -> WishReader.Draft {
         let levels = zip(Bar.allCases, [draft.damage, draft.range, draft.accuracy, draft.mobility, draft.handling].map { min(max($0, 0), 3) })
         return WishReader.Draft(levels: Dictionary(uniqueKeysWithValues: levels), wanted: Set(draft.wanted.map(\.trait)), unwanted: Set(draft.unwanted.map(\.trait)))
     }

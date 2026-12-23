@@ -3,7 +3,7 @@ import XCTest
 @testable import Mastery100
 
 /// Asks Apple's model what it makes of sentences that players write (tools/wish/sentences/test) and notes the answers in
-/// /tmp/preview/apple-model.txt. The simulator only has the model if the Mac has it, so nothing here turns the run red.
+/// /tmp/preview/apple-model.txt. Not part of the preview run: the simulator only has the model if the Mac has it, and GitHub's do not.
 @available(iOS 26.0, *)
 @MainActor
 final class ModelTests: XCTestCase {

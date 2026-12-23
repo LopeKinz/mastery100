@@ -24,6 +24,12 @@ Measured with 2,098 sentences in English and German that neither step had ever s
 
 Fewer than four in a hundred are turned around: a part is put on that was not wanted, or the other way round.
 
+## Apple's model
+
+On iPhones with Apple Intelligence and iOS 26 or later, Apple's on-device model reads the sentence as well ([`WishModel`](../../Mastery100/Features/Builder/WishModel.swift)). How good it is at that has not been measured: the simulator on GitHub's Macs claims to have the model, but its files are missing and every request fails. Therefore it overrules nothing. It only offers what the app has not read, and that counts once the player taps it. Where the app has understood nothing at all, its reading counts at once.
+
+You can measure it on a Mac with Apple Intelligence: run `xcodegen generate --spec project-preview.yml` and the tests of the scheme `Model` in the simulator of an iPhone 17 Pro, and open an issue with `/tmp/preview/apple-model.txt`. It contains the test sentences and what the model made of them.
+
 ## Making it better
 
 The sentences are in [`sentences/train`](sentences/train) and [`sentences/test`](sentences/test). Most were written for this by a language model, some by hand. Each line is `sentence || codes`; [`train.py`](train.py) explains the codes. If the app misread yours, add it to a file in `train` and run

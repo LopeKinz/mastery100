@@ -15,7 +15,7 @@ final class PreviewTests: XCTestCase {
     }
 
     /// Starts the app with a prepared profile on a certain screen (the format of Router.save()).
-    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil, sentence: String? = nil) throws {
+    private func open(_ state: String?, tab: String, _ path: [[String: Any]] = [], sheet: [String: Any]? = nil, textSize: String? = nil, sentence: String? = nil, model: String? = nil) throws {
         let progress = FileManager.default.temporaryDirectory.appendingPathComponent("progress-\(UUID().uuidString).json")
         if let state { try FileManager.default.copyItem(at: states.appendingPathComponent(state + ".json"), to: progress) }
         var place: [String: Any] = ["tab": tab, "paths": [tab, path]]
@@ -25,6 +25,7 @@ final class PreviewTests: XCTestCase {
         app.launchEnvironment = ["PREVIEW_PROGRESS": progress.path, "PREVIEW_FRESH": "1"]
         app.launchArguments = ["-lastPlace", "<\(hex)>", "-lastPlaceTrying", "NO"]
         if let sentence { app.launchArguments += ["-builderSentence", sentence] }
+        if let model { app.launchEnvironment["PREVIEW_MODEL"] = model }
         if let textSize { app.launchArguments += ["-UIPreferredContentSizeCategoryName", textSize] }
         app.launch()
         XCTAssert(app.wait(for: .runningForeground, timeout: 20))
@@ -87,7 +88,7 @@ final class PreviewTests: XCTestCase {
     private func restart() {
         app.terminate()
         app.launchArguments = []
-        app.launchEnvironment["PREVIEW_FRESH"] = nil
+        for name in ["PREVIEW_FRESH", "PREVIEW_MODEL"] { app.launchEnvironment[name] = nil }
         app.launch()
         sleep(5)
     }
@@ -112,19 +113,26 @@ final class PreviewTests: XCTestCase {
         XCTAssert(has("31 of 50"), "and the match can be taken back")
     }
 
+    /// What Apple's model would say. GitHub's Macs do not have it, so its answer is played.
+    private static let answer = #"{"damage": 0, "range": 0, "accuracy": 3, "mobility": 3, "handling": 2, "wanted": ["suppressor"], "unwanted": []}"#
+
     /// The finished list of parts is read next to the game, so it has to be there again as well.
     func testBuilderComesBack() throws {
         // By hand and not by a start argument: only what the player opens is written down.
-        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]]])
+        try open("middle", tab: "weapons", [["weapon": ["_0": "han-86"]]], model: Self.answer)
         app.buttons["Attachments"].firstMatch.tap(); sleep(1); tap("Put one together")
         app.buttons["Fast for small maps, no laser"].firstMatch.tap()
         XCTAssert(app.buttons["No laser"].waitForExistence(timeout: 5) && app.buttons["Close range"].exists, "the sentence is understood")
         XCTAssert(has("I put this on"), "and there is a weapon")
         app.buttons["Close range"].firstMatch.tap(); sleep(1)
         XCTAssertFalse(app.buttons["Close range"].isSelected, "what was meant differently can be struck out")
+        XCTAssert(app.buttons["Suppressor"].waitForExistence(timeout: 10) && !app.buttons["Suppressor"].isSelected, "Apple's model only offers what it has read")
+        XCTAssertFalse(app.buttons["Close range"].isSelected, "and what was struck out meanwhile stays struck out")
+        app.buttons["Suppressor"].firstMatch.tap(); sleep(1)
         restart()
         XCTAssert(app.buttons["No laser"].waitForExistence(timeout: 5) && has("I put this on"), "after the restart the sentence and the weapon are there again")
         XCTAssertFalse(app.buttons["Close range"].isSelected, "and what was struck out still is")
+        XCTAssert(app.buttons["Suppressor"].isSelected && !app.buttons["More accuracy"].isSelected, "as is what was taken in from Apple's model")
         try picture("builder-restart")
     }
 
@@ -133,6 +141,9 @@ final class PreviewTests: XCTestCase {
         try open("middle", tab: "weapons", [["builder": ["weapon": "m4"]]], sentence: "cut the scope, keep the bipod")
         XCTAssert(app.buttons["No scope"].waitForExistence(timeout: 5) && app.buttons["Bipod"].exists, "the network is in the app and reads the sentence")
         try picture("builder-sentence")
+        try open("middle", tab: "weapons", [["builder": ["weapon": "m4"]]], sentence: "my buddy says hello", model: Self.answer)
+        XCTAssert(app.buttons["More accuracy"].waitForExistence(timeout: 10) && app.buttons["More accuracy"].isSelected && has("I put this on"), "where the app understands nothing, Apple's model does")
+        try picture("builder-model")
     }
 
     /// The first start: choosing a weapon keeps the sheet open, and it says what is still missing.

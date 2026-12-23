@@ -32,7 +32,7 @@ Source links and feedback forms open outside the app, and only when you tap them
 
 ## Building a weapon in your own words
 
-The sentence you type into the build maker is read on your iPhone: by a small network that is part of the app and, on iPhones with Apple Intelligence and iOS 26 or later, by Apple's on-device language model as well. The app does not send it anywhere. It keeps the last sentence on the device, so that it is still there after a restart; delete the text and it is gone.
+The sentence you type into the build maker is read on your iPhone: by a small network that is part of the app and, on iPhones with Apple Intelligence and iOS 26 or later, by Apple's on-device language model as well. The app does not send it anywhere. It keeps the last sentence and what was understood of it on the device, so that both are still there after a restart; delete the text and they are gone.
 
 ## Children
 
